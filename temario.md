@@ -8,7 +8,7 @@ licencia: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es)
 
 # Tabla de contenido
 
-*Los 21 capítulos con sus secciones, sus laboratorios y sus prácticas. Está en revisión: todavía puede cambiar.*
+*Los 23 capítulos con sus secciones, sus laboratorios y sus prácticas. Está en revisión: todavía puede cambiar.*
 
 > Versión en Markdown de la página, para leerla con un asistente de IA. Los laboratorios y diagramas interactivos están en https://aaramirez.github.io/arboles-de-valor/temario.html.
 
@@ -173,7 +173,7 @@ Los caminos para levantar un árbol de valor en una empresa real, el catálogo d
 
 ## Parte 3 · La matemática del valor
 
-Pesos, scores, sensibilidad, escenarios y atribución: los números que el árbol produce y los que nunca hay que confundir.
+Pesos, scores, sensibilidad, escenarios, atribución e indicadores compartidos: los números que el árbol produce, los que nunca hay que confundir y cómo se reparte lo que depende de varias áreas.
 
 ### 08. Los cuatro pesos que no son lo mismo
 
@@ -282,11 +282,66 @@ Cómo se pasa de relaciones supuestas a relaciones estimadas con historia, qué 
 
 **La idea clave:** Una relación entra al cálculo solo con su evidencia y su estado: lo que es hipótesis se rotula como hipótesis.
 
+### 13. Indicadores compartidos: cómo repartir el churn entre las áreas
+
+El churn lo mueven la red, la atención, la facturación, el precio, ventas y la cobranza: seis metodologías para saber cuánto le toca a cada una y cómo combinarlas sin contar dos veces.
+
+- La cuenta del restaurante compartido: por qué el churn (*churn*, tasa de bajas) no tiene un solo dueño, con dos casos: las tiendas que dejan de comprarle a Alimentos Ejemplo y los suscriptores que se van de Fibra Ejemplo, el operador de fibra de los cursos de Telco
+- Dos preguntas que no se mezclan: cuánto causa cada área (efecto, se mide) y cuánto pesa en su score o en su bono (gestión, se acuerda)
+- Método 1, descomponer por motivo de baja: voluntario e involuntario, técnico, atención, precio, mala venta y mudanza; una identidad que suma el total y la validación cruzada con tickets, reclamos y contactos
+- Método 2, controlabilidad y consenso: la matriz RACI (*Responsible, Accountable, Consulted, Informed*), el AHP (*Analytic Hierarchy Process*, proceso analítico jerárquico) con sus comparaciones de a pares y su razón de consistencia, y las rondas Delphi
+- Método 3, modelos de riesgo de baja con inductores que tienen dueño: regresión logística, análisis de supervivencia (Kaplan-Meier y Cox) e importancia por grupo de variables con valores SHAP (*SHapley Additive exPlanations*); explicar no es causar
+- Método 4, evidencia causal: experimentos con grupo de control, diferencias en diferencias, modelos de *uplift* y el grafo causal con mediadores (falla de red → llamadas → mala atención → baja) para repartir por camino
+- Método 5, el valor de Shapley con las áreas como jugadores: la función característica, las mejoras conjuntas y cuánto cuesta calcularlo con muchas áreas
+- Método 6, atribución por recorrido del cliente: los momentos de verdad (venta, instalación, primera factura, primera falla, primer reclamo) y los modelos de último contacto, lineal, decaimiento en el tiempo y basados en datos
+- Del churn al dinero: valor del cliente en el tiempo (*Customer Lifetime Value*, CLV), clientes activos, ingresos y EBITDA en el árbol
+- La receta combinada y su gobierno: subindicadores por área, meta compartida contada una vez, crédito espejo en los bonos pero nunca en la contabilidad del valor, y cada cuánto se recalibra
+
+**Laboratorios**
+
+- Repartidor por motivos: ajusta los motivos de baja declarados, cruza con los tickets reales y mira cómo se corrige la parte de cada área y cuánto queda sin dueño (no controlable)
+- AHP en vivo: compara las áreas de a pares con la escala de Saaty y mira los pesos que salen, la razón de consistencia y la alarma cuando tus juicios se contradicen
+- Tres métodos, los mismos datos: reparte una baja de 0,4 pp de churn entre red, atención y precio con descomposición, SHAP y Shapley y compara cuánto le da cada método a cada área
+
+**Prácticas**
+
+- Corre `python -m evi churn --curva` con la cartera sintética y abre el CSV de la curva de supervivencia por segmento. Qué observar: en qué meses de antigüedad se concentran las bajas y qué área es dueña de ese momento
+- Corre `python -m evi churn --shapley --areas red,atencion,precio`. Qué observar: que las contribuciones suman la reducción total y en qué se diferencian de la importancia SHAP del modelo
+
+**La idea clave:** Un indicador compartido se reparte con un método declarado: primero se descompone lo que es identidad, después se estima con datos y se valida con experimentos, y el peso de gestión se acuerda informado por ambos.
+
+### 14. Satisfacción, OTIF, quiebres, calidad, mora y rotación: otros indicadores que se comparten como el churn
+
+Los indicadores que, como el churn, dependen de varias áreas a la vez: su cadena de causas, quién influye en cada eslabón y qué método de reparto conviene a cada uno.
+
+- Cómo reconocer un indicador compartido: resultado de cadena, varios dueños de palancas y riesgo de doble crédito
+- Satisfacción y recomendación: NPS (*Net Promoter Score*, índice de recomendación neta) y CSAT, con el análisis de comentarios por tema y la regresión de inductores de satisfacción
+- OTIF (*On Time In Full*, a tiempo y completo) y nivel de servicio: pronóstico, compras, producción, almacén y transporte en una cadena; el árbol de causas de cada pedido fallido
+- Quiebres de stock y disponibilidad: el error del pronóstico, el plazo del proveedor y la política de inventario repartidos con una descomposición de la varianza
+- Costo de no calidad y devoluciones: diseño, proveedor, planta y transporte; el diagrama de Ishikawa, el Pareto y el modelo PAF (prevención, evaluación y falla)
+- Mora y días de cobro (DSO, *Days Sales Outstanding*): la venta a quien no debía, la factura con errores y la cobranza tardía
+- Rotación de personal: el jefe directo, la compensación, la carga de trabajo y el mercado; encuestas de salida cruzadas con datos
+- Margen por cliente y ARPU (*Average Revenue Per User*, ingreso medio por usuario): precio, mezcla, descuentos de ventas y costo de servir
+- Tiempo de instalación y de lanzamiento: procesos en serie, el cuello de botella y el reparto por etapa del tiempo total
+- Tabla de decisión: para cada tipo de indicador compartido, el método de reparto que conviene y la evidencia que pide
+
+**Laboratorios**
+
+- Árbol de causas de un pedido fallido: marca qué falló en 50 pedidos fuera de OTIF y mira cómo se reparte la culpa entre pronóstico, compras, planta, almacén y transporte
+- Tiempos en serie: alarga una etapa de la instalación o del lanzamiento y mira cuánto cambia el tiempo total y cuál es el cuello de botella que manda
+- ¿Qué método uso?: elige un indicador compartido, responde cuatro preguntas (¿hay identidad?, ¿hay datos?, ¿se puede experimentar?, ¿hay mejoras conjuntas?) y mira el método recomendado
+
+**Prácticas**
+
+- Corre `python -m evi otif --causas` sobre los pedidos sintéticos de noviembre de 2026. Qué observar: el Pareto de causas y cuántos pedidos fallan por más de una causa a la vez
+
+**La idea clave:** Todo indicador que nace de una cadena se comparte: se reparte por eslabón cuando la cadena es una identidad y con modelos y experimentos cuando no lo es.
+
 ## Parte 4 · Plataformas y tecnología
 
 De dónde salen los datos, qué herramientas existen y cómo se construye EVI por dentro, del producto al motor de cálculo.
 
-### 13. De dónde salen los números: plataforma de datos y capa semántica
+### 15. De dónde salen los números: plataforma de datos y capa semántica
 
 Los sistemas que alimentan el árbol, cómo se integran y por qué una capa semántica evita que cada tablero calcule su propio EBITDA.
 
@@ -308,7 +363,7 @@ Los sistemas que alimentan el árbol, cómo se integran y por qué una capa sem�
 
 **La idea clave:** Si dos tableros calculan distinto el mismo indicador, el árbol se cae: la definición vive en una capa semántica, no en cada gráfico.
 
-### 14. Alternativas del mercado: hojas de cálculo, BI, EPM y plataformas propias
+### 16. Alternativas del mercado: hojas de cálculo, BI, EPM y plataformas propias
 
 Las familias de herramientas con que se arma un árbol de valor, qué hace bien cada una, dónde se queda corta y cómo decidir entre comprar y construir.
 
@@ -331,7 +386,7 @@ Las familias de herramientas con que se arma un árbol de valor, qué hace bien 
 
 **La idea clave:** Un árbol que descompone por dimensiones explica; un árbol con fórmulas simula. Elegir la herramienta empieza por saber cuál de los dos necesitas.
 
-### 15. EVI: la especificación de una plataforma de inteligencia de valor
+### 17. EVI: la especificación de una plataforma de inteligencia de valor
 
 La visión, los usuarios, los nueve módulos y el recorrido principal de Enterprise Value Intelligence, y cómo se lee una especificación de producto.
 
@@ -350,7 +405,7 @@ La visión, los usuarios, los nueve módulos y el recorrido principal de Enterpr
 
 **La idea clave:** Una buena especificación dice qué hace el producto, qué no hace todavía y cómo se comprueba cada requisito.
 
-### 16. El modelo de datos de EVI: nodos, fórmulas, relaciones y revisiones
+### 18. El modelo de datos de EVI: nodos, fórmulas, relaciones y revisiones
 
 Las entidades de EVI, sus cardinalidades y el contrato JSON que permite exportar, versionar y validar el modelo de la empresa.
 
@@ -373,7 +428,7 @@ Las entidades de EVI, sus cardinalidades y el contrato JSON que permite exportar
 
 **La idea clave:** El modelo de la empresa es un dato versionado y validado, no un archivo que se edita a mano: cada cambio deja una revisión.
 
-### 17. El motor de cálculo: un lenguaje de fórmulas seguro, el DAG y el decimal
+### 19. El motor de cálculo: un lenguaje de fórmulas seguro, el DAG y el decimal
 
 Cómo calcula EVI sin ejecutar código ajeno: fórmulas como árbol sintáctico, orden topológico, unidades, precisión decimal y una instantánea reproducible.
 
@@ -398,7 +453,7 @@ Cómo calcula EVI sin ejecutar código ajeno: fórmulas como árbol sintáctico,
 
 **La idea clave:** Un motor de valor es una función pura: mismo modelo, mismas entradas y misma versión dan los mismos números, al centavo.
 
-### 18. Arquitectura, pruebas y la primera entrega de EVI
+### 20. Arquitectura, pruebas y la primera entrega de EVI
 
 La aplicación por capas, la pila tecnológica elegida, los casos dorados, los requisitos no funcionales y el orden en que se construye.
 
@@ -425,7 +480,7 @@ La aplicación por capas, la pila tecnológica elegida, los casos dorados, los r
 
 Convertir el árbol en decisiones: oportunidades e iniciativas medidas, agentes que ayudan sin inventar y el camino al gemelo digital.
 
-### 19. Oportunidades, iniciativas y beneficios sin contarlos dos veces
+### 21. Oportunidades, iniciativas y beneficios sin contarlos dos veces
 
 Cómo una brecha se vuelve oportunidad, la oportunidad iniciativa y la iniciativa un beneficio con evidencia, sin que dos áreas reclamen el mismo ahorro.
 
@@ -448,7 +503,7 @@ Cómo una brecha se vuelve oportunidad, la oportunidad iniciativa y la iniciativ
 
 **La idea clave:** Un beneficio se cuenta una vez, en una cuenta, un periodo y un alcance, y solo se da por realizado con evidencia.
 
-### 20. Agentes de IA sobre el árbol: monitorear, explicar y proponer
+### 22. Agentes de IA sobre el árbol: monitorear, explicar y proponer
 
 Qué pueden hacer los agentes de IA con un árbol de valor, por qué el cálculo lo hace siempre el motor y cómo se evita que un agente se atribuya ahorros.
 
@@ -470,7 +525,7 @@ Qué pueden hacer los agentes de IA con un árbol de valor, por qué el cálculo
 
 **La idea clave:** Los agentes leen el árbol y proponen; el motor determinista calcula y una persona aprueba.
 
-### 21. Hacia el gemelo digital del desempeño: implantar, gobernar y crecer
+### 23. Hacia el gemelo digital del desempeño: implantar, gobernar y crecer
 
 Los cinco árboles conectados, el mismo método en otras industrias y la hoja de ruta para llevar el árbol de valor de prototipo a sistema de gestión.
 
