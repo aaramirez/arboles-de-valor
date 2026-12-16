@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hacia el gemelo digital · Árboles de valor: del indicador al EBITDA · Árboles de valor: del indicador al EBITDA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El árbol de inductores de valor (VDT, Value Driver Tree): cómo se conecta cada indicador de cada área con los ingresos, los costos y el EBITDA, qué fuentes y marcos lo sostienen (DuPont, gestión basada en valor, Balanced Scorecard, OKR, EPM, APQC, costeo ABC), las metodologías para construirlo, la matemática de pesos, sensibilidad y atribución, cómo repartir entre las áreas indicadores compartidos como el churn, las herramientas del mercado y una plataforma completa, EVI, con su modelo de datos, su motor de cálculo y sus agentes de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="hacia-el-gemelo-digital">
+<header class="topbar"><a class="brand" href="index.html">Árboles de <b>valor</b>: del indicador al EBITDA</a><span class="eyebrow">Curso visual e interactivo · Empresas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 23 DE 23</span><h1>Hacia el gemelo digital del desempeño: implantar, gobernar y crecer</h1><p class="lede">Alimentos Ejemplo tiene un árbol que funciona en su prototipo. La pregunta de Valeria Saavedra para 2027 ya no es técnica: ¿cómo se lleva esto a la empresa real, quién manda sobre las fórmulas y qué le falta para ser algo más que una simulación? Este capítulo conecta los cinco árboles en un solo grafo, prueba el mismo método en un operador de fibra y en un banco, y cierra con la implantación, el gobierno, la ruta a producción y la promesa del gemelo digital.</p><p class="descargas"><a href="23-hacia-el-gemelo-digital.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Después de veintidós capítulos, Alimentos Ejemplo puede cambiar el costo de material de 13,50 a 12,15 dólares, ver el EBITDA pasar de 20 a 22,7 millones y defender cuánto de un plan de ahorros es real. Valeria Saavedra, su directora financiera, tiene ahora tres preguntas para 2027: <b>¿cómo se conecta todo esto con las personas, los procesos y los agentes?, ¿sirve el mismo método en otras empresas?, ¿y qué falta para que sea un sistema de gestión y no un prototipo?</b></p><p><i>Este capítulo usa <code>evi-ejemplo</code> (la instalación está en el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a>). Los datos de Alimentos Ejemplo son sintéticos. Fibra Ejemplo y Banco Ejemplo también son empresas inventadas: del operador solo se usan unos pocos datos fijados para el curso y del banco, solo su estructura.</i></p></div><div class="analogia"><b>Imagínalo así</b><p>Una ciudad tiene muchos mapas: el de calles, el de metro, el de redes eléctricas, el de barrios y el de rutas de reparto. Cada uno sirve a alguien distinto, pero nadie duda de que describen <b>la misma ciudad</b>: la plaza central aparece en todos y es el mismo lugar. Un buen sistema de información de la ciudad no mantiene cinco copias de la plaza; mantiene una y la proyecta en cada mapa. El grafo de valor de una empresa funciona igual: el costo de material es <b>un solo nodo</b>, y se lo ve desde las cuentas, desde los indicadores, desde la organización, desde los procesos y desde las mejoras.</p></div></section>
+<section><h2>El grafo de valor de la empresa: árbol financiero, organizacional, de procesos, de KPI y de automatización</h2><div class="prose"><p>La especificación de EVI propone modelar la empresa con <b>cinco perspectivas conectadas</b> (el documento original del árbol las llama los cinco árboles):</p><ol class="steps"><li><span><b>Árbol financiero</b> (<i>Financial Tree</i>): resultados, cuentas, inductores y fórmulas, del EBITDA hacia abajo.</span></li><li><span><b>Árbol organizacional</b> (<i>Organization Tree</i>): empresa, unidades, áreas, equipos y el rol responsable de cada cosa.</span></li><li><span><b>Árbol de procesos</b> (<i>Process Tree</i>): macroproceso, proceso, actividad, con sus entradas y salidas.</span></li><li><span><b>Grafo de indicadores</b> (<i>KPI Graph</i>): métricas, fórmulas, dependencias, objetivos y marcadores de desempeño (<i>scorecards</i>).</span></li><li><span><b>Grafo de mejora y automatización</b> (<i>Improvement &amp; Automation Graph</i>): oportunidad, iniciativa, beneficio, evidencia y, en el futuro, el agente o la automatización que ejecuta.</span></li></ol><p>Ya recorriste partes de cada uno: el financiero (capítulos 1 a 3), el de indicadores y pesos (capítulos 8 y 9), el de organización y procesos (capítulos 5 y 6, y el catálogo del <a href="https://aaramirez.github.io/arboles-de-valor/18-modelo-de-datos.html" target="_blank" rel="noopener">capítulo 18</a>) y el de mejora (<a href="https://aaramirez.github.io/arboles-de-valor/21-oportunidades-e-iniciativas.html" target="_blank" rel="noopener">capítulo 21</a>). Lo nuevo es verlos <b>a la vez</b>.</p></div><figure class="fig fig-mapa" id="23-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 552" style="min-width:900px" role="img" aria-label="Los cinco árboles de la empresa conectados en un solo grafo, con el ejemplo del costo de material. El árbol financiero baja del EBITDA al COGS y a los materiales. El árbol de indicadores tiene el costo de material por unidad, con objetivo 12,15 y score 40,00. El árbol organizacional lo asigna a Compras, que pesa 10 por ciento, y a su gerente de compras. El árbol de procesos lo mide en el proceso de negociación del catálogo y una actividad ilustrativa: negociar los contratos de harinas. El árbol de mejora y automatización tiene la oportunidad OP-01, la iniciativa INI-01 que lo mejora, el beneficio B-01 y un agente futuro. Las relaciones son de tipo FORMULA_INPUT, OWNED_BY, MEASURED_BY e IMPROVES.">
+  <defs><marker id="g231-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g231-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="g231-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="g231-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g231-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+  <rect x="20" y="14" width="160" height="30" rx="8" class="c-enl"/>
+  <text x="100.0" y="33.5" text-anchor="middle" class="t t-s t-b">Financiero</text>
+  <rect x="210" y="14" width="160" height="30" rx="8" class="c-red"/>
+  <text x="290.0" y="33.5" text-anchor="middle" class="t t-s t-b">Indicadores (KPI)</text>
+  <rect x="400" y="14" width="160" height="30" rx="8" class="c-fis"/>
+  <text x="480.0" y="33.5" text-anchor="middle" class="t t-s t-b">Organizacional</text>
+  <rect x="590" y="14" width="160" height="30" rx="8" class="c-tra"/>
+  <text x="670.0" y="33.5" text-anchor="middle" class="t t-s t-b">Procesos</text>
+  <rect x="780" y="14" width="160" height="30" rx="8" class="c-apl"/>
+  <text x="860.0" y="33.5" text-anchor="middle" class="t t-s t-b">Mejora y automatización</text>
+  <rect x="20" y="70" width="160" height="56" rx="10" class="caja"/>
+  <text x="100.0" y="94.5" text-anchor="middle" class="t t-b">EBITDA · L0</text>
+  <text x="100.0" y="110.5" text-anchor="middle" class="t t-s">20.000.000</text>
+  <rect x="20" y="160" width="160" height="56" rx="10" class="caja"/>
+  <text x="100.0" y="184.5" text-anchor="middle" class="t t-b">COGS · L1</text>
+  <text x="100.0" y="200.5" text-anchor="middle" class="t t-s">60.000.000</text>
+  <rect x="20" y="250" width="160" height="56" rx="10" class="c-enl"/>
+  <text x="100.0" y="274.5" text-anchor="middle" class="t t-b">Materiales · L2</text>
+  <text x="100.0" y="290.5" text-anchor="middle" class="t t-s">27.000.000</text>
+  <line x1="100" y1="126" x2="100" y2="158" class="ln" style="stroke-width:1.8" marker-end="url(#g231-muted)"/>
+  <line x1="100" y1="216" x2="100" y2="248" class="ln" style="stroke-width:1.8" marker-end="url(#g231-muted)"/>
+  <rect x="210" y="250" width="160" height="76" rx="10" class="c-red"/>
+  <text x="290.0" y="268.5" text-anchor="middle" class="t t-b">Costo de material</text>
+  <text x="290.0" y="284.5" text-anchor="middle" class="t t-s">por unidad · L3</text>
+  <text x="290.0" y="300.5" text-anchor="middle" class="t t-s">13,50 → 12,15</text>
+  <text x="290.0" y="316.5" text-anchor="middle" class="t t-s">score 40,00</text>
+  <rect x="400" y="250" width="160" height="56" rx="10" class="c-fis"/>
+  <text x="480.0" y="274.5" text-anchor="middle" class="t t-b">Compras</text>
+  <text x="480.0" y="290.5" text-anchor="middle" class="t t-s">10 % del score</text>
+  <rect x="400" y="340" width="160" height="56" rx="10" class="caja"/>
+  <text x="480.0" y="364.5" text-anchor="middle" class="t t-b">Gerente de compras</text>
+  <text x="480.0" y="380.5" text-anchor="middle" class="t t-s">Sebastián Prieto</text>
+  <line x1="480" y1="306" x2="480" y2="338" class="ln" style="stroke-width:1.8" marker-end="url(#g231-muted)"/>
+  <rect x="590" y="250" width="160" height="56" rx="10" class="c-tra"/>
+  <text x="670.0" y="274.5" text-anchor="middle" class="t t-b">Negociación</text>
+  <text x="670.0" y="290.5" text-anchor="middle" class="t t-s">proceso · L4</text>
+  <rect x="590" y="340" width="160" height="56" rx="10" class="caja"/>
+  <text x="670.0" y="364.5" text-anchor="middle" class="t t-b">Negociar harinas</text>
+  <text x="670.0" y="380.5" text-anchor="middle" class="t t-s">ilustrativa · L5</text>
+  <line x1="670" y1="306" x2="670" y2="338" class="ln" style="stroke-width:1.8" marker-end="url(#g231-muted)"/>
+  <rect x="780" y="160" width="160" height="56" rx="10" class="caja"/>
+  <text x="860.0" y="184.5" text-anchor="middle" class="t t-b">OP-01</text>
+  <text x="860.0" y="200.5" text-anchor="middle" class="t t-s">bajar el costo 10 %</text>
+  <rect x="780" y="250" width="160" height="56" rx="10" class="c-apl"/>
+  <text x="860.0" y="274.5" text-anchor="middle" class="t t-b">INI-01</text>
+  <text x="860.0" y="290.5" text-anchor="middle" class="t t-s">renegociar harinas</text>
+  <rect x="780" y="340" width="160" height="56" rx="10" class="caja"/>
+  <text x="860.0" y="364.5" text-anchor="middle" class="t t-b">B-01 · beneficio</text>
+  <text x="860.0" y="380.5" text-anchor="middle" class="t t-s">1.350.000 al año</text>
+  <rect x="780" y="430" width="160" height="56" rx="10" class="caja" stroke-dasharray="5 4"/>
+  <text x="860.0" y="454.5" text-anchor="middle" class="t t-b">Agente futuro</text>
+  <text x="860.0" y="470.5" text-anchor="middle" class="t t-s">not_connected</text>
+  <line x1="860" y1="216" x2="860" y2="248" class="ln" style="stroke-width:1.8" marker-end="url(#g231-muted)"/>
+  <line x1="860" y1="306" x2="860" y2="338" class="ln" style="stroke-width:1.8" marker-end="url(#g231-muted)"/>
+  <line x1="860" y1="396" x2="860" y2="428" class="ln ln-d" style="stroke-width:1.6" marker-end="url(#g231-muted)"/>
+  <line x1="210" y1="288" x2="182" y2="288" class="ln" style="stroke-width:2.2;stroke:var(--c-enl)" marker-end="url(#g231-enl)"/>
+  <line x1="372" y1="288" x2="402" y2="288" class="ln" style="stroke-width:2.2;stroke:var(--c-fis)" marker-end="url(#g231-fis)"/>
+  <path d="M 295,248 C 295,190 675,190 675,248" class="ln" style="stroke-width:2;stroke:var(--c-tra)" marker-end="url(#g231-tra)"/>
+  <text x="485" y="190" text-anchor="middle" class="t t-xs t-m">MEASURED_BY</text>
+  <path d="M 780,290 C 740,500 330,500 290,328" class="ln" style="stroke-width:2;stroke:var(--c-apl)" marker-end="url(#g231-apl)"/>
+  <text x="535" y="474" text-anchor="middle" class="t t-xs t-m">IMPROVES (de la iniciativa al KPI)</text>
+  <text x="480" y="504" text-anchor="middle" class="t t-s t-m">Verde: FORMULA_INPUT · naranja: OWNED_BY · violeta: MEASURED_BY · rosa: IMPROVES</text>
+  <text x="480" y="522" text-anchor="middle" class="t t-s t-m">Un indicador, un identificador: el costo de material es un solo nodo visto desde cinco perspectivas.</text>
+  <text x="480" y="538" text-anchor="middle" class="t t-s t-m">Se puede bajar del EBITDA a la actividad y subir de la actividad al EBITDA.</text>
+</svg></div><figcaption><b>Los cinco árboles son un solo grafo.</b> Cinco columnas: financiero, indicadores, organizacional, procesos y mejora con automatización. En cada una, la ruta del costo de material. Financiero: EBITDA (20.000.000), COGS (60.000.000) y Materiales (27.000.000). Indicadores: el costo de material por unidad, de 13,50 a 12,15, score 40,00. Organizacional: Compras, que pesa 10 % del score, y su gerente, Sebastián Prieto. Procesos: «Negociación» (<code>PROC.PROCUREMENT.NEGOTIATION</code>, del catálogo) y, como actividad ilustrativa, negociar los contratos de harinas. Mejora: la oportunidad OP-01, la iniciativa INI-01 que mejora el indicador, el beneficio B-01 y un agente futuro (<code>not_connected</code>). Las flechas de colores son relaciones de tipos distintos: la fórmula (<code>FORMULA_INPUT</code>), la propiedad (<code>OWNED_BY</code>), la medición (<code>MEASURED_BY</code>) y la mejora (<code>IMPROVES</code>).</figcaption></figure><div class="prose"><p>La regla que lo hace posible es la que enunciamos en el capítulo 18: <b>un KPI tiene un identificador canónico</b>, aunque aparezca en varias vistas. Su valor no se duplica por departamento. El árbol financiero es una <b>proyección</b> del grafo de dependencias, no su almacenamiento físico, y las relaciones descriptivas (quién es dueño, qué proceso mide, qué mejora qué) <b>no participan automáticamente en el cálculo</b>: solo las de fórmula lo hacen. Por eso el grafo completo puede tener ciclos descriptivos sin romper nada, y el subgrafo de cálculo sigue siendo un DAG (<i>directed acyclic graph</i>, grafo acíclico dirigido: flechas en un solo sentido y sin vueltas).</p><p>Lo que se gana es una propiedad que ningún tablero tiene: se puede <b>navegar desde el EBITDA hasta una actividad concreta</b>, hecha por un empleado o, en el futuro, por un agente de IA, y <b>volver por el camino inverso</b> para estimar cuánto aporta esa actividad en dinero. La prueba de aceptación número 15 de la especificación (<code>QA-15</code>) es justamente ese recorrido: EBITDA, material, Compras, proceso, escenario, iniciativa y vuelta.</p></div><div class="lab" id="23-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cinco árboles, un grafo</h3></div><p class="hint">Elige una ruta (material, rotación o logística) y recórrela paso a paso del EBITDA a la actividad, o al revés. Apaga una perspectiva y mira qué parte del camino se pierde, y qué relación une cada nodo con el anterior.</p><style>
+[id="23-lab-1"] .v23a-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+[id="23-lab-1"] .v23a-bar label{display:flex;gap:5px;align-items:center;font:500 .8rem var(--f-display)}
+[id="23-lab-1"] .v23a-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media (max-width:720px){[id="23-lab-1"] .v23a-cols{grid-template-columns:minmax(0,1fr)}}
+[id="23-lab-1"] .v23a-c{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px;display:grid;gap:6px;align-content:start;min-width:0}
+[id="23-lab-1"] .v23a-c h4{margin:0;font:700 .68rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+[id="23-lab-1"] .v23a-c.off{opacity:.35}
+[id="23-lab-1"] .v23a-n{border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:7px;background:var(--paper);padding:4px 7px;font:500 .74rem var(--f-display);color:var(--ink);overflow-wrap:anywhere}
+[id="23-lab-1"] .v23a-n small{display:block;color:var(--muted);font-size:.66rem;font-family:var(--f-mono)}
+[id="23-lab-1"] .v23a-n.en{border-left-color:var(--accent);background:var(--accent-soft);font-weight:700}
+[id="23-lab-1"] .v23a-n.ya{border-left-color:var(--good)}
+[id="23-lab-1"] .v23a-n.apag{opacity:.55}
+</style>
+<div class="v23a-bar">
+  <label>Ruta <select id="v23a-r" aria-label="Ruta de ejemplo"><option value="0">Costo de material</option><option value="1">Rotación de personal</option><option value="2">Logística de rutas urbanas</option></select></label>
+  <label>Sentido <select id="v23a-s" aria-label="Sentido del recorrido"><option value="b">Bajar: del EBITDA a la actividad</option><option value="a">Subir: de la actividad al EBITDA</option></select></label>
+  <button type="button" id="v23a-p">Paso</button><button type="button" id="v23a-t">Recorrer todo</button><button type="button" id="v23a-x">Reiniciar</button>
+</div>
+<div class="v23a-bar" role="group" aria-label="Perspectivas activas">
+  <label><input type="checkbox" data-p="0" checked> Financiero</label><label><input type="checkbox" data-p="1" checked> Indicadores</label><label><input type="checkbox" data-p="2" checked> Organizacional</label><label><input type="checkbox" data-p="3" checked> Procesos</label><label><input type="checkbox" data-p="4" checked> Mejora y automatización</label>
+</div>
+<div class="v23a-cols" id="v23a-cols"></div>
+<div class="readout texto" aria-live="polite" id="v23a-out"></div>
+<p class="hint">Los nodos y cifras salen de <code>evi-ejemplo</code> (modelo, catálogo e iniciativas; datos sintéticos). Los procesos son los del catálogo de <code>evi-ejemplo</code>; las actividades (L5) son ilustrativas, inventadas para este laboratorio. Unos y otras son descriptivos: no participan en el cálculo. El agente de la última casilla es una capacidad futura (<code>not_connected</code>). Apaga una perspectiva y mira qué parte del camino se pierde.</p></div></section>
+<section><h2>El mismo método en otra industria: un operador de telecomunicaciones (suscriptores, ARPU y churn) y un banco (cartera, margen y riesgo)</h2><div class="prose"><p>El método no depende de las galletas. Lo que se llevó de Alimentos Ejemplo es una <b>forma de pensar</b>: un resultado, una identidad que lo descompone, inductores con unidades, identificadores estables, un motor puro y beneficios con clave económica. Cambian los nodos y el tronco.</p></div><figure class="fig fig-comparacion" id="23-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 576" style="min-width:900px" role="img" aria-label="El mismo método en tres empresas. A la izquierda, Alimentos Ejemplo: el EBITDA se descompone en ingresos, costo de ventas y gastos operativos; los ingresos son unidades por precio neto. En el centro, un operador de fibra, Fibra Ejemplo, con unos 100.000 clientes, ARPU de 40 dólares y churn mensual de 1,5 por ciento: los ingresos mensuales son suscriptores por ARPU, y los suscriptores del cierre son los del inicio menos las bajas más las altas, con las bajas iguales a los del inicio por el churn. A la derecha, un banco, Banco Ejemplo, con unos 800 mil clientes: el resultado operativo es el margen financiero más comisiones menos provisiones menos gastos; el margen financiero es la cartera por la diferencia entre la tasa activa y el costo de fondeo, y las provisiones son la cartera por el costo del riesgo. Debajo, lo que no cambia y lo que sí.">
+  <defs><marker id="g232-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <rect x="20" y="14" width="280" height="46" rx="10" class="c-enl"/>
+  <text x="160.0" y="33.5" text-anchor="middle" class="t t-b">Alimentos Ejemplo</text>
+  <text x="160.0" y="49.5" text-anchor="middle" class="t t-s">fabricante de alimentos</text>
+  <rect x="340" y="14" width="280" height="46" rx="10" class="c-red"/>
+  <text x="480.0" y="33.5" text-anchor="middle" class="t t-b">Fibra Ejemplo</text>
+  <text x="480.0" y="49.5" text-anchor="middle" class="t t-s">operador de fibra al hogar</text>
+  <rect x="660" y="14" width="280" height="46" rx="10" class="c-fis"/>
+  <text x="800.0" y="33.5" text-anchor="middle" class="t t-b">Banco Ejemplo</text>
+  <text x="800.0" y="49.5" text-anchor="middle" class="t t-s">banco mediano de la región</text>
+  <rect x="20" y="88" width="280" height="50" rx="10" class="caja"/>
+  <text x="160.0" y="109.5" text-anchor="middle" class="t t-b">EBITDA</text>
+  <text x="160.0" y="125.5" text-anchor="middle" class="t t-s">ingresos − COGS − OPEX</text>
+  <rect x="20" y="190" width="88" height="44" rx="8" class="caja"/>
+  <text x="64.0" y="216.5" text-anchor="middle" class="t t-s t-b">Ingresos</text>
+  <line x1="64" y1="138" x2="64" y2="188" class="ln" style="stroke-width:1.4" marker-end="url(#g232-muted)"/>
+  <rect x="116" y="190" width="88" height="44" rx="8" class="caja"/>
+  <text x="160.0" y="216.5" text-anchor="middle" class="t t-s t-b">COGS</text>
+  <line x1="160" y1="138" x2="160" y2="188" class="ln" style="stroke-width:1.4" marker-end="url(#g232-muted)"/>
+  <rect x="212" y="190" width="88" height="44" rx="8" class="caja"/>
+  <text x="256.0" y="216.5" text-anchor="middle" class="t t-s t-b">OPEX</text>
+  <line x1="256" y1="138" x2="256" y2="188" class="ln" style="stroke-width:1.4" marker-end="url(#g232-muted)"/>
+  <rect x="20" y="262" width="280" height="40" rx="8" class="caja"/>
+  <text x="160.0" y="286.5" text-anchor="middle" class="t t-xs">Ingresos = unidades × precio neto</text>
+  <rect x="20" y="312" width="280" height="40" rx="8" class="caja"/>
+  <text x="160.0" y="336.5" text-anchor="middle" class="t t-xs">COGS = materiales + producción + logística</text>
+  <rect x="20" y="362" width="280" height="40" rx="8" class="caja"/>
+  <text x="160.0" y="386.5" text-anchor="middle" class="t t-xs">Reemplazo = empleados × rotación × costo</text>
+  <text x="160" y="424" text-anchor="middle" class="t t-xs t-m">200.000 clientes · 5 pedidos · 2 unidades · 50 USD</text>
+  <rect x="340" y="88" width="280" height="50" rx="10" class="caja"/>
+  <text x="480.0" y="109.5" text-anchor="middle" class="t t-b">Ingresos del servicio (mes)</text>
+  <text x="480.0" y="125.5" text-anchor="middle" class="t t-s">suscriptores × ARPU</text>
+  <rect x="340" y="190" width="134" height="44" rx="8" class="caja"/>
+  <text x="407.0" y="216.5" text-anchor="middle" class="t t-s t-b">Suscriptores · 100.000</text>
+  <line x1="407" y1="138" x2="407" y2="188" class="ln" style="stroke-width:1.4" marker-end="url(#g232-muted)"/>
+  <rect x="486" y="190" width="134" height="44" rx="8" class="caja"/>
+  <text x="553.0" y="216.5" text-anchor="middle" class="t t-s t-b">ARPU · US$40</text>
+  <line x1="553" y1="138" x2="553" y2="188" class="ln" style="stroke-width:1.4" marker-end="url(#g232-muted)"/>
+  <rect x="340" y="262" width="280" height="40" rx="8" class="caja"/>
+  <text x="480.0" y="286.5" text-anchor="middle" class="t t-xs">Cierre = inicio − bajas + altas</text>
+  <rect x="340" y="312" width="280" height="40" rx="8" class="caja"/>
+  <text x="480.0" y="336.5" text-anchor="middle" class="t t-xs">Bajas = inicio × churn (1,5 % al mes)</text>
+  <rect x="340" y="362" width="280" height="40" rx="8" class="caja"/>
+  <text x="480.0" y="386.5" text-anchor="middle" class="t t-xs">ARPU: facturación con impuesto</text>
+  <text x="480" y="424" text-anchor="middle" class="t t-xs t-m">unos 100.000 clientes de fibra</text>
+  <rect x="660" y="88" width="280" height="50" rx="10" class="caja"/>
+  <text x="800.0" y="109.5" text-anchor="middle" class="t t-b">Resultado operativo</text>
+  <text x="800.0" y="125.5" text-anchor="middle" class="t t-xs">margen + comisiones − provisiones − gastos</text>
+  <rect x="660" y="190" width="88" height="44" rx="8" class="caja"/>
+  <text x="704.0" y="216.5" text-anchor="middle" class="t t-xs t-b">Margen</text>
+  <line x1="704" y1="138" x2="704" y2="188" class="ln" style="stroke-width:1.4" marker-end="url(#g232-muted)"/>
+  <rect x="756" y="190" width="88" height="44" rx="8" class="caja"/>
+  <text x="800.0" y="216.5" text-anchor="middle" class="t t-xs t-b">Provisiones</text>
+  <line x1="800" y1="138" x2="800" y2="188" class="ln" style="stroke-width:1.4" marker-end="url(#g232-muted)"/>
+  <rect x="852" y="190" width="88" height="44" rx="8" class="caja"/>
+  <text x="896.0" y="216.5" text-anchor="middle" class="t t-xs t-b">Com. y gastos</text>
+  <line x1="896" y1="138" x2="896" y2="188" class="ln" style="stroke-width:1.4" marker-end="url(#g232-muted)"/>
+  <rect x="660" y="262" width="280" height="40" rx="8" class="caja"/>
+  <text x="800.0" y="286.5" text-anchor="middle" class="t t-xs">Margen = cartera × (tasa − fondeo)</text>
+  <rect x="660" y="312" width="280" height="40" rx="8" class="caja"/>
+  <text x="800.0" y="336.5" text-anchor="middle" class="t t-xs">Provisiones = cartera × costo del riesgo</text>
+  <rect x="660" y="362" width="280" height="40" rx="8" class="caja"/>
+  <text x="800.0" y="386.5" text-anchor="middle" class="t t-xs">Capital y liquidez: restricciones</text>
+  <text x="800" y="424" text-anchor="middle" class="t t-xs t-m">unos 800 mil clientes; estructura sin cifras</text>
+  <rect x="20" y="444" width="440" height="112" rx="10" class="c-enl"/>
+  <text x="240.0" y="464.5" text-anchor="middle" class="t t-b">Lo que no cambia</text>
+  <text x="240.0" y="480.5" text-anchor="middle" class="t t-xs">identificadores estables y relaciones tipadas</text>
+  <text x="240.0" y="496.5" text-anchor="middle" class="t t-xs">fórmulas como árbol (AST), con unidades</text>
+  <text x="240.0" y="512.5" text-anchor="middle" class="t t-xs">orden topológico, ciclos y reconciliación</text>
+  <text x="240.0" y="528.5" text-anchor="middle" class="t t-xs">escenarios, sensibilidad, puente y Shapley</text>
+  <text x="240.0" y="544.5" text-anchor="middle" class="t t-xs">clave económica contra el doble conteo</text>
+  <rect x="500" y="444" width="440" height="112" rx="10" class="c-fis"/>
+  <text x="720.0" y="464.5" text-anchor="middle" class="t t-b">Lo que cambia</text>
+  <text x="720.0" y="480.5" text-anchor="middle" class="t t-xs">los nodos, sus unidades y su periodicidad</text>
+  <text x="720.0" y="496.5" text-anchor="middle" class="t t-xs">el tronco: ya no es el EBITDA para todos</text>
+  <text x="720.0" y="512.5" text-anchor="middle" class="t t-xs">las restricciones (servicio, capital, riesgo)</text>
+  <text x="720.0" y="528.5" text-anchor="middle" class="t t-xs">las fuentes de datos y su calidad</text>
+  <text x="720.0" y="544.5" text-anchor="middle" class="t t-xs">los dueños, los pesos y los procesos</text>
+</svg></div><figcaption><b>El mismo método en tres empresas.</b> A la izquierda, Alimentos Ejemplo: el EBITDA es ingresos menos COGS menos OPEX; los ingresos son unidades por precio neto. En el centro, Fibra Ejemplo, un operador de fibra con unos 100.000 clientes, <b>ARPU</b> (<i>average revenue per user</i>, ingreso promedio por cliente) de US$40, que es facturación con impuesto (no es ingreso contable), y <b>churn</b> (<i>customer churn</i>, tasa de bajas de clientes) mensual de 1,5 %: la facturación del mes es suscriptores por ARPU; los suscriptores al cierre son los del inicio menos las bajas más las altas, y las bajas son los suscriptores del inicio por el churn. A la derecha, Banco Ejemplo, con unos 800 mil clientes: el resultado operativo es el margen financiero más las comisiones menos las provisiones menos los gastos; el margen es la cartera por la diferencia entre la tasa activa y el costo de fondeo, y las provisiones son la cartera por el costo del riesgo. Abajo, lo que no cambia y lo que sí. La estructura del banco es ilustrativa, sin cifras.</figcaption></figure><div class="prose"><p><b>Un operador de telecomunicaciones.</b> En el curso <a href="https://aaramirez.github.io/telco/" target="_blank" rel="noopener">«Cómo funciona un telco»</a> conoces a Fibra Ejemplo, el operador de fibra al hogar (FTTH, <i>fiber to the home</i>). Para este curso le fijamos dos datos inventados: un <b>churn mensual de 1,5 %</b> y un <b>ARPU</b> de <b>US$40</b>, que es facturación con impuesto incluido (no es ingreso contable), sobre unos 100.000 clientes. El árbol de ingresos de un operador tiene la forma de un <b>stock y flujo</b>: el número de suscriptores no es una cantidad que se suma, es un saldo que se mueve.</p><div class="math-display">\text{suscriptores}_{t+1} = \text{suscriptores}_t \times (1 - \text{churn}) + \text{altas}</div><p>En palabras: los clientes del próximo mes son los de este mes menos los que se van (el churn por la base) más los que llegan. Con 100.000 clientes y un churn de 1,5 %, <b>se van 1.500 al mes</b>; para mantener la base hay que conseguir 1.500 altas. La facturación del mes es suscriptores por ARPU: unos US$4.000.000 con impuesto (facturación, no ingreso contable). Observa lo que se parece y lo que no: la sensibilidad, la elasticidad y el puente del <a href="https://aaramirez.github.io/arboles-de-valor/10-sensibilidad-y-elasticidad.html" target="_blank" rel="noopener">capítulo 10</a> y el <a href="https://aaramirez.github.io/arboles-de-valor/11-escenarios-y-atribucion.html" target="_blank" rel="noopener">11</a> se aplican igual, y el churn se reparte entre áreas con el método del <a href="https://aaramirez.github.io/arboles-de-valor/13-repartir-el-churn.html" target="_blank" rel="noopener">capítulo 13</a>. Lo distinto es la <b>dinámica</b>: una mejora en el churn no se agota en el mes, se acumula (el laboratorio siguiente lo muestra).</p><p><b>Un banco.</b> En Banco Ejemplo, un banco mediano con unos 800 mil clientes, el tronco es otro: no hay «unidades por precio», hay una <b>cartera</b> (los préstamos vigentes) que genera un <b>margen financiero</b> (la diferencia entre lo que cobra el banco por prestar y lo que le cuesta fondearse), y hay un costo que en una fábrica no existe: las <b>provisiones</b> (<i>loan loss provisions</i>), lo que se reserva para los préstamos que no se recuperarán. Una estructura típica sería: resultado operativo = margen financiero + comisiones − provisiones − gastos; margen financiero = cartera × (tasa activa − costo de fondeo); provisiones = cartera × costo del riesgo. Aquí aparece algo que Alimentos Ejemplo apenas insinuaba: <b>el riesgo es una restricción, no solo un costo</b>. Un banco que mejora su margen prestando a clientes más riesgosos sube hoy su resultado y paga mañana con provisiones; por eso las restricciones de capital, liquidez y riesgo viven en el árbol como límites duros (lo vemos en la sección 5). Un banco además usa estándares contables propios, como la norma <b>NIIF 9</b> (<i>IFRS 9</i>, norma internacional sobre instrumentos financieros), que exige reservar las <b>pérdidas crediticias esperadas</b> (<i>expected credit loss</i>); el curso no entra en ellos.</p><p>Entre las tres empresas, <b>no cambia</b> el motor: los identificadores, las relaciones tipadas, las fórmulas en <b>AST</b> (<i>abstract syntax tree</i>, árbol de sintaxis abstracta: la fórmula guardada como un árbol de operaciones) con unidades y decimal, el orden topológico, los escenarios, la sensibilidad, el puente, Shapley y la clave económica. <b>Sí cambia</b> el contenido: los nodos y sus unidades, el tronco (el EBITDA no es el resultado de todos), las restricciones, las fuentes de datos y los dueños.</p></div><div class="lab" id="23-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El árbol de un operador</h3></div><p class="hint">Arma el árbol de ingresos de Fibra Ejemplo con suscriptores, ARPU, churn y altas. Mira cuál es el inductor que más pesa, cambia entre una perturbación igual para todos y mejoras realistas, y alarga el horizonte de 12 a 36 meses para ver cómo el churn se acumula.</p><style>
+[id="23-lab-2"] .v23b-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px}
+@media (max-width:720px){[id="23-lab-2"] .v23b-grid{grid-template-columns:minmax(0,1fr)}}
+[id="23-lab-2"] .v23b-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;display:grid;gap:8px;align-content:start;min-width:0}
+[id="23-lab-2"] .v23b-caja h4{margin:0;font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="23-lab-2"] .v23b-arb{display:grid;gap:5px;font:500 .78rem var(--f-display)}
+[id="23-lab-2"] .v23b-arb div{border:1px solid var(--line);border-radius:7px;background:var(--paper);padding:4px 8px}
+[id="23-lab-2"] .v23b-arb .h{margin-left:18px}
+[id="23-lab-2"] .v23b-arb b{font-family:var(--f-mono);font-size:.76rem}
+[id="23-lab-2"] .v23b-f{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr) 7.5rem;gap:2px 8px;align-items:center;font:500 .78rem var(--f-display)}
+[id="23-lab-2"] .v23b-f .b{height:14px;background:var(--line);border-radius:4px;position:relative}
+[id="23-lab-2"] .v23b-f .b i{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:4px}
+[id="23-lab-2"] .v23b-f .v{font:700 .76rem var(--f-mono);text-align:right}
+[id="23-lab-2"] .v23b-f.top .b i{background:var(--good)}
+</style>
+<div class="opciones">
+  <label>Horizonte <select id="v23b-h" aria-label="Horizonte en meses"><option value="12" selected>12 meses</option><option value="24">24 meses</option><option value="36">36 meses</option></select></label>
+  <label>Perturbación <select id="v23b-m" aria-label="Tipo de perturbación"><option value="r" selected>La misma: 10 % de mejora en cada inductor</option><option value="p">Mejoras realistas (ARPU +US$1, churn −0,3 pp, altas +10 %)</option></select></label>
+  <button type="button" id="v23b-x">Restablecer</button>
+</div>
+<div class="v23b-grid">
+  <div class="v23b-caja"><h4>El árbol de ingresos del operador</h4>
+    <label class="ctl">Suscriptores iniciales<input type="range" id="v23b-s" min="50000" max="150000" step="5000" value="100000"><output id="v23b-sv"></output></label>
+    <label class="ctl">ARPU (US$ al mes)<input type="range" id="v23b-a" min="30" max="50" step="1" value="40"><output id="v23b-av"></output></label>
+    <label class="ctl">Churn mensual<input type="range" id="v23b-c" min="0.5" max="3" step="0.1" value="1.5"><output id="v23b-cv"></output></label>
+    <label class="ctl">Altas brutas por mes<input type="range" id="v23b-g" min="0" max="3000" step="100" value="1500"><output id="v23b-gv"></output></label>
+    <div class="v23b-arb" id="v23b-arb"></div>
+  </div>
+  <div class="v23b-caja" aria-live="polite"><h4 id="v23b-ht">Qué inductor pesa más</h4><div class="v23b-f" id="v23b-tor"></div></div>
+</div>
+<div class="readout texto" aria-live="polite" id="v23b-out"></div>
+<p class="hint">Fibra Ejemplo es un operador inventado: unos 100.000 clientes FTTH, un ARPU (ingreso promedio por cliente) de US$40 y un churn mensual (tasa de bajas de clientes) de 1,5 % (los dos últimos, supuestos de este curso). El ARPU de US$40 es facturación con impuesto incluido (no es ingreso contable), así que los «ingresos» del laboratorio son facturación. Las altas de 1.500 al mes son el valor que mantiene estable la base con ese churn (1,5 % de 100.000); es un supuesto del laboratorio. Es un árbol de ingresos de servicio: no hay datos de costos del operador, así que no llega al EBITDA.</p></div></section>
+<section><h2>Implantar en una empresa real: plan de cuentas, dueños, fuentes, permisos y reglas de atribución</h2><div class="prose"><p>Una especificación no es una empresa. Los datos de la demostración son sintéticos, los pesos son ilustrativos y la estructura de 20 áreas es una suposición. La especificación lo dice así: la <b>empresa real deberá definir</b> su plan de cuentas, su estructura, sus procesos, sus objetivos, sus fuentes, sus permisos y responsables, sus reglas de atribución y sus restricciones. Y la validación se reparte entre personas: <b>finanzas</b> valida la reconciliación, los <b>dueños funcionales</b> validan los indicadores, el <b>dueño del producto</b> decide el alcance, <b>ingeniería</b> valida la arquitectura y <b>calidad</b> verifica los criterios.</p></div><figure class="fig fig-flujo" id="23-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 480" style="min-width:900px" role="img" aria-label="Qué pone la empresa y quién lo valida al implantar el árbol. Arriba, seis decisiones que la empresa real debe definir: plan de cuentas, estructura y responsables, fuentes de datos, permisos, reglas de atribución y restricciones. En el medio, quién valida: finanzas valida la reconciliación, los dueños funcionales validan sus indicadores, el dueño del producto decide el alcance, ingeniería valida la arquitectura y calidad verifica los criterios. Abajo, el orden de implantación rama por rama: primero el estado de resultados reconciliado, luego una rama de costo como compras, luego gastos de personal, luego ingresos y por último el resto del catálogo.">
+  <defs><marker id="g233-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <text x="480" y="24" text-anchor="middle" class="t t-b">La empresa real define</text>
+  <rect x="20" y="40" width="145" height="62" rx="10" class="c-red"/>
+  <text x="92.5" y="67.5" text-anchor="middle" class="t t-b">Plan de cuentas</text>
+  <text x="92.5" y="83.5" text-anchor="middle" class="t t-xs">qué cuentas, qué signo</text>
+  <rect x="175" y="40" width="145" height="62" rx="10" class="c-red"/>
+  <text x="247.5" y="67.5" text-anchor="middle" class="t t-b">Estructura</text>
+  <text x="247.5" y="83.5" text-anchor="middle" class="t t-xs">áreas, procesos y dueños</text>
+  <rect x="330" y="40" width="145" height="62" rx="10" class="c-red"/>
+  <text x="402.5" y="67.5" text-anchor="middle" class="t t-b">Fuentes</text>
+  <text x="402.5" y="83.5" text-anchor="middle" class="t t-xs">de dónde sale cada dato</text>
+  <rect x="485" y="40" width="145" height="62" rx="10" class="c-red"/>
+  <text x="557.5" y="67.5" text-anchor="middle" class="t t-b">Permisos</text>
+  <text x="557.5" y="83.5" text-anchor="middle" class="t t-xs">quién ve y cambia qué</text>
+  <rect x="640" y="40" width="145" height="62" rx="10" class="c-red"/>
+  <text x="712.5" y="67.5" text-anchor="middle" class="t t-b">Atribución</text>
+  <text x="712.5" y="83.5" text-anchor="middle" class="t t-xs">cómo se reparte un beneficio</text>
+  <rect x="795" y="40" width="145" height="62" rx="10" class="c-red"/>
+  <text x="867.5" y="67.5" text-anchor="middle" class="t t-b">Restricciones</text>
+  <text x="867.5" y="83.5" text-anchor="middle" class="t t-xs">límites duros y blandos</text>
+  <text x="480" y="138" text-anchor="middle" class="t t-b">Y los valida</text>
+  <rect x="20" y="152" width="176" height="62" rx="10" class="c-fis"/>
+  <text x="108.0" y="179.5" text-anchor="middle" class="t t-b">Finanzas</text>
+  <text x="108.0" y="195.5" text-anchor="middle" class="t t-xs">la reconciliación</text>
+  <rect x="206" y="152" width="176" height="62" rx="10" class="c-fis"/>
+  <text x="294.0" y="179.5" text-anchor="middle" class="t t-b">Dueños funcionales</text>
+  <text x="294.0" y="195.5" text-anchor="middle" class="t t-xs">sus indicadores</text>
+  <rect x="392" y="152" width="176" height="62" rx="10" class="c-fis"/>
+  <text x="480.0" y="179.5" text-anchor="middle" class="t t-b">Dueño del producto</text>
+  <text x="480.0" y="195.5" text-anchor="middle" class="t t-xs">el alcance</text>
+  <rect x="578" y="152" width="176" height="62" rx="10" class="c-fis"/>
+  <text x="666.0" y="179.5" text-anchor="middle" class="t t-b">Ingeniería</text>
+  <text x="666.0" y="195.5" text-anchor="middle" class="t t-xs">la arquitectura</text>
+  <rect x="764" y="152" width="176" height="62" rx="10" class="c-fis"/>
+  <text x="852.0" y="179.5" text-anchor="middle" class="t t-b">Calidad</text>
+  <text x="852.0" y="195.5" text-anchor="middle" class="t t-xs">los criterios</text>
+  <text x="480" y="258" text-anchor="middle" class="t t-b">Se implanta rama por rama</text>
+  <rect x="20" y="274" width="160" height="62" rx="10" class="c-enl"/>
+  <text x="100.0" y="303.5" text-anchor="middle" class="t t-s t-b">1 · Estado de</text>
+  <text x="100.0" y="319.5" text-anchor="middle" class="t t-xs">resultados reconciliados</text>
+  <line x1="182" y1="305" x2="204" y2="305" class="ln" style="stroke-width:2" marker-end="url(#g233-muted)"/>
+  <rect x="206" y="274" width="160" height="62" rx="10" class="c-enl"/>
+  <text x="286.0" y="309.5" text-anchor="middle" class="t t-s t-b">2 · Una rama de costo</text>
+  <line x1="368" y1="305" x2="390" y2="305" class="ln" style="stroke-width:2" marker-end="url(#g233-muted)"/>
+  <rect x="392" y="274" width="160" height="62" rx="10" class="caja"/>
+  <text x="472.0" y="309.5" text-anchor="middle" class="t t-s t-b">3 · Gastos de personal</text>
+  <line x1="554" y1="305" x2="576" y2="305" class="ln" style="stroke-width:2" marker-end="url(#g233-muted)"/>
+  <rect x="578" y="274" width="160" height="62" rx="10" class="caja"/>
+  <text x="658.0" y="309.5" text-anchor="middle" class="t t-s t-b">4 · Ingresos</text>
+  <line x1="740" y1="305" x2="762" y2="305" class="ln" style="stroke-width:2" marker-end="url(#g233-muted)"/>
+  <rect x="764" y="274" width="160" height="62" rx="10" class="caja"/>
+  <text x="844.0" y="309.5" text-anchor="middle" class="t t-s t-b">5 · El resto del catálogo</text>
+  <text x="480" y="372" text-anchor="middle" class="t t-s">Cada paso termina cuando su reconciliación cuadra al centavo y su dueño firma las definiciones.</text>
+  <text x="480" y="394" text-anchor="middle" class="t t-s t-m">Los pesos, los umbrales y los datos de la demostración son de ejemplo: la empresa real debe reemplazarlos.</text>
+  <text x="480" y="416" text-anchor="middle" class="t t-s t-m">Si la reconciliación de una rama no cuadra, no se avanza a la siguiente.</text>
+</svg></div><figcaption><b>Qué pone la empresa, quién lo valida y en qué orden.</b> Arriba, seis decisiones de la empresa real: plan de cuentas, estructura y dueños, fuentes de datos, permisos, reglas de atribución y restricciones. En el medio, quién las valida: finanzas, los dueños funcionales, el dueño del producto, ingeniería y calidad. Abajo, el orden de implantación rama por rama: 1, el estado de resultados reconciliado; 2, una rama de costo, como Compras; 3, los gastos de personal; 4, los ingresos; 5, el resto del catálogo. Cada paso termina cuando su reconciliación cuadra al centavo y su dueño firma las definiciones.</figcaption></figure><div class="prose"><p>Cada decisión es un trabajo con nombre:</p><ul><li><b>Plan de cuentas.</b> Qué cuentas del sistema contable se mapean a cada nodo financiero y con qué signo. De acá viene la entidad de cuentas (<code>FinancialAccount</code>) del capítulo 18. Los sistemas de origen (el <b>ERP</b>, <i>enterprise resource planning</i>, que registra ventas, compras y contabilidad) son los de <a href="https://aaramirez.github.io/sistemas-erp/" target="_blank" rel="noopener">«Sistemas ERP»</a>; el vínculo con los datos, el de la <a href="https://aaramirez.github.io/arboles-de-valor/15-datos-y-capa-semantica.html" target="_blank" rel="noopener">capa semántica</a>.</li><li><b>Dueños y fuentes.</b> Cada indicador necesita un responsable por rol y una fuente trazable: del ERP, del <b>CRM</b> (<i>customer relationship management</i>, el sistema de clientes y ventas, en <a href="https://aaramirez.github.io/sistemas-crm/" target="_blank" rel="noopener">«Sistemas CRM»</a>), de nómina, de planta. Los pipelines están en <a href="https://aaramirez.github.io/ingenieria-de-datos/" target="_blank" rel="noopener">«Ingeniería de datos»</a>.</li><li><b>Permisos.</b> Quién ve y quién cambia qué. En el prototipo son perspectivas de navegación; en producción son permisos por entidad.</li><li><b>Reglas de atribución.</b> Cómo se reparte un beneficio compartido entre áreas: Shapley (capítulo 13), un reparto con tope (capítulo 21) o una regla propia que alguien firme.</li><li><b>Restricciones.</b> Qué límites no se pueden cruzar al simular.</li></ul><p>El camino recomendado es <b>rama por rama, no todo a la vez</b>. La razón es la de la rebanada vertical del <a href="https://aaramirez.github.io/arboles-de-valor/20-arquitectura-y-pruebas.html" target="_blank" rel="noopener">capítulo 20</a>: primero se reconcilia el estado de resultados, después se agrega una rama de costo con dueño, y recién luego el resto. <b>Si una rama no cuadra, no se avanza a la siguiente.</b></p></div></section>
+<section><h2>Gobierno del modelo: quién aprueba fórmulas, pesos y restricciones, y cada cuánto se recalibra</h2><div class="prose"><p>Un modelo de valor es un <b>sistema contable de gestión</b>: lo que dice se usa para repartir presupuesto, evaluar áreas y pagar bonos. Por eso sus cambios se gobiernan como se gobierna un plan de cuentas. La especificación exige las piezas, no los nombres de los cargos: los cambios de estructura <b>crean una revisión</b>, no un escenario; los pesos <b>no se renormalizan en silencio</b>; ninguna revisión inválida queda activa; y un escenario viejo <b>conserva la revisión</b> con la que se creó, aunque después se publique otra.</p></div><figure class="fig fig-flujo" id="23-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:900px" role="img" aria-label="El gobierno del modelo como un ciclo de seis pasos. Un cambio nace como borrador; pasa una validación automática de esquema, unidades, ciclos y pesos; se muestran las diferencias contra la revisión vigente; lo aprueba quien corresponde según el tipo de cambio, de forma ilustrativa finanzas para las fórmulas, un comité con los dueños para los pesos y riesgo y cumplimiento para las restricciones; se publica una nueva revisión inmutable, de modo que los escenarios viejos conservan la suya; y se recalibra cada cierto tiempo, lo que vuelve a empezar el ciclo.">
+  <defs><marker id="g234-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g234-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+  <rect x="20" y="50" width="140" height="74" rx="12" class="c-apl"/>
+  <text x="90.0" y="75.5" text-anchor="middle" class="t t-b">1 · Borrador</text>
+  <text x="90.0" y="91.5" text-anchor="middle" class="t t-xs">cambio propuesto,</text>
+  <text x="90.0" y="107.5" text-anchor="middle" class="t t-xs">sin efecto</text>
+  <line x1="162" y1="87" x2="174" y2="87" class="ln" style="stroke-width:2" marker-end="url(#g234-muted)"/>
+  <rect x="176" y="50" width="140" height="74" rx="12" class="c-red"/>
+  <text x="246.0" y="75.5" text-anchor="middle" class="t t-b">2 · Validar</text>
+  <text x="246.0" y="91.5" text-anchor="middle" class="t t-xs">esquema, unidades,</text>
+  <text x="246.0" y="107.5" text-anchor="middle" class="t t-xs">ciclos, pesos</text>
+  <line x1="318" y1="87" x2="330" y2="87" class="ln" style="stroke-width:2" marker-end="url(#g234-muted)"/>
+  <rect x="332" y="50" width="140" height="74" rx="12" class="c-red"/>
+  <text x="402.0" y="75.5" text-anchor="middle" class="t t-b">3 · Comparar</text>
+  <text x="402.0" y="91.5" text-anchor="middle" class="t t-xs">diferencias contra</text>
+  <text x="402.0" y="107.5" text-anchor="middle" class="t t-xs">la revisión vigente</text>
+  <line x1="474" y1="87" x2="486" y2="87" class="ln" style="stroke-width:2" marker-end="url(#g234-muted)"/>
+  <rect x="488" y="50" width="140" height="74" rx="12" class="c-fis"/>
+  <text x="558.0" y="75.5" text-anchor="middle" class="t t-b">4 · Aprobar</text>
+  <text x="558.0" y="91.5" text-anchor="middle" class="t t-xs">quien corresponde</text>
+  <text x="558.0" y="107.5" text-anchor="middle" class="t t-xs">según el tipo</text>
+  <line x1="630" y1="87" x2="642" y2="87" class="ln" style="stroke-width:2" marker-end="url(#g234-muted)"/>
+  <rect x="644" y="50" width="140" height="74" rx="12" class="c-enl"/>
+  <text x="714.0" y="75.5" text-anchor="middle" class="t t-b">5 · Publicar</text>
+  <text x="714.0" y="91.5" text-anchor="middle" class="t t-xs">revisión nueva</text>
+  <text x="714.0" y="107.5" text-anchor="middle" class="t t-xs">e inmutable</text>
+  <line x1="786" y1="87" x2="798" y2="87" class="ln" style="stroke-width:2" marker-end="url(#g234-muted)"/>
+  <rect x="800" y="50" width="140" height="74" rx="12" class="c-tra"/>
+  <text x="870.0" y="75.5" text-anchor="middle" class="t t-b">6 · Recalibrar</text>
+  <text x="870.0" y="91.5" text-anchor="middle" class="t t-xs">con datos reales,</text>
+  <text x="870.0" y="107.5" text-anchor="middle" class="t t-xs">cada cierto tiempo</text>
+  <path d="M 868,126 C 868,190 90,190 90,126" class="ln ln-d" style="stroke-width:1.8;stroke:var(--c-tra)" marker-end="url(#g234-tra)"/>
+  <text x="480" y="184" text-anchor="middle" class="t t-xs t-m">vuelve a empezar: el modelo se gobierna, no se instala</text>
+  <rect x="20" y="220" width="290" height="130" rx="10" class="caja"/>
+  <text x="165" y="244" text-anchor="middle" class="t t-s t-b">Qué aprueba cada quien (ejemplo)</text>
+  <text x="34" y="274" text-anchor="start" class="t t-xs">Fórmulas: finanzas (reconciliación)</text>
+  <text x="34" y="293" text-anchor="start" class="t t-xs">Pesos: comité con los dueños de área</text>
+  <text x="34" y="312" text-anchor="start" class="t t-xs">Restricciones: riesgo y cumplimiento</text>
+  <text x="34" y="331" text-anchor="start" class="t t-xs">Estructura: dueño del modelo</text>
+  <rect x="335" y="220" width="290" height="130" rx="10" class="caja"/>
+  <text x="480" y="244" text-anchor="middle" class="t t-s t-b">Lo que garantiza una revisión</text>
+  <text x="349" y="274" text-anchor="start" class="t t-xs">Ninguna revisión inválida queda activa</text>
+  <text x="349" y="293" text-anchor="start" class="t t-xs">Un escenario viejo conserva su revisión</text>
+  <text x="349" y="312" text-anchor="start" class="t t-xs">Los pesos no se renormalizan en silencio</text>
+  <text x="349" y="331" text-anchor="start" class="t t-xs">Todo cambio deja su antes y su después</text>
+  <rect x="650" y="220" width="290" height="130" rx="10" class="caja"/>
+  <text x="795" y="244" text-anchor="middle" class="t t-s t-b">Cuándo se recalibra (propuesta)</text>
+  <text x="664" y="274" text-anchor="start" class="t t-xs">Al cerrar cada trimestre</text>
+  <text x="664" y="293" text-anchor="start" class="t t-xs">Si cambia el plan de cuentas</text>
+  <text x="664" y="312" text-anchor="start" class="t t-xs">Si cambia la estructura o un proceso</text>
+  <text x="664" y="331" text-anchor="start" class="t t-xs">Si una relación estimada deja de cumplirse</text>
+  <text x="480" y="392" text-anchor="middle" class="t t-s t-m">Los roles y los plazos de las tres cajas son un ejemplo de gobierno, no parte de la especificación:</text>
+  <text x="480" y="410" text-anchor="middle" class="t t-s t-m">cada empresa los fija con su comité. Lo que la especificación exige es que exista una aprobación, una revisión inmutable y un registro.</text>
+</svg></div><figcaption><b>El ciclo del gobierno del modelo.</b> Seis pasos: un cambio nace como <b>borrador</b>; una <b>validación</b> automática revisa esquema, unidades, ciclos y suma de pesos; se <b>comparan</b> las diferencias contra la revisión vigente; lo <b>aprueba</b> quien corresponde según el tipo de cambio; se <b>publica</b> una revisión nueva e inmutable; y se <b>recalibra</b> cada cierto tiempo, lo que reinicia el ciclo. Las tres cajas inferiores son ejemplos de gobierno, no parte de la especificación: quién aprueba cada cosa, qué garantiza una revisión y cuándo se recalibra.</figcaption></figure><div class="prose"><p>Quién aprueba qué es una decisión de cada empresa. Una propuesta razonable: las <b>fórmulas</b> las aprueba finanzas porque deben reconciliar con la contabilidad; los <b>pesos</b> (que son prioridades de gestión) los aprueba un comité con los dueños de área, porque son una decisión de la dirección y no un cálculo; las <b>restricciones</b> de riesgo las aprueban riesgo y cumplimiento. <b>Cada cuánto se recalibra</b> tampoco lo fija la especificación; una regla sensata es al cierre de cada trimestre y cada vez que cambie el plan de cuentas, la estructura o un proceso, y también cuando una relación <b>estimada</b> (la que se apoya en una hipótesis) deje de cumplirse al compararla con los datos nuevos, como estudiaste en el <a href="https://aaramirez.github.io/arboles-de-valor/12-calibrar-con-datos.html" target="_blank" rel="noopener">capítulo 12</a>.</p></div></section>
+<section><h2>Riesgo y cumplimiento como restricciones, no como descuentos del score</h2><div class="prose"><p>En la especificación hay un principio que parece técnico y es una decisión de ética de gestión: <b>el riesgo y el cumplimiento son restricciones, no meros descuentos al score</b>. ¿Por qué importa? Imagina que el cumplimiento fuera un indicador más, con un peso del 2 %. Un área podría «comprar» más ventas rompiendo una norma, perder dos puntos de cumplimiento y ganar diez de ventas: el score sube. Con una <b>restricción dura</b>, la jugada ni siquiera es posible.</p><p>Las restricciones del modelo de Alimentos Ejemplo lo muestran. <code>RC.01</code> (dura) exige un precio neto mínimo de 40 dólares: el comando <code>python -m evi escenario --set KPI.PRICING.NET_PRICE=30</code> se <b>rechaza</b> con <code>CONSTRAINT_VIOLATION</code>. <code>RC.02</code> (blanda) pide un margen EBITDA de al menos 15 %: si se viola, el escenario se muestra con una advertencia. Y <code>RC.03</code>, una disponibilidad mínima de servicio de 99 %, <b>no se puede evaluar con los datos actuales</b>, y el sistema la marca como <code>desconocida</code>, no como aprobada: un riesgo que no se puede medir no se da por bueno.</p><p>Esa es la diferencia con un banco que parte de capital, liquidez y límites de riesgo, o con un operador con una disponibilidad de servicio comprometida: en ambos casos el árbol optimiza <b>dentro de un espacio de lo permitido</b>, no a costa de él. Las iniciativas obligatorias por seguridad o cumplimiento, aunque tengan impacto negativo en EBITDA, se hacen: el ranking de oportunidades (capítulo 21) no las excluye.</p></div></section>
+<section><h2>Del prototipo a producción: identidad, permisos, auditoría inmutable y backend</h2><div class="prose"><p>La especificación ordena la madurez en tres niveles, y conviene leer cada uno con honestidad:</p></div><figure class="fig fig-comparacion" id="23-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 490" style="min-width:900px" role="img" aria-label="Tres niveles de madurez de EVI. P0, la versión 0.1: se ejecuta en el navegador con datos sintéticos, guarda en el equipo local, tiene una auditoría que se puede modificar y un selector de perspectiva que es navegación y no autorización. P1, las ampliaciones: calibración con datos reales, atribución de Shapley, análisis de incertidumbre, ingesta en tiempo real y flujos de aprobación. P2, producción empresarial: identidad e inicio de sesión único, permisos por entidad con separación de funciones, servidor y base de datos, cifrado y copias de seguridad, separación por cliente, observabilidad central, prevención de fuga de datos, auditoría protegida y agentes conectados.">
+  <defs><marker id="g235-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <rect x="20" y="20" width="300" height="44" rx="12" class="c-enl"/>
+  <text x="170.0" y="46.5" text-anchor="middle" class="t t-b">P0 · Prototipo v0.1</text>
+  <rect x="20" y="72" width="300" height="296" rx="12" class="caja"/>
+  <text x="38" y="108" text-anchor="start" class="t t-b">•</text>
+  <text x="54" y="108" text-anchor="start" class="t t-s">Navegador, sin servidor</text>
+  <text x="38" y="154" text-anchor="start" class="t t-b">•</text>
+  <text x="54" y="154" text-anchor="start" class="t t-s">Datos sintéticos, etiqueta DEMO</text>
+  <text x="38" y="200" text-anchor="start" class="t t-b">•</text>
+  <text x="54" y="200" text-anchor="start" class="t t-s">Guardado local y exportar JSON</text>
+  <text x="38" y="246" text-anchor="start" class="t t-b">•</text>
+  <text x="54" y="246" text-anchor="start" class="t t-s">Auditoría modificable (demo-user)</text>
+  <text x="38" y="292" text-anchor="start" class="t t-b">•</text>
+  <text x="54" y="292" text-anchor="start" class="t t-s">Perspectiva = navegación, no permiso</text>
+  <text x="38" y="338" text-anchor="start" class="t t-b">•</text>
+  <text x="54" y="338" text-anchor="start" class="t t-s">Diagnóstico por reglas, IA sin conectar</text>
+  <line x1="322" y1="46" x2="334" y2="46" class="ln" style="stroke-width:2.2" marker-end="url(#g235-muted)"/>
+  <rect x="336" y="20" width="300" height="44" rx="12" class="c-fis"/>
+  <text x="486.0" y="46.5" text-anchor="middle" class="t t-b">P1 · Ampliaciones</text>
+  <rect x="336" y="72" width="300" height="296" rx="12" class="caja"/>
+  <text x="354" y="108" text-anchor="start" class="t t-b">•</text>
+  <text x="370" y="108" text-anchor="start" class="t t-s">Calibración con datos reales</text>
+  <text x="354" y="154" text-anchor="start" class="t t-b">•</text>
+  <text x="370" y="154" text-anchor="start" class="t t-s">Shapley e incertidumbre</text>
+  <text x="354" y="200" text-anchor="start" class="t t-b">•</text>
+  <text x="370" y="200" text-anchor="start" class="t t-s">Ingesta en tiempo real</text>
+  <text x="354" y="246" text-anchor="start" class="t t-b">•</text>
+  <text x="370" y="246" text-anchor="start" class="t t-s">Recalcular solo los descendientes</text>
+  <text x="354" y="292" text-anchor="start" class="t t-b">•</text>
+  <text x="370" y="292" text-anchor="start" class="t t-s">Flujos de aprobación</text>
+  <text x="354" y="338" text-anchor="start" class="t t-b">•</text>
+  <text x="370" y="338" text-anchor="start" class="t t-s">Optimización</text>
+  <line x1="638" y1="46" x2="650" y2="46" class="ln" style="stroke-width:2.2" marker-end="url(#g235-muted)"/>
+  <rect x="652" y="20" width="300" height="44" rx="12" class="c-red"/>
+  <text x="802.0" y="46.5" text-anchor="middle" class="t t-b">P2 · Producción</text>
+  <rect x="652" y="72" width="300" height="296" rx="12" class="caja"/>
+  <text x="670" y="108" text-anchor="start" class="t t-b">•</text>
+  <text x="686" y="108" text-anchor="start" class="t t-s">Identidad e inicio de sesión único</text>
+  <text x="670" y="154" text-anchor="start" class="t t-b">•</text>
+  <text x="686" y="154" text-anchor="start" class="t t-s">Permisos por entidad y roles</text>
+  <text x="670" y="200" text-anchor="start" class="t t-b">•</text>
+  <text x="686" y="200" text-anchor="start" class="t t-s">Servidor y base de datos</text>
+  <text x="670" y="246" text-anchor="start" class="t t-b">•</text>
+  <text x="686" y="246" text-anchor="start" class="t t-s">Cifrado y copias de seguridad</text>
+  <text x="670" y="292" text-anchor="start" class="t t-b">•</text>
+  <text x="686" y="292" text-anchor="start" class="t t-s">Separación por cliente</text>
+  <text x="670" y="338" text-anchor="start" class="t t-b">•</text>
+  <text x="686" y="338" text-anchor="start" class="t t-s">Auditoría protegida, agentes</text>
+  <rect x="20" y="392" width="920" height="40" rx="10" class="c-enl"/>
+  <text x="480.0" y="416.5" text-anchor="middle" class="t t-s t-b">El modelo no se rehace: se exporta, se migra (por ejemplo a PostgreSQL) y se gobierna con más controles</text>
+  <text x="480" y="458" text-anchor="middle" class="t t-s" style="fill:var(--warm)">La auditoría local la puede modificar quien tenga el navegador: no es un control de cumplimiento real.</text>
+  <text x="480" y="478" text-anchor="middle" class="t t-s t-m">P0 es P0 mientras no se diga lo contrario: lo que no está probado no se declara terminado.</text>
+</svg></div><figcaption><b>Tres niveles de madurez.</b> <b>P0</b>, la versión 0.1: navegador sin servidor, datos sintéticos con etiqueta DEMO, guardado local y exportación de JSON (<i>JavaScript Object Notation</i>, un formato de texto para guardar datos), una auditoría que se puede modificar, un selector de perspectiva que es navegación y no permiso, y un diagnóstico por reglas sin IA conectada. <b>P1</b>: calibración con datos reales, atribución de Shapley, análisis de incertidumbre, ingesta en tiempo real, recalcular solo los descendientes afectados, flujos de aprobación y optimización. <b>P2</b>: identidad e inicio de sesión único, permisos por entidad con separación de funciones, servidor y base de datos, cifrado y copias de seguridad, separación por cliente, observabilidad central, prevención de fuga de datos, auditoría protegida y agentes conectados. Debajo, la regla: el modelo se exporta y se migra, no se rehace.</figcaption></figure><div class="prose"><p>Fíjate en una frase de la especificación sobre la <b>auditoría</b>: la local puede ser modificada por quien tenga acceso al navegador y <b>no se considera un control de cumplimiento real</b>. La auditoría inmutable, los permisos por entidad, la <b>separación de funciones</b> (que quien propone un cambio no sea quien lo aprueba) y el <b>servidor</b> son lo que convierte un prototipo en un sistema. Para ese paso, el modelo ya viene preparado: es <b>exportable</b> a JSON, está pensado para migrar a una base relacional como PostgreSQL, la capa de aplicación del capítulo 20 es la futura frontera de un servicio y un grafo en memoria alcanza mientras el volumen lo permita (una base de datos de grafos se evalúa después, con consultas reales). El curso <a href="https://aaramirez.github.io/backend/" target="_blank" rel="noopener">«Backend y APIs»</a> y <a href="https://aaramirez.github.io/bases-de-datos/" target="_blank" rel="noopener">«Bases de datos»</a> cubren lo que viene después.</p><p>El paquete de evidencia que exporta <code>evi-ejemplo</code> ya anticipa esa disciplina. Pruébalo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Exporta el paquete de evidencia</h3></div><p>Vas a generar el archivo JSON con el que EVI documenta un resultado: versión del esquema, revisión, versión del motor, periodo, entradas, fórmulas, resultados y <i>hash</i> (huella digital de los datos: si cambia uno solo, cambia la huella). Necesitas <code>evi-ejemplo</code> preparado como en el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a>. Corre los comandos desde la carpeta <code>evi-ejemplo</code>; el archivo queda en <code>salida/</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m evi exportar --revision rev-demo-001</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m evi exportar --revision rev-demo-001 --caso T-FIN-07</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m evi exportar --revision rev-otra</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m evi exportar --revision rev-demo-001</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m evi exportar --revision rev-demo-001 --caso T-FIN-07</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m evi exportar --revision rev-otra</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Con el primer comando, lee el resumen: 21 entradas, 16 fórmulas y 38 resultados, el hash de las entradas (<code>70121531a04a</code>) y el hash del paquete.</span></li><li><span>Abre <code>salida/evidencia-rev-demo-001.json</code> con un editor y localiza <code>schemaVersion</code>, <code>revisionId</code>, <code>engineVersion</code>, <code>label</code>, <code>period</code>, <code>inputs</code>, <code>formulas</code>, <code>results</code>, <code>benefits</code> y <code>hash</code>.</span></li><li><span>Corre el segundo comando y compara: el hash de las entradas es el mismo (la base no cambió) pero el hash del paquete es otro, porque ahora incluye el escenario T-FIN-07.</span></li><li><span>Corre el tercero, con una revisión que no existe.</span></li></ol><p><b>Qué observar:</b> que el paquete trae todo lo necesario para <b>repetir el cálculo</b> (entradas, fórmulas, versión del motor, periodo) y para <b>detectar un cambio</b> (el hash); que la etiqueta dice <code>DATOS SINTÉTICOS (DEMO): no es contabilidad</code>; que los beneficios van con su total validado (1.070.000) y no con la suma bruta; y que pedir otra revisión da un error de conflicto (<code>REVISION_CONFLICT</code>): una evidencia siempre pertenece a una revisión concreta.</p></div></section>
+<section><h2>El gemelo digital del desempeño (<i>Enterprise Performance Digital Twin</i>): qué falta para que lo sea de verdad</h2><div class="prose"><p>El documento original del árbol termina con una ambición: un <b>gemelo digital del desempeño empresarial</b> donde no solo se observe qué pasa en la empresa, sino que se pueda <b>simular qué ocurriría al modificar cualquiera de sus componentes</b> y determinar qué acciones generarían más valor.</p><p>Un <b>gemelo digital</b> (<i>digital twin</i>) es un modelo computacional de un objeto, un sistema o un proceso real que sirve de contraparte digital para simular, probar y monitorear. La definición estricta lo distingue de una simulación corriente por <b>una cosa</b>: el gemelo usa datos reales de su contraparte para <b>sincronizarse continuamente</b> con ella. Un modelo que opera sin esos datos puede llamarse gemelo en un sentido amplio, pero hay quienes exigen la definición estricta y consideran la lectura amplia más de mercadotecnia que de ingeniería. El concepto se usó desde temprano en la industria aeroespacial, para simular naves, y la lectura enlazada abajo cuenta su historia.</p></div><figure class="fig fig-flujo" id="23-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 500" style="min-width:900px" role="img" aria-label="El gemelo digital del desempeño y lo que falta para serlo. A la izquierda, un ciclo: la empresa real produce datos de sus sistemas; esos datos sincronizan al gemelo, que son los cinco árboles calibrados; sobre el gemelo se simula lo que pasaría al cambiar algo; se recomienda una acción; una persona decide; y se actúa en la empresa real, lo que cambia los datos. A la derecha, una lista de lo que ya existe en la versión 0.1 (un modelo explícito, una simulación determinista, un registro de beneficios con doble conteo controlado) y lo que falta (sincronización continua con datos reales, calibración de las relaciones estimadas, causalidad validada, gobierno de producción y retroalimentación de las acciones).">
+  <defs><marker id="g236-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="g236-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <rect x="30" y="40" width="200" height="64" rx="10" class="c-enl"/>
+  <text x="130.0" y="60.5" text-anchor="middle" class="t t-b">Empresa real</text>
+  <text x="130.0" y="76.5" text-anchor="middle" class="t t-s">ERP, CRM, nómina,</text>
+  <text x="130.0" y="92.5" text-anchor="middle" class="t t-s">planta, tickets</text>
+  <rect x="30" y="230" width="200" height="64" rx="10" class="c-red"/>
+  <text x="130.0" y="250.5" text-anchor="middle" class="t t-b">Gemelo digital</text>
+  <text x="130.0" y="266.5" text-anchor="middle" class="t t-s">los cinco árboles</text>
+  <text x="130.0" y="282.5" text-anchor="middle" class="t t-s">calibrados</text>
+  <rect x="260" y="135" width="170" height="64" rx="10" class="c-apl"/>
+  <text x="345.0" y="163.5" text-anchor="middle" class="t t-b">Simular</text>
+  <text x="345.0" y="179.5" text-anchor="middle" class="t t-s">¿qué pasa si...?</text>
+  <rect x="260" y="325" width="170" height="64" rx="10" class="c-apl"/>
+  <text x="345.0" y="353.5" text-anchor="middle" class="t t-b">Recomendar</text>
+  <text x="345.0" y="369.5" text-anchor="middle" class="t t-s">qué acción vale más</text>
+  <rect x="30" y="390" width="200" height="64" rx="10" class="c-fis"/>
+  <text x="130.0" y="418.5" text-anchor="middle" class="t t-b">Decidir y actuar</text>
+  <text x="130.0" y="434.5" text-anchor="middle" class="t t-s">una persona aprueba</text>
+  <line x1="130" y1="104" x2="130" y2="228" class="ln" style="stroke-width:2.2;stroke:var(--good)" marker-end="url(#g236-good)"/>
+  <text x="142" y="160" text-anchor="start" class="t t-xs t-m">datos que sincronizan</text>
+  <line x1="232" y1="250" x2="262" y2="190" class="ln" style="stroke-width:2" marker-end="url(#g236-muted)"/>
+  <line x1="345" y1="199" x2="345" y2="323" class="ln" style="stroke-width:2" marker-end="url(#g236-muted)"/>
+  <line x1="262" y1="360" x2="232" y2="410" class="ln" style="stroke-width:2" marker-end="url(#g236-muted)"/>
+  <path d="M 30,420 C 4,380 4,130 30,70" class="ln" style="stroke-width:2;stroke:var(--good)" marker-end="url(#g236-good)"/>
+  <rect x="500" y="30" width="440" height="40" rx="10" class="caja"/>
+  <text x="720.0" y="54.5" text-anchor="middle" class="t t-b">Lo que ya hay y lo que falta</text>
+  <rect x="500" y="84" width="330" height="40" rx="8" class="caja"/>
+  <text x="665.0" y="108.5" text-anchor="middle" class="t t-s">Modelo explícito y reconciliado</text>
+  <rect x="842" y="84" width="98" height="40" rx="8" class="c-enl"/>
+  <text x="891.0" y="108.5" text-anchor="middle" class="t t-s t-b">v0.1</text>
+  <rect x="500" y="132" width="330" height="40" rx="8" class="caja"/>
+  <text x="665.0" y="156.5" text-anchor="middle" class="t t-s">Simulación determinista y reproducible</text>
+  <rect x="842" y="132" width="98" height="40" rx="8" class="c-enl"/>
+  <text x="891.0" y="156.5" text-anchor="middle" class="t t-s t-b">v0.1</text>
+  <rect x="500" y="180" width="330" height="40" rx="8" class="caja"/>
+  <text x="665.0" y="204.5" text-anchor="middle" class="t t-s">Beneficios con control de doble conteo</text>
+  <rect x="842" y="180" width="98" height="40" rx="8" class="c-enl"/>
+  <text x="891.0" y="204.5" text-anchor="middle" class="t t-s t-b">v0.1</text>
+  <rect x="500" y="228" width="330" height="40" rx="8" class="caja"/>
+  <text x="665.0" y="252.5" text-anchor="middle" class="t t-s">Sincronización continua con datos reales</text>
+  <rect x="842" y="228" width="98" height="40" rx="8" class="c-fis"/>
+  <text x="891.0" y="252.5" text-anchor="middle" class="t t-s t-b">falta</text>
+  <rect x="500" y="276" width="330" height="40" rx="8" class="caja"/>
+  <text x="665.0" y="300.5" text-anchor="middle" class="t t-s">Calibración de las relaciones estimadas</text>
+  <rect x="842" y="276" width="98" height="40" rx="8" class="c-fis"/>
+  <text x="891.0" y="300.5" text-anchor="middle" class="t t-s t-b">falta</text>
+  <rect x="500" y="324" width="330" height="40" rx="8" class="caja"/>
+  <text x="665.0" y="348.5" text-anchor="middle" class="t t-s">Causalidad validada, no solo correlación</text>
+  <rect x="842" y="324" width="98" height="40" rx="8" class="c-fis"/>
+  <text x="891.0" y="348.5" text-anchor="middle" class="t t-s t-b">falta</text>
+  <rect x="500" y="372" width="330" height="40" rx="8" class="caja"/>
+  <text x="665.0" y="396.5" text-anchor="middle" class="t t-s">Gobierno, permisos y auditoría de producción</text>
+  <rect x="842" y="372" width="98" height="40" rx="8" class="c-fis"/>
+  <text x="891.0" y="396.5" text-anchor="middle" class="t t-s t-b">falta</text>
+  <rect x="500" y="420" width="330" height="40" rx="8" class="caja"/>
+  <text x="665.0" y="444.5" text-anchor="middle" class="t t-s">Acciones que retroalimentan al modelo</text>
+  <rect x="842" y="420" width="98" height="40" rx="8" class="c-fis"/>
+  <text x="891.0" y="444.5" text-anchor="middle" class="t t-s t-b">falta</text>
+  <text x="720" y="484" text-anchor="middle" class="t t-s t-b">Sin datos vivos, un modelo es una simulación; con ellos, es un gemelo.</text>
+</svg></div><figcaption><b>El gemelo digital del desempeño y lo que falta.</b> A la izquierda, un ciclo: la <b>empresa real</b> (ERP, CRM, nómina, planta, tickets) produce datos que <b>sincronizan</b> al <b>gemelo</b> (los cinco árboles calibrados); sobre el gemelo se <b>simula</b> («¿qué pasa si...?»); se <b>recomienda</b> qué acción vale más; una persona <b>decide y actúa</b>; y la acción cambia a la empresa real, que produce nuevos datos. A la derecha, ocho filas: lo que ya hay en la v0.1 (un modelo explícito y reconciliado, una simulación determinista y reproducible, beneficios con doble conteo controlado) y lo que falta (sincronización continua, calibración de las relaciones estimadas, causalidad validada, gobierno de producción y acciones que retroalimentan al modelo).</figcaption></figure><div class="prose"><p>Por eso la especificación es cuidadosa con las palabras. Su resultado esperado es <b>«un modelo empresarial explorable y calculable, con base reproducible para un futuro» gemelo digital</b>, y agrega que <b>no constituye aún un gemelo digital calibrado de una empresa real</b>. Lo que EVI v0.1 tiene (un modelo explícito, una simulación determinista, un registro de beneficios con doble conteo controlado) es la parte más difícil de reemplazar después. Lo que falta, honestamente:</p><ul><li><b>Datos vivos.</b> Sin conexión continua a los sistemas de origen, el modelo es una fotografía. Es trabajo de ingeniería de datos, con calidad y linaje.</li><li><b>Calibración.</b> Las relaciones <b>estimadas</b> (ESTIMATED_DRIVER) deben salir de datos reales con métodos estadísticos y validarse. Una elasticidad inventada produce simulaciones convincentes y falsas.</li><li><b>Causalidad.</b> Que dos indicadores se muevan juntos no significa que uno cause el otro; el gemelo debe distinguirlas, y Shapley no es una prueba de causalidad.</li><li><b>Gobierno y permisos de producción</b>, tal como vimos.</li><li><b>Retroalimentación.</b> Que lo ejecutado (las iniciativas, las acciones de agentes) vuelva al modelo con evidencia y lo corrija.</li></ul><p>La conclusión práctica es una paciencia con método: el gemelo digital <b>no se instala; se calibra con la empresa real, se gobierna como un sistema contable y crece rama por rama</b>. Empieza por la rama que ya cuadra al centavo: la que dice cuánto vale bajar un 10 % el costo de las harinas.</p></div><div class="caso"><b>Un caso real</b><p><b>Un caso ilustrativo (inventado):</b> una empresa de consumo masivo quiso «tener un gemelo digital» y compró una plataforma de modelado con un grafo muy bonito de todas sus áreas. A los seis meses, el grafo tenía miles de nodos, pero los números de las ramas no reconciliaban con la contabilidad, no había dueños por indicador y nadie sabía quién había cambiado una relación el mes anterior. Rehicieron el trabajo por el otro lado: eligieron la rama de costo de materiales, la reconciliaron con el ERP, asignaron dueños y reglas de atribución y solo entonces agregaron la siguiente. El grafo creció mucho más despacio, pero cada rama nueva nacía con dueño, fuente y reconciliación, y la dirección empezó a usarlo en las reuniones de presupuesto.</p></div><div class="ml"><b>En la práctica</b><p>Las plataformas de planeación y de gestión del desempeño del mercado (SAP Analytics Cloud, Anaplan, Oracle y otras) ofrecen árboles de inductores para simular y planificar, y los productos de inteligencia de negocios (Power BI) ofrecen modelos semánticos y paneles. El <a href="https://aaramirez.github.io/arboles-de-valor/16-herramientas-del-mercado.html" target="_blank" rel="noopener">capítulo 16</a> las compara. Lo que ninguna trae lista es lo que este curso insiste en llamar la parte difícil: el <b>gobierno del modelo</b> (quién aprueba una fórmula), la <b>clave económica</b> contra el doble conteo y la <b>calibración con datos propios</b>. Una herramienta nueva, o una propia como EVI, no elimina ese trabajo: lo hace visible.</p></div><div class="prose"><p>La idea clave: <b>Un gemelo digital no se instala: se calibra con la empresa real, se gobierna como un sistema contable y crece rama por rama.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué el costo de material es «un solo nodo» aunque aparezca en cinco árboles?</summary><p>Porque un KPI tiene un identificador canónico y su valor no se duplica por vista; cada árbol es una proyección del mismo grafo. Así se puede ir del EBITDA a la actividad y volver sin discrepancias.</p></details><details><summary>Una relación <code>OWNED_BY</code> entre un KPI y un área, ¿entra en el cálculo del EBITDA?</summary><p>No. Solo las relaciones de fórmula (<code>FORMULA_INPUT</code>) participan en el cálculo; las descriptivas dicen quién es dueño, qué proceso mide o qué mejora qué.</p></details><details><summary>En Fibra Ejemplo, con 100.000 clientes y un churn mensual de 1,5 %, ¿cuántas altas hacen falta al mes para mantener la base?</summary><p>1.500, porque se van el 1,5 % de 100.000.</p></details><details><summary>¿Qué diferencia hay entre tratar el cumplimiento como un indicador con peso del 2 % y como una restricción?</summary><p>Con peso, se puede «comprar» ventas rompiendo la norma y el score sube; con una restricción dura, el escenario que la viola se rechaza.</p></details><details><summary><code>RC.03</code> (disponibilidad mínima de 99 %) no se puede medir con los datos actuales. ¿La aprueba el sistema?</summary><p>No: la marca como <code>desconocida</code>; un riesgo que no se puede evaluar no se da por aprobado.</p></details><details><summary>¿Por qué EVI v0.1 no es todavía un gemelo digital?</summary><p>Porque no se sincroniza con datos reales de la empresa, sus relaciones estimadas no están calibradas ni validadas causalmente, y no tiene gobierno de producción; es la base para llegar a serlo.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo se calcula una <b>pérdida crediticia esperada</b> con probabilidad de incumplimiento, pérdida dado el incumplimiento y exposición, con un préstamo de ejemplo?<small>Pista: busca «expected credit loss probability of default example».</small></li><li>¿Cómo se calcula el <b>margen neto de intereses</b> (<i>net interest margin</i>) con cifras de ejemplo: intereses cobrados, intereses pagados y activos que generan intereses?<small>Pista: busca «net interest margin formula example».</small></li><li>¿Qué controles se aplican a una <b>cuenta de servicio</b> (la identidad de un programa, no de una persona) y quién debe revisarla?<small>Pista: busca «service account security best practices».</small></li><li>¿En qué se diferencia una <b>simulación de eventos discretos</b> de un gemelo digital sincronizado con datos?<small>Pista: busca «discrete event simulation vs digital twin».</small></li><li>¿Qué es el <b>linaje de datos</b> (<i>data lineage</i>) y por qué hace falta para confiar en un indicador?<small>Pista: busca «data lineage explained».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Digital_twin" target="_blank" rel="noopener">Gemelo digital: definición e historia (inglés) <small>lectura</small></a><a class="vid" href="https://doi.org/10.1007/978-3-319-38756-7_4" target="_blank" rel="noopener">Grieves y Vickers: gemelo digital y sistemas complejos, Springer 2017 (inglés) <small>referencia</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Net_interest_margin" target="_blank" rel="noopener">Margen financiero neto: definición (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Average_revenue_per_user" target="_blank" rel="noopener">ARPU: ingreso promedio por usuario (inglés) <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/telco/" target="_blank" rel="noopener">«Cómo funciona un telco», curso de la biblioteca <small>curso</small></a><a class="vid" href="https://aaramirez.github.io/bss/" target="_blank" rel="noopener">«BSS»: facturación, planes y clientes de un operador <small>curso</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="23-lab-1"]');
+  const q=s=>R.querySelector(s);
+  const P=['Financiero','Indicadores (KPI)','Organizacional','Procesos','Mejora y automatización'];
+  // cada nodo: [perspectiva, nombre, detalle, relación con el anterior]
+  const RUTAS=[
+    {t:'el costo de material por unidad',v:'+2.700.000 de EBITDA bruto al llevarlo de 13,50 a 12,15 (T-FIN-08); 2.550.000 netos (OP-01)',n:[
+      [0,'EBITDA','FIN.EBITDA · L0',''],[0,'COGS','FIN.COGS · L1','FORMULA_INPUT'],[0,'Materiales','FIN.MATERIALS · L2','FORMULA_INPUT'],
+      [1,'Costo de material por unidad','KPI.PROCUREMENT.MATERIAL_UNIT_COST · L3','FORMULA_INPUT'],
+      [2,'Compras (10 % del score)','dueño: Sebastián Prieto','OWNED_BY'],
+      [3,'Negociación','PROC.PROCUREMENT.NEGOTIATION · proceso · L4','MEASURED_BY'],[3,'Negociar contratos de harinas','actividad ilustrativa · L5','EXECUTED_BY'],
+      [4,'INI-01 Renegociar harinas','iniciativa','IMPROVES'],[4,'B-01 beneficio','1.350.000 al año (en disputa con B-02)','EVIDENCED_BY'],[4,'Agente de apoyo','capacidad futura · not_connected','']]},
+    {t:'la rotación de personal',v:'+500.000 de EBITDA bruto al bajar de 20 % a 15 % (−5 pp); 400.000 netos (OP-02)',n:[
+      [0,'EBITDA','FIN.EBITDA · L0',''],[0,'OPEX','FIN.OPEX · L1','FORMULA_INPUT'],[0,'Personal administrativo','FIN.ADMIN_PERSONNEL','FORMULA_INPUT'],[0,'Gasto de reemplazo','FIN.REPLACEMENT_EXPENSE · L2','FORMULA_INPUT'],
+      [1,'Rotación','KPI.HR.TURNOVER · L3 (0,20 → 0,15)','FORMULA_INPUT'],
+      [2,'Recursos humanos (5 % del score)','dirección de recursos humanos','OWNED_BY'],
+      [3,'Desarrollo','PROC.HR.DEVELOPMENT · proceso · L4','MEASURED_BY'],[3,'Programa de retención','actividad ilustrativa · L5','EXECUTED_BY'],
+      [4,'INI-03 Programa de retención','iniciativa','IMPROVES'],[4,'B-03 beneficio','500.000 − 100.000 = 400.000','EVIDENCED_BY'],[4,'Agente de apoyo','capacidad futura · not_connected','']]},
+    {t:'el costo variable de la logística urbana',v:'+360.000 de EBITDA bruto con −6 % (3,00 → 2,82); 320.000 netos (OP-03)',n:[
+      [0,'EBITDA','FIN.EBITDA · L0',''],[0,'COGS','FIN.COGS · L1','FORMULA_INPUT'],[0,'Logística directa','FIN.LOGISTICS · L2','FORMULA_INPUT'],
+      [1,'Costo variable logístico','KPI.LOGISTICS.VARIABLE_UNIT_COST · L3','FORMULA_INPUT'],
+      [2,'Logística y distribución (5 % del score)','jefe de logística','OWNED_BY'],
+      [3,'Almacén','PROC.LOGISTICS.WAREHOUSE · proceso · L4','MEASURED_BY'],[3,'Despacho y rutas urbanas','actividad ilustrativa · L5','EXECUTED_BY'],
+      [4,'INI-04 Rediseñar las rutas','iniciativa','IMPROVES'],[4,'B-04 beneficio','360.000 − 40.000 = 320.000','EVIDENCED_BY'],[4,'Agente de apoyo','capacidad futura · not_connected','']]}];
+  let paso=0,ruta=0;
+  const act=()=>[...R.querySelectorAll('[data-p]')].filter(c=>c.checked).map(c=>+c.dataset.p);
+  function orden(){const n=RUTAS[ruta].n.map((x,i)=>({x:x,i:i})).filter(o=>act().indexOf(o.x[0])>=0);if(q('#v23a-s').value==='a')n.reverse();return n}
+  function pintar(){
+    const ps=act();const lista=orden();
+    const mostrados=lista.slice(0,paso+1).map(o=>o.i);
+    const cur=lista[Math.min(paso,lista.length-1)];
+    const c=q('#v23a-cols');c.innerHTML='';
+    P.forEach((nom,pi)=>{
+      const col=document.createElement('div');col.className='v23a-c'+(ps.indexOf(pi)<0?' off':'');col.innerHTML='<h4>'+nom+'</h4>';
+      RUTAS[ruta].n.forEach((n,i)=>{
+        if(n[0]!==pi)return;
+        const d=document.createElement('div');
+        const vis=mostrados.indexOf(i)>=0;
+        d.className='v23a-n'+(cur&&cur.i===i?' en':(vis?' ya':' apag'));
+        d.innerHTML=n[1]+'<small>'+n[2]+'</small>';col.appendChild(d);
+      });
+      c.appendChild(col);
+    });
+    const r=RUTAS[ruta];
+    let msg;
+    if(!lista.length)msg='Activa al menos una perspectiva.';
+    else{
+      const n=cur.x;
+      msg='<b>'+(q('#v23a-s').value==='b'?'Bajando':'Subiendo')+' por '+r.t+': paso '+Math.min(paso+1,lista.length)+' de '+lista.length+'.</b> Estás en «'+n[1]+'» ('+P[n[0]]+')'+(n[3]?', conectado con el nodo anterior por una relación '+n[3]+'.':'.')+' ';
+      if(paso>=lista.length-1)msg+='<b>Recorrido completo.</b> El valor de la ruta es el mismo en cualquier sentido: '+r.v+'. ';
+      if(ps.length<5)msg+='Con '+(5-ps.length)+' perspectiva(s) apagada(s), el camino se corta: sin ellas no hay a quién preguntarle ni qué mejorar.';
+    }
+    q('#v23a-out').innerHTML='<span>'+msg+'</span>';
+  }
+  q('#v23a-p').onclick=()=>{const n=orden().length;paso=Math.min(paso+1,Math.max(0,n-1));pintar()};
+  q('#v23a-t').onclick=()=>{paso=Math.max(0,orden().length-1);pintar()};
+  q('#v23a-x').onclick=()=>{paso=0;pintar()};
+  q('#v23a-r').onchange=e=>{ruta=+e.target.value;paso=0;pintar()};
+  q('#v23a-s').onchange=()=>{paso=0;pintar()};
+  R.querySelectorAll('[data-p]').forEach(c=>c.addEventListener('change',()=>{paso=0;pintar()}));
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="23-lab-2"]');
+  const q=s=>R.querySelector(s);
+  const f0=n=>{const s=Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (n<0?'−':'')+s};
+  const fs=n=>(n>=0?'+':'−')+f0(Math.abs(n));
+  const dec=(n,d)=>n.toFixed(d).replace('.',',');
+  function rev(p,H){let s=p.s,tot=0;for(let t=0;t<H;t++){tot+=s*p.a;s=s*(1-p.c)+p.g}return tot}
+  const lee=()=>({s:+q('#v23b-s').value,a:+q('#v23b-a').value,c:+q('#v23b-c').value/100,g:+q('#v23b-g').value});
+  function pintar(){
+    const p=lee(),H=+q('#v23b-h').value,m=q('#v23b-m').value;
+    q('#v23b-sv').textContent=f0(p.s);q('#v23b-av').textContent='US$'+dec(p.a,0);q('#v23b-cv').textContent=dec(p.c*100,1)+' %';q('#v23b-gv').textContent=f0(p.g);
+    const base=rev(p,H);
+    // fin de mes 12 de suscriptores
+    let s=p.s;for(let t=0;t<H;t++)s=s*(1-p.c)+p.g;
+    q('#v23b-arb').innerHTML='<div>Facturación con impuesto de '+H+' meses = Σ suscriptores × ARPU = <b>US$'+f0(base)+'</b></div>'
+      +'<div class="h">Suscriptores del mes siguiente = inicio × (1 − churn) + altas</div>'
+      +'<div class="h">Bajas del primer mes = '+f0(p.s*p.c)+' (churn × inicio); suscriptores al final: '+f0(s)+'</div>';
+    const filas=m==='r'?[
+      ['Suscriptores iniciales +10 %',{...p,s:p.s*1.1}],['ARPU +10 %',{...p,a:p.a*1.1}],['Churn −10 % (relativo)',{...p,c:p.c*0.9}],['Altas +10 %',{...p,g:p.g*1.1}]]:[
+      ['Suscriptores iniciales +5 %',{...p,s:p.s*1.05}],['ARPU +US$1',{...p,a:p.a+1}],['Churn −0,3 pp',{...p,c:Math.max(0,p.c-0.003)}],['Altas +10 %',{...p,g:p.g*1.1}]];
+    const r=filas.map(x=>({n:x[0],d:rev(x[1],H)-base})).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d));
+    const mx=Math.max(1,...r.map(x=>Math.abs(x.d)));
+    q('#v23b-ht').textContent='Qué inductor pesa más ('+(m==='r'?'misma perturbación':'mejoras realistas')+', '+H+' meses)';
+    q('#v23b-tor').innerHTML=r.map((x,i)=>'<span>'+x.n+'</span><span class="b"><i style="left:0;width:'+Math.abs(x.d)/mx*100+'%"></i></span><span class="v">'+fs(x.d)+'</span>').join('');
+    let msg='<b>Pesa más: '+r[0].n.toLowerCase()+'</b> ('+fs(r[0].d)+' dólares en '+H+' meses sobre una base de US$'+f0(base)+'). ';
+    if(m==='r')msg+='Con la misma mejora relativa en todo, el tronco comercial (suscriptores y ARPU) domina porque entra directo en el producto. ';
+    else msg+='Con mejoras realistas (con los valores iniciales), a 12 meses el churn es tercero; a 36, primero: bajar 0,3 pp de churn parece poco y, sin embargo, ';
+    const ch=r.find(x=>x.n.indexOf('Churn')===0);
+    if(m==='p')msg+='vale '+fs(ch.d)+' en '+H+' meses; ';
+    msg+='el efecto del churn crece con el horizonte porque cada baja de hoy son menos suscriptores todos los meses siguientes: pasa de 12 a 36 meses y mira cómo sube. Es la misma lección de elasticidad del capítulo 10, ahora con un efecto acumulado.';
+    q('#v23b-out').innerHTML='<span>'+msg+'</span>';
+  }
+  ['#v23b-s','#v23b-a','#v23b-c','#v23b-g'].forEach(i=>q(i).addEventListener('input',pintar));
+  q('#v23b-h').addEventListener('change',pintar);q('#v23b-m').addEventListener('change',pintar);
+  q('#v23b-x').onclick=()=>{q('#v23b-s').value=100000;q('#v23b-a').value=40;q('#v23b-c').value=1.5;q('#v23b-g').value=1500;q('#v23b-h').value=12;q('#v23b-m').value='r';pintar()};
+  pintar();
+})();
+</script>
+</body>
+</html>

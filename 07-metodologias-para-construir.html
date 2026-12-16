@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cómo se construye · Árboles de valor: del indicador al EBITDA · Árboles de valor: del indicador al EBITDA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El árbol de inductores de valor (VDT, Value Driver Tree): cómo se conecta cada indicador de cada área con los ingresos, los costos y el EBITDA, qué fuentes y marcos lo sostienen (DuPont, gestión basada en valor, Balanced Scorecard, OKR, EPM, APQC, costeo ABC), las metodologías para construirlo, la matemática de pesos, sensibilidad y atribución, cómo repartir entre las áreas indicadores compartidos como el churn, las herramientas del mercado y una plataforma completa, EVI, con su modelo de datos, su motor de cálculo y sus agentes de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="metodologias-para-construir">
+<header class="topbar"><a class="brand" href="index.html">Árboles de <b>valor</b>: del indicador al EBITDA</a><span class="eyebrow">Curso visual e interactivo · Empresas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 23</span><h1>Metodologías para construir el árbol: de arriba abajo, de abajo arriba y en talleres</h1><p class="lede">Valeria Saavedra ya sabe qué quiere: un árbol de valor para Alimentos Ejemplo. Lo que no sabe es por dónde empezar. Este capítulo muestra los caminos para levantarlo en una empresa real (de arriba abajo, de abajo arriba o híbrido), el catálogo de indicadores con su ficha técnica, el diccionario que evita que dos áreas llamen igual a cosas distintas y los errores que arruinan un árbol, empezando por la ley de Goodhart.</p><p class="descargas"><a href="07-metodologias-para-construir.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Hasta aquí el curso mostró árboles terminados. Construir uno en una empresa es otro oficio: hay que decidir por dónde empezar, quién participa, qué se anota de cada indicador y cómo se evita que la medición misma estropee lo medido. En <b>Alimentos Ejemplo</b>, <b>Valeria Saavedra</b> tiene 200 <b>KPI</b> (<i>key performance indicators</i>, indicadores clave de desempeño) repartidos en 20 áreas y quiere un árbol que llegue al <b>EBITDA</b> (utilidad antes de intereses, impuestos, depreciación y amortización) de 20,0 millones. El camino que elija decide si en seis meses tiene un modelo que usan las áreas o una lámina bonita que nadie abre.</p></div><div class="analogia"><b>Imagínalo así</b><p>Construir un árbol de valor se parece a levantar el plano de una casa que ya está habitada. Puedes <b>medir desde el techo</b> hacia abajo (el plano general, y luego cada cuarto), o <b>desde las habitaciones</b> hacia arriba (lo que cada habitante ya tiene y sabe), o las dos cosas a la vez. Pero al final los vecinos tienen que reconocer su cuarto en el plano: si el plano no se discute con ellos, nadie lo usa.</p></div></section>
+<section><h2>De arriba abajo: partir del estado de resultados y bajar hasta la operación</h2><div class="prose"><p>El camino <b>de arriba abajo</b> (<i>top-down</i>) empieza por el <b>estado de resultados</b>: EBITDA = ingresos − <b>COGS</b> (<i>cost of goods sold</i>, costo de ventas) − <b>OPEX</b> (<i>operating expenses</i>, gastos operativos), con 20,0 M = 100,0 M − 60,0 M − 20,0 M. Cada rama se divide con fórmulas que cierran (ingresos = unidades × precio; unidades = clientes × frecuencia × unidades por pedido) hasta llegar a los <b>inductores</b> (<i>drivers</i>), los números que un equipo puede mover. Los capítulos <a href="https://aaramirez.github.io/arboles-de-valor/02-el-tronco-financiero.html" target="_blank" rel="noopener">2</a> y <a href="https://aaramirez.github.io/arboles-de-valor/03-descomponer-sin-trampas.html" target="_blank" rel="noopener">3</a> son este camino.</p><p>Sus ventajas: es <b>rápido</b> (en pocos días hay un tronco), es <b>coherente con finanzas</b> (las cuentas son las que son) y garantiza que todo cierra. Su riesgo: nace en finanzas y puede <b>ignorar lo que la operación ya mide</b>. Un tronco perfecto cuyos inductores nadie reconoce se convierte en un ejercicio de escritorio.</p></div></section>
+<section><h2>De abajo arriba: partir de los procesos y los indicadores que ya existen</h2><div class="prose"><p>El camino <b>de abajo arriba</b> (<i>bottom-up</i>) parte de lo que la empresa ya tiene: los procesos y sus KPI. En Alimentos Ejemplo, los 200 KPI funcionales (80 estratégicos y 120 diagnósticos) y los 60 procesos del catálogo. Se sube desde cada indicador hasta preguntar: «¿qué cuenta mueve?». Aprovecha el trabajo hecho y cada dueño reconoce sus números desde el primer día.</p><p>Su riesgo es el <b>bosque</b>: 200 indicadores sin conexión a una cuenta, donde casi todo parece importante. Cuando preguntas «¿cuánto vale mejorar este?», la respuesta es «no cuantificado», y eso, como se vio en el capítulo <a href="https://aaramirez.github.io/arboles-de-valor/06-procesos-y-costos.html" target="_blank" rel="noopener">6</a>, le pasa a más de uno aun en un buen árbol.</p></div><figure class="fig fig-comparacion" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 980 430" style="min-width:940px" role="img" aria-label="Tres caminos para construir un árbol de valor. De arriba abajo: se parte del estado de resultados, EBITDA igual a ingresos menos COGS menos OPEX, y se baja hasta la operación; es rápido y coherente con finanzas, pero puede ignorar indicadores que la operación ya usa. De abajo arriba: se parte de los procesos y de los indicadores que ya existen y se sube hasta el EBITDA; aprovecha lo que hay, pero tiende a un bosque de indicadores sin conexión con las cuentas. Híbrido: el tronco financiero de arriba abajo, las ramas con los dueños de cada área de abajo arriba, y una reunión a mitad de camino.">
+  <defs><marker id="g71-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g71-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g71-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g71-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="g71-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g71-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g71-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+  <rect x="20" y="20" width="300" height="66" rx="10" class="c-apl" />
+  <text x="170.0" y="51.0" text-anchor="middle" class="t t-b" >De arriba abajo</text>
+  <text x="170.0" y="64.0" text-anchor="middle" class="t t-xs" >Parte del estado de resultados</text>
+  <rect x="20" y="100" width="300" height="190" rx="10" class="caja" />
+  <text x="170" y="134" text-anchor="middle" class="t t-s" >EBITDA = ingresos − COGS − OPEX</text>
+  <text x="170" y="174" text-anchor="middle" class="t t-s" >baja hasta los inductores</text>
+  <text x="170" y="214" text-anchor="middle" class="t t-s" >rápido y coherente con finanzas</text>
+  <rect x="20" y="306" width="300" height="60" rx="10" class="caja" />
+  <text x="170" y="330" text-anchor="middle" class="t t-xs t-b" >riesgo: ignora lo que la operación ya</text>
+  <text x="170" y="347" text-anchor="middle" class="t t-xs t-b" >mide</text>
+  <line x1="300" y1="110" x2="300" y2="280" class="ln" style="stroke-width:2" marker-end="url(#g71-apl)" />
+  <rect x="340" y="20" width="300" height="66" rx="10" class="c-red" />
+  <text x="490.0" y="51.0" text-anchor="middle" class="t t-b" >De abajo arriba</text>
+  <text x="490.0" y="64.0" text-anchor="middle" class="t t-xs" >Parte de procesos e indicadores</text>
+  <rect x="340" y="100" width="300" height="190" rx="10" class="caja" />
+  <text x="490" y="134" text-anchor="middle" class="t t-s" >los 200 KPI que ya existen</text>
+  <text x="490" y="174" text-anchor="middle" class="t t-s" >sube hasta una cuenta</text>
+  <text x="490" y="214" text-anchor="middle" class="t t-s" >aprovecha lo que hay</text>
+  <rect x="340" y="306" width="300" height="60" rx="10" class="caja" />
+  <text x="490" y="330" text-anchor="middle" class="t t-xs t-b" >riesgo: un bosque sin conexión con las</text>
+  <text x="490" y="347" text-anchor="middle" class="t t-xs t-b" >cuentas</text>
+  <line x1="620" y1="280" x2="620" y2="110" class="ln" style="stroke-width:2" marker-end="url(#g71-red)" />
+  <rect x="660" y="20" width="300" height="66" rx="10" class="c-tra" />
+  <text x="810.0" y="51.0" text-anchor="middle" class="t t-b" >Híbrido</text>
+  <text x="810.0" y="64.0" text-anchor="middle" class="t t-xs" >Tronco financiero y ramas de los dueños</text>
+  <rect x="660" y="100" width="300" height="190" rx="10" class="caja" />
+  <text x="810" y="134" text-anchor="middle" class="t t-s" >tronco: finanzas, arriba abajo</text>
+  <text x="810" y="174" text-anchor="middle" class="t t-s" >ramas: dueños, abajo arriba</text>
+  <text x="810" y="214" text-anchor="middle" class="t t-s" >talleres para encontrarse</text>
+  <rect x="660" y="306" width="300" height="60" rx="10" class="caja" />
+  <text x="810" y="330" text-anchor="middle" class="t t-xs t-b" >es el camino que usa este curso</text>
+  <line x1="930" y1="110" x2="930" y2="190" class="ln" style="stroke-width:2" marker-end="url(#g71-apl)" />
+  <line x1="950" y1="280" x2="950" y2="200" class="ln" style="stroke-width:2" marker-end="url(#g71-red)" />
+  <text x="490" y="400" text-anchor="middle" class="t t-xs" >La flecha indica la dirección en la que se levanta el árbol.</text>
+</svg></div><figcaption><b>Tres caminos para levantar un árbol.</b> De arriba abajo: parte del estado de resultados (EBITDA = ingresos − COGS − OPEX) y baja hasta los inductores; es rápido y coherente con finanzas, pero puede ignorar lo que la operación ya mide. De abajo arriba: parte de los 200 KPI y los procesos que ya existen y sube hasta una cuenta; aprovecha lo que hay, pero tiende a un bosque sin conexión con las cuentas. Híbrido: tronco financiero de arriba abajo y ramas de los dueños de abajo arriba, con talleres para encontrarse.</figcaption></figure></section>
+<section><h2>El camino híbrido y los talleres con los dueños de cada área</h2><div class="prose"><p>Lo que recomienda este curso es el camino <b>híbrido</b>: finanzas construye el <b>tronco</b> de arriba abajo (EBITDA y sus ramas principales) y cada área aporta su <b>rama</b> de abajo arriba, con los indicadores que sus dueños realmente usan. Los dos extremos se encuentran en los <b>talleres</b>: sesiones de trabajo de una o dos horas con el dueño de cada área, en las que se contesta, en este orden:</p><ol class="steps"><li><span>¿Cuáles son los <b>cuatro indicadores</b> que mejor cuentan cómo va su área? (El catálogo de ejemplo exige cuatro estratégicos y seis diagnósticos por área.)</span></li><li><span>¿Qué <b>proceso</b> produce cada uno y quién es su <b>dueño</b>?</span></li><li><span>¿Con qué <b>cuenta</b> o inductor del tronco se conecta cada uno: por fórmula, por relación estimada o solo por descripción?</span></li><li><span>¿Qué <b>cuesta</b> y cuánto tarda conseguir el dato?</span></li></ol><p>Los talleres cumplen dos funciones que ningún software cumple. La primera es técnica: salen las fichas. La segunda es <b>política</b>: el dueño que participó defiende su rama, y el que la recibió ya hecha, no. Un árbol se construye <b>con</b> los dueños de cada rama, no <b>para</b> ellos.</p></div><figure class="fig fig-flujo" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 980 340" style="min-width:940px" role="img" aria-label="El ciclo de construcción del árbol con talleres. Seis pasos: uno, alcance y tronco financiero con finanzas; dos, taller con cada área para elegir sus pocos indicadores; tres, fichas técnicas para cada indicador; cuatro, validación del catálogo; cinco, calibración con datos; seis, publicar y mantener con revisiones periódicas. Una flecha de regreso del paso seis al dos indica que el ciclo se repite.">
+  <defs><marker id="g72-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g72-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g72-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g72-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="g72-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g72-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g72-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+  <rect x="20" y="30" width="290" height="80" rx="10" class="c-tra" />
+  <text x="165.0" y="68.0" text-anchor="middle" class="t t-b" >1 Alcance y tronco</text>
+  <text x="165.0" y="81.0" text-anchor="middle" class="t t-xs" >con finanzas: EBITDA y sus tres ramas</text>
+  <rect x="340" y="30" width="290" height="80" rx="10" class="c-apl" />
+  <text x="485.0" y="68.0" text-anchor="middle" class="t t-b" >2 Taller por área</text>
+  <text x="485.0" y="81.0" text-anchor="middle" class="t t-xs" >dueños eligen 4 indicadores estratégicos</text>
+  <rect x="660" y="30" width="290" height="80" rx="10" class="c-tra" />
+  <text x="805.0" y="68.0" text-anchor="middle" class="t t-b" >3 Fichas técnicas</text>
+  <text x="805.0" y="81.0" text-anchor="middle" class="t t-xs" >una por indicador, con dueño y fórmula</text>
+  <rect x="20" y="180" width="290" height="80" rx="10" class="c-tra" />
+  <text x="165.0" y="218.0" text-anchor="middle" class="t t-b" >4 Validación</text>
+  <text x="165.0" y="231.0" text-anchor="middle" class="t t-xs" >el catálogo rechaza lo incompleto</text>
+  <rect x="340" y="180" width="290" height="80" rx="10" class="c-tra" />
+  <text x="485.0" y="218.0" text-anchor="middle" class="t t-b" >5 Calibración</text>
+  <text x="485.0" y="231.0" text-anchor="middle" class="t t-xs" >pesos y relaciones con datos</text>
+  <rect x="660" y="180" width="290" height="80" rx="10" class="c-tra" />
+  <text x="805.0" y="218.0" text-anchor="middle" class="t t-b" >6 Publicar y mantener</text>
+  <text x="805.0" y="231.0" text-anchor="middle" class="t t-xs" >revisión periódica de cada rama</text>
+  <line x1="310" y1="70" x2="340" y2="70" class="ln" style="stroke-width:2" marker-end="url(#g72-muted)" />
+  <line x1="630" y1="70" x2="660" y2="70" class="ln" style="stroke-width:2" marker-end="url(#g72-muted)" />
+  <line x1="810" y1="110" x2="810" y2="180" class="ln" style="stroke-width:2" marker-end="url(#g72-muted)" />
+  <line x1="660" y1="220" x2="630" y2="220" class="ln" style="stroke-width:2" marker-end="url(#g72-muted)" />
+  <line x1="340" y1="220" x2="310" y2="220" class="ln" style="stroke-width:2" marker-end="url(#g72-muted)" />
+  <line x1="810" y1="260" x2="810" y2="286" class="ln" style="stroke-width:2;stroke-dasharray:5 4" marker-end="url(#g72-muted)" />
+  <rect x="300" y="288" width="660" height="36" rx="8" class="caja" />
+  <text x="630" y="311" text-anchor="middle" class="t t-xs" >vuelve al paso 2: cambia la estrategia, cambia una rama</text>
+</svg></div><figcaption><b>El ciclo de construcción con talleres.</b> Seis pasos: (1) alcance y tronco financiero con finanzas, (2) taller con cada área para elegir sus cuatro indicadores estratégicos, (3) fichas técnicas con dueño y fórmula, (4) validación del catálogo, que rechaza lo incompleto, (5) calibración de pesos y relaciones con datos y (6) publicar y mantener con revisión periódica. Del paso 6 se vuelve al 2: cambia la estrategia, cambia una rama.</figcaption></figure></section>
+<section><h2>La ficha técnica de un indicador</h2><div class="prose"><p>Un indicador que solo tiene nombre no sirve: «rotación» puede significar mensual o anual, de toda la empresa o solo de planta, con o sin practicantes. La <b>ficha técnica</b> (<i>metric card</i>) es el contrato de cada indicador. En el catálogo de ejemplo, la ficha incluye: <b>identificador</b> (único y estable), <b>nombre</b>, <b>fórmula</b>, <b>unidad</b>, <b>dueño</b> (un rol, no una persona), <b>fuente</b> (de dónde sale el dato), <b>periodicidad</b> (con qué frecuencia se mide), <b>agregación</b> (cómo se resume en el tiempo: suma, promedio, último valor), <b>dirección</b> (maximizar o minimizar) y <b>umbrales</b> (cuánto se considera malo, <i>bad</i>, y cuánto la meta, <i>target</i>).</p><p>La ficha del <b>WAPE</b> (<i>Weighted Absolute Percentage Error</i>, error porcentual absoluto ponderado) de demanda es un ejemplo. Su fórmula es Σ|real − pronóstico| ÷ Σ real: si la suma de los errores absolutos es 31 y la venta real total es 100, el WAPE es 31 %. Es del área de demanda, su dueño es el rol <code>ROL.DEMAND</code>, se mide cada mes, se promedia, <b>menos es mejor</b> y los umbrales son: malo 0,40, meta 0,20 y línea base 0,31.</p></div><figure class="fig fig-esquema" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 980 470" style="min-width:940px" role="img" aria-label="Ficha técnica de un indicador con el ejemplo del error porcentual absoluto ponderado, WAPE, de demanda. Identificador KPI.DEMAND.WAPE; nombre Error porcentual absoluto ponderado; fórmula suma de errores absolutos dividida entre la suma de la venta real; unidad razón; dueño el rol de demanda; fuente SRC.SEED, los datos sintéticos del ejemplo; frecuencia mensual; agregación promedio; dirección minimizar; umbrales: malo 0,40, meta 0,20, línea base 0,31; proceso reposición de demanda.">
+  <defs><marker id="g73-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g73-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g73-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g73-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="g73-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g73-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g73-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+  <rect x="20" y="20" width="460" height="62" rx="8" class="caja" />
+  <text x="34" y="42" text-anchor="start" class="t t-xs t-b" >Identificador</text>
+  <text x="34" y="66" text-anchor="start" class="t t-s" >KPI.DEMAND.WAPE</text>
+  <rect x="500" y="20" width="460" height="62" rx="8" class="caja" />
+  <text x="514" y="42" text-anchor="start" class="t t-xs t-b" >Nombre</text>
+  <text x="514" y="66" text-anchor="start" class="t t-s" >WAPE (error porcentual absoluto ponderado)</text>
+  <rect x="20" y="92" width="460" height="62" rx="8" class="caja" />
+  <text x="34" y="114" text-anchor="start" class="t t-xs t-b" >Fórmula</text>
+  <text x="34" y="138" text-anchor="start" class="t t-s" >Σ|real − pronóstico| ÷ Σ real</text>
+  <rect x="500" y="92" width="460" height="62" rx="8" class="caja" />
+  <text x="514" y="114" text-anchor="start" class="t t-xs t-b" >Unidad</text>
+  <text x="514" y="138" text-anchor="start" class="t t-s" >razón (0,31 = 31 %)</text>
+  <rect x="20" y="164" width="460" height="62" rx="8" class="caja" />
+  <text x="34" y="186" text-anchor="start" class="t t-xs t-b" >Dueño</text>
+  <text x="34" y="210" text-anchor="start" class="t t-s" >ROL.DEMAND (un rol, no una persona)</text>
+  <rect x="500" y="164" width="460" height="62" rx="8" class="caja" />
+  <text x="514" y="186" text-anchor="start" class="t t-xs t-b" >Fuente</text>
+  <text x="514" y="210" text-anchor="start" class="t t-s" >SRC.SEED (datos sintéticos del ejemplo)</text>
+  <rect x="20" y="236" width="460" height="62" rx="8" class="caja" />
+  <text x="34" y="258" text-anchor="start" class="t t-xs t-b" >Frecuencia</text>
+  <text x="34" y="282" text-anchor="start" class="t t-s" >mensual</text>
+  <rect x="500" y="236" width="460" height="62" rx="8" class="caja" />
+  <text x="514" y="258" text-anchor="start" class="t t-xs t-b" >Agregación</text>
+  <text x="514" y="282" text-anchor="start" class="t t-s" >promedio</text>
+  <rect x="20" y="308" width="460" height="62" rx="8" class="caja" />
+  <text x="34" y="330" text-anchor="start" class="t t-xs t-b" >Dirección</text>
+  <text x="34" y="354" text-anchor="start" class="t t-s" >minimizar: menos es mejor</text>
+  <rect x="500" y="308" width="460" height="62" rx="8" class="caja" />
+  <text x="514" y="330" text-anchor="start" class="t t-xs t-b" >Umbrales</text>
+  <text x="514" y="354" text-anchor="start" class="t t-s" >malo 0,40 · meta 0,20 · base 0,31</text>
+  <rect x="20" y="380" width="460" height="62" rx="8" class="caja" />
+  <text x="34" y="402" text-anchor="start" class="t t-xs t-b" >Proceso</text>
+  <text x="34" y="426" text-anchor="start" class="t t-s" >PROC.DEMAND.REPLENISHMENT</text>
+  <rect x="500" y="380" width="460" height="62" rx="8" class="c-apl" />
+  <text x="730" y="404" text-anchor="middle" class="t t-s t-b" >Sin dueño, unidad o dirección, el catálogo la rechaza.</text>
+</svg></div><figcaption><b>Ficha técnica de <code>KPI.DEMAND.WAPE</code>.</b> Identificador, nombre (WAPE, error porcentual absoluto ponderado), fórmula Σ|real − pronóstico| ÷ Σ real, unidad (razón), dueño (<code>ROL.DEMAND</code>), fuente (<code>SRC.SEED</code>, datos sintéticos del ejemplo), frecuencia mensual, agregación promedio, dirección minimizar, umbrales (malo 0,40, meta 0,20, base 0,31) y proceso (<code>PROC.DEMAND.REPLENISHMENT</code>). Una nota: sin dueño, unidad o dirección, el catálogo la rechaza.</figcaption></figure><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Ficha técnica en vivo</h3></div><p class="hint">Completa la ficha del WAPE campo por campo y el validador marca qué falta para que entre al catálogo. También puedes llenarla con un ejemplo completo o vaciarla para ver cada rechazo.</p><style>
+[id="07-lab-1"] .v7l1-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 12px;margin:10px 0}
+[id="07-lab-1"] .v7l1-f label{display:grid;gap:3px;font:600 .8rem var(--f-display);color:var(--muted)}
+[id="07-lab-1"] .v7l1-f input[type=text],[id="07-lab-1"] .v7l1-f select{font:500 .9rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+[id="07-lab-1"] .v7l1-f .fixed{font:500 .9rem var(--f-mono);padding:6px 8px;border:1px dashed var(--line);border-radius:8px;color:var(--ink)}
+[id="07-lab-1"] .v7l1-f label.falta input,[id="07-lab-1"] .v7l1-f label.falta select{border-color:var(--warm);background:var(--warm-soft)}
+[id="07-lab-1"] .v7l1-est{display:flex;gap:6px;align-items:center;font:600 .85rem var(--f-display);color:var(--ink)}
+[id="07-lab-1"] .v7l1-ver{margin:8px 0;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);font:500 .9rem var(--f-body)}
+[id="07-lab-1"] .v7l1-ver.ok{border-color:var(--good);background:var(--good-soft)}
+[id="07-lab-1"] .v7l1-ver.no{border-color:var(--warm);background:var(--warm-soft)}
+[id="07-lab-1"] .v7l1-ver ul{margin:6px 0 0 18px;padding:0}
+</style>
+<div class="btns" role="group" aria-label="Atajos">
+  <button type="button" data-a="real">Llenar un ejemplo completo</button>
+  <button type="button" data-a="vacia">Vaciar los campos</button>
+</div>
+<div class="v7l1-f">
+  <label id="v7l1-lid">Identificador<input type="text" id="v7l1-id" value="KPI.DEMAND.WAPE_SKU" autocomplete="off"></label>
+  <label>Fórmula (la fija el indicador)<span class="fixed">Σ|real − pronóstico| ÷ Σ real</span></label>
+  <label id="v7l1-lun">Unidad<select id="v7l1-un"><option value="">— sin elegir —</option><option>ratio</option><option>USD</option><option>USD/unit</option><option>FTE</option></select></label>
+  <label id="v7l1-ldir">Dirección<select id="v7l1-dir"><option value="">— sin elegir —</option><option value="maximize">maximizar</option><option value="minimize">minimizar</option></select></label>
+  <label id="v7l1-lres">Dueño (rol)<select id="v7l1-res"><option value="">— sin elegir —</option><option>ROL.DEMAND</option><option>ROL.SALES</option><option>ROL.FINANCE</option></select></label>
+  <label id="v7l1-lfue">Fuente<select id="v7l1-fue"><option value="">— sin elegir —</option><option>SRC.SEED</option><option>SRC.ERP</option></select></label>
+  <label id="v7l1-lbad">Umbral malo (bad)<input type="text" id="v7l1-bad" inputmode="decimal" value="0.4" autocomplete="off"></label>
+  <label id="v7l1-ltar">Meta (target)<input type="text" id="v7l1-tar" inputmode="decimal" value="0.2" autocomplete="off"></label>
+</div>
+<label class="v7l1-est"><input type="checkbox" id="v7l1-est" checked> Es un indicador estratégico (exige umbrales coherentes con la dirección)</label>
+<div class="v7l1-ver" id="v7l1-ver" aria-live="polite"></div>
+<div class="readout texto" aria-live="polite" id="v7l1-out"></div>
+<p class="hint">Reglas del validador del catálogo de ejemplo: dueño, unidad y dirección obligatorios; el identificador no puede repetirse (ya existen, por ejemplo, <code>KPI.DEMAND.WAPE</code> y <code>KPI.SALES.VOLUME</code>); y en un estratégico, <em>bad</em> y <em>target</em> deben ser distintos y apuntar en el sentido de la dirección.</p></div><div class="prose"><p>El catálogo de Alimentos Ejemplo <b>rechaza</b> un indicador propuesto si no tiene dueño, unidad o dirección, o si su identificador ya existe. Es la práctica del capítulo, y el validador lo hace de verdad.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Validar el catálogo y mirar una ficha</h3></div><p>Desde la carpeta <code>evi-ejemplo</code> (el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a> explica cómo obtenerla), corre el validador y después imprime la ficha del WAPE con el programa nuevo del capítulo:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m evi catalogo --validar</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap07.ver_ficha KPI.DEMAND.WAPE</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m evi catalogo --validar</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m cap07.ver_ficha KPI.DEMAND.WAPE</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Lee la primera parte de la salida: 20 áreas, 200 KPI funcionales únicos (80 estratégicos y 120 diagnósticos) y 60 procesos, validación del catálogo: OK.</span></li><li><span>Lee la segunda: cinco KPI propuestos y cinco <b>rechazados</b>. Anota el motivo de cada uno.</span></li><li><span>Corre el segundo comando y compara la ficha impresa con la del diagrama. La fórmula del diagrama es <b>explicativa</b>: la ficha impresa no la trae, y en cambio agrega el tipo (observado o de entrada), si el indicador es estratégico y su peso en puntos base.</span></li><li><span>Prueba un identificador que no existe (por ejemplo <code>KPI.DEMAND.NO_EXISTE</code>) y lee el mensaje.</span></li></ol><p><b>Qué observar:</b> el validador rechaza <code>KPI.SALES.CHURN_RISK_INDEX</code> (sin dueño), <code>KPI.MARKETING.SOCIAL_ENGAGEMENT</code> (sin unidad), <code>KPI.PRICING.PRICE_PERCEPTION</code> (sin dirección), <code>KPI.OPS.GENERAL_EFFICIENCY</code> (sin dueño y sin unidad) y <code>KPI.SALES.VOLUME</code> (identificador duplicado). Ninguno de los cinco es un mal indicador por su nombre; es que <b>a ninguno se le puede pedir cuentas</b>: sin dueño nadie responde, sin unidad no se puede comparar, sin dirección no se sabe si subir es bueno.</p></div></section>
+<section><h2>El diccionario de indicadores: nombres calificados</h2><div class="prose"><p>Cuando la empresa crece, dos áreas usan la misma palabra para cosas distintas. «Productividad» es <b>unidades por hora</b> en la planta y <b>dólares por empleado</b> en recursos humanos. Si ambas aparecen como «Productividad» en un reporte, alguien suma o compara lo que no se puede. El <b>diccionario de indicadores</b> da a cada uno un <b>nombre calificado</b>: <code>KPI.ÁREA.NOMBRE</code>, con una sola definición por identificador. El catálogo de ejemplo usa <code>KPI.HR.FTE_PRODUCTIVITY</code> (dólares por empleado equivalente de tiempo completo, FTE) y, para planta, <code>KPI.PRODUCTION.UNITS_PER_HOUR</code> («Unidades por hora», <code>unit/hour</code>).</p><p>El diccionario es también la <b>traducción entre marcos</b>: el KPI del cuadro de mando, el resultado clave del OKR (<i>Objectives and Key Results</i>) y la línea del presupuesto (capítulo <a href="https://aaramirez.github.io/arboles-de-valor/05-marcos-de-desempeno.html" target="_blank" rel="noopener">5</a>) apuntan al mismo identificador.</p></div><figure class="fig fig-esquema" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 980 350" style="min-width:940px" role="img" aria-label="El diccionario de nombres calificados. A la izquierda, la palabra productividad usada sin calificar por dos áreas: producción y recursos humanos, que significan cosas distintas. A la derecha, dos nombres calificados que no se confunden: KPI.PRODUCTION.UNITS_PER_HOUR, unidades por hora en la planta (unit/hour), y KPI.HR.FTE_PRODUCTIVITY, dólares por empleado equivalente de tiempo completo (USD/FTE), los dos del catálogo de ejemplo. La regla: AREA punto NOMBRE, con una sola definición por identificador.">
+  <defs><marker id="g74-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g74-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g74-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g74-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="g74-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g74-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g74-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+  <rect x="20" y="40" width="280" height="90" rx="10" class="c-red" />
+  <text x="160.0" y="83.0" text-anchor="middle" class="t t-b" >Producción dice «productividad»</text>
+  <text x="160.0" y="96.0" text-anchor="middle" class="t t-xs" >unidades por hora de trabajo en planta</text>
+  <rect x="20" y="150" width="280" height="90" rx="10" class="c-red" />
+  <text x="160.0" y="193.0" text-anchor="middle" class="t t-b" >RR.HH. dice «productividad»</text>
+  <text x="160.0" y="206.0" text-anchor="middle" class="t t-xs" >dólares por empleado equivalente</text>
+  <line x1="300" y1="85" x2="380" y2="85" class="ln" style="stroke-width:2" marker-end="url(#g74-muted)" />
+  <line x1="300" y1="195" x2="380" y2="195" class="ln" style="stroke-width:2" marker-end="url(#g74-muted)" />
+  <rect x="380" y="40" width="580" height="90" rx="10" class="c-apl" />
+  <text x="670.0" y="83.0" text-anchor="middle" class="t t-b t-mono" >KPI.PRODUCTION.UNITS_PER_HOUR</text>
+  <text x="670.0" y="96.0" text-anchor="middle" class="t t-xs" >«Unidades por hora», en unit/hour, del catálogo de ejemplo</text>
+  <rect x="380" y="150" width="580" height="90" rx="10" class="c-tra" />
+  <text x="670.0" y="186.5" text-anchor="middle" class="t t-b t-mono" >KPI.HR.FTE_PRODUCTIVITY</text>
+  <text x="670.0" y="199.5" text-anchor="middle" class="t t-xs" >«Productividad por FTE corporativo», en USD/FTE (FTE: empleado equivalente</text>
+  <text x="670.0" y="212.5" text-anchor="middle" class="t t-xs" >de tiempo completo), del catálogo de ejemplo</text>
+  <rect x="20" y="270" width="940" height="60" rx="8" class="caja" />
+  <text x="490" y="300" text-anchor="middle" class="t t-s t-b" >Regla: ÁREA.NOMBRE, con una definición por identificador. Si dos áreas necesitan la misma palabra, cada una la califica.</text>
+</svg></div><figcaption><b>El diccionario de nombres calificados.</b> Producción dice «productividad» y quiere decir unidades por hora; RR.HH. dice «productividad» y quiere decir dólares por empleado equivalente. Cada una se convierte en un nombre calificado: <code>KPI.PRODUCTION.UNITS_PER_HOUR</code> (<code>unit/hour</code>) y <code>KPI.HR.FTE_PRODUCTIVITY</code> (<code>USD/FTE</code>), los dos del catálogo. Regla: ÁREA.NOMBRE con una definición por identificador.</figcaption></figure></section>
+<section><h2>La ley de Goodhart y las métricas de vanidad</h2><div class="prose"><p>Una vez que un indicador es una meta con premio, la gente se adapta a él. El economista británico <b>Charles Goodhart</b> escribió en 1975, sobre política monetaria, que las regularidades estadísticas tienden a fallar cuando se presionan para controlar. La frase popular, «cuando una medida se convierte en objetivo, deja de ser una buena medida», la formuló la antropóloga <b>Marilyn Strathern</b> en 1997, y el nombre «ley de Goodhart» se difundió en los años noventa. Más allá de quién la dijo primero, el hecho es sencillo: <b>un indicador usado para controlar deja de medir lo que medía</b>.</p><p>Las <b>métricas de vanidad</b> (<i>vanity metrics</i>) son la versión barata: cifras que suben fácil y se muestran bien (seguidores, descargas, visitas) pero no se conectan con el estado de resultados. Un buen antídoto es el propio árbol: si un indicador no llega a una cuenta ni a un inductor, hay que preguntar para qué sirve.</p><p>Un ejemplo con un <b>call center</b> (modelo ilustrativo de este capítulo, no datos de una empresa; el curso de <a href="https://aaramirez.github.io/call-center/" target="_blank" rel="noopener">call center</a> estudia estas medidas a fondo). Se premia al equipo por reducir el <b>tiempo medio de atención</b> (AHT, <i>average handling time</i>): de 10,0 minutos a 6,5, un 35 % menos. La <b>resolución en el primer contacto</b> (FCR, <i>first contact resolution</i>) cae de 80 % a 50 %, porque los agentes cortan llamadas, y el cliente vuelve a llamar. El costo por caso <b>resuelto</b> sube de US$7,50 a US$7,80. La medida premiada mejoró y el resultado empeoró.</p></div><figure class="fig fig-comparacion" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 980 400" style="min-width:940px" role="img" aria-label="Efecto Goodhart en un call center, con un modelo ilustrativo. Sin premio por tiempo de atención: tiempo medio 10,0 minutos, resolución en el primer contacto 80 por ciento, costo por caso resuelto 7,50 dólares. Con el premio total por tiempo: tiempo 6,5 minutos, resolución 50 por ciento, costo por caso 7,80 dólares. La medida mejora 35 por ciento y el resultado empeora.">
+  <defs><marker id="g75-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g75-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g75-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g75-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="g75-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g75-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g75-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+  <text x="245" y="28" text-anchor="middle" class="t t-b" >Sin premio por tiempo</text>
+  <text x="735" y="28" text-anchor="middle" class="t t-b" >Premio total por tiempo de atención</text>
+  <text x="30" y="70" text-anchor="start" class="t t-xs" >Tiempo medio (AHT)</text>
+  <rect x="30" y="78" width="300" height="26" rx="4" class="c-apl" />
+  <text x="338.0" y="97" text-anchor="start" class="t t-s" >10,0 min</text>
+  <text x="30" y="134" text-anchor="start" class="t t-xs" >Resolución en el primer contacto</text>
+  <rect x="30" y="142" width="256" height="26" rx="4" class="c-apl" />
+  <text x="294.0" y="161" text-anchor="start" class="t t-s" >80 %</text>
+  <text x="30" y="198" text-anchor="start" class="t t-xs" >Costo por caso resuelto</text>
+  <rect x="30" y="206" width="225" height="26" rx="4" class="c-apl" />
+  <text x="263.0" y="225" text-anchor="start" class="t t-s" >US$7,50</text>
+  <text x="520" y="70" text-anchor="start" class="t t-xs" >Tiempo medio (AHT)</text>
+  <rect x="520" y="78" width="195" height="26" rx="4" class="c-red" />
+  <text x="723.0" y="97" text-anchor="start" class="t t-s" >6,5 min</text>
+  <text x="520" y="134" text-anchor="start" class="t t-xs" >Resolución en el primer contacto</text>
+  <rect x="520" y="142" width="160" height="26" rx="4" class="c-red" />
+  <text x="688.0" y="161" text-anchor="start" class="t t-s" >50 %</text>
+  <text x="520" y="198" text-anchor="start" class="t t-xs" >Costo por caso resuelto</text>
+  <rect x="520" y="206" width="234" height="26" rx="4" class="c-red" />
+  <text x="762.0" y="225" text-anchor="start" class="t t-s" >US$7,80</text>
+  <line x1="490" y1="40" x2="490" y2="250" class="ln-d" style="stroke-width:1" />
+  <rect x="20" y="280" width="940" height="90" rx="10" class="caja" />
+  <text x="490" y="306" text-anchor="middle" class="t t-s t-b" >La medida que se premió mejoró 35 %. La resolución cayó de 80 % a 50 % y cada caso cuesta más: la gente cortó llamadas y los clientes</text>
+  <text x="490" y="320" text-anchor="middle" class="t t-s t-b" >volvieron a llamar.</text>
+  <text x="490" y="346" text-anchor="middle" class="t t-xs" >Modelo ilustrativo de este capítulo, no datos de una empresa.</text>
+</svg></div><figcaption><b>Goodhart en un call center (modelo ilustrativo).</b> Sin premio por tiempo: tiempo medio de 10,0 minutos, resolución en el primer contacto 80 % y costo por caso resuelto US$7,50. Con premio total por tiempo: 6,5 minutos, 50 % y US$7,80. La medida premiada mejora 35 %; la resolución cae 30 pp y el costo por caso sube.</figcaption></figure><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Goodhart en acción</h3></div><p class="hint">Premia al call center por tiempo de atención y mira qué pasa con la resolución en el primer contacto, el costo por caso y la retención de clientes. Después agrega una segunda medida al premio y compara.</p><style>
+[id="07-lab-2"] .v7l2-g{display:grid;gap:8px;margin:10px 0}
+[id="07-lab-2"] .v7l2-f{display:grid;grid-template-columns:150px 1fr 90px;gap:8px;align-items:center;font:500 .85rem var(--f-body)}
+[id="07-lab-2"] .v7l2-f b{font-family:var(--f-display);color:var(--ink)}
+[id="07-lab-2"] .v7l2-b{height:18px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
+[id="07-lab-2"] .v7l2-b i{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
+[id="07-lab-2"] .v7l2-b i.mal{background:var(--warm)}
+[id="07-lab-2"] .v7l2-v{text-align:right;font-family:var(--f-mono)}
+@media (max-width:480px){[id="07-lab-2"] .v7l2-f{grid-template-columns:1fr 70px}[id="07-lab-2"] .v7l2-f b{grid-column:1/3}}
+</style>
+<div class="btns" role="group" aria-label="Qué se premia">
+  <button type="button" data-m="uno" aria-pressed="true">Premiar solo el tiempo</button>
+  <button type="button" data-m="par" aria-pressed="false">Premiar tiempo y resolución</button>
+</div>
+<div class="ctls">
+  <label class="ctl"><span>Peso del premio en el tiempo de atención</span><output id="v7l2-ow"></output><input type="range" id="v7l2-w" min="0" max="100" step="5" value="100"></label>
+</div>
+<div class="v7l2-g" id="v7l2-g"></div>
+<div class="readout texto" aria-live="polite" id="v7l2-out"></div>
+<p class="hint">Modelo ilustrativo de este capítulo, no datos de una empresa: sin premio, el tiempo es 10,0 minutos, la resolución 80 %, la retención 88 % y cada minuto cuesta US$0,60. Los efectos son supuestos, hechos para ver el mecanismo.</p></div><div class="prose"><p>La defensa no es dejar de medir, sino <b>medir en pares</b>: el indicador de eficiencia (tiempo) junto con el de resultado (resolución). El árbol ayuda porque obliga a ligar cada indicador con la cuenta que debería mover.</p></div></section>
+<section><h2>El primer árbol en una hoja de cálculo, y el momento en que la hoja deja de alcanzar</h2><div class="prose"><p>El primer árbol casi siempre vive en una <b>hoja de cálculo</b>, y está bien: es la forma más barata de aprender. Una hoja sirve mientras el árbol es pequeño, hay un solo autor y pocos escenarios. Deja de alcanzar cuando aparecen cinco señales: <b>varias versiones</b> circulando, <b>más de un autor</b> editando a la vez, <b>fórmulas que nadie se atreve a tocar</b>, necesidad de <b>historial y aprobaciones</b> y escenarios que hay que <b>comparar</b> muchos a la vez. Entonces conviene una plataforma que dé versión única, permisos, validación del catálogo y cálculo reproducible. En el curso, esa plataforma de referencia es <b>EVI</b>, cuya especificación estudiamos en la cuarta parte (capítulo <a href="https://aaramirez.github.io/arboles-de-valor/17-evi-el-producto.html" target="_blank" rel="noopener">17</a>); el <a href="https://aaramirez.github.io/finanzas/temario.html" target="_blank" rel="noopener">curso de finanzas</a> (en preparación) trata los modelos financieros.</p></div><figure class="fig fig-comparacion" id="07-diagrama-6"><div class="lienzo"><svg viewBox="0 0 980 400" style="min-width:940px" role="img" aria-label="Señales de que la hoja de cálculo deja de alcanzar. Al comienzo, la hoja sirve: un árbol pequeño, un autor, pocos escenarios. Cinco señales indican el cambio: varias versiones circulando, más de un autor editando, fórmulas que nadie se atreve a tocar, historial y aprobaciones que se necesitan, y escenarios que hay que comparar a la vez. A la derecha, qué agrega una plataforma: versión única, permisos, validación, trazabilidad y cálculo reproducible.">
+  <defs><marker id="g76-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g76-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g76-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g76-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="g76-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g76-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g76-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+  <rect x="20" y="30" width="300" height="100" rx="10" class="c-apl" />
+  <text x="170.0" y="71.5" text-anchor="middle" class="t t-b" >Una hoja sirve cuando…</text>
+  <text x="170.0" y="84.5" text-anchor="middle" class="t t-xs" >el árbol es pequeño, hay un solo autor y</text>
+  <text x="170.0" y="97.5" text-anchor="middle" class="t t-xs" >pocos escenarios</text>
+  <rect x="20" y="160" width="300" height="100" rx="10" class="c-red" />
+  <text x="170.0" y="208.0" text-anchor="middle" class="t t-b" >Deja de servir cuando…</text>
+  <text x="170.0" y="221.0" text-anchor="middle" class="t t-xs" >las cinco señales aparecen a la vez</text>
+  <rect x="350" y="30" width="330" height="44" rx="8" class="caja" />
+  <text x="515" y="57" text-anchor="middle" class="t t-s" >varias versiones circulando</text>
+  <rect x="350" y="82" width="330" height="44" rx="8" class="caja" />
+  <text x="515" y="109" text-anchor="middle" class="t t-s" >más de un autor editando</text>
+  <rect x="350" y="134" width="330" height="44" rx="8" class="caja" />
+  <text x="515" y="161" text-anchor="middle" class="t t-s" >fórmulas que nadie se atreve a tocar</text>
+  <rect x="350" y="186" width="330" height="44" rx="8" class="caja" />
+  <text x="515" y="213" text-anchor="middle" class="t t-s" >se necesita historial y aprobaciones</text>
+  <rect x="350" y="238" width="330" height="44" rx="8" class="caja" />
+  <text x="515" y="265" text-anchor="middle" class="t t-s" >hay que comparar muchos escenarios</text>
+  <line x1="320" y1="210" x2="350" y2="210" class="ln" style="stroke-width:2" marker-end="url(#g76-muted)" />
+  <rect x="710" y="30" width="250" height="240" rx="10" class="c-tra" />
+  <text x="835.0" y="135.0" text-anchor="middle" class="t t-b" >Lo que agrega una plataforma</text>
+  <text x="835.0" y="148.0" text-anchor="middle" class="t t-xs" >versión única; permisos; validación</text>
+  <text x="835.0" y="161.0" text-anchor="middle" class="t t-xs" >del catálogo; trazabilidad; cálculo</text>
+  <text x="835.0" y="174.0" text-anchor="middle" class="t t-xs" >reproducible</text>
+  <line x1="680" y1="150" x2="710" y2="150" class="ln" style="stroke-width:2" marker-end="url(#g76-muted)" />
+  <rect x="20" y="300" width="940" height="70" rx="8" class="caja" />
+  <text x="490" y="326" text-anchor="middle" class="t t-s t-b" >Empieza en la hoja: es la forma más barata de aprender. Pasa a una plataforma cuando las señales aparezcan, no antes.</text>
+</svg></div><figcaption><b>Cuándo deja de alcanzar la hoja.</b> La hoja sirve con un árbol pequeño, un autor y pocos escenarios. Las cinco señales de cambio: varias versiones circulando, más de un autor editando, fórmulas que nadie se atreve a tocar, historial y aprobaciones, y muchos escenarios por comparar. Una plataforma agrega versión única, permisos, validación del catálogo, trazabilidad y cálculo reproducible. Regla: empieza en la hoja y cambia cuando las señales aparezcan, no antes.</figcaption></figure><div class="ml"><b>En la práctica</b><p>Lo que una hoja de cálculo no puede hacer bien es <b>rechazar</b> un indicador incompleto: cualquiera puede escribir una fila sin dueño. Por eso las plataformas de planificación y de gestión del desempeño del mercado (SAP Analytics Cloud, Anaplan y otras) incluyen validaciones y flujos de aprobación; y por eso, en el catálogo de ejemplo, el validador es una parte del contrato. Son ejemplos del mercado, no una recomendación.</p></div><div class="prose"><p>La idea clave: <b>Un árbol se construye con los dueños de cada rama, no para ellos: el catálogo con fichas técnicas es el contrato entre las áreas y finanzas.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuál es el riesgo del camino de arriba abajo y cuál el del camino de abajo arriba?</summary><p>De arriba abajo: ignorar los indicadores que la operación ya usa. De abajo arriba: un bosque de indicadores sin conexión con las cuentas.</p></details><details><summary>¿Qué campos de la ficha técnica hacen que el validador rechace un indicador propuesto?</summary><p>Falta de dueño (responsable), de unidad o de dirección, y un identificador repetido.</p></details><details><summary>¿Por qué «productividad de planta» y «productividad administrativa» necesitan nombres calificados?</summary><p>Porque miden cosas distintas (unidades por hora y dólares por empleado) y sumarlas o compararlas sin calificar produce reportes confusos.</p></details><details><summary>Un call center baja su tiempo medio de atención de 10,0 a 6,5 minutos y su resolución cae de 80 % a 50 %. ¿Qué ley describe esto?</summary><p>La ley de Goodhart: el indicador se convirtió en meta y dejó de medir lo que medía; el costo por caso resuelto subió de US$7,50 a US$7,80.</p></details><details><summary>¿Cuál de estas es señal de que la hoja de cálculo dejó de alcanzar: tres personas editan a la vez, un solo autor, un árbol de 20 nodos?</summary><p>Que tres personas editen a la vez. Un autor y 20 nodos son casos donde la hoja aún sirve.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un indicador <b>adelantado</b> (<i>leading</i>) frente a uno <b>rezagado</b> (<i>lagging</i>), y cuál conviene vigilar en cada nivel del árbol?<small>Pista: busca «leading vs lagging indicators».</small></li><li>¿Qué es el <b>gobierno de datos</b> (<i>data governance</i>) y quién debería ser el dueño de un indicador compartido por dos áreas?<small>Pista: busca «data governance owner steward».</small></li><li>¿Qué es la <b>ley de Campbell</b> y en qué se parece a la de Goodhart?<small>Pista: busca «Campbell's law».</small></li><li>¿Qué es un <b>comité de cambios</b> de un modelo (<i>model change board</i>) y por qué ayuda cuando muchos autores editan un árbol?<small>Pista: busca «model governance change control».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Goodhart%27s_law" target="_blank" rel="noopener">Wikipedia: ley de Goodhart (inglés) <small>referencia</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Key_performance_indicator" target="_blank" rel="noopener">Wikipedia: indicador clave de desempeño (inglés) <small>referencia</small></a><a class="vid" href="https://www.ibm.com/think/topics/enterprise-performance-management" target="_blank" rel="noopener">IBM: qué es la gestión del desempeño empresarial (inglés) <small>referencia</small></a><a class="vid" href="https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-decomposition-tree" target="_blank" rel="noopener">Microsoft Learn: el visual de árbol de descomposición de Power BI (inglés) <small>referencia</small></a><a class="vid" href="https://amplitude.com/blog/good-bad-north-star-metric" target="_blank" rel="noopener">Amplitude: cómo elegir una buena métrica estrella (inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="07-lab-1"]');
+  const q=s=>R.querySelector(s), qa=s=>Array.from(R.querySelectorAll(s));
+  const EXISTE=['KPI.DEMAND.WAPE','KPI.SALES.VOLUME','KPI.PROCUREMENT.MATERIAL_UNIT_COST','KPI.HR.TURNOVER','KPI.LOGISTICS.OTIF'];
+  const num=t=>{const v=parseFloat(String(t).replace(',','.'));return isNaN(v)?null:v};
+  function revisar(){
+    const f=[];
+    const id=q('#v7l1-id').value.trim();
+    const un=q('#v7l1-un').value, dir=q('#v7l1-dir').value, res=q('#v7l1-res').value, fue=q('#v7l1-fue').value;
+    const bad=num(q('#v7l1-bad').value), tar=num(q('#v7l1-tar').value);
+    const est=q('#v7l1-est').checked;
+    const mal={lid:false,lun:false,ldir:false,lres:false,lfue:false,lbad:false,ltar:false};
+    if(!/^KPI\.[A-Z]+\.[A-Z_]+$/.test(id)){f.push('El identificador debe tener la forma KPI.ÁREA.NOMBRE, en mayúsculas.');mal.lid=true}
+    else if(EXISTE.indexOf(id)>=0){f.push('ID duplicado: ya existe en el catálogo.');mal.lid=true}
+    if(!res){f.push('Sin dueño (responsable).');mal.lres=true}
+    if(!un){f.push('Sin unidad.');mal.lun=true}
+    if(!dir){f.push('Sin dirección (maximizar o minimizar).');mal.ldir=true}
+    if(!fue){f.push('Sin fuente: de dónde sale el dato (no la exige el validador, pero sí el contrato).');mal.lfue=true}
+    let bloq=f.filter(x=>x.indexOf('Sin fuente')<0).length;
+    if(est){
+      if(bad===null||tar===null||bad===tar){f.push('Un estratégico necesita bad y target distintos.');mal.lbad=mal.ltar=true;bloq++}
+      else if(dir&&((tar>bad)!==(dir==='maximize'))){f.push('Target y bad no coinciden con la dirección.');mal.lbad=mal.ltar=true;bloq++}
+    }
+    Object.keys(mal).forEach(k=>q('#v7l1-'+k).classList.toggle('falta',mal[k]));
+    const v=q('#v7l1-ver');
+    if(bloq===0){
+      v.className='v7l1-ver ok';
+      v.innerHTML='<b>Entra al catálogo.</b>'+(f.length?'<ul><li>'+f.join('</li><li>')+'</li></ul>':'');
+    } else {
+      v.className='v7l1-ver no';
+      v.innerHTML='<b>RECHAZADO '+(id||'(sin id)')+'.</b><ul><li>'+f.join('</li><li>')+'</li></ul>';
+    }
+    q('#v7l1-out').innerHTML='<span>'+(bloq===0?'La ficha cumple las reglas: tiene dueño, unidad, dirección y un identificador nuevo.':'Faltan '+bloq+' requisito(s) para que entre al catálogo.')+'</span>';
+  }
+  qa('input,select').forEach(e=>e.addEventListener('input',revisar));
+  qa('select').forEach(e=>e.addEventListener('change',revisar));
+  qa('.btns button').forEach(b=>b.addEventListener('click',()=>{
+    if(b.dataset.a==='real'){q('#v7l1-id').value='KPI.DEMAND.WAPE_SKU';q('#v7l1-un').value='ratio';q('#v7l1-dir').value='minimize';q('#v7l1-res').value='ROL.DEMAND';q('#v7l1-fue').value='SRC.SEED';q('#v7l1-bad').value='0.4';q('#v7l1-tar').value='0.2';q('#v7l1-est').checked=true}
+    else{q('#v7l1-un').value='';q('#v7l1-dir').value='';q('#v7l1-res').value='';q('#v7l1-fue').value='';q('#v7l1-bad').value='';q('#v7l1-tar').value=''}
+    revisar();
+  }));
+  revisar();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="07-lab-2"]');
+  const q=s=>R.querySelector(s), qa=s=>Array.from(R.querySelectorAll(s));
+  let modo='uno';
+  const c=(n,d)=>n.toFixed(d).replace('.',',');
+  function modelo(w,m){
+    const aht=m==='uno'?10*(1-0.35*w):10*(1-0.15*w);
+    const fcr=m==='uno'?80-30*w:80;
+    const ret=m==='uno'?88-8*w:88;
+    const costo=0.6*aht/(fcr/100);
+    return {aht,fcr,ret,costo};
+  }
+  function fila(n,val,txt,max,mal){return '<div class="v7l2-f"><b>'+n+'</b><div class="v7l2-b"><i class="'+(mal?'mal':'')+'" style="width:'+Math.min(100,val/max*100).toFixed(1)+'%"></i></div><span class="v7l2-v">'+txt+'</span></div>'}
+  function pintar(){
+    const w=(+q('#v7l2-w').value)/100;
+    q('#v7l2-ow').textContent=Math.round(w*100)+' %';
+    const r=modelo(w,modo), b=modelo(0,modo);
+    q('#v7l2-g').innerHTML=
+      fila('Tiempo medio (AHT)',r.aht,c(r.aht,1)+' min',12,false)+
+      fila('Resolución en el primer contacto',r.fcr,c(r.fcr,0)+' %',100,r.fcr<b.fcr-0.5)+
+      fila('Retención de clientes',r.ret,c(r.ret,0)+' %',100,r.ret<b.ret-0.5)+
+      fila('Costo por caso resuelto',r.costo,'US$'+c(r.costo,2),10,r.costo>b.costo+0.005);
+    const mejora=(1-r.aht/b.aht)*100;
+    let m='';
+    if(w===0) m='Sin premio, el call center resuelve el '+c(r.fcr,0)+' % en el primer contacto y cada caso cuesta US$'+c(r.costo,2)+'.';
+    else if(modo==='uno'){
+      m='El tiempo mejoró <b class="big">'+c(mejora,0)+' %</b> (la medida premiada). ';
+      if(r.costo>b.costo+0.005) m+='<span class="warn">Pero la resolución cayó a '+c(r.fcr,0)+' %, la retención a '+c(r.ret,0)+' % y el costo por caso subió a US$'+c(r.costo,2)+'.</span> Es la ley de Goodhart.';
+      else m+='Todavía no se nota el daño: sube el peso del premio y mira cuándo aparece.';
+    } else m='El tiempo mejoró '+c(mejora,0)+' %, y como también se premia la resolución, se mantiene en '+c(r.fcr,0)+' %. El costo por caso resuelto baja a <b class="big">US$'+c(r.costo,2)+'</b>: medir en pares protege el resultado.';
+    q('#v7l2-out').innerHTML='<span>'+m+'</span>';
+    qa('.btns button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===modo?'true':'false'));
+  }
+  qa('.btns button').forEach(x=>x.addEventListener('click',()=>{modo=x.dataset.m;pintar()}));
+  q('#v7l2-w').addEventListener('input',pintar);
+  pintar();
+})();
+</script>
+</body>
+</html>

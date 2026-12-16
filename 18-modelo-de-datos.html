@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El modelo de datos · Árboles de valor: del indicador al EBITDA · Árboles de valor: del indicador al EBITDA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El árbol de inductores de valor (VDT, Value Driver Tree): cómo se conecta cada indicador de cada área con los ingresos, los costos y el EBITDA, qué fuentes y marcos lo sostienen (DuPont, gestión basada en valor, Balanced Scorecard, OKR, EPM, APQC, costeo ABC), las metodologías para construirlo, la matemática de pesos, sensibilidad y atribución, cómo repartir entre las áreas indicadores compartidos como el churn, las herramientas del mercado y una plataforma completa, EVI, con su modelo de datos, su motor de cálculo y sus agentes de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="modelo-de-datos">
+<header class="topbar"><a class="brand" href="index.html">Árboles de <b>valor</b>: del indicador al EBITDA</a><span class="eyebrow">Curso visual e interactivo · Empresas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 18 DE 23</span><h1>El modelo de datos de EVI: nodos, fórmulas, relaciones y revisiones</h1><p class="lede">Sebastián Prieto quiere cambiar la fórmula de un indicador de compras y Valeria Saavedra quiere saber, dentro de seis meses, qué fórmula estaba vigente cuando se aprobó un presupuesto. Este capítulo muestra cómo guarda EVI el modelo de la empresa: un nodo por indicador, entidades con cardinalidades claras, revisiones que no se pisan y un contrato JSON que se valida antes de aceptar cualquier cambio.</p><p class="descargas"><a href="18-modelo-de-datos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>En Alimentos Ejemplo, Sebastián Prieto, gerente de compras, propone cambiar cómo se mide el costo de material, y Valeria Saavedra, directora financiera, pone una condición: «que me quede escrito qué se cambió, quién lo aprobó y que el presupuesto anterior se pueda reproducir tal cual». Eso es un problema de <b>modelo de datos</b>: cómo se guarda lo que el <a href="https://aaramirez.github.io/arboles-de-valor/17-evi-el-producto.html" target="_blank" rel="noopener">capítulo 17</a> describió como producto. Es el modelo de EVI (<i>Enterprise Value Intelligence</i>), y abre la puerta al <a href="https://aaramirez.github.io/arboles-de-valor/19-motor-de-calculo.html" target="_blank" rel="noopener">capítulo 19</a>, donde ese modelo se calcula.</p><p><i>Esta sección tiene código; si no programas, lee el primer párrafo y salta al laboratorio.</i> Los fragmentos <b>JSON</b> (<i>JavaScript Object Notation</i>, un formato de texto para guardar datos) de este capítulo son del archivo real <code>modelos/alimentos-ejemplo.json</code> de <code>evi-ejemplo</code>, recortados para que quepan.</p></div></section>
+<section><h2>Un nodo canónico por indicador: un solo valor aunque aparezca en muchas vistas</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en el número de cédula de una persona. El banco, el hospital y la universidad la conocen con el mismo número y cada uno guarda sus propios datos, pero el número identifica a <b>una</b> persona. Si cada institución inventara su propio número, nadie sabría si «María Pérez» del banco es la misma del hospital. Un <b>nodo canónico</b> es esa cédula para un indicador: un ID, un valor, y todas las vistas apuntan a él.</p></div><div class="prose"><p>El costo de material por unidad aparece en la fórmula de Materiales, en el catálogo de KPI de Compras, en el <b>scorecard</b> (<i>tablero de puntuación</i>) de la gerencia y en el árbol de procesos. Si cada vista guardara su copia, bastaría una actualización olvidada para que el scorecard mostrara 13,05 mientras el árbol dice 13,50. EVI evita el problema con una regla estructural: <b>un indicador, un nodo, un valor</b>. Las vistas guardan solo el ID.</p></div><figure class="fig fig-esquema" id="18-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:960px" role="img" aria-label="Un nodo canónico por indicador. A la izquierda, sin nodo canónico: cinco vistas guardan cada una su copia del costo de material, y el scorecard quedó con una copia vieja de 13,05. A la derecha, con nodo canónico: las cinco vistas leen un único nodo, KPI.PROCUREMENT.MATERIAL_UNIT_COST, con valor 13,50 USD por unidad.">
+  <defs><marker id="g181-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g181-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="g181-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <rect x="15.0" y="14.0" width="440.0" height="34.0" rx="10" class="c-fis"/>
+  <text x="235.0" y="35.5" text-anchor="middle" class="t t-b">Sin nodo canónico: cinco copias del mismo número</text>
+  <rect x="505.0" y="14.0" width="440.0" height="34.0" rx="10" class="c-enl"/>
+  <text x="725.0" y="35.5" text-anchor="middle" class="t t-b">Con nodo canónico: una fila, cinco vistas</text>
+  <rect x="15.0" y="70.0" width="200.0" height="46.0" rx="10" class="caja"/>
+  <text x="115.0" y="97.5" text-anchor="middle" class="t t-b">Árbol financiero</text>
+  <rect x="250.0" y="70.0" width="205.0" height="46.0" rx="10" class="caja"/>
+  <text x="352.5" y="89.5" text-anchor="middle" class="t t-b t-mono">13,50 USD/unit</text>
+  <text x="352.5" y="105.5" text-anchor="middle" class="t t-s">copia propia</text>
+  <line x1="217.0" y1="93.0" x2="248.0" y2="93.0" class="ln" style="stroke-width:1.6" marker-end="url(#g181-muted)"/>
+  <rect x="505.0" y="70.0" width="200.0" height="46.0" rx="10" class="caja"/>
+  <text x="605.0" y="97.5" text-anchor="middle" class="t t-b">Árbol financiero</text>
+  <rect x="15.0" y="132.0" width="200.0" height="46.0" rx="10" class="caja"/>
+  <text x="115.0" y="159.5" text-anchor="middle" class="t t-b">Ficha del indicador</text>
+  <rect x="250.0" y="132.0" width="205.0" height="46.0" rx="10" class="caja"/>
+  <text x="352.5" y="151.5" text-anchor="middle" class="t t-b t-mono">13,50 USD/unit</text>
+  <text x="352.5" y="167.5" text-anchor="middle" class="t t-s">copia propia</text>
+  <line x1="217.0" y1="155.0" x2="248.0" y2="155.0" class="ln" style="stroke-width:1.6" marker-end="url(#g181-muted)"/>
+  <rect x="505.0" y="132.0" width="200.0" height="46.0" rx="10" class="caja"/>
+  <text x="605.0" y="159.5" text-anchor="middle" class="t t-b">Ficha del indicador</text>
+  <rect x="15.0" y="194.0" width="200.0" height="46.0" rx="10" class="c-fis"/>
+  <text x="115.0" y="221.5" text-anchor="middle" class="t t-b">Scorecard de Compras</text>
+  <rect x="250.0" y="194.0" width="205.0" height="46.0" rx="10" class="c-apl"/>
+  <text x="352.5" y="213.5" text-anchor="middle" class="t t-b t-mono">13,05 USD/unit</text>
+  <text x="352.5" y="229.5" text-anchor="middle" class="t t-s">copia vieja</text>
+  <line x1="217.0" y1="217.0" x2="248.0" y2="217.0" class="ln" style="stroke-width:1.6;stroke:var(--c-apl)" marker-end="url(#g181-apl)"/>
+  <rect x="505.0" y="194.0" width="200.0" height="46.0" rx="10" class="caja"/>
+  <text x="605.0" y="221.5" text-anchor="middle" class="t t-b">Scorecard de Compras</text>
+  <rect x="15.0" y="256.0" width="200.0" height="46.0" rx="10" class="caja"/>
+  <text x="115.0" y="283.5" text-anchor="middle" class="t t-b">Mapa de procesos</text>
+  <rect x="250.0" y="256.0" width="205.0" height="46.0" rx="10" class="caja"/>
+  <text x="352.5" y="275.5" text-anchor="middle" class="t t-b t-mono">13,50 USD/unit</text>
+  <text x="352.5" y="291.5" text-anchor="middle" class="t t-s">copia propia</text>
+  <line x1="217.0" y1="279.0" x2="248.0" y2="279.0" class="ln" style="stroke-width:1.6" marker-end="url(#g181-muted)"/>
+  <rect x="505.0" y="256.0" width="200.0" height="46.0" rx="10" class="caja"/>
+  <text x="605.0" y="283.5" text-anchor="middle" class="t t-b">Mapa de procesos</text>
+  <rect x="15.0" y="318.0" width="200.0" height="46.0" rx="10" class="caja"/>
+  <text x="115.0" y="345.5" text-anchor="middle" class="t t-b">Escenario activo</text>
+  <rect x="250.0" y="318.0" width="205.0" height="46.0" rx="10" class="caja"/>
+  <text x="352.5" y="337.5" text-anchor="middle" class="t t-b t-mono">13,50 USD/unit</text>
+  <text x="352.5" y="353.5" text-anchor="middle" class="t t-s">copia propia</text>
+  <line x1="217.0" y1="341.0" x2="248.0" y2="341.0" class="ln" style="stroke-width:1.6" marker-end="url(#g181-muted)"/>
+  <rect x="505.0" y="318.0" width="200.0" height="46.0" rx="10" class="caja"/>
+  <text x="605.0" y="345.5" text-anchor="middle" class="t t-b">Escenario activo</text>
+  <rect x="750.0" y="150.0" width="195.0" height="120.0" rx="10" class="c-enl"/>
+  <text x="847.5" y="182.5" text-anchor="middle" class="t t-b">Un solo nodo</text>
+  <text x="847.5" y="198.5" text-anchor="middle" class="t t-s t-mono">KPI.PROCUREMENT.</text>
+  <text x="847.5" y="214.5" text-anchor="middle" class="t t-s t-mono">MATERIAL_UNIT_COST</text>
+  <text x="847.5" y="230.5" text-anchor="middle" class="t t-s t-mono">13,50 USD/unit</text>
+  <text x="847.5" y="246.5" text-anchor="middle" class="t t-s t-mono">dueño: Compras</text>
+  <line x1="707.0" y1="93.0" x2="748.0" y2="174.0" class="ln" style="stroke-width:1.6;stroke:var(--c-enl)" marker-end="url(#g181-enl)"/>
+  <line x1="707.0" y1="155.0" x2="748.0" y2="192.0" class="ln" style="stroke-width:1.6;stroke:var(--c-enl)" marker-end="url(#g181-enl)"/>
+  <line x1="707.0" y1="217.0" x2="748.0" y2="210.0" class="ln" style="stroke-width:1.6;stroke:var(--c-enl)" marker-end="url(#g181-enl)"/>
+  <line x1="707.0" y1="279.0" x2="748.0" y2="228.0" class="ln" style="stroke-width:1.6;stroke:var(--c-enl)" marker-end="url(#g181-enl)"/>
+  <line x1="707.0" y1="341.0" x2="748.0" y2="246.0" class="ln" style="stroke-width:1.6;stroke:var(--c-enl)" marker-end="url(#g181-enl)"/>
+  <text x="235.0" y="400.0" text-anchor="middle" class="t t-s t-m">Cinco números que deberían ser uno: alguno se desactualiza</text>
+  <text x="725.0" y="400.0" text-anchor="middle" class="t t-s t-m">Un valor: todas las vistas lo leen y nadie lo copia</text>
+</svg></div><figcaption><b>Cinco copias contra un nodo canónico.</b> A la izquierda, cinco vistas con su propia copia del costo de material y el scorecard con una copia vieja de 13,05. A la derecha, un único nodo con ID, unidad y valor al que apuntan las cinco.</figcaption></figure><div class="prose"><p>Así luce el nodo canónico del costo de material en el JSON real. Lo que no cambia con el escenario (ID, etiqueta, unidad, dueño) vive aquí; el valor base va como <b>texto decimal</b>, no como número, por una razón que verás en el capítulo 19.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln">  "id": "KPI.PROCUREMENT.MATERIAL_UNIT_COST",</span>
+<span class="ln">  "kind": "input",</span>
+<span class="ln">  "label": "Costo de material por unidad",</span>
+<span class="ln">  "unit": "USD/unit",</span>
+<span class="ln">  "baseline": "13.50",</span>
+<span class="ln">  "editability": "scenario",</span>
+<span class="ln">  "frequency": "annual",</span>
+<span class="ln">  "level": "L3",</span>
+<span class="ln">  "area": "compras",</span>
+<span class="ln">  "aggregation": "weighted:KPI.SALES.VOLUME"</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El ID es una cadena con puntos que se lee como una dirección: dominio (<code>KPI</code>), área (<code>PROCUREMENT</code>), indicador. <code>level</code> es la altura en el árbol (L0 es el EBITDA, L5 el detalle). <code>aggregation</code> dice cómo se agrupa a lo largo del tiempo: este costo se promedia <b>ponderado por volumen</b>, no con un promedio simple, porque un mes de mucho volumen debe pesar más.</p></div></section>
+<section><h2>Las entidades: empresa, revisión, unidad organizativa, proceso, nodo de métrica, fórmula, relación, grupo y miembro de score</h2><div class="prose"><p>Con el nodo como centro, la especificación define 24 entidades. Agruparlas en seis bandas ayuda a no perderse: <b>estructura</b> (empresa, revisión, unidades, roles, procesos, actividades), <b>modelo</b> (fórmula, nodo de métrica, relación, cuenta financiera, restricción, objetivo, grupo y miembro de score), <b>datos</b> (observaciones y fuentes), <b>simulación</b> (escenarios e instantáneas), <b>mejora</b> (oportunidades, iniciativas, beneficios y evidencias) y <b>gobierno</b> (capacidades de agentes y eventos de auditoría).</p></div><figure class="fig fig-mapa" id="18-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 640" style="min-width:960px" role="img" aria-label="Las entidades del modelo de datos de EVI en seis grupos. Estructura: empresa, revisión del modelo, unidad organizativa, rol, proceso y actividad. Modelo: fórmula, nodo de métrica, relación, cuenta financiera, restricción, objetivo, grupo de score y miembro de score. Datos: observación y fuente de datos. Simulación: escenario e instantánea de cálculo. Mejora: oportunidad, iniciativa, beneficio y evidencia. Gobierno: capacidad de agente y evento de auditoría. Las flechas llevan su cardinalidad.">
+  <defs><marker id="g182-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <rect x="15" y="14" width="155" height="402" rx="12" class="c-red" style="fill-opacity:.35"/>
+  <text x="92.5" y="38.0" text-anchor="middle" class="t t-b">Estructura</text>
+  <rect x="23.0" y="56.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="92.5" y="77.5" text-anchor="middle" class="t t-s t-b t-mono">Company</text>
+  <rect x="23.0" y="114.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="92.5" y="135.5" text-anchor="middle" class="t t-s t-b t-mono">ModelRevision</text>
+  <rect x="23.0" y="172.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="92.5" y="193.5" text-anchor="middle" class="t t-s t-b t-mono">OrgUnit</text>
+  <rect x="23.0" y="230.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="92.5" y="251.5" text-anchor="middle" class="t t-s t-b t-mono">Role</text>
+  <rect x="23.0" y="288.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="92.5" y="309.5" text-anchor="middle" class="t t-s t-b t-mono">Process</text>
+  <rect x="23.0" y="346.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="92.5" y="367.5" text-anchor="middle" class="t t-s t-b t-mono">Activity</text>
+  <line x1="92.5" y1="91.0" x2="92.5" y2="112.0" class="ln" style="stroke-width:1.6" marker-end="url(#g182-muted)"/>
+  <text x="98.0" y="106.0" text-anchor="start" class="t t-xs t-m">1:N</text>
+  <line x1="92.5" y1="207.0" x2="92.5" y2="228.0" class="ln" style="stroke-width:1.6" marker-end="url(#g182-muted)"/>
+  <text x="98.0" y="222.0" text-anchor="start" class="t t-xs t-m">1:N</text>
+  <line x1="92.5" y1="323.0" x2="92.5" y2="344.0" class="ln" style="stroke-width:1.6" marker-end="url(#g182-muted)"/>
+  <text x="98.0" y="338.0" text-anchor="start" class="t t-xs t-m">1:N</text>
+  <rect x="170" y="14" width="155" height="518" rx="12" class="c-tra" style="fill-opacity:.35"/>
+  <text x="247.5" y="38.0" text-anchor="middle" class="t t-b">Modelo</text>
+  <rect x="178.0" y="56.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="247.5" y="77.5" text-anchor="middle" class="t t-s t-b t-mono">Formula</text>
+  <rect x="178.0" y="114.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="247.5" y="135.5" text-anchor="middle" class="t t-s t-b t-mono">MetricNode</text>
+  <rect x="178.0" y="172.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="247.5" y="193.5" text-anchor="middle" class="t t-s t-b t-mono">Relationship</text>
+  <rect x="178.0" y="230.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="247.5" y="251.5" text-anchor="middle" class="t t-xs t-b t-mono">FinancialAccount</text>
+  <rect x="178.0" y="288.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="247.5" y="309.5" text-anchor="middle" class="t t-s t-b t-mono">Constraint</text>
+  <rect x="178.0" y="346.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="247.5" y="367.5" text-anchor="middle" class="t t-s t-b t-mono">Objective</text>
+  <rect x="178.0" y="404.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="247.5" y="425.5" text-anchor="middle" class="t t-s t-b t-mono">ScoreGroup</text>
+  <rect x="178.0" y="462.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="247.5" y="483.5" text-anchor="middle" class="t t-s t-b t-mono">ScoreMember</text>
+  <line x1="247.5" y1="91.0" x2="247.5" y2="112.0" class="ln" style="stroke-width:1.6" marker-end="url(#g182-muted)"/>
+  <text x="253.0" y="106.0" text-anchor="start" class="t t-xs t-m">1:1</text>
+  <line x1="247.5" y1="149.0" x2="247.5" y2="170.0" class="ln" style="stroke-width:1.6" marker-end="url(#g182-muted)" marker-start="url(#g182-muted)"/>
+  <text x="253.0" y="164.0" text-anchor="start" class="t t-xs t-m">N:M</text>
+  <line x1="247.5" y1="439.0" x2="247.5" y2="460.0" class="ln" style="stroke-width:1.6" marker-end="url(#g182-muted)"/>
+  <text x="253.0" y="454.0" text-anchor="start" class="t t-xs t-m">1:N</text>
+  <rect x="325" y="14" width="155" height="170" rx="12" class="c-enl" style="fill-opacity:.35"/>
+  <text x="402.5" y="38.0" text-anchor="middle" class="t t-b">Datos</text>
+  <rect x="333.0" y="56.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="402.5" y="77.5" text-anchor="middle" class="t t-s t-b t-mono">Observation</text>
+  <rect x="333.0" y="114.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="402.5" y="135.5" text-anchor="middle" class="t t-s t-b t-mono">DataSource</text>
+  <line x1="402.5" y1="91.0" x2="402.5" y2="112.0" class="ln" style="stroke-width:1.6" marker-end="url(#g182-muted)"/>
+  <text x="408.0" y="106.0" text-anchor="start" class="t t-xs t-m">N:1</text>
+  <rect x="480" y="14" width="155" height="170" rx="12" class="c-fis" style="fill-opacity:.35"/>
+  <text x="557.5" y="38.0" text-anchor="middle" class="t t-b">Simulación</text>
+  <rect x="488.0" y="56.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="557.5" y="77.5" text-anchor="middle" class="t t-s t-b t-mono">Scenario</text>
+  <rect x="488.0" y="114.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="557.5" y="135.5" text-anchor="middle" class="t t-xs t-b t-mono">CalculationSnapshot</text>
+  <line x1="557.5" y1="91.0" x2="557.5" y2="112.0" class="ln" style="stroke-width:1.6" marker-end="url(#g182-muted)"/>
+  <text x="563.0" y="106.0" text-anchor="start" class="t t-xs t-m">1:N</text>
+  <rect x="635" y="14" width="155" height="286" rx="12" class="c-apl" style="fill-opacity:.35"/>
+  <text x="712.5" y="38.0" text-anchor="middle" class="t t-b">Mejora</text>
+  <rect x="643.0" y="56.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="712.5" y="77.5" text-anchor="middle" class="t t-s t-b t-mono">Opportunity</text>
+  <rect x="643.0" y="114.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="712.5" y="135.5" text-anchor="middle" class="t t-s t-b t-mono">Initiative</text>
+  <rect x="643.0" y="172.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="712.5" y="193.5" text-anchor="middle" class="t t-s t-b t-mono">Benefit</text>
+  <rect x="643.0" y="230.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="712.5" y="251.5" text-anchor="middle" class="t t-s t-b t-mono">Evidence</text>
+  <line x1="712.5" y1="91.0" x2="712.5" y2="112.0" class="ln" style="stroke-width:1.6" marker-end="url(#g182-muted)"/>
+  <text x="718.0" y="106.0" text-anchor="start" class="t t-xs t-m">1:N</text>
+  <line x1="712.5" y1="149.0" x2="712.5" y2="170.0" class="ln" style="stroke-width:1.6" marker-end="url(#g182-muted)"/>
+  <text x="718.0" y="164.0" text-anchor="start" class="t t-xs t-m">1:N</text>
+  <line x1="712.5" y1="207.0" x2="712.5" y2="228.0" class="ln" style="stroke-width:1.6" marker-end="url(#g182-muted)" marker-start="url(#g182-muted)"/>
+  <text x="718.0" y="222.0" text-anchor="start" class="t t-xs t-m">N:M</text>
+  <rect x="790" y="14" width="155" height="170" rx="12" class="caja" style="fill-opacity:.35"/>
+  <text x="867.5" y="38.0" text-anchor="middle" class="t t-b">Gobierno</text>
+  <rect x="798.0" y="56.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="867.5" y="77.5" text-anchor="middle" class="t t-s t-b t-mono">AgentCapability</text>
+  <rect x="798.0" y="114.0" width="139.0" height="34.0" rx="8" class="caja"/>
+  <text x="867.5" y="135.5" text-anchor="middle" class="t t-s t-b t-mono">AuditEvent</text>
+  <rect x="15.0" y="548.0" width="930.0" height="78.0" rx="10" class="caja" stroke-dasharray="5 4"/>
+  <text x="480.0" y="575.5" text-anchor="middle" class="t t-b">Entre grupos</text>
+  <text x="480.0" y="591.5" text-anchor="middle" class="t t-s">ModelRevision 1:N Scenario · Process 1:N MetricNode · MetricNode 1:N Observation · MetricNode 1:N FinancialAccount</text>
+  <text x="480.0" y="607.5" text-anchor="middle" class="t t-s">Scenario 1:N Opportunity · Opportunity 1:N Initiative · Benefit N:M Evidence · OrgUnit 1:N Process</text>
+</svg></div><figcaption><b>Las entidades en seis grupos con sus cardinalidades.</b> Una empresa tiene muchas revisiones; una unidad organizativa, muchos procesos; un proceso, muchos nodos; un nodo se relaciona con muchos nodos a través de relaciones; un grupo de score tiene muchos miembros.</figcaption></figure><div class="prose"><p>Las cardinalidades se leen como en una oficina con archivadores: <b>1:N</b> («uno a muchos») es una carpeta con muchas hojas; <b>N:M</b> («muchos a muchos») es una tabla intermedia, como una lista de asistencia que une alumnos y clases. En el modelo, la relación entre dos nodos es la tabla intermedia por excelencia: un nodo alimenta a varios y es alimentado por varios.</p><p>Mira el corazón del modelo, una fórmula y la relación que la acompaña. La fórmula es un <b>dato</b> (un árbol, no un texto que se ejecuta), y la relación <code>FORMULA_INPUT</code> declara de qué depende el nodo:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln">  "id": "F.MATERIALS",</span>
+<span class="ln">  "outputNodeId": "FIN.MATERIALS",</span>
+<span class="ln">  "expressionAst": {</span>
+<span class="ln">    "op": "mul",</span>
+<span class="ln">    "args": [</span>
+<span class="ln">      {"ref": "KPI.SALES.VOLUME"},</span>
+<span class="ln">      {"ref": "KPI.PROCUREMENT.MATERIAL_UNIT_COST"}</span>
+<span class="ln">    ]</span>
+<span class="ln">  },</span>
+<span class="ln">  "unit": "USD"</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{"id": "R.068", "sourceId": "KPI.LOGISTICS.OTIF", "targetId": "KPI.SERVICE.CHURN",</span>
+<span class="ln"> "type": "ESTIMATED_DRIVER", "status": "hypothesis",</span>
+<span class="ln"> "description": "Hipótesis: más OTIF, menos churn. No calcula: falta función validada."}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La primera es una fórmula que calcula; la segunda, una hipótesis que no calcula, y el campo <code>status</code> lo dice. El modelo real tiene 38 nodos (19 entradas, 3 observados, 16 calculados), 16 fórmulas y 72 relaciones; en el <a href="https://aaramirez.github.io/arboles-de-valor/17-evi-el-producto.html" target="_blank" rel="noopener">capítulo 17</a> contaste cuáles calculan.</p><p>Hay otra entidad pequeña pero decisiva, el <b>grupo de score</b> (<code>ScoreGroup</code>) y sus <b>miembros</b> (<code>ScoreMember</code>), que guardan los pesos del <a href="https://aaramirez.github.io/arboles-de-valor/09-el-score.html" target="_blank" rel="noopener">capítulo 9</a>. Una aclaración sobre la revisión que usamos: en <code>rev-demo-001</code> los pesos todavía viven en el catálogo de KPI y el modelo trae <code>scoreGroups: []</code>, una lista vacía. Los pesos van en <b>puntos básicos</b> (<i>basis points</i>, bps) como números enteros: 40 % es 4.000 bps. Así se evita que una suma de decimales dé 99,99999 % y obliga a una regla simple: los pesos de un grupo suman exactamente 10.000.</p></div><div class="lab" id="18-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Diagrama de entidades</h3></div><p class="hint">Elige una entidad en la lista o haz clic en su caja del mapa. Mira sus campos esenciales, con qué otras entidades se relaciona y con qué cardinalidad. Las relaciones marcadas «especificación» están escritas en ella; las otras se deducen de un campo que apunta a otra entidad.</p><style>
+[id="18-lab-2"] .v18l2-w{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+[id="18-lab-2"] .v18l2-svg{display:block;width:100%;min-width:700px;height:auto;font-family:var(--f-display)}
+[id="18-lab-2"] .v18l2-n{cursor:pointer}
+[id="18-lab-2"] .v18l2-n:focus-visible .v18l2-r{stroke:var(--accent);stroke-width:3}
+[id="18-lab-2"] .v18l2-r{fill:var(--card);stroke:var(--line);stroke-width:1.4}
+[id="18-lab-2"] .v18l2-rel .v18l2-r{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+[id="18-lab-2"] .v18l2-sel .v18l2-r{fill:var(--accent);stroke:var(--accent)}
+[id="18-lab-2"] .v18l2-sel .v18l2-t{fill:var(--card)}
+[id="18-lab-2"] .v18l2-t{fill:var(--ink);font:700 10.5px var(--f-mono)}
+[id="18-lab-2"] .v18l2-b{fill:none;stroke:var(--line);stroke-width:1.2}
+[id="18-lab-2"] .v18l2-bt{fill:var(--muted);font:700 11px var(--f-display);letter-spacing:.08em}
+[id="18-lab-2"] .v18l2-l{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round}
+[id="18-lab-2"] .v18l2-lt{fill:var(--accent);font:700 10px var(--f-mono);paint-order:stroke;stroke:var(--card);stroke-width:3.5px;stroke-linejoin:round}
+[id="18-lab-2"] .v18l2-p{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+[id="18-lab-2"] .v18l2-c{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:10px 12px;min-width:0}
+[id="18-lab-2"] .v18l2-c b{display:block;font:700 .66rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+[id="18-lab-2"] .v18l2-c ul{margin:0;padding:0;list-style:none;display:grid;gap:3px;font:500 .8rem var(--f-display);color:var(--ink)}
+[id="18-lab-2"] .v18l2-c li code{font-size:.74rem}
+</style>
+<div class="opciones">
+  <label>Entidad
+    <select id="v18l2-sel" aria-label="Elegir una entidad del modelo"></select>
+  </label>
+</div>
+<div class="v18l2-w"><svg class="v18l2-svg" id="v18l2-svg" viewBox="0 0 960 560" role="img" aria-label="Mapa de las entidades del modelo de datos de EVI en seis grupos: estructura, modelo, datos, simulación, mejora y gobierno. La entidad elegida y sus vecinas se resaltan."></svg></div>
+<div class="v18l2-p">
+  <div class="v18l2-c"><b>Campos esenciales</b><ul id="v18l2-f"></ul></div>
+  <div class="v18l2-c"><b>Relaciones y cardinalidad</b><ul id="v18l2-r"></ul></div>
+</div>
+<div class="readout texto" aria-live="polite"><span id="v18l2-out"></span></div>
+<p class="hint">Los campos son los de la tabla de entidades de la especificación (además del <code>id</code>). Las cardinalidades marcadas «especificación» están escritas allí; las marcadas «por el campo» se deducen de un campo que apunta a otra entidad (por ejemplo <code>processId</code>). Elige la entidad en la lista o haz clic en su caja del mapa.</p></div></section>
+<section><h2>Escenarios, instantáneas de cálculo, oportunidades, iniciativas, beneficios y evidencia</h2><div class="prose"><p>Hasta aquí, el modelo es la <b>receta</b>. Lo que se hace con ella genera cuatro familias de registros que apuntan a una revisión del modelo:</p><ul><li><b>Escenario</b> (<code>Scenario</code>): una lista de ajustes a las entradas, con un nombre. No modifica el modelo; es el «¿qué pasa si?» guardado.</li><li><b>Instantánea de cálculo</b> (<code>CalculationSnapshot</code>): el resultado de calcular una revisión con unas entradas: valores, errores, avisos y un <b>hash</b>, la huella digital de las entradas (el <a href="https://aaramirez.github.io/arboles-de-valor/19-motor-de-calculo.html" target="_blank" rel="noopener">capítulo 19</a> explica cómo se obtiene). Es la fotografía que todas las pantallas leen.</li><li><b>Oportunidad</b> (<code>Opportunity</code>) e <b>iniciativa</b> (<code>Initiative</code>): lo que se decide hacer. Una oportunidad nace de un escenario; una iniciativa la convierte en trabajo, con dueño, fechas y presupuesto.</li><li><b>Beneficio</b> (<code>Benefit</code>) y <b>evidencia</b> (<code>Evidence</code>): lo que se espera ahorrar y con qué se demostrará. Un beneficio lleva una <b>clave económica</b>: cuenta, alcance, periodo y causa. Con ella se impide contar dos veces el mismo ahorro; ese control es del <a href="https://aaramirez.github.io/arboles-de-valor/21-oportunidades-e-iniciativas.html" target="_blank" rel="noopener">capítulo 21</a>.</li></ul><p>Cada eslabón apunta al anterior, de modo que la cadena <b>escenario, oportunidad, iniciativa, beneficio y evidencia</b> se puede recorrer en los dos sentidos: de una evidencia al escenario que la justificó, y de ahí a la revisión del modelo y a las entradas exactas. Es la trazabilidad que el capítulo 17 pedía como principio.</p></div></section>
+<section><h2>Revisiones inmutables y <code>schemaVersion</code>: cambiar la estructura crea una revisión, no un escenario</h2><div class="prose"><p>Aquí está la distinción más importante del capítulo. Cambiar un <b>valor</b> para ver qué pasaría («costo de material a 12,15») es un escenario y no toca el modelo. Cambiar la <b>estructura</b> (una fórmula, un peso, un nodo, una relación) es otra cosa: crea una <b>revisión</b> nueva.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una revisión es una edición de un libro. Si el autor corrige un capítulo, no tacha la edición vendida: publica la segunda, con un número, y las dos coexisten. Quien compró la primera sigue pudiendo leer exactamente lo que leyó. Un escenario, en cambio, es una nota a lápiz en el margen de <b>una</b> edición: no cambia el libro.</p></div><figure class="fig fig-comparacion" id="18-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 465" style="min-width:960px" role="img" aria-label="Qué crea una revisión y qué crea un escenario. Cambiar una fórmula, un peso, un nodo, una relación o el schemaVersion crea una revisión nueva e inmutable, con su parentRevisionId. Cambiar una entrada crea un escenario, que queda fijado a una revisión. En la línea de tiempo, rev-demo-001 tiene dos escenarios, el precio más 1 por ciento y el caso T-FIN-07; rev-demo-002 tiene uno.">
+  <defs><marker id="g184-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="g184-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+  <rect x="15.0" y="14.0" width="440.0" height="118.0" rx="10" class="c-tra"/>
+  <text x="235.0" y="53.5" text-anchor="middle" class="t t-b">Cambia la estructura: nueva revisión</text>
+  <text x="235.0" y="69.5" text-anchor="middle" class="t t-s">una fórmula, un peso, un nodo o una relación</text>
+  <text x="235.0" y="85.5" text-anchor="middle" class="t t-s">el schemaVersion del contrato</text>
+  <text x="235.0" y="101.5" text-anchor="middle" class="t t-s">la revisión anterior queda intacta</text>
+  <rect x="505.0" y="14.0" width="440.0" height="118.0" rx="10" class="c-enl"/>
+  <text x="725.0" y="53.5" text-anchor="middle" class="t t-b">Cambia una entrada: escenario</text>
+  <text x="725.0" y="69.5" text-anchor="middle" class="t t-s">el precio, los clientes, el costo de material</text>
+  <text x="725.0" y="85.5" text-anchor="middle" class="t t-s">un escenario apunta a una revisión</text>
+  <text x="725.0" y="101.5" text-anchor="middle" class="t t-s">no cambia el modelo, cambia el caso</text>
+  <rect x="40.0" y="190.0" width="240.0" height="62.0" rx="10" class="c-tra"/>
+  <text x="160.0" y="217.5" text-anchor="middle" class="t t-b">rev-demo-001</text>
+  <text x="160.0" y="233.5" text-anchor="middle" class="t t-s">inmutable</text>
+  <rect x="360.0" y="190.0" width="240.0" height="62.0" rx="10" class="c-tra"/>
+  <text x="480.0" y="217.5" text-anchor="middle" class="t t-b">rev-demo-002</text>
+  <text x="480.0" y="233.5" text-anchor="middle" class="t t-s">inmutable</text>
+  <line x1="282.0" y1="221.0" x2="358.0" y2="221.0" class="ln" style="stroke-width:2;stroke:var(--c-tra)" marker-end="url(#g184-tra)"/>
+  <text x="320.0" y="211.0" text-anchor="middle" class="t t-xs t-m">parent</text>
+  <rect x="680.0" y="190.0" width="240.0" height="62.0" rx="10" class="caja" stroke-dasharray="5 4"/>
+  <text x="800.0" y="217.5" text-anchor="middle" class="t t-b">rev-demo-003</text>
+  <text x="800.0" y="233.5" text-anchor="middle" class="t t-s">se valida antes de activar</text>
+  <line x1="602.0" y1="221.0" x2="678.0" y2="221.0" class="ln" style="stroke-width:2;stroke:var(--c-tra)" marker-end="url(#g184-tra)"/>
+  <text x="640.0" y="211.0" text-anchor="middle" class="t t-xs t-m">parent</text>
+  <text x="40.0" y="176.0" text-anchor="start" class="t t-b">Línea de revisiones</text>
+  <text x="40.0" y="412.0" text-anchor="start" class="t t-b">Escenarios, cada uno fijado a su revisión (línea punteada)</text>
+  <rect x="40.0" y="330.0" width="120.0" height="58.0" rx="10" class="c-enl"/>
+  <text x="100.0" y="355.5" text-anchor="middle" class="t t-b t-mono t-s">S.PRICE_1</text>
+  <text x="100.0" y="371.5" text-anchor="middle" class="t t-s">precio +1 %</text>
+  <line x1="100.0" y1="328.0" x2="160.0" y2="254.0" class="ln ln-d" style="stroke-width:1.4;stroke:var(--c-enl)" marker-end="url(#g184-enl)"/>
+  <rect x="170.0" y="330.0" width="120.0" height="58.0" rx="10" class="c-enl"/>
+  <text x="230.0" y="355.5" text-anchor="middle" class="t t-b t-mono t-s">T-FIN-07</text>
+  <text x="230.0" y="371.5" text-anchor="middle" class="t t-s">caso combinado</text>
+  <line x1="230.0" y1="328.0" x2="160.0" y2="254.0" class="ln ln-d" style="stroke-width:1.4;stroke:var(--c-enl)" marker-end="url(#g184-enl)"/>
+  <rect x="400.0" y="330.0" width="120.0" height="58.0" rx="10" class="c-enl"/>
+  <text x="460.0" y="355.5" text-anchor="middle" class="t t-b t-mono t-s">S.COSTOS</text>
+  <text x="460.0" y="371.5" text-anchor="middle" class="t t-s">material −10 %</text>
+  <line x1="460.0" y1="328.0" x2="480.0" y2="254.0" class="ln ln-d" style="stroke-width:1.4;stroke:var(--c-enl)" marker-end="url(#g184-enl)"/>
+  <text x="40.0" y="448.0" text-anchor="start" class="t t-s t-m">Un escenario viejo conserva su revisión y sus entradas aunque se publique otra: así se puede repetir.</text>
+</svg></div><figcaption><b>Revisión contra escenario.</b> A la izquierda, lo que crea una revisión nueva e inmutable con su <code>parentRevisionId</code>: una fórmula, un peso, un nodo, una relación o el <code>schemaVersion</code>. A la derecha, lo que crea un escenario: cambiar valores de entradas autorizadas.</figcaption></figure><div class="prose"><p>Las revisiones son <b>inmutables</b>: una vez publicadas no se editan, y la anterior queda recuperable. Cada una guarda su <code>parentRevisionId</code>, así que forman una cadena. Dos campos de la cabecera del JSON lo anclan:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln">  "schemaVersion": "1.0.0",</span>
+<span class="ln">  "revisionId": "rev-demo-001",</span>
+<span class="ln">  "company": {"name": "Alimentos Ejemplo S.A.", "currency": "USD",</span>
+<span class="ln">              "fiscalCalendar": "12 meses, cierre en noviembre"},</span>
+<span class="ln">  "roles": [{"id": "ROL.COMPRAS", "name": "Gerencia de compras"}, "..."],</span>
+<span class="ln">  "nodes": ["..."], "formulas": ["..."], "relationships": ["..."],</span>
+<span class="ln">  "constraints": ["..."], "scoreGroups": []</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>revisionId</code> identifica <b>qué modelo</b> es; <code>schemaVersion</code> identifica <b>qué forma</b> tiene el archivo. Son dos cosas distintas: puedes tener muchas revisiones con el mismo esquema, y un cambio de esquema (por ejemplo, agregar un campo obligatorio) exige una versión nueva y una migración. Fíjate también en <code>"scoreGroups": []</code>: en esta revisión los pesos viven en el catálogo, no en el modelo.</p><p>El número <code>1.0.0</code> tiene la forma del versionado semántico (<i>semantic versioning</i>: mayor.menor.parche), una convención muy común en el mercado. La especificación no habla de semver: solo pide un <code>schemaVersion</code> para el formato. Numerarlo así es una propuesta del curso.</p><p>El hash de entradas del capítulo 19 incluye el <code>revisionId</code>: por eso, si cambia la revisión, cambia el hash aunque no cambie ni una entrada.</p></div></section>
+<section><h2>El contrato JSON y su validación con uniones discriminadas (Zod en TypeScript, Pydantic en Python)</h2><div class="prose"><p>Un <b>contrato</b> es un acuerdo escrito sobre la forma de los datos: qué campos hay, de qué tipo y cuáles son obligatorios. El JSON es el contrato de EVI: lo que se exporta, se importa, se versiona y, en el futuro, viajaría entre un navegador y un servidor.</p><p>Para validarlo se usan bibliotecas de esquemas: <b>Zod</b> en TypeScript, <b>Pydantic</b> en Python (la especificación elige la primera; <code>evi-ejemplo</code> valida con código propio de la biblioteca estándar, para no depender de nada). Las dos comparten una herramienta clave: la <b>unión discriminada</b> (<i>discriminated union</i>). Un nodo puede ser de cuatro clases (entrada, calculado, observado, estimado) y cada clase exige campos distintos; un campo, <code>kind</code>, decide cuáles.</p></div><figure class="fig fig-esquema" id="18-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 465" style="min-width:960px" role="img" aria-label="La unión discriminada de un nodo. Todo nodo lleva id, unidad y frecuencia, y su campo kind decide el resto. Si kind es input, exige baseline y editability. Si es calculated, exige formulaId. Si es observed, se mira pero no entra a las fórmulas. Si es estimated, es un valor estimado con su evidencia y su estado. Un kind distinto de los cuatro se rechaza con SCHEMA_INVALID.">
+  <defs><marker id="g183-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g183-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <rect x="15.0" y="150.0" width="230.0" height="130.0" rx="10" class="c-tra"/>
+  <text x="130.0" y="187.5" text-anchor="middle" class="t t-b">Un nodo del JSON</text>
+  <text x="130.0" y="203.5" text-anchor="middle" class="t t-s t-mono">{"id": "KPI.…",</text>
+  <text x="130.0" y="219.5" text-anchor="middle" class="t t-s t-mono"> "kind": "???",</text>
+  <text x="130.0" y="235.5" text-anchor="middle" class="t t-s t-mono"> "unit": "USD/unit",</text>
+  <text x="130.0" y="251.5" text-anchor="middle" class="t t-s t-mono"> "frequency": "annual"}</text>
+  <polygon points="330,215 385,175 440,215 385,255" class="c-fis"/>
+  <text x="385.0" y="219.0" text-anchor="middle" class="t t-b">kind</text>
+  <line x1="247.0" y1="215.0" x2="327.0" y2="215.0" class="ln" style="stroke-width:1.8" marker-end="url(#g183-muted)"/>
+  <rect x="560.0" y="20.0" width="250.0" height="80.0" rx="10" class="c-red"/>
+  <text x="685.0" y="40.5" text-anchor="middle" class="t t-b t-mono">input</text>
+  <text x="685.0" y="56.5" text-anchor="middle" class="t t-s">exige baseline</text>
+  <text x="685.0" y="72.5" text-anchor="middle" class="t t-s">y editability:</text>
+  <text x="685.0" y="88.5" text-anchor="middle" class="t t-s">none o scenario</text>
+  <path d="M440.0 215.0 C499.0 215.0 499.0 60.0 558.0 60.0" class="ln" style="stroke-width:1.6" marker-end="url(#g183-muted)"/>
+  <rect x="560.0" y="130.0" width="250.0" height="80.0" rx="10" class="c-enl"/>
+  <text x="685.0" y="150.5" text-anchor="middle" class="t t-b t-mono">calculated</text>
+  <text x="685.0" y="166.5" text-anchor="middle" class="t t-s">exige formulaId</text>
+  <text x="685.0" y="182.5" text-anchor="middle" class="t t-s">(su fórmula en el</text>
+  <text x="685.0" y="198.5" text-anchor="middle" class="t t-s">arreglo formulas)</text>
+  <path d="M440.0 215.0 C499.0 215.0 499.0 170.0 558.0 170.0" class="ln" style="stroke-width:1.6" marker-end="url(#g183-muted)"/>
+  <rect x="560.0" y="240.0" width="250.0" height="80.0" rx="10" class="c-fis"/>
+  <text x="685.0" y="260.5" text-anchor="middle" class="t t-b t-mono">observed</text>
+  <text x="685.0" y="276.5" text-anchor="middle" class="t t-s">se mira, no entra a</text>
+  <text x="685.0" y="292.5" text-anchor="middle" class="t t-s">las fórmulas;</text>
+  <text x="685.0" y="308.5" text-anchor="middle" class="t t-s">baseline opcional</text>
+  <path d="M440.0 215.0 C499.0 215.0 499.0 280.0 558.0 280.0" class="ln" style="stroke-width:1.6" marker-end="url(#g183-muted)"/>
+  <rect x="560.0" y="350.0" width="250.0" height="80.0" rx="10" class="c-apl"/>
+  <text x="685.0" y="370.5" text-anchor="middle" class="t t-b t-mono">estimated</text>
+  <text x="685.0" y="386.5" text-anchor="middle" class="t t-s">valor estimado de datos,</text>
+  <text x="685.0" y="402.5" text-anchor="middle" class="t t-s">con su evidencia</text>
+  <text x="685.0" y="418.5" text-anchor="middle" class="t t-s">y su estado</text>
+  <path d="M440.0 215.0 C499.0 215.0 499.0 390.0 558.0 390.0" class="ln" style="stroke-width:1.6" marker-end="url(#g183-muted)"/>
+  <rect x="835.0" y="150.0" width="110.0" height="130.0" rx="10" class="c-apl" stroke-dasharray="5 4"/>
+  <text x="890.0" y="195.5" text-anchor="middle" class="t t-b">Otro kind</text>
+  <text x="890.0" y="211.5" text-anchor="middle" class="t t-s">SCHEMA_INVALID</text>
+  <text x="890.0" y="227.5" text-anchor="middle" class="t t-s">tipo de nodo</text>
+  <text x="890.0" y="243.5" text-anchor="middle" class="t t-s">inválido</text>
+  <path d="M440.0 215.0 C636.5 215.0 636.5 215.0 833.0 215.0" class="ln ln-d" style="stroke-width:1.6;stroke:var(--c-apl)" marker-end="url(#g183-apl)"/>
+  <text x="385.0" y="292.0" text-anchor="middle" class="t t-s t-m">el discriminante</text>
+  <text x="15.0" y="450.0" text-anchor="start" class="t t-s t-m">Con una unión discriminada, el campo kind dice qué otros campos son obligatorios: así un nodo mal armado se rechaza al entrar.</text>
+</svg></div><figcaption><b>La unión discriminada de un nodo.</b> Todo nodo lleva <code>id</code>, <code>unit</code> y <code>frequency</code>; el campo <code>kind</code> decide el resto. Una entrada (<code>input</code>) exige <code>baseline</code> y <code>editability</code>; un calculado (<code>calculated</code>), un <code>formulaId</code>; observados y estimados, solo los campos comunes.</figcaption></figure><div class="prose"><p>La ventaja es la claridad del error. Sin la unión, un nodo mal formado produce un mensaje genérico; con ella, el validador dice «una entrada necesita <code>baseline</code>». La sintaxis es corta en Zod y en Pydantic; en este curso basta con la idea. Los cursos <a href="https://aaramirez.github.io/typescript/" target="_blank" rel="noopener">«TypeScript»</a> y <a href="https://aaramirez.github.io/programacion-python/" target="_blank" rel="noopener">«Programación en Python»</a> cubren la herramienta y <a href="https://aaramirez.github.io/backend/" target="_blank" rel="noopener">«Backend»</a> el uso en un servidor.</p><p>El validador de EVI no se detiene en el primer problema: devuelve <b>todos</b> los errores, cada uno con un código tipado y un lugar. Los códigos del contrato son:</p><div class="tbl"><table><thead><tr><th>Código</th><th>Qué significa</th></tr></thead><tbody><tr><td><code>SCHEMA_INVALID</code></td><td>Falta un campo, el tipo es otro o un decimal no es texto</td></tr><tr><td><code>DUPLICATE_ID</code></td><td>Dos nodos, fórmulas o relaciones con el mismo ID</td></tr><tr><td><code>MISSING_REFERENCE</code></td><td>Una fórmula o relación apunta a algo que no existe</td></tr><tr><td><code>UNIT_MISMATCH</code></td><td>Las unidades de una fórmula no cuadran</td></tr><tr><td><code>CYCLE</code></td><td>Las fórmulas se necesitan unas a otras en círculo</td></tr><tr><td><code>WEIGHT_SUM</code></td><td>Los pesos de un grupo no suman 10.000 bps</td></tr></tbody></table></div><p>Un código tipado, a diferencia de un mensaje de texto, se puede procesar: la pantalla resalta el nodo, la prueba automática comprueba el código y un agente sabe qué corregir. Rómpelo tú mismo:</p></div><div class="lab" id="18-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Validador de contratos</h3></div><p class="hint">Edita el JSON de un fragmento del modelo, o usa los botones para romperlo de una manera. Mira qué códigos aparecen y en qué parte. Pulsa «Todos a la vez» para ver que el validador no se detiene en el primer error, y «Restaurar el original» para volver.</p><style>
+[id="18-lab-1"] .v18l1-ta{width:100%;box-sizing:border-box;min-height:300px;resize:vertical;font:500 .76rem/1.5 var(--f-mono);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;white-space:pre;overflow:auto}
+[id="18-lab-1"] .v18l1-ta:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[id="18-lab-1"] .v18l1-tb{border-collapse:collapse;width:100%;font:500 .78rem var(--f-display)}
+[id="18-lab-1"] .v18l1-tb th,[id="18-lab-1"] .v18l1-tb td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+[id="18-lab-1"] .v18l1-tb th{font:700 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+[id="18-lab-1"] .v18l1-tb td:first-child{font-family:var(--f-mono);font-size:.74rem;font-weight:700;color:var(--warm);white-space:nowrap}
+[id="18-lab-1"] .v18l1-tb td:nth-child(2){font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+[id="18-lab-1"] .v18l1-w{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+[id="18-lab-1"] .v18l1-ok{padding:12px;font:700 .92rem var(--f-display);color:var(--good)}
+</style>
+<div class="btns" id="v18l1-bt" role="group" aria-label="Romper el contrato de una manera">
+  <button type="button" data-k="dup">Repetir un ID</button>
+  <button type="button" data-k="ref">Referencia que no existe</button>
+  <button type="button" data-k="uni">Sumar USD con unidades</button>
+  <button type="button" data-k="op">Operador no permitido</button>
+  <button type="button" data-k="cic">Cerrar un ciclo</button>
+  <button type="button" data-k="pes">Pesos que no suman</button>
+  <button type="button" data-k="cam">Quitar un campo obligatorio</button>
+  <button type="button" data-k="tipo">Tipo de nodo inventado</button>
+  <button type="button" data-k="todo">Todos a la vez</button>
+  <button type="button" data-k="ok">Restaurar el original</button>
+</div>
+<div style="display:grid;gap:4px"><label for="v18l1-ta" style="font:600 .8rem var(--f-display);color:var(--muted)">Fragmento del modelo (JSON; puedes editarlo a mano)</label>
+  <textarea class="v18l1-ta" id="v18l1-ta" spellcheck="false"></textarea></div>
+<div class="v18l1-w"><div id="v18l1-res"></div></div>
+<div class="readout texto" aria-live="polite"><span id="v18l1-out"></span></div>
+<p class="hint">Es una versión reducida de <code>contrato.validar_datos</code> en JavaScript, con las mismas reglas y los mismos códigos: devuelve <b>todos</b> los errores, no solo el primero, y trabaja en «staging»: el modelo del fragmento original nunca se toca. Puedes editar el texto a mano; si el JSON no se puede leer, el primer error es <code>SCHEMA_INVALID</code>. El fragmento es de Alimentos Ejemplo: 200.000 clientes × 10 unidades por cliente = 2.000.000 de unidades.</p></div></section>
+<section><h2>Importar en staging: validar todo antes de tocar el estado</h2><div class="prose"><p>Imagina que recibes un pedido de cien cajas y descubres que veinte están rotas. Si ya las guardaste en la bodega mezcladas con el inventario bueno, ahora tienes un problema; si las abriste primero en el muelle de recepción, no hay problema. Ese muelle es el <b>staging</b> (zona de preparación): el archivo se carga allí, se somete a todas las comprobaciones y <b>solo si pasan todas</b> se promueve a revisión activa.</p></div><figure class="fig fig-flujo" id="18-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:960px" role="img" aria-label="Importar en staging. El archivo JSON entra a una zona de preparación y pasa seis comprobaciones: esquema, IDs únicos, referencias, fórmulas y unidades, ciclos y pesos. Si hay errores, se devuelve un reporte con todos ellos y el modelo activo no cambia. Si no hay errores, se promueve a una revisión nueva e inmutable. El estado activo no se toca hasta el último paso.">
+  <defs><marker id="g185-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g185-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="g185-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <rect x="15.0" y="150.0" width="130.0" height="80.0" rx="10" class="c-red"/>
+  <text x="80.0" y="178.5" text-anchor="middle" class="t t-b">Archivo JSON</text>
+  <text x="80.0" y="194.5" text-anchor="middle" class="t t-s">el paquete que</text>
+  <text x="80.0" y="210.5" text-anchor="middle" class="t t-s">llega o se edita</text>
+  <line x1="147.0" y1="190.0" x2="187.0" y2="190.0" class="ln" style="stroke-width:2" marker-end="url(#g185-muted)"/>
+  <rect x="190" y="24" width="400" height="330" rx="14" class="caja" stroke-dasharray="6 4"/>
+  <text x="390.0" y="50.0" text-anchor="middle" class="t t-b">Staging: una copia de trabajo</text>
+  <rect x="210.0" y="74.0" width="170.0" height="62.0" rx="10" class="c-tra"/>
+  <text x="295.0" y="101.5" text-anchor="middle" class="t t-b">1 · Esquema</text>
+  <text x="295.0" y="117.5" text-anchor="middle" class="t t-s t-m">campos obligatorios</text>
+  <rect x="400.0" y="74.0" width="170.0" height="62.0" rx="10" class="c-tra"/>
+  <text x="485.0" y="101.5" text-anchor="middle" class="t t-b">2 · IDs únicos</text>
+  <text x="485.0" y="117.5" text-anchor="middle" class="t t-s t-m">sin repetidos</text>
+  <rect x="210.0" y="166.0" width="170.0" height="62.0" rx="10" class="c-tra"/>
+  <text x="295.0" y="193.5" text-anchor="middle" class="t t-b">3 · Referencias</text>
+  <text x="295.0" y="209.5" text-anchor="middle" class="t t-s t-m">todo lo citado existe</text>
+  <rect x="400.0" y="166.0" width="170.0" height="62.0" rx="10" class="c-tra"/>
+  <text x="485.0" y="193.5" text-anchor="middle" class="t t-b">4 · Unidades</text>
+  <text x="485.0" y="209.5" text-anchor="middle" class="t t-s t-m">la de cada fórmula</text>
+  <rect x="210.0" y="258.0" width="170.0" height="62.0" rx="10" class="c-tra"/>
+  <text x="295.0" y="285.5" text-anchor="middle" class="t t-b">5 · Ciclos</text>
+  <text x="295.0" y="301.5" text-anchor="middle" class="t t-s t-m">Kahn, con la ruta</text>
+  <rect x="400.0" y="258.0" width="170.0" height="62.0" rx="10" class="c-tra"/>
+  <text x="485.0" y="285.5" text-anchor="middle" class="t t-b">6 · Pesos</text>
+  <text x="485.0" y="301.5" text-anchor="middle" class="t t-s t-m">10.000 por grupo</text>
+  <text x="390.0" y="344.0" text-anchor="middle" class="t t-s t-m">se recogen TODOS los errores, no solo el primero</text>
+  <line x1="592.0" y1="190.0" x2="632.0" y2="190.0" class="ln" style="stroke-width:2" marker-end="url(#g185-muted)"/>
+  <polygon points="635,190 695,140 755,190 695,240" class="c-fis"/>
+  <text x="695.0" y="187.0" text-anchor="middle" class="t t-s t-b">¿hay</text>
+  <text x="695.0" y="201.0" text-anchor="middle" class="t t-s t-b">errores?</text>
+  <rect x="800.0" y="40.0" width="145.0" height="92.0" rx="10" class="c-enl"/>
+  <text x="872.5" y="66.5" text-anchor="middle" class="t t-b">Promover</text>
+  <text x="872.5" y="82.5" text-anchor="middle" class="t t-s">nueva revisión</text>
+  <text x="872.5" y="98.5" text-anchor="middle" class="t t-s">inmutable y</text>
+  <text x="872.5" y="114.5" text-anchor="middle" class="t t-s">con su hash</text>
+  <rect x="800.0" y="250.0" width="145.0" height="92.0" rx="10" class="c-apl"/>
+  <text x="872.5" y="276.5" text-anchor="middle" class="t t-b">Rechazar</text>
+  <text x="872.5" y="292.5" text-anchor="middle" class="t t-s">reporte con todos</text>
+  <text x="872.5" y="308.5" text-anchor="middle" class="t t-s">los errores y</text>
+  <text x="872.5" y="324.5" text-anchor="middle" class="t t-s">su ubicación</text>
+  <path d="M742.0 160.0 C770.0 160.0 770.0 86.0 798.0 86.0" class="ln" style="stroke-width:1.6;stroke:var(--c-enl)" marker-end="url(#g185-enl)"/>
+  <text x="758.0" y="110.0" text-anchor="middle" class="t t-s t-b k-enl">no</text>
+  <path d="M742.0 220.0 C770.0 220.0 770.0 296.0 798.0 296.0" class="ln" style="stroke-width:1.6;stroke:var(--c-apl)" marker-end="url(#g185-apl)"/>
+  <text x="758.0" y="276.0" text-anchor="middle" class="t t-s t-b k-apl">sí</text>
+  <rect x="190.0" y="380.0" width="755.0" height="46.0" rx="10" class="c-enl" stroke-dasharray="5 4"/>
+  <text x="567.5" y="407.5" text-anchor="middle" class="t t-b">El modelo activo no se toca hasta que la validación termina sin errores</text>
+</svg></div><figcaption><b>Importar en staging.</b> El archivo JSON entra a una zona de preparación y pasa seis comprobaciones: esquema, IDs únicos, referencias, fórmulas y unidades, ciclos y pesos. Si hay errores, se listan todos y el modelo activo no cambia; si no hay, se crea una revisión nueva.</figcaption></figure><div class="prose"><p>Esta política tiene una consecuencia práctica y es la que pide el requisito de integridad de la especificación (NFR-04): <b>ninguna revisión inválida llega a estar activa y la importación es atómica</b>: o entra todo o no entra nada. Compruébalo con el proyecto:</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Valida el modelo bueno y el modelo roto</h3></div><p>Vas a validar dos archivos del proyecto <code>evi-ejemplo</code>: el modelo de Alimentos Ejemplo y otro, <code>roto.json</code>, con cinco errores puestos a propósito. Necesitas el proyecto descargado y preparado como en el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a>. Corre los comandos desde la carpeta <code>evi-ejemplo</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m evi validar modelos/alimentos-ejemplo.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m evi validar modelos/roto.json</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m evi validar modelos/alimentos-ejemplo.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m evi validar modelos/roto.json</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Con el primero, mira el mensaje de que el modelo es válido, con cero errores.</span></li><li><span>Con el segundo, mira la tabla de errores: código, dónde y mensaje.</span></li><li><span>Cuenta los errores y mira los códigos distintos que aparecen.</span></li><li><span>Mira el código de salida del segundo comando (en PowerShell, <code>$LASTEXITCODE</code>; en macOS y Linux, <code>echo $?</code>).</span></li></ol><p><b>Qué observar:</b> que el archivo roto produce cinco errores de cinco códigos distintos (<code>DUPLICATE_ID</code>, <code>MISSING_REFERENCE</code>, <code>UNIT_MISMATCH</code>, <code>CYCLE</code> y <code>WEIGHT_SUM</code>) en una sola pasada, que el comando termina con código 1, y que ningún error impide encontrar los demás: el validador los lista todos juntos. Aun así, el archivo roto no podría pasar a ser el modelo activo.</p></div><div class="prose"><p>La salida del segundo comando es esta (recortada a las columnas):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">modelos/roto.json: 5 error(es)</span>
+<span class="ln">Código             Dónde      Mensaje</span>
+<span class="ln">DUPLICATE_ID       X.COSTO    el ID de nodo X.COSTO está repetido</span>
+<span class="ln">MISSING_REFERENCE  F.MARGEN   la fórmula usa X.NO_EXISTE, que no existe</span>
+<span class="ln">UNIT_MISMATCH      F.MEZCLA   no se pueden combinar USD con unit</span>
+<span class="ln">CYCLE              X.A        ciclo de cálculo: X.A → X.B → X.A</span>
+<span class="ln">WEIGHT_SUM         SG.PRUEBA  los pesos suman 9500 bps y deben sumar 10000 (100 %)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>Del almacenamiento local a PostgreSQL y, solo si hace falta, a una base de grafos</h2><div class="prose"><p>La versión 0.1 de EVI no tiene servidor: guarda el modelo como un archivo JSON exportable y, en el navegador, en un almacenamiento local o en memoria. Para producción, la especificación dice poco y con cuidado: el modelo es <b>exportable y migrable a PostgreSQL</b>, una base de datos relacional, y una base de grafos «se evalúa después», según las consultas y la escala. Eso es todo.</p><p>Cómo se vería esa migración es <b>una propuesta del curso</b>, no de la especificación: las entidades como tablas, las relaciones como una tabla intermedia con claves foráneas y las fórmulas en una columna <code>jsonb</code> (JSON binario, que permite consultar dentro del documento).</p></div><figure class="fig fig-flujo" id="18-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:960px" role="img" aria-label="Del almacenamiento local a la base de datos. Primero, para la versión 0.1: archivo JSON exportable y almacenamiento en el navegador o en memoria. Después, para producción: PostgreSQL, que la especificación nombra como destino de migración; el diseño de tablas, claves foráneas y columnas JSONB es una propuesta del curso. Solo si las consultas lo piden: una base de grafos, que la especificación deja para evaluar después. Cada escalón dice cuándo pasar al siguiente.">
+  <defs><marker id="g186-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <rect x="15.0" y="190.0" width="290.0" height="110.0" rx="10" class="c-enl"/>
+  <text x="160.0" y="225.5" text-anchor="middle" class="t t-b">1 · Archivo y memoria</text>
+  <text x="160.0" y="241.5" text-anchor="middle" class="t t-s">JSON exportable, almacenamiento</text>
+  <text x="160.0" y="257.5" text-anchor="middle" class="t t-s">del navegador o memoria</text>
+  <text x="160.0" y="273.5" text-anchor="middle" class="t t-s">Sirve para: v0.1, un solo usuario</text>
+  <text x="160.0" y="320.0" text-anchor="middle" class="t t-s t-m">Pasa cuando: hay varios usuarios</text>
+  <rect x="335.0" y="110.0" width="290.0" height="110.0" rx="10" class="c-tra"/>
+  <text x="480.0" y="137.5" text-anchor="middle" class="t t-b">2 · PostgreSQL</text>
+  <text x="480.0" y="153.5" text-anchor="middle" class="t t-s">La especificación solo dice:</text>
+  <text x="480.0" y="169.5" text-anchor="middle" class="t t-s">«exportable y migrable a PostgreSQL»</text>
+  <text x="480.0" y="189.5" text-anchor="middle" class="t t-s">Tablas, claves foráneas y JSONB:</text>
+  <text x="480.0" y="205.5" text-anchor="middle" class="t t-s">propuesta del curso</text>
+  <text x="480.0" y="240.0" text-anchor="middle" class="t t-s t-m">Pasa cuando: las consultas de caminos pesan</text>
+  <rect x="655.0" y="30.0" width="290.0" height="110.0" rx="10" class="c-fis"/>
+  <text x="800.0" y="65.5" text-anchor="middle" class="t t-b">3 · Base de grafos</text>
+  <text x="800.0" y="81.5" text-anchor="middle" class="t t-s">solo si el recorrido de caminos</text>
+  <text x="800.0" y="97.5" text-anchor="middle" class="t t-s">profundos lo justifica</text>
+  <text x="800.0" y="113.5" text-anchor="middle" class="t t-s">La especificación: «se evalúa después»</text>
+  <text x="800.0" y="160.0" text-anchor="middle" class="t t-s t-m">No es necesaria para v0.1</text>
+  <line x1="305.0" y1="245.0" x2="333.0" y2="205.0" class="ln" style="stroke-width:2" marker-end="url(#g186-muted)"/>
+  <line x1="625.0" y1="165.0" x2="653.0" y2="125.0" class="ln" style="stroke-width:2" marker-end="url(#g186-muted)"/>
+  <text x="480.0" y="370.0" text-anchor="middle" class="t t-s t-m">El modelo es exportable: el JSON de un escalón alimenta al siguiente sin rehacerlo.</text>
+</svg></div><figcaption><b>Tres escalones de almacenamiento.</b> Primero un archivo JSON y el almacenamiento del navegador (versión 0.1); después PostgreSQL, destino de migración que nombra la especificación (el diseño de tablas, claves foráneas y <code>jsonb</code> es una propuesta del curso); y, solo si una consulta real lo exige, una base de grafos que la especificación deja para evaluar después.</figcaption></figure><div class="prose"><p>¿Y la base de grafos? Es tentadora, porque el modelo <b>es</b> un grafo. Pero 38 nodos o 200 indicadores caben en memoria y una base relacional resuelve las consultas habituales (los antecesores de un nodo, por ejemplo) con consultas recursivas. La especificación lo deja para después, y la regla que se desprende es de ingeniería sensata: <b>no cambiar de tecnología hasta que una necesidad medida lo pida</b>. Las bases relacionales y su teoría se ven en el curso <a href="https://aaramirez.github.io/bases-de-datos/" target="_blank" rel="noopener">«Bases de datos»</a> y los canales de datos en <a href="https://aaramirez.github.io/ingenieria-de-datos/" target="_blank" rel="noopener">«Ingeniería de datos»</a>.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH (<i>fiber to the home</i>, fibra hasta el hogar) de la región guardaba el modelo de su tablero en una hoja de cálculo compartida. Un día, alguien cambió una fórmula del margen, y la cifra del comité del mes siguiente no cuadró con la del anterior. Nadie pudo decir qué se había cambiado ni cuándo. Al pasar el modelo a un archivo versionado con revisiones, cada cambio dejó una versión con autor y fecha, y reproducir la cifra del mes anterior pasó a ser abrir la revisión anterior.</p></div><div class="prose"><p>La idea clave: <b>El modelo de la empresa es un dato versionado y validado, no un archivo que se edita a mano: cada cambio deja una revisión.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué problema evita un nodo canónico?</summary><p>Que cada vista guarde su propia copia del valor de un indicador y que las copias se desincronicen (por ejemplo, un scorecard con 13,05 mientras el árbol dice 13,50).</p></details><details><summary>Un analista cambia el peso de un indicador en el score. ¿Eso crea un escenario o una revisión?</summary><p>Una revisión: cambiar un peso es cambiar la estructura del modelo. Un escenario solo cambia valores de entradas autorizadas.</p></details><details><summary>¿Para qué sirve el <code>schemaVersion</code> si ya existe el <code>revisionId</code>?</summary><p>El <code>revisionId</code> dice qué modelo es; el <code>schemaVersion</code> dice qué forma tiene el archivo. Pueden cambiar de manera independiente.</p></details><details><summary>¿Por qué el validador devuelve todos los errores y no se detiene en el primero?</summary><p>Para poder corregir el archivo en una sola pasada y porque un código tipado por error permite que la pantalla, las pruebas o un agente los procesen.</p></details><details><summary>¿Qué gana la importación en <i>staging</i>?</summary><p>Que el modelo activo nunca quede a medias: si hay un solo error, se rechaza el archivo completo y el estado no cambia.</p></details><details><summary>¿Por qué los pesos van en puntos básicos enteros y no en decimales?</summary><p>Para que la suma sea exacta: 6.000 más 4.000 son 10.000, sin los redondeos que dan 99,99999 %.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es <b>JSON Schema</b> y en qué se parece y en qué se diferencia de lo que hace Zod?<small>Pista: busca «JSON Schema vs Zod».</small></li><li>¿Qué es un <b>cambio incompatible</b> (<i>breaking change</i>) en un esquema de datos y cómo lo detectan las herramientas antes de publicar?<small>Pista: busca «schema breaking change detection».</small></li><li>¿Qué es una <b>migración de esquema</b> y por qué las bases de datos las versionan?<small>Pista: busca «database schema migration».</small></li><li>¿Cómo se escribe una <b>consulta recursiva</b> (<i>recursive CTE</i>) en <b>SQL</b> (<i>Structured Query Language</i>, el lenguaje de las bases relacionales) que liste todos los antecesores de un nodo?<small>Pista: busca «recursive CTE PostgreSQL tree».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://zod.dev/" target="_blank" rel="noopener">Zod: documentación (inglés) <small>referencia</small></a><a class="vid" href="https://docs.pydantic.dev/latest/concepts/unions/" target="_blank" rel="noopener">Pydantic: uniones (inglés) <small>referencia</small></a><a class="vid" href="https://json-schema.org/understanding-json-schema" target="_blank" rel="noopener">JSON Schema: guía para entenderlo (inglés) <small>referencia</small></a><a class="vid" href="https://www.postgresql.org/docs/current/datatype-json.html" target="_blank" rel="noopener">PostgreSQL: tipos JSON (inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="18-lab-2"]');
+  const q=function(s){return R.querySelector(s);};
+  const G=[
+    ['ESTRUCTURA',['Company','ModelRevision','OrgUnit','Role','Process','Activity']],
+    ['MODELO',['Formula','MetricNode','Relationship','FinancialAccount','Constraint','Objective','ScoreGroup','ScoreMember']],
+    ['DATOS',['Observation','DataSource']],
+    ['SIMULACIÓN',['Scenario','CalculationSnapshot']],
+    ['MEJORA',['Opportunity','Initiative','Benefit','Evidence']],
+    ['GOBIERNO',['AgentCapability','AuditEvent']]
+  ];
+  const F={
+    Company:['name','currency','timezone','fiscalCalendar'],
+    ModelRevision:['companyId','parentRevisionId','status','createdAt','schemaVersion','baselineHorizon'],
+    OrgUnit:['parentId','type','name','ownerRoleId','weightBps'],
+    Role:['orgUnitId','name','responsibilities'],
+    Process:['orgUnitId','parentId','name','ownerRoleId','inputs','outputs'],
+    Activity:['processId','name','ownerRoleId','description'],
+    MetricNode:['code','kind','label','unit','frequency','aggregation','direction','ownerRoleId','processId','sourceId','formulaId','editability','status'],
+    Formula:['outputNodeId','expressionAst','unit','description','assumptions','version'],
+    Relationship:['sourceId','targetId','type','status','evidenceIds','lag','confidence','sign'],
+    ScoreGroup:['parentGroupId','ownerOrgId','name','revisionId'],
+    ScoreMember:['groupId','memberType','memberId','weightBps','target','bad','direction'],
+    Observation:['nodeId','periodStart','periodEnd','value','unit','sourceId','qualityStatus','snapshotId'],
+    FinancialAccount:['metricNodeId','code','classification','ledgerMapping','signConvention'],
+    Objective:['orgUnitId','name','period','metricNodeId','target'],
+    Constraint:['nodeId','operator','threshold','severity','rationale','horizon'],
+    Scenario:['revisionId','name','baseSnapshotId','horizon','overrides[]','assumptions','status'],
+    CalculationSnapshot:['revisionId','scenarioId','inputHash','engineVersion','values','errors','warnings','bridge','createdAt'],
+    Opportunity:['scenarioId','metricNodeIds','ownerRoleId','impact','cost','confidence','horizon','status'],
+    Initiative:['opportunityId','ownerRoleId','start / end','budget','status','hypothesis','risks'],
+    Benefit:['initiativeId','accountId','economicKey','period','type','expected','realized','status','evidenceIds'],
+    Evidence:['sourceId','reference','method','date','reviewerRoleId','notes'],
+    DataSource:['name','type','synthetic','freshness','description','lineage'],
+    AgentCapability:['name','description','allowedOperations','status','evaluationCriteria'],
+    AuditEvent:['revisionId','action','entityId','beforeHash','afterHash','timestamp','actorLabel']
+  };
+  // [a, b, cardinalidad a:b, texto, fuente]
+  const REL=[
+    ['Company','ModelRevision','1:N','Una empresa tiene muchas revisiones de su modelo.','e'],
+    ['ModelRevision','ModelRevision','1:N','Cada revisión apunta a la anterior con parentRevisionId.','c'],
+    ['OrgUnit','Process','1:N','Una unidad organizativa es dueña de muchos procesos.','e'],
+    ['OrgUnit','Role','1:N','Una unidad tiene sus roles responsables.','c'],
+    ['Process','Activity','1:N','Un proceso se divide en actividades.','e'],
+    ['Process','MetricNode','1:N','Un proceso se mide con muchos nodos de métrica.','e'],
+    ['MetricNode','Relationship','N:M','Un nodo se relaciona con muchos nodos, y al revés: la tabla Relationship une dos nodos.','e'],
+    ['MetricNode','Formula','1:1','Un nodo calculado tiene una sola fórmula activa por revisión.','e'],
+    ['MetricNode','Observation','1:N','Un nodo tiene su historia de observaciones.','c'],
+    ['MetricNode','FinancialAccount','1:N','Una cuenta financiera apunta a su nodo con metricNodeId.','c'],
+    ['MetricNode','Constraint','1:N','Una restricción vigila un nodo (nodeId).','c'],
+    ['Observation','DataSource','N:1','Cada observación dice de qué fuente salió (sourceId).','c'],
+    ['Objective','OrgUnit','N:1','Un objetivo pertenece a una unidad organizativa.','c'],
+    ['Objective','MetricNode','N:1','Un objetivo se mide con un nodo.','c'],
+    ['ScoreGroup','ScoreMember','1:N','Un grupo de score tiene muchos miembros ponderados.','e'],
+    ['ScoreMember','MetricNode','N:1','Un miembro puede ser un KPI (memberId, si memberType es métrica).','c'],
+    ['ScoreGroup','ModelRevision','N:1','Los pesos del grupo viven en una revisión (revisionId).','c'],
+    ['Scenario','ModelRevision','N:1','Un escenario queda fijado a una revisión y a una base.','e'],
+    ['Scenario','CalculationSnapshot','1:N','Cada vez que se calcula un escenario queda una instantánea.','c'],
+    ['Scenario','Opportunity','1:N','Una oportunidad nace de un escenario (scenarioId).','c'],
+    ['Opportunity','Initiative','1:N','Una oportunidad se convierte en una o más iniciativas.','e'],
+    ['Initiative','Benefit','1:N','Una iniciativa produce beneficios.','e'],
+    ['Benefit','Evidence','N:M','Un beneficio se respalda con varias evidencias, y una evidencia puede respaldar varios beneficios.','e'],
+    ['Benefit','FinancialAccount','N:1','Cada beneficio cae en una cuenta (accountId), parte de su clave económica.','c'],
+    ['Evidence','DataSource','N:1','La evidencia cita su fuente (sourceId).','c'],
+    ['AuditEvent','ModelRevision','N:1','Cada evento de auditoría anota la revisión que tocó.','c']
+  ];
+  const SOLO={AgentCapability:'Se referencia por ID; no tiene relaciones propias en el modelo. En la versión 0.1 todas sus capacidades están «not_connected».',Role:'Los roles y las fuentes se referencian por ID desde otras entidades (ownerRoleId, sourceId).'};
+  // posiciones
+  // cajas de 110 px en bandas de 150: a cada lado queda un margen de 20 px por donde corren las líneas
+  const pos={};const bandas=[];const BAND=150;
+  G.forEach(function(g,i){const x=10+i*158;bandas.push({x:x,t:g[0],n:g[1].length});g[1].forEach(function(e,j){pos[e]={x:x+20,y:44+j*58,w:110,h:34,c:i,j:j,n:e,bx:x};});});
+  const todas=[];G.forEach(function(g){g[1].forEach(function(e){todas.push(e);});});
+  let sel='MetricNode';
+  const sSel=q('#v18l2-sel');
+  todas.forEach(function(e){const o=document.createElement('option');o.value=e;o.textContent=e;sSel.appendChild(o);});
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function vecinas(e){const v=new Set();REL.forEach(function(r){if(r[0]===e)v.add(r[1]);if(r[1]===e)v.add(r[0]);});return v;}
+  // Aristas en ángulos rectos: salen de un lado de la caja, corren por el margen libre de su banda y,
+  // si cambian de banda, cruzan por el hueco entre dos filas; así nunca pasan por detrás de otra caja.
+  function lineas(){
+    const E=[];
+    REL.forEach(function(r){if(r[0]!==sel&&r[1]!==sel)return;if(r[0]===r[1])return;
+      E.push({a:pos[sel],b:pos[r[0]===sel?r[1]:r[0]],card:r[0]===sel?r[2]:r[2].split(':').reverse().join(':')});});
+    const lanes={},ends={},gaps={},usadas={};
+    const tomar=function(m,k){m[k]=m[k]||0;return m[k]++;};
+    let alt=0;
+    E.forEach(function(e){
+      if(e.a.c===e.b.c){e.mismo=true;e.sa=e.sb=(alt++%2?'L':'R');}
+      else{e.sa=e.b.c>e.a.c?'R':'L';e.sb=e.sa==='R'?'L':'R';}
+      e.la=tomar(lanes,e.a.c+e.sa);e.lb=e.mismo?e.la:tomar(lanes,e.b.c+e.sb);
+      e.ka=tomar(ends,e.a.n+e.sa);e.kb=tomar(ends,e.b.n+e.sb);});
+    const carril=function(c,lado,i){return bandas[c].x+(lado==='L'?3+4*i:BAND-3-4*i);};
+    const lado=function(p,l){return l==='L'?p.x:p.x+p.w;};
+    const yEnd=function(p,l,k){const n=ends[p.n+l];return p.y+p.h/2+(k-(n-1)/2)*5;};
+    let trazo='',rotulos='';
+    E.forEach(function(e){
+      const xa=lado(e.a,e.sa),xb=lado(e.b,e.sb),ya=yEnd(e.a,e.sa,e.ka),yb=yEnd(e.b,e.sb,e.kb);
+      const la=carril(e.a.c,e.sa,e.la),lb=carril(e.b.c,e.sb,e.lb);
+      let d,tx,ty;
+      if(e.mismo){
+        d='M'+xa+' '+ya+' H'+la+' V'+yb+' H'+xb;
+        const j0=Math.min(e.a.j,e.b.j),j1=Math.max(e.a.j,e.b.j)-1;let g=j0;
+        for(let t=j0;t<=j1;t++){if(!usadas[e.a.c+e.sa+t]){g=t;break;}}
+        usadas[e.a.c+e.sa+g]=1;tx=la;ty=90+g*58+3.5;
+      }else{
+        const j=Math.min(e.a.j,e.b.j);const k=tomar(gaps,'g'+j);const yc=90+j*58-6+(k%4)*4;
+        d='M'+xa+' '+ya+' H'+la+' V'+yc+' H'+lb+' V'+yb+' H'+xb;
+        tx=(la+lb)/2;ty=yc-3;
+      }
+      trazo+='<path class="v18l2-l" d="'+d+'"/>';
+      rotulos+='<text class="v18l2-lt" x="'+tx+'" y="'+ty+'" text-anchor="middle">'+e.card+'</text>';});
+    return trazo+rotulos;
+  }
+  function dibujar(){
+    const vec=vecinas(sel);let s='';
+    bandas.forEach(function(b){s+='<rect class="v18l2-b" x="'+b.x+'" y="8" width="150" height="'+(44+b.n*58)+'" rx="12"/><text class="v18l2-bt" x="'+(b.x+75)+'" y="30" text-anchor="middle">'+b.t+'</text>';});
+    s+=lineas();
+    todas.forEach(function(e){const p=pos[e];
+      const c='v18l2-n'+(e===sel?' v18l2-sel':vec.has(e)?' v18l2-rel':'');
+      s+='<g class="'+c+'" data-e="'+e+'" tabindex="0" role="button" aria-label="'+e+'"><rect class="v18l2-r" x="'+p.x+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" rx="8"/><text class="v18l2-t" x="'+(p.x+p.w/2)+'" y="'+(p.y+21)+'" text-anchor="middle"'+(e.length>16?' style="font-size:8.5px"':'')+'>'+e+'</text></g>';});
+    const sv=q('#v18l2-svg');sv.innerHTML=s;
+    Array.prototype.forEach.call(sv.querySelectorAll('.v18l2-n'),function(g){
+      const act=function(){sel=g.getAttribute('data-e');actualizar();};
+      g.addEventListener('click',act);g.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();act();}});});
+  }
+  function actualizar(){
+    sSel.value=sel;dibujar();
+    q('#v18l2-f').innerHTML=F[sel].map(function(c){return'<li><code>'+esc(c)+'</code></li>';}).join('');
+    const rs=REL.filter(function(r){return r[0]===sel||r[1]===sel;});
+    q('#v18l2-r').innerHTML=rs.length?rs.map(function(r){
+      const otro=r[0]===sel?r[1]:r[0];const card=r[0]===sel?r[2]:r[2].split(':').reverse().join(':');
+      const propia=r[0]===r[1];
+      return'<li><b>'+sel+' '+(propia?r[2]:card)+' '+(propia?'sí misma':otro)+'</b> · '+esc(r[3])+' <i>('+(r[4]==='e'?'especificación':'por el campo')+')</i></li>';}).join(''):'<li>'+esc(SOLO[sel]||'Sin relaciones propias en el modelo.')+'</li>';
+    let msg='<b>'+sel+'</b> tiene '+F[sel].length+' campos esenciales y '+rs.length+' relación'+(rs.length===1?'':'es')+' con otras entidades. ';
+    if(sel==='MetricNode')msg+='Es el corazón del modelo: un indicador, un nodo, un valor, sin importar en cuántas vistas aparezca.';
+    else if(sel==='ModelRevision')msg+='Cambiar la estructura crea una revisión nueva; los escenarios, las instantáneas y los eventos de auditoría apuntan a la revisión que usaron.';
+    else if(sel==='Benefit')msg+='Su clave económica (cuenta, alcance, periodo y causa) es lo que impide contar dos veces el mismo ahorro.';
+    else if(sel==='Formula')msg+='Guarda el árbol sintáctico (expressionAst), no un texto que se ejecute.';
+    else if(sel==='CalculationSnapshot')msg+='Guarda el inputHash: con el mismo modelo y las mismas entradas, el mismo hash.';
+    else msg+='Las flechas del mapa muestran con quién se relaciona y con qué cardinalidad (1:N se lee «uno a muchos»).';
+    q('#v18l2-out').innerHTML=msg;
+  }
+  sSel.addEventListener('change',function(){sel=this.value;actualizar();});
+  actualizar();
+})();
+</script>
+<script>
+(function(){
+const EVI=(function(){
+  const OPS={add:[2,null],sub:[2,null],mul:[2,null],div:[2,2],neg:[1,1],abs:[1,1],min:[2,null],max:[2,null],sum:[1,null],clamp:[3,3]};
+  const BASES=['USD','unit','customer','order','FTE','count','hour','day','month','second','kg','t','kWh','m3','km','incident','contact','point'];
+  class Err extends Error{constructor(codigo,mensaje,donde){super(mensaje);this.codigo=codigo;this.mensaje=mensaje;this.donde=donde||'';}}
+  // unidades: objeto {base:exp}
+  function uParse(t){
+    if(typeof t!=='string'||!t.trim())throw new Err('SCHEMA_INVALID','unidad vacía o no es texto: '+JSON.stringify(t));
+    const partes=t.trim().split('/');const e={};
+    partes.forEach(function(p,i){p.split('*').forEach(function(tk){tk=tk.trim();if(tk===''||tk==='ratio'||tk==='1')return;
+      if(BASES.indexOf(tk)<0)throw new Err('SCHEMA_INVALID','unidad desconocida: «'+tk+'» en «'+t+'»');
+      e[tk]=(e[tk]||0)+(i===0?1:-1);});});
+    return uNorm(e);
+  }
+  function uNorm(e){const r={};Object.keys(e).sort().forEach(function(k){if(e[k]!==0)r[k]=e[k];});return r;}
+  function uComb(a,b,s){const e=Object.assign({},a);Object.keys(b).forEach(function(k){e[k]=(e[k]||0)+s*b[k];});return uNorm(e);}
+  function uEq(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+  function uStr(u){const ks=Object.keys(u);const arr=ks.filter(function(k){return u[k]>0;}).map(function(k){return u[k]===1?k:k+'^'+u[k];});
+    const aba=ks.filter(function(k){return u[k]<0;}).map(function(k){return u[k]===-1?k:k+'^'+(-u[k]);});
+    if(!arr.length&&!aba.length)return 'ratio';let t=arr.length?arr.join('*'):'1';if(aba.length)t+='/'+aba.join('/');return t;}
+  // forma
+  function validar(ast){const er=[];let n=0;
+    (function rec(a,prof){n++;if(n>200){if(n===201)er.push(new Err('SCHEMA_INVALID','la fórmula pasa de 200 nodos'));return;}
+      if(prof>12){er.push(new Err('SCHEMA_INVALID','la fórmula pasa de 12 niveles'));return;}
+      if(a===null||typeof a!=='object'||Array.isArray(a)){er.push(new Err('SCHEMA_INVALID','se esperaba un objeto, llegó '+JSON.stringify(a)));return;}
+      const ks=Object.keys(a);
+      if('const' in a){const x=ks.filter(function(k){return k!=='const'&&k!=='unit';});
+        if(x.length){er.push(new Err('SCHEMA_INVALID','claves no permitidas en la constante: '+x.join(', ')));return;}
+        if(typeof a.const!=='string'||!Dec.parse(a.const)){er.push(new Err('SCHEMA_INVALID','la constante debe ser un decimal escrito como texto: '+JSON.stringify(a.const)));return;}
+        if('unit' in a){try{uParse(a.unit);}catch(e){er.push(e);}}
+      }else if('ref' in a){if(ks.length!==1||typeof a.ref!=='string')er.push(new Err('SCHEMA_INVALID','referencia mal formada: '+ks.join(', ')));}
+      else if('op' in a){
+        if(ks.length!==2||!('args' in a)){er.push(new Err('SCHEMA_INVALID','la operación solo lleva «op» y «args»: '+ks.join(', ')));return;}
+        if(!Object.prototype.hasOwnProperty.call(OPS,a.op)){er.push(new Err('SCHEMA_INVALID','operador no permitido: '+JSON.stringify(a.op)));return;}
+        if(!Array.isArray(a.args)){er.push(new Err('SCHEMA_INVALID','«args» de '+a.op+' debe ser una lista'));return;}
+        const mm=OPS[a.op];if(a.args.length<mm[0]||(mm[1]!==null&&a.args.length>mm[1])){er.push(new Err('SCHEMA_INVALID',a.op+' recibe '+mm[0]+(mm[1]===mm[0]?'':' o más')+' argumento(s), llegaron '+a.args.length));return;}
+        a.args.forEach(function(x){rec(x,prof+1);});
+      }else er.push(new Err('SCHEMA_INVALID','clave no permitida en la fórmula: '+ks.join(', ')));
+    })(ast,1);return er;}
+  function refs(ast){const v=[];(function r(a){if('ref' in a){if(v.indexOf(a.ref)<0)v.push(a.ref);}else if('op' in a)a.args.forEach(r);})(ast);return v;}
+  function textoDe(ast,et){et=et||{};const SIM={add:' + ',sub:' − ',mul:' × ',div:' ÷ '},PRI={add:1,sub:1,mul:2,div:2},FN={min:'mín',max:'máx',sum:'suma',abs:'abs',clamp:'limitar'};
+    function t(a){if('const' in a){const d=Dec.parse(a.const);return[Dec.str(d),3];}
+      if('ref' in a)return[et[a.ref]||a.ref,3];
+      const h=a.args.map(t);
+      if(SIM[a.op]){const p=PRI[a.op];return[h.map(function(x,i){const n=x[1]<p||(i>0&&(a.op==='sub'||a.op==='div')&&x[1]===p);return n?'('+x[0]+')':x[0];}).join(SIM[a.op]),p];}
+      if(a.op==='neg')return[h[0][1]===3?'−'+h[0][0]:'−('+h[0][0]+')',3];
+      return[FN[a.op]+'('+h.map(function(x){return x[0];}).join(', ')+')',3];}
+    return t(ast)[0];}
+  function unidadDe(ast,u,et){
+    if('const' in ast)return uParse(ast.unit||'ratio');
+    if('ref' in ast)return u[ast.ref];
+    const us=ast.args.map(function(a){return unidadDe(a,u,et);});
+    if(ast.op==='mul'||ast.op==='div'){let r=us[0];us.slice(1).forEach(function(x){r=uComb(r,x,ast.op==='mul'?1:-1);});return r;}
+    let r=us[0];us.slice(1).forEach(function(x){if(!uEq(r,x))throw new Err('UNIT_MISMATCH','no se pueden combinar '+uStr(r)+' con '+uStr(x),textoDe(ast,et));});return r;}
+  function evaluar(ast,v,donde){
+    if('const' in ast)return Dec.parse(ast.const);
+    if('ref' in ast){if(!(ast.ref in v)||v[ast.ref]===null)throw new Err('MISSING_REFERENCE','no hay valor para '+ast.ref,donde);return v[ast.ref];}
+    const a=ast.args.map(function(x){return evaluar(x,v,donde);});
+    switch(ast.op){
+      case 'add':case 'sum':return a.slice(1).reduce(Dec.add,a[0]);
+      case 'sub':return Dec.sub(a[0],a.slice(1).reduce(Dec.add,Dec.parse('0')));
+      case 'mul':return a.slice(1).reduce(Dec.mul,a[0]);
+      case 'div':if(Dec.isZero(a[1]))throw new Err('DIV_ZERO','división por cero: no hay resultado (ni infinito ni cero)',donde);return Dec.div(a[0],a[1]);
+      case 'neg':return Dec.neg(a[0]);
+      case 'abs':return Dec.abs(a[0]);
+      case 'min':return a.reduce(function(x,y){return Dec.cmp(y,x)<0?y:x;});
+      case 'max':return a.reduce(function(x,y){return Dec.cmp(y,x)>0?y:x;});
+      case 'clamp':{const lo=a[1],hi=a[2];const m=Dec.cmp(a[0],hi)<0?a[0]:hi;return Dec.cmp(lo,m)>0?lo:m;}
+    }
+    throw new Err('SCHEMA_INVALID','operador no permitido: '+ast.op,donde);}
+  // Kahn: deps {nodo:[...]}; devuelve {orden, pasos, ciclo}
+  function kahn(deps){
+    const faltan={},usado={};Object.keys(deps).forEach(function(n){const s=Array.from(new Set(deps[n]));faltan[n]=s.length;s.forEach(function(e){(usado[e]=usado[e]||[]).push(n);});});
+    let listos=Object.keys(deps).filter(function(n){return faltan[n]===0;}).sort();const orden=[],pasos=[];
+    while(listos.length){const n=listos.shift();orden.push(n);const lib=[];(usado[n]||[]).slice().sort().forEach(function(d){faltan[d]--;if(faltan[d]===0)lib.push(d);});
+      pasos.push({paso:orden.length,nodo:n,libera:lib,cola:listos.concat(lib).sort(),faltan:Object.assign({},faltan)});listos=listos.concat(lib).sort();}
+    let ciclo=null;
+    if(orden.length<Object.keys(deps).length){const sob=new Set(Object.keys(deps).filter(function(n){return faltan[n]>0;}));ciclo=buscarCiclo(deps,sob);}
+    return{orden:orden,pasos:pasos,ciclo:ciclo,atascados:Object.keys(deps).filter(function(n){return faltan[n]>0;}).sort()};}
+  function buscarCiclo(deps,cand){const est={},pila=[];
+    function vis(n){est[n]=1;pila.push(n);const ds=deps[n]||[];for(let i=0;i<ds.length;i++){const v=ds[i];if(!cand.has(v))continue;
+      if(est[v]===1)return pila.slice(pila.indexOf(v)).concat([v]);
+      if(!(v in est)){const r=vis(v);if(r)return r;}}pila.pop();est[n]=2;return null;}
+    const ord=Array.from(cand).sort();for(let i=0;i<ord.length;i++){if(!(ord[i] in est)){const r=vis(ord[i]);if(r)return r;}}return[];}
+  return{Err:Err,uParse:uParse,uComb:uComb,uEq:uEq,uStr:uStr,validar:validar,refs:refs,textoDe:textoDe,unidadDe:unidadDe,evaluar:evaluar,kahn:kahn,OPS:OPS};
+})();
+
+const Dec=(function(){
+  function mk(n,s){while(s>0&&n%10n===0n){n/=10n;s--;}return{n:n,s:s};}
+  function parse(t){t=String(t).trim();const m=/^(-?)(\d+)(?:\.(\d+))?$/.exec(t);if(!m)return null;const f=m[3]||'';return mk(BigInt(m[1]+m[2]+f),f.length);}
+  function al(a,b){const s=Math.max(a.s,b.s);return[a.n*10n**BigInt(s-a.s),b.n*10n**BigInt(s-b.s),s];}
+  function add(a,b){const r=al(a,b);return mk(r[0]+r[1],r[2]);}
+  function sub(a,b){const r=al(a,b);return mk(r[0]-r[1],r[2]);}
+  function mul(a,b){return mk(a.n*b.n,a.s+b.s);}
+  function div(a,b){const P=28;return mk(a.n*10n**BigInt(b.s+P)/(b.n*10n**BigInt(a.s)),P);}
+  function cmp(a,b){const r=al(a,b);return r[0]<r[1]?-1:r[0]>r[1]?1:0;}
+  function isZero(a){return a.n===0n;}
+  function neg(a){return mk(-a.n,a.s);}
+  function abs(a){return a.n<0n?neg(a):a;}
+  function str(a){const ng=a.n<0n;let d=(ng?-a.n:a.n).toString();if(a.s>0){d=d.padStart(a.s+1,'0');d=d.slice(0,-a.s)+'.'+d.slice(-a.s);}return(ng?'-':'')+d;}
+  function round(a,dec){if(a.s<=dec)return{n:a.n*10n**BigInt(dec-a.s),s:dec};const k=10n**BigInt(a.s-dec);let q=(a.n<0n?-a.n:a.n);let r=q%k;q=q/k;if(r*2n>=k)q+=1n;return{n:a.n<0n?-q:q,s:dec};}
+  function fmt(a,dec){if(dec===undefined)dec=2;const r=round(a,dec);const ng=r.n<0n;let d=(ng?-r.n:r.n).toString().padStart(dec+1,'0');let ent=dec?d.slice(0,-dec):d;const fr=dec?d.slice(-dec):'';ent=ent.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return(ng&&(ent!=='0'||/[1-9]/.test(fr))?'-':'')+ent+(dec?','+fr:'');}
+  function toNum(a){return Number(str(a));}
+  return{parse:parse,add:add,sub:sub,mul:mul,div:div,cmp:cmp,isZero:isZero,neg:neg,abs:abs,str:str,fmt:fmt,round:round,toNum:toNum,mk:mk};
+})();
+
+  const R=document.querySelector('[id="18-lab-1"]');
+  const q=function(s){return R.querySelector(s);};
+  const ORIGINAL={
+    schemaVersion:'1.0.0',revisionId:'rev-demo-001',
+    nodes:[
+      {id:'KPI.SALES.ACTIVE_CUSTOMERS',kind:'input',unit:'customer',baseline:'200000',editability:'scenario'},
+      {id:'KPI.PRICING.NET_PRICE',kind:'input',unit:'USD/unit',baseline:'50',editability:'scenario'},
+      {id:'KPI.SALES.VOLUME',kind:'calculated',unit:'unit',formulaId:'F.VOLUME'},
+      {id:'FIN.REVENUE',kind:'calculated',unit:'USD',formulaId:'F.REVENUE'}
+    ],
+    formulas:[
+      {id:'F.VOLUME',outputNodeId:'KPI.SALES.VOLUME',expressionAst:{op:'mul',args:[{ref:'KPI.SALES.ACTIVE_CUSTOMERS'},{const:'10',unit:'unit/customer'}]},unit:'unit'},
+      {id:'F.REVENUE',outputNodeId:'FIN.REVENUE',expressionAst:{op:'mul',args:[{ref:'KPI.SALES.VOLUME'},{ref:'KPI.PRICING.NET_PRICE'}]},unit:'USD'}
+    ],
+    relationships:[
+      {id:'R.001',sourceId:'KPI.SALES.VOLUME',targetId:'FIN.REVENUE',type:'FORMULA_INPUT',status:'active'},
+      {id:'R.002',sourceId:'KPI.PRICING.NET_PRICE',targetId:'FIN.REVENUE',type:'FORMULA_INPUT',status:'active'}
+    ],
+    scoreGroups:[{id:'SG.VENTAS',members:[{memberId:'KPI.SALES.VOLUME',weightBps:6000},{memberId:'KPI.PRICING.NET_PRICE',weightBps:4000}]}]
+  };
+  const clon=function(o){return JSON.parse(JSON.stringify(o));};
+  function bonito(o){
+    const l=[];l.push('{');
+    const ks=Object.keys(o);
+    ks.forEach(function(k,i){const v=o[k],coma=i<ks.length-1?',':'';
+      if(Array.isArray(v)){l.push('  '+JSON.stringify(k)+': [');v.forEach(function(e,j){l.push('    '+JSON.stringify(e)+(j<v.length-1?',':''));});l.push('  ]'+coma);}
+      else l.push('  '+JSON.stringify(k)+': '+JSON.stringify(v)+coma);});
+    l.push('}');return l.join('\n');}
+  const ROMPER={
+    dup:function(d){d.nodes.push(clon(d.nodes[1]));},
+    ref:function(d){d.relationships[1].sourceId='KPI.PRICING.NETPRICE';},
+    uni:function(d){d.formulas[1].expressionAst.op='add';},
+    op:function(d){d.formulas.push({id:'F.EXTRA',outputNodeId:'FIN.REVENUE',expressionAst:{op:'__import__',args:[{ref:'FIN.REVENUE'},{const:'1'}]},unit:'USD'});},
+    cic:function(d){d.formulas[0].expressionAst={op:'mul',args:[{ref:'FIN.REVENUE'},{const:'0.00005',unit:'unit/USD'}]};},
+    pes:function(d){d.scoreGroups[0].members[1].weightBps=3500;},
+    cam:function(d){delete d.nodes[0].baseline;},
+    tipo:function(d){d.nodes[1].kind='inputt';}
+  };
+  const E=EVI.Err;
+  function validar(d){
+    const er=[];function add(c,m,w){er.push({c:c,m:m,w:w||''});}
+    if(d===null||typeof d!=='object'||Array.isArray(d)){add('SCHEMA_INVALID','el archivo debe ser un objeto JSON');return er;}
+    ['schemaVersion','revisionId','nodes','formulas','relationships'].forEach(function(c){if(!(c in d))add('SCHEMA_INVALID','falta el campo obligatorio «'+c+'»');});
+    if(er.length)return er;
+    if(!Array.isArray(d.nodes)||!Array.isArray(d.formulas)||!Array.isArray(d.relationships)){add('SCHEMA_INVALID','nodes, formulas y relationships deben ser listas');return er;}
+    const nodos={},tipos={},uni={};
+    d.nodes.forEach(function(n){
+      const id=n&&n.id;if(typeof id!=='string'){add('SCHEMA_INVALID','un nodo no tiene «id» de texto');return;}
+      if(id in nodos){add('DUPLICATE_ID','el ID de nodo '+id+' está repetido',id);return;}
+      nodos[id]=1;tipos[id]=n.kind;
+      try{uni[id]=EVI.uParse(n.unit);}catch(e){add('SCHEMA_INVALID',e.mensaje,id);}
+      const k=n.kind;
+      if(['input','calculated','observed','estimated'].indexOf(k)<0)add('SCHEMA_INVALID','tipo de nodo inválido: '+JSON.stringify(k),id);
+      else if(k==='input'){
+        if(!('baseline' in n))add('SCHEMA_INVALID','una entrada necesita «baseline»',id);
+        if(['none','scenario'].indexOf(n.editability)<0)add('SCHEMA_INVALID','una entrada necesita «editability» none o scenario',id);
+      }else if(k==='calculated'&&!n.formulaId)add('SCHEMA_INVALID','un nodo calculado necesita «formulaId»',id);
+      ['baseline'].forEach(function(c){if(c in n&&(typeof n[c]!=='string'||!Dec.parse(n[c])))add('SCHEMA_INVALID','decimal inválido: '+JSON.stringify(n[c])+' (va como texto)',id);});
+    });
+    const fids=new Set(),deps={};Object.keys(nodos).forEach(function(n){deps[n]=[];});
+    d.formulas.forEach(function(f){
+      const fid=f&&f.id;if(fids.has(fid)){add('DUPLICATE_ID','el ID de fórmula '+fid+' está repetido',fid);return;}fids.add(fid);
+      const sal=f.outputNodeId;
+      if(!(sal in nodos))add('MISSING_REFERENCE','la fórmula escribe en un nodo que no existe: '+sal,fid);
+      else if(tipos[sal]!=='calculated')add('SCHEMA_INVALID','el nodo '+sal+' no es calculado y no puede tener fórmula',fid);
+      const ast=f.expressionAst;const pr=EVI.validar(ast);
+      pr.forEach(function(p){add(p.codigo,p.mensaje,fid);});
+      if(pr.length)return;
+      const rs=EVI.refs(ast);const falt=rs.filter(function(r){return!(r in nodos);});
+      falt.forEach(function(r){add('MISSING_REFERENCE','la fórmula usa '+r+', que no existe',fid);});
+      if(sal in deps)deps[sal]=rs.filter(function(r){return r in nodos;});
+      if(falt.length||rs.some(function(r){return!(r in uni);}))return;
+      try{const u=EVI.unidadDe(ast,uni,{});const decl=EVI.uParse(f.unit);
+        if(sal in uni&&!EVI.uEq(u,uni[sal]))add('UNIT_MISMATCH','la fórmula da '+EVI.uStr(u)+' y el nodo '+sal+' declara '+EVI.uStr(uni[sal]),fid);
+        else if(!EVI.uEq(u,decl))add('UNIT_MISMATCH','la fórmula da '+EVI.uStr(u)+' y declara '+EVI.uStr(decl),fid);
+      }catch(e){add(e.codigo,e.mensaje,fid);}
+    });
+    d.nodes.forEach(function(n){if(n&&n.kind==='calculated'&&n.formulaId&&!fids.has(n.formulaId))add('MISSING_REFERENCE','la fórmula '+n.formulaId+' no existe',n.id);});
+    const k=EVI.kahn(deps);if(k.ciclo&&k.ciclo.length)add('CYCLE','ciclo de cálculo: '+k.ciclo.join(' → '),k.ciclo[0]);
+    const vistos=new Set();const tiposR=['FORMULA_INPUT','ESTIMATED_DRIVER','SCORECARD_MEMBER','ACCOUNT_COMPONENT','OWNED_BY','MEASURED_BY','EXECUTED_BY','SUPPORTS','CORRELATED_WITH','CONSTRAINS','IMPROVES','EVIDENCED_BY'];
+    d.relationships.forEach(function(r){const rid=r&&r.id;if(vistos.has(rid))add('DUPLICATE_ID','el ID de relación '+rid+' está repetido',rid);vistos.add(rid);
+      if(tiposR.indexOf(r.type)<0)add('SCHEMA_INVALID','tipo de relación inválido: '+JSON.stringify(r.type),rid);
+      ['sourceId','targetId'].forEach(function(l){if(!(r[l] in nodos))add('MISSING_REFERENCE',l+' no existe: '+r[l],rid);});});
+    (d.scoreGroups||[]).forEach(function(g){const p=(g.members||[]).map(function(m){return m.weightBps;});
+      if(!p.every(function(x){return Number.isInteger(x)&&x>=0;}))add('SCHEMA_INVALID','los pesos son enteros en puntos básicos (≥ 0)',g.id);
+      else{const s=p.reduce(function(a,b){return a+b;},0);if(s!==10000)add('WEIGHT_SUM','los pesos suman '+s+' bps y deben sumar 10000 (100 %)',g.id);}});
+    return er;}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  const NOTAS={SCHEMA_INVALID:'forma del contrato',DUPLICATE_ID:'un ID, un solo nodo',MISSING_REFERENCE:'apunta a algo que no existe',CYCLE:'no hay orden de cálculo',UNIT_MISMATCH:'unidades que no cuadran',WEIGHT_SUM:'los pesos deben sumar 10.000'};
+  function revisar(){
+    let d,er;
+    try{d=JSON.parse(q('#v18l1-ta').value);er=validar(d);}catch(e){er=[{c:'SCHEMA_INVALID',m:'JSON inválido: '+e.message,w:''}];}
+    const res=q('#v18l1-res');
+    if(!er.length){
+      res.innerHTML='<div class="v18l1-ok">Válido: 0 errores. El fragmento podría pasar de «staging» a una revisión nueva.</div>';
+      q('#v18l1-out').innerHTML='<b>El contrato es válido.</b> Esquema, IDs, referencias, fórmulas, unidades, ciclos y pesos están en orden. Pulsa un botón para romper una cosa y mira qué código aparece; con «Todos a la vez» verás que el validador no se detiene en el primer error.';
+    }else{
+      res.innerHTML='<table class="v18l1-tb"><thead><tr><th>Código</th><th>Dónde</th><th>Mensaje</th></tr></thead><tbody>'+er.map(function(e){return'<tr><td>'+e.c+'</td><td>'+esc(e.w)+'</td><td>'+esc(e.m)+'</td></tr>';}).join('')+'</tbody></table>';
+      const cods=Array.from(new Set(er.map(function(e){return e.c;})));
+      q('#v18l1-out').innerHTML='<b>'+er.length+' error'+(er.length===1?'':'es')+' ('+cods.join(', ')+').</b> '+(er.length>1?'Se devolvieron todos juntos, no solo el primero: así se corrige el archivo en una pasada. ':'')+'El modelo activo no cambia: nada se promueve a revisión mientras haya errores. '+cods.map(function(c){return c+': '+(NOTAS[c]||'');}).join(' · ')+'.';
+    }
+  }
+  function aplicar(k){
+    const d=clon(ORIGINAL);
+    if(k==='todo')Object.keys(ROMPER).forEach(function(x){ROMPER[x](d);});
+    else if(k!=='ok')ROMPER[k](d);
+    q('#v18l1-ta').value=bonito(d);revisar();}
+  Array.prototype.forEach.call(R.querySelectorAll('#v18l1-bt button'),function(b){b.addEventListener('click',function(){aplicar(b.getAttribute('data-k'));});});
+  q('#v18l1-ta').addEventListener('input',revisar);
+  aplicar('ok');
+})();
+</script>
+</body>
+</html>

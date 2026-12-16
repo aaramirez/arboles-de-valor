@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arquitectura y pruebas · Árboles de valor: del indicador al EBITDA · Árboles de valor: del indicador al EBITDA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El árbol de inductores de valor (VDT, Value Driver Tree): cómo se conecta cada indicador de cada área con los ingresos, los costos y el EBITDA, qué fuentes y marcos lo sostienen (DuPont, gestión basada en valor, Balanced Scorecard, OKR, EPM, APQC, costeo ABC), las metodologías para construirlo, la matemática de pesos, sensibilidad y atribución, cómo repartir entre las áreas indicadores compartidos como el churn, las herramientas del mercado y una plataforma completa, EVI, con su modelo de datos, su motor de cálculo y sus agentes de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="arquitectura-y-pruebas">
+<header class="topbar"><a class="brand" href="index.html">Árboles de <b>valor</b>: del indicador al EBITDA</a><span class="eyebrow">Curso visual e interactivo · Empresas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 20 DE 23</span><h1>Arquitectura, pruebas y la primera entrega de EVI</h1><p class="lede">Valeria Saavedra aprobó construir EVI y ahora tiene que preguntar lo que pregunta cualquier financiera antes de firmar: cómo sabrá que el EBITDA de la pantalla es el del motor, y qué se construye primero. Este capítulo recorre la arquitectura por capas, la pila tecnológica, los contratos, las pruebas con los casos dorados, los requisitos de rendimiento y accesibilidad, y el orden de construcción que demuestra el modelo antes de cargar 200 indicadores.</p><p class="descargas"><a href="20-arquitectura-y-pruebas.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Alimentos Ejemplo ya tiene el motor de cálculo del <a href="https://aaramirez.github.io/arboles-de-valor/19-motor-de-calculo.html" target="_blank" rel="noopener">capítulo 19</a> (fórmulas guardadas como <b>AST</b>, <i>abstract syntax tree</i>, un árbol de sintaxis abstracta, y calculadas en el orden de un <b>DAG</b>, <i>directed acyclic graph</i>, un grafo dirigido sin ciclos) y un modelo de datos. Ahora Valeria Saavedra, su directora financiera, se enfrenta a la pregunta de quien va a pagar la obra: <b>¿cómo sabré que el EBITDA que veo en pantalla es el que calculó el motor, y qué se construye primero para no gastar un año en pantallas que no cuadran?</b> Este capítulo responde con la arquitectura de EVI, la plataforma de referencia cuya especificación estudiamos, y con la estrategia de pruebas y de entrega que la acompaña.</p><p><i>Un aviso de honestidad: EVI v0.1 es una especificación, no un producto instalado. Lo que sigue describe lo que se pide construir y por qué. El código que sí puedes correr es <code>evi-ejemplo</code>, el motor pequeño en Python del curso (la instalación está en el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a>), que cumple los mismos casos de prueba.</i></p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un edificio de oficinas. En el sótano están los cimientos y la estructura; sobre ellos, las instalaciones (agua, electricidad); arriba, las oficinas donde trabaja la gente. Las reglas del edificio son simples: <b>las oficinas dependen de las instalaciones y las instalaciones de la estructura, nunca al revés</b>. Nadie diseña los cimientos para que un inquilino pueda mover una pared de carga. Una aplicación bien hecha es igual: la pantalla pide, el motor calcula, el dominio define qué son las cosas, y ninguna capa de abajo sabe que existen las de arriba. Por eso puedes cambiar las oficinas (la interfaz) sin tocar los cimientos (las cuentas).</p></div><figure class="fig fig-arquitectura" id="20-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 450" style="min-width:900px" role="img" aria-label="Capas de EVI y dirección de las dependencias. Arriba la interfaz web; debajo la capa de aplicación con los casos de uso; debajo, a la izquierda, el motor de cálculo y, a la derecha, el almacenamiento con sus puertos; abajo el dominio con entidades, esquemas, dinero decimal y unidades. Seis flechas continuas, todas hacia abajo: la interfaz usa la aplicación; la aplicación usa el motor, el almacenamiento y también el dominio; el motor y el almacenamiento usan el dominio. Dos flechas rotas muestran lo prohibido: el motor no puede mirar a la interfaz y el dominio no puede mirar al motor.">
+  <defs><marker id="g201-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g201-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+  <rect x="300" y="16" width="360" height="64" rx="10" class="c-apl"/>
+  <text x="480.0" y="36.5" text-anchor="middle" class="t t-b">Interfaz web</text>
+  <text x="480.0" y="52.5" text-anchor="middle" class="t t-s">React + TypeScript · nueve vistas</text>
+  <text x="480.0" y="68.5" text-anchor="middle" class="t t-s">apps/web</text>
+  <rect x="300" y="118" width="360" height="64" rx="10" class="c-tra"/>
+  <text x="480.0" y="138.5" text-anchor="middle" class="t t-b">Aplicación</text>
+  <text x="480.0" y="154.5" text-anchor="middle" class="t t-s">casos de uso y contratos (el futuro API)</text>
+  <text x="480.0" y="170.5" text-anchor="middle" class="t t-s">packages/application</text>
+  <rect x="50" y="228" width="340" height="70" rx="10" class="c-red"/>
+  <text x="220.0" y="251.5" text-anchor="middle" class="t t-b">Motor de cálculo</text>
+  <text x="220.0" y="267.5" text-anchor="middle" class="t t-s">fórmulas AST, DAG, escenarios, score,</text>
+  <text x="220.0" y="283.5" text-anchor="middle" class="t t-s">sensibilidad y puente · packages/engine</text>
+  <rect x="570" y="228" width="340" height="70" rx="10" class="c-enl"/>
+  <text x="740.0" y="251.5" text-anchor="middle" class="t t-b">Almacenamiento</text>
+  <text x="740.0" y="267.5" text-anchor="middle" class="t t-s">puertos, memoria, IndexedDB, JSON</text>
+  <text x="740.0" y="283.5" text-anchor="middle" class="t t-s">packages/storage</text>
+  <rect x="50" y="346" width="860" height="64" rx="10" class="c-fis"/>
+  <text x="480.0" y="374.5" text-anchor="middle" class="t t-b">Dominio</text>
+  <text x="480.0" y="390.5" text-anchor="middle" class="t t-s">entidades, esquemas, dinero decimal, unidades, IDs · packages/domain · no depende de nadie</text>
+  <line x1="480" y1="80" x2="480" y2="116" class="ln" style="stroke-width:2" marker-end="url(#g201-muted)"/>
+  <text x="492" y="104" text-anchor="start" class="t t-s t-m">consume</text>
+  <path d="M 400,182 C 360,200 320,210 290,226" class="ln" style="stroke-width:2" marker-end="url(#g201-muted)"/>
+  <text x="300" y="205" text-anchor="end" class="t t-s t-m">orquesta</text>
+  <path d="M 560,182 C 600,200 640,210 670,226" class="ln" style="stroke-width:2" marker-end="url(#g201-muted)"/>
+  <text x="660" y="205" text-anchor="start" class="t t-s t-m">usa los puertos</text>
+  <line x1="150" y1="298" x2="150" y2="344" class="ln" style="stroke-width:2" marker-end="url(#g201-muted)"/>
+  <line x1="810" y1="298" x2="810" y2="344" class="ln" style="stroke-width:2" marker-end="url(#g201-muted)"/>
+  <text x="162" y="326" text-anchor="start" class="t t-s t-m">usa las entidades</text>
+  <line x1="480" y1="182" x2="480" y2="344" class="ln" style="stroke-width:2" marker-end="url(#g201-muted)"/>
+  <text x="492" y="270" text-anchor="start" class="t t-s t-m">entidades</text>
+  <path d="M 330,228 C 330,150 260,70 298,56" class="ln ln-d" style="stroke-width:1.8;stroke:var(--warm)" marker-end="url(#g201-warm)"/>
+  <text x="40" y="70" text-anchor="start" class="t t-s" style="fill:var(--warm)">✗ el motor no conoce</text>
+  <text x="40" y="86" text-anchor="start" class="t t-s" style="fill:var(--warm)">la interfaz</text>
+  <line x1="350" y1="344" x2="350" y2="300" class="ln ln-d" style="stroke-width:1.8;stroke:var(--warm)" marker-end="url(#g201-warm)"/>
+  <text x="362" y="316" text-anchor="start" class="t t-s" style="fill:var(--warm)">✗ el dominio no</text>
+  <text x="362" y="332" text-anchor="start" class="t t-s" style="fill:var(--warm)">mira hacia arriba</text>
+  <text x="480" y="436" text-anchor="middle" class="t t-s t-m">Línea continua: «depende de». Línea rota naranja: dependencia prohibida. Las flechas solo bajan.</text>
+</svg></div><figcaption><b>Las capas de EVI y la dirección de las dependencias.</b> Arriba la interfaz web (React); debajo, la <b>aplicación</b> con los casos de uso, que es el futuro <b>API</b> (<i>application programming interface</i>, interfaz de programación de aplicaciones: la puerta por la que un programa le pide cosas a otro); luego, a la izquierda, el <b>motor de cálculo</b> y, a la derecha, el <b>almacenamiento</b> con sus puertos; abajo el <b>dominio</b>, con las entidades, los esquemas, el dinero decimal y las unidades. Cada flecha continua dice «depende de» y todas bajan: son seis (interfaz a aplicación; aplicación a motor, a almacenamiento y a dominio; motor a dominio; almacenamiento a dominio). Las dos flechas naranjas rotas son las dependencias que la arquitectura prohíbe: un motor que conoce la pantalla y un dominio que mira al motor.</figcaption></figure></section>
+<section><h2>Capas y dirección de dependencias: dominio, motor, aplicación, almacenamiento e interfaz</h2><div class="prose"><p>La especificación pide un <b>monorepo ligero</b> (<i>monorepo</i>: un solo repositorio de código con varios paquetes) donde cada capa es un paquete con su propia carpeta. Lo importante no son las carpetas, sino <b>quién puede importar a quién</b>:</p><div class="tbl"><table><thead><tr><th>Capa (paquete)</th><th>Qué contiene</th><th>De quién puede depender</th></tr></thead><tbody><tr><td><b>Dominio</b> (<code>domain</code>)</td><td>Entidades (nodo, fórmula, escenario), esquemas, identificadores, dinero y unidades</td><td>De nadie</td></tr><tr><td><b>Motor</b> (<code>engine</code>)</td><td>Orden topológico, evaluación de fórmulas, escenarios, score, sensibilidad, puente</td><td>Del dominio</td></tr><tr><td><b>Almacenamiento</b> (<code>storage</code>)</td><td>Los <b>puertos</b> (<i>ports</i>, interfaces que dicen qué se necesita guardar), la memoria, IndexedDB, importar y exportar <b>JSON</b> (<i>JavaScript Object Notation</i>, un formato de texto para guardar datos)</td><td>Del dominio</td></tr><tr><td><b>Aplicación</b> (<code>application</code>)</td><td>Los casos de uso: validar, evaluar, publicar una revisión, exportar</td><td>Del motor, del dominio y de los puertos</td></tr><tr><td><b>Interfaz</b> (<code>apps/web</code>)</td><td>Las nueve vistas, el estado de pantalla</td><td>De la aplicación</td></tr></tbody></table></div><p>Esta forma se conoce como <b>arquitectura por capas con inversión de dependencias</b>, y está emparentada con la <b>arquitectura hexagonal</b> (<i>hexagonal architecture</i>, o «puertos y adaptadores»), que Alistair Cockburn describió hacia 2005, y con la regla de dependencia de la «arquitectura limpia» (<i>clean architecture</i>) de Robert C. Martin: el núcleo del negocio no sabe nada de la base de datos ni de la pantalla. Aquí el núcleo es el dominio más el motor.</p><p>¿Por qué tanto cuidado? Por tres razones que se ven con números de Alimentos Ejemplo:</p><ol class="steps"><li><span><b>El motor tiene que ser puro</b>: mismas entradas, mismo resultado (lo vimos en el <a href="https://aaramirez.github.io/arboles-de-valor/19-motor-de-calculo.html" target="_blank" rel="noopener">capítulo 19</a>). Si el motor importara React o leyera una base de datos, dos usuarios con el mismo modelo podrían ver EBITDA distintos según el estado de su pantalla.</span></li><li><span><b>Una sola fuente de verdad para el cálculo</b>. Si la pantalla «ayudara» recalculando el EBITDA, tendrías dos fórmulas, y la primera vez que difieran en un centavo Valeria dejará de confiar en las dos. La especificación lo dice sin rodeos: no hay lógica financiera en los componentes ni se duplica el cálculo en los gráficos.</span></li><li><span><b>La capa de aplicación es la futura frontera de un servidor.</b> Hoy todo corre en el navegador; mañana, esa misma capa se pone detrás de una red.</span></li></ol><p>Estas reglas no se mantienen con buenas intenciones: se <b>prueban</b>. Una <b>prueba de arquitectura</b> (<i>architecture test</i>) es una regla automática en la <b>integración continua</b> (<i>continuous integration</i>, CI: el servidor que corre las pruebas cada vez que alguien propone un cambio) que falla si un paquete importa a otro que no debe. Pruébalo tú mismo.</p></div><div class="lab" id="20-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Capas que no se cruzan</h3></div><p class="hint">Hay cinco capas y seis dependencias permitidas. Arrastra desde una capa hasta otra (o haz clic en una y después en la otra) para proponer una dependencia nueva, y mira si la arquitectura la acepta, por qué la rechaza y cuándo tu propuesta cierra un ciclo.</p><style>
+[id="20-lab-1"] .v20a-fila{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+[id="20-lab-1"] .v20a-fila select{min-width:0}
+[id="20-lab-1"] .v20a-lienzo{width:100%;max-width:640px;border:1px solid var(--line);border-radius:12px;background:var(--card);touch-action:none}
+[id="20-lab-1"] .v20a-lienzo svg{display:block;width:100%;height:auto;font-family:var(--f-display)}
+[id="20-lab-1"] .v20a-lista{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+[id="20-lab-1"] .v20a-lista li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;border:1px solid var(--line);border-left:4px solid var(--good);border-radius:8px;background:var(--card);padding:5px 10px;font:500 .8rem var(--f-display)}
+[id="20-lab-1"] .v20a-lista li.mal{border-left-color:var(--warm)}
+[id="20-lab-1"] .v20a-lista li b{font-family:var(--f-mono);font-size:.78rem}
+[id="20-lab-1"] .v20a-lista li span{flex:1 1 220px;color:var(--muted)}
+[id="20-lab-1"] .v20a-lista li button{font-size:.74rem;padding:2px 8px}
+</style>
+<div class="v20a-fila">
+  <label>Desde <select id="v20a-d" aria-label="Capa que depende"></select></label>
+  <label>hacia <select id="v20a-h" aria-label="Capa de la que depende"></select></label>
+  <button type="button" id="v20a-add">Agregar dependencia</button>
+  <button type="button" id="v20a-rei">Reiniciar</button>
+</div>
+<div class="v20a-lienzo"><svg id="v20a-svg" viewBox="0 0 640 380" role="img" aria-label="Cinco capas de EVI (interfaz, aplicación, motor, almacenamiento y dominio) y las dependencias entre ellas. Arrastra de una capa a otra, o haz clic en una y luego en otra, para agregar una dependencia."></svg></div>
+<ul class="v20a-lista" id="v20a-lista" aria-live="polite"></ul>
+<div class="readout texto" aria-live="polite" id="v20a-out"></div>
+<p class="hint">Arrastra desde una capa hasta otra (o haz clic en una y luego en la otra; también sirven las dos listas) para proponer que la primera dependa de la segunda. La regla es la de la especificación: el dominio no depende de nada, el motor solo del dominio, la aplicación orquesta el motor y el almacenamiento y usa las entidades del dominio, y la interfaz solo consume la aplicación. Son seis las dependencias permitidas; cualquier otra rompe la regla.</p></div></section>
+<section><h2>La pila: React, TypeScript estricto, Vite, React Flow, ECharts, Zustand y Zod</h2><div class="prose"><p>La especificación elige una pila concreta, pero con una cláusula que conviene subrayar: las versiones exactas se escogen cuando se arranca el proyecto, se congelan en un <b>archivo de bloqueo</b> (<i>lockfile</i>: el archivo que fija la versión exacta de cada dependencia) y ninguna se impone sin haberla verificado. Los nombres son una decisión; los números de versión, no. Cada pieza resuelve un problema:</p></div><figure class="fig fig-comparacion" id="20-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:900px" role="img" aria-label="La pila tecnológica de EVI v0.1 en una tabla de tres columnas: qué se necesita, qué se eligió y por qué. Interfaz: React, TypeScript estricto y Vite. Grafo: React Flow. Gráficos: ECharts. Estado de interacción: Zustand. Validación de esquemas: Zod. Motor: TypeScript puro con decimal.js para el dinero. Pruebas: Vitest y Playwright. Almacenamiento: IndexedDB con memoria de respaldo y exportación JSON, sin backend.">
+  <defs></defs>
+  <text x="130" y="26" text-anchor="middle" class="t t-b t-m">Qué se necesita</text>
+  <text x="430" y="26" text-anchor="middle" class="t t-b t-m">Qué se eligió</text>
+  <text x="780" y="26" text-anchor="middle" class="t t-b t-m">Por qué</text>
+  <rect x="20" y="40" width="220" height="42" rx="8" class="c-apl"/>
+  <text x="130.0" y="65.5" text-anchor="middle" class="t t-b">Interfaz</text>
+  <rect x="250" y="40" width="360" height="42" rx="8" class="caja"/>
+  <text x="430.0" y="65.5" text-anchor="middle" class="t t-b t-mono">React · TypeScript estricto · Vite</text>
+  <text x="626" y="65" text-anchor="start" class="t t-s">una sola aplicación de página; el compilador revisa los tipos</text>
+  <rect x="20" y="92" width="220" height="42" rx="8" class="c-apl"/>
+  <text x="130.0" y="117.5" text-anchor="middle" class="t t-b">Árbol y grafo</text>
+  <rect x="250" y="92" width="360" height="42" rx="8" class="caja"/>
+  <text x="430.0" y="117.5" text-anchor="middle" class="t t-b t-mono">React Flow</text>
+  <text x="626" y="117" text-anchor="start" class="t t-s">nodos y aristas con zoom, mapa y selección ya resueltos</text>
+  <rect x="20" y="144" width="220" height="42" rx="8" class="c-apl"/>
+  <text x="130.0" y="169.5" text-anchor="middle" class="t t-b">Gráficos</text>
+  <rect x="250" y="144" width="360" height="42" rx="8" class="caja"/>
+  <text x="430.0" y="169.5" text-anchor="middle" class="t t-b t-mono">ECharts</text>
+  <text x="626" y="169" text-anchor="start" class="t t-s">históricos y puente, con alternativa en tabla</text>
+  <rect x="20" y="196" width="220" height="42" rx="8" class="c-tra"/>
+  <text x="130.0" y="221.5" text-anchor="middle" class="t t-b">Estado de la pantalla</text>
+  <rect x="250" y="196" width="360" height="42" rx="8" class="caja"/>
+  <text x="430.0" y="221.5" text-anchor="middle" class="t t-b t-mono">Zustand</text>
+  <text x="626" y="221" text-anchor="start" class="t t-s">solo selección, filtros y escenario activo: nunca cálculo</text>
+  <rect x="20" y="248" width="220" height="42" rx="8" class="c-tra"/>
+  <text x="130.0" y="273.5" text-anchor="middle" class="t t-b">Validación</text>
+  <rect x="250" y="248" width="360" height="42" rx="8" class="caja"/>
+  <text x="430.0" y="273.5" text-anchor="middle" class="t t-b t-mono">Zod</text>
+  <text x="626" y="273" text-anchor="start" class="t t-s">el mismo esquema valida el JSON que entra y los formularios</text>
+  <rect x="20" y="300" width="220" height="42" rx="8" class="c-red"/>
+  <text x="130.0" y="325.5" text-anchor="middle" class="t t-b">Motor</text>
+  <rect x="250" y="300" width="360" height="42" rx="8" class="caja"/>
+  <text x="430.0" y="325.5" text-anchor="middle" class="t t-b t-mono">TypeScript puro · decimal.js</text>
+  <text x="626" y="325" text-anchor="start" class="t t-s">dinero sin coma flotante; no depende de React</text>
+  <rect x="20" y="352" width="220" height="42" rx="8" class="c-enl"/>
+  <text x="130.0" y="377.5" text-anchor="middle" class="t t-b">Pruebas</text>
+  <rect x="250" y="352" width="360" height="42" rx="8" class="caja"/>
+  <text x="430.0" y="377.5" text-anchor="middle" class="t t-b t-mono">Vitest · Playwright</text>
+  <text x="626" y="377" text-anchor="start" class="t t-s">unitarias y de integración; recorridos de extremo a extremo</text>
+  <rect x="20" y="404" width="220" height="42" rx="8" class="c-fis"/>
+  <text x="130.0" y="429.5" text-anchor="middle" class="t t-b">Datos locales</text>
+  <rect x="250" y="404" width="360" height="42" rx="8" class="caja"/>
+  <text x="430.0" y="429.5" text-anchor="middle" class="t t-b t-mono">IndexedDB · memoria · JSON</text>
+  <text x="626" y="429" text-anchor="start" class="t t-s">sin servidor: exportar e importar es la copia de seguridad</text>
+</svg></div><figcaption><b>La pila de EVI v0.1, pieza por pieza.</b> Tres columnas: qué se necesita, qué se eligió y por qué. Los colores repiten los de las capas del diagrama anterior: rosa para lo que se ve en pantalla (interfaz, árbol, gráficos), violeta para el estado y la validación, azul para el motor, verde para las pruebas y naranja para los datos locales. Lo que no aparece es lo que la especificación deja fuera a propósito: servidor, base de datos de grafos, <b>microservicios</b> (<i>microservices</i>: muchos programas pequeños que se hablan por la red) y agentes.</figcaption></figure><div class="prose"><ul><li><b>React</b> (biblioteca para construir interfaces) con <b>TypeScript estricto</b> (<i>strict mode</i>: el compilador rechaza los tipos dudosos) y <b>Vite</b> (la herramienta que compila y sirve la aplicación en desarrollo). La interfaz, la sintaxis y el tipado a fondo están en los cursos <a href="https://aaramirez.github.io/typescript/" target="_blank" rel="noopener">«TypeScript»</a> y <a href="https://aaramirez.github.io/frontend/" target="_blank" rel="noopener">«Frontend»</a>.</li><li><b>React Flow</b> dibuja el árbol y el grafo: cada nodo es una caja arrastrable, cada arista una línea tipada, con zoom y minimapa. Para este fin hay alternativas; lo que importa es no dibujar el grafo a mano.</li><li><b>ECharts</b> pinta los históricos de 36 meses y el puente de impactos. «O equivalente si hay justificación», dice la especificación.</li><li><b>Zustand</b> guarda el <b>estado de interacción</b> (qué nodo está seleccionado, qué filtros hay, cuál es el escenario activo) y <b>nada más</b>: el cálculo nunca vive en el estado de la pantalla.</li><li><b>Zod</b> declara los <b>esquemas</b> y los valida: el mismo esquema sirve para revisar un archivo JSON importado y para los formularios del editor. Es la defensa en la puerta.</li><li><b>decimal.js</b> (o equivalente) para el dinero; ver el <a href="https://aaramirez.github.io/arboles-de-valor/19-motor-de-calculo.html" target="_blank" rel="noopener">capítulo 19</a>.</li><li><b>Vitest</b> y <b>Playwright</b> para las pruebas; la sección siguiente las ordena.</li></ul><p>Y las decisiones de <b>lo que no se usa</b> valen tanto como las que sí. La especificación pide en v0.1 <b>sin servidor, sin cuentas de usuario y sin servicios externos</b>: un sitio estático servido desde la computadora o desde un alojamiento simple. Sin Neo4j (una base de datos de grafos), sin microservicios, sin <b>Kubernetes</b> (una plataforma para repartir y vigilar programas en muchos servidores), sin agentes: el grafo cabe en memoria como un diccionario de adyacencias y el modelo se puede exportar luego a PostgreSQL. La regla es <b>no introducir una tecnología antes de necesitarla</b>.</p><p>Hay también una advertencia sobre el almacenamiento: el navegador tiene <b>IndexedDB</b> (una base de datos local), pero no se promete que funcione al abrir la página desde un archivo (<code>file://</code>) en todos los navegadores. Por eso la exportación e importación de JSON es obligatoria: es la copia de seguridad cuando la persistencia local falla.</p><p><i>En otra empresa:</i> una aseguradora o un operador de telecomunicaciones puede elegir Angular en vez de React o Plotly en vez de ECharts; la arquitectura no cambia, porque lo que se fija es la separación de capas, no la marca.</p></div></section>
+<section><h2>Los contratos de aplicación como futuros <i>endpoints</i></h2><div class="prose"><p>En la capa de aplicación viven doce funciones que la especificación llama <b>contratos</b> (<i>application contracts</i>): <code>getModel</code>, <code>validateModel</code>, <code>publishRevision</code>, <code>getKpiDetail</code>, <code>evaluateScenario</code>, <code>computeSensitivity</code>, <code>compareScenarios</code>, <code>saveScenario</code>, <code>upsertOpportunity</code>, <code>recordInitiativeEvidence</code>, <code>importBundle</code> y <code>exportBundle</code>. Hoy son funciones locales. Cada una tiene su <b>endpoint</b> orientativo, es decir, la dirección <b>HTTP</b> (<i>HyperText Transfer Protocol</i>, el protocolo con que se pide todo en la web) que tendría si mañana el motor viviera en un servidor.</p></div><figure class="fig fig-esquema" id="20-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:900px" role="img" aria-label="Los contratos de aplicación como futuros endpoints. A la izquierda, las funciones locales de la versión 0.1 de EVI: getModel, validateModel, publishRevision, evaluateScenario, computeSensitivity y exportBundle. A la derecha, el endpoint HTTP orientativo de cada una, por ejemplo evaluateScenario se convertiría en POST /scenarios/evaluate. En el centro, una franja dice que hoy son llamadas locales y que mañana la capa de aplicación se vuelve la frontera de un servidor sin cambiar su forma.">
+  <defs><marker id="g203-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+  <rect x="20" y="14" width="920" height="40" rx="8" class="c-tra"/>
+  <text x="480.0" y="38.5" text-anchor="middle" class="t t-b">La capa de aplicación es la frontera: hoy una llamada local, mañana un servidor</text>
+  <text x="190" y="84" text-anchor="middle" class="t t-b t-m">Función local (v0.1)</text>
+  <text x="770" y="84" text-anchor="middle" class="t t-b t-m">Endpoint orientativo (futuro)</text>
+  <rect x="20" y="98" width="380" height="38" rx="8" class="caja"/>
+  <text x="210.0" y="121.5" text-anchor="middle" class="t t-s t-mono">getModel(modelId, revisionId)</text>
+  <line x1="402" y1="117" x2="556" y2="117" class="ln" style="stroke-width:2;stroke:var(--c-tra)" marker-end="url(#g203-tra)"/>
+  <rect x="560" y="98" width="380" height="38" rx="8" class="caja"/>
+  <text x="750.0" y="121.5" text-anchor="middle" class="t t-s t-mono">GET /models/{id}/revisions/{rev}</text>
+  <rect x="20" y="148" width="380" height="38" rx="8" class="caja"/>
+  <text x="210.0" y="171.5" text-anchor="middle" class="t t-s t-mono">validateModel(draft)</text>
+  <line x1="402" y1="167" x2="556" y2="167" class="ln" style="stroke-width:2;stroke:var(--c-tra)" marker-end="url(#g203-tra)"/>
+  <rect x="560" y="148" width="380" height="38" rx="8" class="caja"/>
+  <text x="750.0" y="171.5" text-anchor="middle" class="t t-s t-mono">POST /models/validate</text>
+  <rect x="20" y="198" width="380" height="38" rx="8" class="caja"/>
+  <text x="210.0" y="221.5" text-anchor="middle" class="t t-s t-mono">publishRevision(draft, baseRevisionId)</text>
+  <line x1="402" y1="217" x2="556" y2="217" class="ln" style="stroke-width:2;stroke:var(--c-tra)" marker-end="url(#g203-tra)"/>
+  <rect x="560" y="198" width="380" height="38" rx="8" class="caja"/>
+  <text x="750.0" y="221.5" text-anchor="middle" class="t t-s t-mono">POST /models/{id}/revisions</text>
+  <rect x="20" y="248" width="380" height="38" rx="8" class="caja"/>
+  <text x="210.0" y="271.5" text-anchor="middle" class="t t-s t-mono">evaluateScenario(revisionId, overrides)</text>
+  <line x1="402" y1="267" x2="556" y2="267" class="ln" style="stroke-width:2;stroke:var(--c-tra)" marker-end="url(#g203-tra)"/>
+  <rect x="560" y="248" width="380" height="38" rx="8" class="caja"/>
+  <text x="750.0" y="271.5" text-anchor="middle" class="t t-s t-mono">POST /scenarios/evaluate</text>
+  <rect x="20" y="298" width="380" height="38" rx="8" class="caja"/>
+  <text x="210.0" y="321.5" text-anchor="middle" class="t t-s t-mono">computeSensitivity(revisionId, perturbations)</text>
+  <line x1="402" y1="317" x2="556" y2="317" class="ln" style="stroke-width:2;stroke:var(--c-tra)" marker-end="url(#g203-tra)"/>
+  <rect x="560" y="298" width="380" height="38" rx="8" class="caja"/>
+  <text x="750.0" y="321.5" text-anchor="middle" class="t t-s t-mono">POST /sensitivity</text>
+  <rect x="20" y="348" width="380" height="38" rx="8" class="caja"/>
+  <text x="210.0" y="371.5" text-anchor="middle" class="t t-s t-mono">exportBundle(modelId, options)</text>
+  <line x1="402" y1="367" x2="556" y2="367" class="ln" style="stroke-width:2;stroke:var(--c-tra)" marker-end="url(#g203-tra)"/>
+  <rect x="560" y="348" width="380" height="38" rx="8" class="caja"/>
+  <text x="750.0" y="371.5" text-anchor="middle" class="t t-s t-mono">GET /exports/{id}</text>
+  <text x="480" y="416" text-anchor="middle" class="t t-s t-m">Siempre devuelven estado, errores por campo, códigos estables y la versión.</text>
+  <text x="480" y="434" text-anchor="middle" class="t t-s t-m">Para producción se agregan autorización en el servidor, idempotencia, paginación y concurrencia optimista.</text>
+</svg></div><figcaption><b>De la función local al endpoint.</b> A la izquierda, seis de las doce funciones de la capa de aplicación con sus entradas; a la derecha, el endpoint HTTP que las expondría. Una franja superior dice lo esencial: la capa de aplicación es la frontera. Las funciones devuelven siempre un estado, errores por campo, códigos estables (<code>CYCLE</code>, <code>UNIT_MISMATCH</code>, <code>BENEFIT_OVERLAP</code>...) y la versión del modelo.</figcaption></figure><div class="prose"><p>Piensa en el mostrador de una oficina de atención: el cliente no entra al archivo, pide una gestión y recibe un resultado con su comprobante. Cada contrato es una <b>gestión</b> con entradas definidas y una respuesta estructurada: por ejemplo, <code>evaluateScenario(revisionId, horizon, overrides)</code> recibe la revisión del modelo, el horizonte y los ajustes, y devuelve una <b>instantánea de cálculo</b> (<i>snapshot</i>) con los valores, los errores, los avisos y el <b>hash</b> de las entradas (su huella digital; ver el <a href="https://aaramirez.github.io/arboles-de-valor/19-motor-de-calculo.html" target="_blank" rel="noopener">capítulo 19</a>).</p><p>Hay un detalle de diseño que conviene entender: la respuesta incluye <b>códigos de error estables</b> y <b>errores por campo</b>. Un código estable es una etiqueta que no cambia entre versiones (<code>DIV_ZERO</code>), de modo que otro programa (un agente, por ejemplo) puede reaccionar a ella sin leer un mensaje en español. No se implementa ningún endpoint HTTP en v0.1; son contratos anticipados. La especificación dice que, para el nivel de producción (P2), se agregan cuatro cosas: <b>autorización en el servidor</b>, <b>idempotencia</b> (repetir la misma petición no duplica el efecto), <b>paginación</b> (<i>pagination</i>: devolver los resultados por páginas y no todos de golpe) y <b>concurrencia optimista</b> (si dos personas cambian la misma revisión, la segunda recibe <code>REVISION_CONFLICT</code> en vez de pisar a la primera).</p></div></section>
+<section><h2>Pruebas: unitarias, de integración, de extremo a extremo y los casos dorados T-FIN-01 a T-FIN-08</h2><div class="prose"><p><i>Esta sección tiene código; si no programas, lee el primer párrafo y salta al laboratorio de la sección 7.</i></p><p>Una <b>prueba automática</b> (<i>automated test</i>) es un programa que ejecuta otro programa y compara el resultado con lo esperado. La <b>pirámide de pruebas</b> (<i>test pyramid</i>, idea popularizada por Mike Cohn) las ordena por costo: muchas <b>unitarias</b> (<i>unit tests</i>) en la base, porque son rápidas y baratas; algunas de <b>integración</b> (<i>integration tests</i>) en el medio, que prueban varias piezas juntas; y pocas de <b>extremo a extremo</b> (<i>end-to-end</i>, E2E) en la cima, que manejan la aplicación como lo haría una persona.</p></div><figure class="fig fig-comparacion" id="20-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:900px" role="img" aria-label="Las pruebas de EVI en forma de pirámide. En la base, muchas pruebas unitarias del motor, los pesos, la agregación, la normalización, las restricciones y la importación. En el medio, pruebas de integración de los casos de uso y el repositorio. En la cima, pocas pruebas de extremo a extremo con Playwright, como el recorrido del EBITDA al material, a Compras, al proceso, al escenario y a la iniciativa. A la derecha, una banda aparte con los ocho casos dorados T-FIN-01 a T-FIN-08, que atraviesan todos los niveles, y la cobertura objetivo del 90 por ciento en el motor y el dominio.">
+  <defs></defs>
+  <polygon points="279,30 381,30 474,130 186,130" class="c-enl"/>
+  <polygon points="186,138 474,138 567,238 92,238" class="c-red"/>
+  <polygon points="92,246 567,246 661,346 0,346" class="c-fis"/>
+  <text x="330" y="64" text-anchor="middle" class="t t-b">Extremo a extremo</text>
+  <text x="330" y="82" text-anchor="middle" class="t t-s">Playwright · pocas</text>
+  <text x="330" y="100" text-anchor="middle" class="t t-s">EBITDA → material → Compras →</text>
+  <text x="330" y="116" text-anchor="middle" class="t t-s">proceso → escenario → iniciativa</text>
+  <text x="330" y="168" text-anchor="middle" class="t t-b">Integración</text>
+  <text x="330" y="188" text-anchor="middle" class="t t-s">casos de uso + repositorio + importación</text>
+  <text x="330" y="206" text-anchor="middle" class="t t-s">validar, guardar, exportar y volver</text>
+  <text x="330" y="224" text-anchor="middle" class="t t-s">(QA-10, QA-11, QA-12)</text>
+  <text x="330" y="276" text-anchor="middle" class="t t-b">Unitarias · Vitest · muchas y rápidas</text>
+  <text x="330" y="296" text-anchor="middle" class="t t-s">motor, pesos, agregación, normalización,</text>
+  <text x="330" y="312" text-anchor="middle" class="t t-s">restricciones, ciclos, unidades, división por cero</text>
+  <text x="330" y="328" text-anchor="middle" class="t t-s">(QA-03 a QA-09, QA-14, QA-19, QA-20)</text>
+  <rect x="700" y="40" width="250" height="120" rx="10" class="c-apl"/>
+  <text x="825.0" y="72.5" text-anchor="middle" class="t t-b">Casos dorados</text>
+  <text x="825.0" y="88.5" text-anchor="middle" class="t t-s">T-FIN-01 a T-FIN-08</text>
+  <text x="825.0" y="104.5" text-anchor="middle" class="t t-s">error monetario ≤ US$0,01</text>
+  <text x="825.0" y="120.5" text-anchor="middle" class="t t-s">cruzan todos los niveles</text>
+  <text x="825.0" y="136.5" text-anchor="middle" class="t t-s">T-FIN-07 = 25.580.600</text>
+  <rect x="700" y="180" width="250" height="100" rx="10" class="caja"/>
+  <text x="825.0" y="202.5" text-anchor="middle" class="t t-b">Cobertura objetivo</text>
+  <text x="825.0" y="218.5" text-anchor="middle" class="t t-s">≥ 90 % de líneas en el motor</text>
+  <text x="825.0" y="234.5" text-anchor="middle" class="t t-s">y el dominio crítico</text>
+  <text x="825.0" y="250.5" text-anchor="middle" class="t t-s">no sustituye la verificación</text>
+  <text x="825.0" y="266.5" text-anchor="middle" class="t t-s">económica</text>
+  <rect x="700" y="300" width="250" height="60" rx="10" class="caja"/>
+  <text x="825.0" y="326.5" text-anchor="middle" class="t t-b">Veinte pruebas de aceptación</text>
+  <text x="825.0" y="342.5" text-anchor="middle" class="t t-s">QA-01 a QA-20</text>
+  <text x="480" y="388" text-anchor="middle" class="t t-s t-m">Cuanto más arriba, más lenta, más frágil y más cara: por eso hay pocas.</text>
+  <text x="480" y="408" text-anchor="middle" class="t t-s t-m">Los casos dorados no son un nivel: son números que el motor debe reproducir en cada nivel.</text>
+</svg></div><figcaption><b>La pirámide de pruebas de EVI.</b> En la base, las pruebas unitarias del motor, los pesos, la agregación, la normalización, las restricciones, los ciclos, las unidades y la división por cero. En el medio, las de integración, que recorren casos de uso con el repositorio: validar, guardar, exportar y volver a importar. En la cima, pocas pruebas con Playwright, como el recorrido del EBITDA al material, a Compras, al proceso, al escenario y a la iniciativa. A la derecha, los casos dorados, que no son un nivel sino números que se verifican en todos.</figcaption></figure><div class="prose"><p>La especificación exige tres cosas distintas, y conviene no mezclarlas:</p><ol class="steps"><li><span><b>Los casos dorados</b> (<i>golden cases</i>): ocho escenarios cuyo resultado se conoce de antemano, con un error monetario permitido de <b>US$0,01</b>. Cada uno parte del baseline de US$100 millones de ingresos, 60 de COGS y 20 de EBITDA. Son los de la tabla (los hemos usado desde el capítulo 2):</span></li></ol><div class="tbl"><table><thead><tr><th>Caso</th><th>Cambio</th><th>EBITDA esperado</th></tr></thead><tbody><tr><td>T-FIN-01</td><td>Ninguno</td><td>20.000.000</td></tr><tr><td>T-FIN-02</td><td>Precio neto +1 %</td><td>21.000.000</td></tr><tr><td>T-FIN-03</td><td>Clientes activos +1 %</td><td>20.490.000</td></tr><tr><td>T-FIN-04</td><td>Tres costos variables unitarios −1 %</td><td>20.510.000</td></tr><tr><td>T-FIN-05</td><td>Todas las partidas de OPEX −5 %</td><td>21.000.000</td></tr><tr><td>T-FIN-06</td><td>Rotación de 20 % a 15 %</td><td>20.500.000</td></tr><tr><td>T-FIN-07</td><td>Precio +2 %, clientes +3 %, tres costos variables −2 % y OPEX −5 %</td><td>25.580.600</td></tr><tr><td>T-FIN-08</td><td>Costo de material −10 %</td><td>22.700.000</td></tr></tbody></table></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span><b>Las veinte pruebas de aceptación</b> QA-01 a QA-20 (<i>quality assurance</i>, aseguramiento de la calidad), que cubren el catálogo (20 áreas, 200 KPI, 60 procesos), la reconciliación, el ciclo <code>A → B → A</code> rechazado con su ruta, las unidades y la división por cero, el peso local por global (Ventas 15 % × Volumen 40 % = 6 %), los datos faltantes, los ajustes, la fórmula con código arbitrario, la importación y exportación, el versionado, el doble conteo, los históricos, el diagnóstico, el rendimiento y la accesibilidad.</span></li><li><span><b>La cobertura</b>: al menos 90 % de las líneas del motor y del dominio crítico, con una advertencia: la cobertura mide cuánto código se ejecutó, <b>no si la economía es correcta</b>. Por eso se complementa con las pruebas de ramas y con los casos dorados.</span></li></ol><p>Una de las pruebas más reveladoras no está en la lista de la especificación y sí en <code>evi-ejemplo</code>: la que compara <code>float</code> con <code>Decimal</code>. La explica el <a href="https://aaramirez.github.io/arboles-de-valor/19-motor-de-calculo.html" target="_blank" rel="noopener">capítulo 19</a>; aquí nos interesa otra cosa: cuánto tardan las pruebas.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Corre las pruebas y mide el motor</h3></div><p>Vas a ejecutar las 98 pruebas de <code>evi-ejemplo</code> y a ver cuáles son las más lentas. Necesitas el proyecto descargado y preparado como en el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a>, con <code>pytest</code> instalado. Corre los comandos desde la carpeta <code>evi-ejemplo</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m pytest -q --durations=5</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m pytest -q -s tests/test_rendimiento.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m pytest -q --durations=5</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m pytest -q -s tests/test_rendimiento.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Con el primer comando, mira que termina con <code>98 passed</code>, y la lista de las cinco pruebas más lentas.</span></li><li><span>Con el segundo, mira la línea <code>RENDIMIENTO: 100 evaluaciones...</code> con el <b>p50</b> (la mediana: la mitad de las evaluaciones tarda menos que esto), el <b>p95</b> (el valor por debajo del cual queda el 95 % de las mediciones: «casi siempre tarda menos que esto») y el máximo.</span></li></ol><p><b>Qué observar:</b> que las pruebas del motor son casi instantáneas: la más lenta de la lista, con algo más de un segundo en esta máquina, es el modelo estadístico del churn, que trabaja con una cartera sintética de 20.000 clientes y no es del motor. Lo lento son los datos, no las fórmulas. Observa también que el <b>p95</b> de 100 evaluaciones de un modelo de 38 nodos es menor a 1 ms (unos 0,4 a 0,5 ms en una computadora corriente); en la tuya será otro valor, porque cambia con el equipo, así que tómalo como orden de magnitud. La especificación pide <b>menos de 100 ms</b> para su motor en TypeScript con el catálogo completo, medido en <b>Chromium</b> (el navegador de código abierto sobre el que se construyen Chrome y Edge) con un equipo documentado: es un objetivo que hay que verificar (QA-17), no una medición existente.</p></div></section>
+<section><h2>Requisitos no funcionales: rendimiento, reproducibilidad, accesibilidad WCAG 2.2, privacidad y seguridad</h2><div class="prose"><p>Un <b>requisito no funcional</b> (<i>non-functional requirement</i>, NFR) no dice <b>qué</b> hace el sistema sino <b>cómo</b> debe comportarse: qué tan rápido, qué tan seguro, qué tan accesible. EVI v0.1 fija once. Los cinco que más pesan en un modelo de valor:</p><div class="tbl"><table><thead><tr><th>ID</th><th>Qué pide</th><th>Cómo se acepta</th></tr></thead><tbody><tr><td>NFR-01 Rendimiento</td><td>Evaluar el DAG en menos de 100 ms (p95) y actualizar un escenario en pantalla en menos de 250 ms</td><td>100 ejecuciones tras calentamiento, en una compilación de producción, con el equipo documentado</td></tr><tr><td>NFR-03 Reproducibilidad</td><td>Mismo modelo, mismas entradas, misma versión del motor y mismo horizonte dan los mismos valores y el mismo hash</td><td>Dos ejecuciones comparadas (propuesta del curso)</td></tr><tr><td>NFR-06 Accesibilidad</td><td><b>WCAG 2.2</b> nivel AA como objetivo de diseño: teclado, foco visible, contraste, alternativa en tabla para el grafo</td><td>Recorrido con teclado; <b>no se afirma certificación</b></td></tr><tr><td>NFR-07 Privacidad</td><td>Solo datos ficticios en la demostración; nada de telemetría ni credenciales hacia terceros</td><td>Revisión de las llamadas de red (propuesta del curso)</td></tr><tr><td>NFR-08 Seguridad</td><td>Validar tamaño y esquema de lo que se importa; <b>nunca ejecutar fórmulas como código</b>; límites de nodos y de profundidad</td><td>Prueba QA-09 con una fórmula maliciosa</td></tr></tbody></table></div><p><b>WCAG 2.2</b> son las pautas de accesibilidad del contenido web (<i>Web Content Accessibility Guidelines</i>) del W3C, versión 2.2 de 2023. «AA» es el nivel intermedio. Para un grafo, que es muy visual, la pauta obliga a ofrecer una <b>alternativa tabular</b> y a no indicar el estado de un KPI solo con el color. La accesibilidad a fondo está en <a href="https://aaramirez.github.io/interaccion-humano-computador/" target="_blank" rel="noopener">«Interacción humano-computador»</a>.</p><p>Hay una frase en la especificación que merece subrayarse porque es poco común en un documento de producto: <b>«objetivos, no mediciones existentes»</b>. Los números de rendimiento son metas; se miden al final y se reportan con el ambiente y las desviaciones. Un requisito que se declara cumplido sin medirlo es una promesa, no un resultado.</p><p>También sobre la <b>auditoría</b>: en v0.1 el registro de cambios vive en el navegador y lo puede modificar quien tenga acceso a él. La especificación dice con todas las letras que <b>no se considera un control de cumplimiento real</b>. Para producción (el nivel P2) pide inicio de sesión único y control de acceso por roles, cifrado, copias de seguridad, separación por cliente, observabilidad central, prevención de fuga de datos y una auditoría protegida. Lo retomamos en el <a href="https://aaramirez.github.io/arboles-de-valor/23-hacia-el-gemelo-digital.html" target="_blank" rel="noopener">capítulo 23</a>.</p></div></section>
+<section><h2>La primera entrega vertical (<i>vertical slice</i>): demostrar el modelo antes de cargar 200 indicadores</h2><div class="prose"><p>Hay dos maneras de construir un sistema por capas. La primera es <b>horizontal</b>: terminar todo el dominio, luego todo el motor, luego toda la aplicación y por último todas las pantallas. Parece ordenada, pero la primera pantalla que alguien puede usar llega al final y el primer error de concepto se descubre tarde. La segunda es <b>vertical</b>: una rebanada delgada que cruza todas las capas con un caso mínimo pero completo.</p></div><figure class="fig fig-comparacion" id="20-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 430" style="min-width:900px" role="img" aria-label="Dos formas de construir EVI. A la izquierda, por capas horizontales: primero todo el dominio, luego todo el motor, luego toda la aplicación y al final todas las pantallas; la primera pantalla utilizable llega tarde. A la derecha, la rebanada vertical: una franja delgada que atraviesa dominio, motor, aplicación e interfaz solo con el modelo financiero de la sección 5, el árbol de nodos, la ficha y la edición de precio, clientes, costos y rotación; al final se puede cambiar un valor y ver el nuevo EBITDA con su camino.">
+  <defs></defs>
+  <text x="220" y="24" text-anchor="middle" class="t t-b">Por capas horizontales</text>
+  <text x="720" y="24" text-anchor="middle" class="t t-b">Rebanada vertical</text>
+  <rect x="20" y="40" width="400" height="56" rx="8" class="c-apl"/>
+  <text x="220.0" y="64.5" text-anchor="middle" class="t t-b">Interfaz completa</text>
+  <text x="220.0" y="80.5" text-anchor="middle" class="t t-s">los nueve módulos y 200 indicadores</text>
+  <text x="12" y="72" text-anchor="end" class="t t-b t-m">4</text>
+  <rect x="20" y="110" width="400" height="56" rx="8" class="c-tra"/>
+  <text x="220.0" y="134.5" text-anchor="middle" class="t t-b">Aplicación completa</text>
+  <text x="220.0" y="150.5" text-anchor="middle" class="t t-s">los nueve módulos y 200 indicadores</text>
+  <text x="12" y="142" text-anchor="end" class="t t-b t-m">3</text>
+  <rect x="20" y="180" width="400" height="56" rx="8" class="c-red"/>
+  <text x="220.0" y="204.5" text-anchor="middle" class="t t-b">Motor completa</text>
+  <text x="220.0" y="220.5" text-anchor="middle" class="t t-s">los nueve módulos y 200 indicadores</text>
+  <text x="12" y="212" text-anchor="end" class="t t-b t-m">2</text>
+  <rect x="20" y="250" width="400" height="56" rx="8" class="c-fis"/>
+  <text x="220.0" y="274.5" text-anchor="middle" class="t t-b">Dominio completa</text>
+  <text x="220.0" y="290.5" text-anchor="middle" class="t t-s">los nueve módulos y 200 indicadores</text>
+  <text x="12" y="282" text-anchor="end" class="t t-b t-m">1</text>
+  <text x="220" y="330" text-anchor="middle" class="t t-s t-m">Orden de construcción: 1 dominio, 2 motor,</text>
+  <text x="220" y="346" text-anchor="middle" class="t t-s t-m">3 aplicación, 4 interfaz. Nada se usa hasta el final.</text>
+  <rect x="500" y="40" width="440" height="56" rx="8" class="caja" stroke-dasharray="5 4"/>
+  <rect x="560" y="44" width="90" height="48" rx="6" class="c-apl"/>
+  <text x="605.0" y="72.5" text-anchor="middle" class="t t-b">Interfaz</text>
+  <text x="670" y="73" text-anchor="start" class="t t-s">ficha y edición de 4 entradas</text>
+  <rect x="500" y="110" width="440" height="56" rx="8" class="caja" stroke-dasharray="5 4"/>
+  <rect x="560" y="114" width="90" height="48" rx="6" class="c-tra"/>
+  <text x="605.0" y="142.5" text-anchor="middle" class="t t-b">Aplicación</text>
+  <text x="670" y="143" text-anchor="start" class="t t-s">casos de uso de escenario</text>
+  <rect x="500" y="180" width="440" height="56" rx="8" class="caja" stroke-dasharray="5 4"/>
+  <rect x="560" y="184" width="90" height="48" rx="6" class="c-red"/>
+  <text x="605.0" y="212.5" text-anchor="middle" class="t t-b">Motor</text>
+  <text x="670" y="213" text-anchor="start" class="t t-s">evaluar, DAG, reconciliar</text>
+  <rect x="500" y="250" width="440" height="56" rx="8" class="caja" stroke-dasharray="5 4"/>
+  <rect x="560" y="254" width="90" height="48" rx="6" class="c-fis"/>
+  <text x="605.0" y="282.5" text-anchor="middle" class="t t-b">Dominio</text>
+  <text x="670" y="283" text-anchor="start" class="t t-s">modelo de la sección 5 y T-FIN</text>
+  <text x="720" y="340" text-anchor="middle" class="t t-s t-m">Se demuestra: cambias el precio,</text>
+  <text x="720" y="356" text-anchor="middle" class="t t-s t-m">ves el nuevo EBITDA y el camino.</text>
+  <rect x="300" y="380" width="360" height="38" rx="8" class="c-enl"/>
+  <text x="480.0" y="403.5" text-anchor="middle" class="t t-s t-b">Primer hito: material 13,50 → 12,15, EBITDA 20 → 22,7 M</text>
+</svg></div><figcaption><b>Construir por capas contra construir por rebanadas.</b> A la izquierda, cuatro capas completas, una tras otra: nada se puede usar hasta que existe la interfaz. A la derecha, cuatro capas del mismo grosor mínimo, cada una con solo lo necesario para el modelo financiero: el dominio y las pruebas T-FIN, el motor que evalúa y reconcilia, los casos de uso del escenario y una ficha que edita cuatro entradas. Debajo, el primer hito de aceptación: material de 13,50 a 12,15 y EBITDA de 20 a 22,7 millones.</figcaption></figure><div class="prose"><p>La especificación lo llama la <b>primera rebanada vertical</b> y lo define con precisión (sección 17.1): incluye <b>únicamente</b> el modelo financiero de la sección 5, el árbol de nodos calculados, la ficha de un nodo y la edición de <b>precio, clientes, costos y rotación</b>, con recálculo. La especificación no enumera lo que queda fuera: es consecuencia de ese «únicamente» y de su objetivo (demostrar el modelo antes de cargar los 200 KPI). Por eso esperan sus turnos el catálogo completo, los 60 procesos, los 36 meses de historia, los escenarios guardados y los beneficios. El criterio de demostración es una frase: <b>un usuario selecciona una entrada, cambia su valor y ve el nuevo EBITDA y el camino exacto de propagación</b>. Y una regla dura: <b>si falla la reconciliación, no se continúa con tableros adicionales</b>.</p><p>El <b>primer hito de aceptación</b> es el que Valeria puede verificar sin saber programar: cambiar el costo unitario de materiales de 13,50 a 12,15 dólares, ver el COGS caer de 60 a 57,3 millones y el EBITDA subir de 20 a 22,7 millones, inspeccionar la fórmula, el área responsable (Compras, de Sebastián Prieto) y el camino de propagación, y <b>volver a la base intacta</b>. Además, la demostración debe salir <b>del motor real, no de cifras escritas a mano en la interfaz</b>: es la diferencia entre una maqueta y un sistema. La especificación lo reitera en su regla de terminado: no se aceptan funciones que solo muestran una maqueta sin lógica detrás.</p><p>Esto es lo que otras disciplinas llaman un <b>esqueleto andante</b> (<i>walking skeleton</i>): la implementación mínima que de verdad une las piezas de punta a punta. Se construye antes de la carne.</p></div></section>
+<section><h2>El backlog por dependencias, la definición de listo y la definición de terminado</h2><div class="prose"><p>Un <b>backlog</b> (<i>product backlog</i>) es la lista ordenada de lo que falta construir. La especificación lo escribe como una tabla de 24 <b>épicas</b> (<i>epics</i>: unidades grandes de trabajo), cada una con su prioridad, su dependencia y su <b>criterio de salida</b>, es decir, qué debe ser cierto para darla por terminada. Por ejemplo: <code>E2.3 Motor de escenarios y reconciliación</code> depende de <code>E1.2</code> (los datos semilla) y de <code>E2.2</code> (el DAG), y su salida es que <b>T-FIN-01 a T-FIN-08 pasen</b>. Todo el trabajo es <b>P0</b> (imprescindible para aceptar v0.1) salvo <code>E9</code> (calibración, servidor y agentes), que es P1 y P2 y solo empieza cuando la versión 0.1 está validada.</p></div><figure class="fig fig-mapa" id="20-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 450" style="min-width:900px" role="img" aria-label="El backlog de EVI por dependencias. Diez épicas en ocho columnas: E0 repositorio y CI; E1 dominio y datos semilla; E2 motor de cálculo; luego E3 aplicación y almacenamiento junto con E4 árbol y grafo; E5 catálogo, históricos y editor junto con E6 escenarios, oportunidades y beneficios; E7 diagnóstico y gobierno; E8 pruebas de extremo a extremo, accesibilidad y entrega; y E9 calibración, backend y agentes, que solo empieza con la versión 0.1 validada. Un recuadro marca la primera rebanada vertical: E0, E1, E2 y la primera parte de E4.">
+  <defs><marker id="g206-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <rect x="2" y="150" width="478" height="226" rx="14" fill="none" stroke="var(--good)" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="14" y="172" text-anchor="start" class="t t-s t-b" style="fill:var(--good)">Primera rebanada vertical</text>
+  <line x1="112" y1="231.0" x2="128" y2="231.0" class="ln" style="stroke-width:1.4" marker-end="url(#g206-muted)"/>
+  <line x1="232" y1="231.0" x2="248" y2="231.0" class="ln" style="stroke-width:1.4" marker-end="url(#g206-muted)"/>
+  <line x1="352" y1="231.0" x2="368" y2="91.0" class="ln" style="stroke-width:1.4" marker-end="url(#g206-muted)"/>
+  <line x1="352" y1="231.0" x2="368" y2="331.0" class="ln" style="stroke-width:1.4" marker-end="url(#g206-muted)"/>
+  <line x1="472" y1="331.0" x2="488" y2="91.0" class="ln" style="stroke-width:1.4" marker-end="url(#g206-muted)"/>
+  <line x1="472" y1="331.0" x2="488" y2="331.0" class="ln" style="stroke-width:1.4" marker-end="url(#g206-muted)"/>
+  <line x1="472" y1="91.0" x2="488" y2="91.0" class="ln" style="stroke-width:1.4" marker-end="url(#g206-muted)"/>
+  <line x1="472" y1="91.0" x2="608" y2="231.0" class="ln" style="stroke-width:1.4" marker-end="url(#g206-muted)"/>
+  <line x1="592" y1="91.0" x2="608" y2="231.0" class="ln" style="stroke-width:1.4" marker-end="url(#g206-muted)"/>
+  <line x1="592" y1="331.0" x2="608" y2="231.0" class="ln" style="stroke-width:1.4" marker-end="url(#g206-muted)"/>
+  <line x1="712" y1="231.0" x2="728" y2="231.0" class="ln" style="stroke-width:1.4" marker-end="url(#g206-muted)"/>
+  <line x1="832" y1="231.0" x2="848" y2="231.0" class="ln" style="stroke-width:1.4" marker-end="url(#g206-muted)"/>
+  <rect x="8" y="200" width="104" height="62" rx="9" class="c-enl"/>
+  <text x="60.0" y="219.5" text-anchor="middle" class="t t-b">E0</text>
+  <text x="60.0" y="235.5" text-anchor="middle" class="t t-xs">Repositorio</text>
+  <text x="60.0" y="251.5" text-anchor="middle" class="t t-xs">y CI</text>
+  <rect x="128" y="200" width="104" height="62" rx="9" class="c-enl"/>
+  <text x="180.0" y="219.5" text-anchor="middle" class="t t-b">E1</text>
+  <text x="180.0" y="235.5" text-anchor="middle" class="t t-xs">Dominio y</text>
+  <text x="180.0" y="251.5" text-anchor="middle" class="t t-xs">datos semilla</text>
+  <rect x="248" y="200" width="104" height="62" rx="9" class="c-enl"/>
+  <text x="300.0" y="219.5" text-anchor="middle" class="t t-b">E2</text>
+  <text x="300.0" y="235.5" text-anchor="middle" class="t t-xs">Motor de</text>
+  <text x="300.0" y="251.5" text-anchor="middle" class="t t-xs">cálculo</text>
+  <rect x="368" y="60" width="104" height="62" rx="9" class="c-tra"/>
+  <text x="420.0" y="79.5" text-anchor="middle" class="t t-b">E3</text>
+  <text x="420.0" y="95.5" text-anchor="middle" class="t t-xs">Aplicación y</text>
+  <text x="420.0" y="111.5" text-anchor="middle" class="t t-xs">almacenamiento</text>
+  <rect x="368" y="300" width="104" height="62" rx="9" class="c-apl"/>
+  <text x="420.0" y="319.5" text-anchor="middle" class="t t-b">E4</text>
+  <text x="420.0" y="335.5" text-anchor="middle" class="t t-xs">Árbol, grafo</text>
+  <text x="420.0" y="351.5" text-anchor="middle" class="t t-xs">y fichas</text>
+  <rect x="488" y="60" width="104" height="62" rx="9" class="c-apl"/>
+  <text x="540.0" y="79.5" text-anchor="middle" class="t t-b">E5</text>
+  <text x="540.0" y="95.5" text-anchor="middle" class="t t-xs">Catálogo, hist.</text>
+  <text x="540.0" y="111.5" text-anchor="middle" class="t t-xs">y editor</text>
+  <rect x="488" y="300" width="104" height="62" rx="9" class="c-apl"/>
+  <text x="540.0" y="319.5" text-anchor="middle" class="t t-b">E6</text>
+  <text x="540.0" y="335.5" text-anchor="middle" class="t t-xs">Escenarios y</text>
+  <text x="540.0" y="351.5" text-anchor="middle" class="t t-xs">beneficios</text>
+  <rect x="608" y="200" width="104" height="62" rx="9" class="c-tra"/>
+  <text x="660.0" y="219.5" text-anchor="middle" class="t t-b">E7</text>
+  <text x="660.0" y="235.5" text-anchor="middle" class="t t-xs">Diagnóstico</text>
+  <text x="660.0" y="251.5" text-anchor="middle" class="t t-xs">y gobierno</text>
+  <rect x="728" y="200" width="104" height="62" rx="9" class="c-tra"/>
+  <text x="780.0" y="219.5" text-anchor="middle" class="t t-b">E8</text>
+  <text x="780.0" y="235.5" text-anchor="middle" class="t t-xs">E2E, accesib.</text>
+  <text x="780.0" y="251.5" text-anchor="middle" class="t t-xs">y entrega</text>
+  <rect x="848" y="200" width="104" height="62" rx="9" class="c-fis"/>
+  <text x="900.0" y="219.5" text-anchor="middle" class="t t-b">E9</text>
+  <text x="900.0" y="235.5" text-anchor="middle" class="t t-xs">Calibración,</text>
+  <text x="900.0" y="251.5" text-anchor="middle" class="t t-xs">backend, agentes</text>
+  <text x="480" y="410" text-anchor="middle" class="t t-s t-m">E5 necesita E3 y E4; E7 necesita E3, E5 y E6; E8 cierra E4 a E7. Una flecha dice «necesita que esté terminada».</text>
+  <text x="480" y="430" text-anchor="middle" class="t t-s t-m">No es un calendario: es el orden en que las piezas se pueden construir sin rehacer nada.</text>
+</svg></div><figcaption><b>Las diez familias de épicas y su orden.</b> De izquierda a derecha: E0 repositorio y CI; E1 dominio y datos semilla; E2 motor; luego, en paralelo, E3 aplicación y almacenamiento y E4 árbol, grafo y fichas; E5 catálogo e históricos y E6 escenarios y beneficios; E7 diagnóstico y gobierno; E8 pruebas de extremo a extremo y entrega; y E9, lo posterior. El recuadro punteado verde marca la primera rebanada vertical. Una flecha dice «necesita que esté terminada». No es un calendario: es el orden en que las piezas pueden construirse sin rehacer nada.</figcaption></figure><div class="prose"><p>Mira cómo el orden protege a Valeria de un error clásico: arrancar por los tableros. Los tableros (<code>E4</code>, <code>E5</code>, <code>E6</code>) <b>dependen</b> del motor y de los datos; un tablero sin motor mostraría números inventados. El laboratorio siguiente deja experimentarlo.</p></div><div class="lab" id="20-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Backlog por dependencias</h3></div><p class="hint">Son las 24 épicas de la especificación. Haz clic en las que estén listas para terminarlas y mira qué otras se desbloquean. Intenta llegar al primer hito (la rebanada vertical) con la menor cantidad posible de épicas, y luego reabre una de las primeras para ver cuántas dependían de ella.</p><style>
+[id="20-lab-2"] .v20b-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+[id="20-lab-2"] .v20b-prog{flex:1 1 200px;min-width:160px;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+[id="20-lab-2"] .v20b-prog i{display:block;height:100%;background:var(--good);transition:width .25s}
+[id="20-lab-2"] .v20b-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+[id="20-lab-2"] .v20b-g{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;display:grid;gap:5px;align-content:start;min-width:0}
+[id="20-lab-2"] .v20b-g h4{margin:0;font:700 .7rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+[id="20-lab-2"] .v20b-e{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;text-align:left;align-items:center;border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:7px;background:var(--paper);padding:4px 8px;font:500 .76rem var(--f-display);cursor:pointer;color:var(--ink)}
+[id="20-lab-2"] .v20b-e b{font:700 .74rem var(--f-mono)}
+[id="20-lab-2"] .v20b-e.lista{border-left-color:var(--accent);background:var(--accent-soft)}
+[id="20-lab-2"] .v20b-e.hecha{border-left-color:var(--good)}
+[id="20-lab-2"] .v20b-e.hecha b::after{content:" ✓"}
+[id="20-lab-2"] .v20b-e.bloq{opacity:.55;cursor:not-allowed}
+[id="20-lab-2"] .v20b-e.hito{outline:2px dashed var(--good);outline-offset:1px}
+[id="20-lab-2"] .v20b-e.sel{box-shadow:0 0 0 2px var(--ink)}
+[id="20-lab-2"] .v20b-det{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px;font:500 .82rem var(--f-display)}
+[id="20-lab-2"] .v20b-leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 .74rem var(--f-display);color:var(--muted)}
+[id="20-lab-2"] .v20b-leyenda i{display:inline-block;width:11px;height:11px;border-radius:3px;border:1px solid var(--line);margin-right:4px;vertical-align:-1px}
+</style>
+<div class="v20b-bar">
+  <button type="button" id="v20b-sig">Terminar la siguiente lista</button>
+  <button type="button" id="v20b-min">Mostrar la rebanada vertical</button>
+  <button type="button" id="v20b-rei">Reiniciar</button>
+  <div class="v20b-prog" aria-hidden="true"><i id="v20b-pb" style="width:0%"></i></div>
+</div>
+<div class="v20b-leyenda"><span><i style="background:var(--accent-soft);border-left:4px solid var(--accent)"></i>lista para empezar</span><span><i style="background:var(--paper);opacity:.55"></i>bloqueada</span><span><i style="background:var(--paper);border-left:4px solid var(--good)"></i>terminada</span><span><i style="outline:2px dashed var(--good)"></i>parte del primer hito</span></div>
+<div class="v20b-grid" id="v20b-grid"></div>
+<div class="v20b-det" id="v20b-det" aria-live="polite">Haz clic en una épica lista para terminarla, o en una terminada para reabrirla (se reabren también las que dependían de ella).</div>
+<div class="readout texto" aria-live="polite" id="v20b-out"></div>
+<p class="hint">Las 24 épicas y sus dependencias son las de la tabla de la sección 17 de la especificación; las dependencias escritas con el nombre de un grupo («E2») se tomaron como todas las tareas del grupo. El primer hito es la rebanada vertical de la sección 17.1: E0.1 a E2.3 y la primera parte de E4.1.</p></div><div class="prose"><p>Dos definiciones completan el método, y son las que impiden que «terminado» signifique «me parece que sí»:</p><ul><li><b>Definición de listo</b> (<i>Definition of Ready</i>, DoR): una historia está lista para empezar cuando tiene objetivo, dependencias, datos, fórmula o reglas, estados de error, criterio de aceptación y alcance definido. Si no, es una idea, no una tarea.</li><li><b>Definición de terminado</b> (<i>Definition of Done</i>, DoD): implementación, revisión de código, pruebas, validación de fórmulas, documentación y trazabilidad, estados de error, navegación accesible, integración continua en verde y <b>ninguna deuda crítica sin declarar</b>. Y la regla final: no se declara completado un requisito no probado.</li></ul><p>La instrucción de arranque para un equipo humano o una <b>fábrica de software</b> (<i>software factory</i>: un sistema de agentes que construye software, a fondo en <a href="https://aaramirez.github.io/fabricas-de-software/" target="_blank" rel="noopener">«Fábricas de software»</a>) cierra con tres prohibiciones: no inventar fórmulas, pesos ni relaciones causales; no declarar completado lo no probado; y, si un requisito es ambiguo, <b>registrar una decisión provisional y su supuesto</b>, y escalar al responsable antes de publicar lo que afecte la integridad financiera o la seguridad. En el <a href="https://aaramirez.github.io/arboles-de-valor/22-agentes-sobre-el-arbol.html" target="_blank" rel="noopener">capítulo 22</a> vemos cómo este puente se usa con un agente.</p></div><div class="caso"><b>Un caso real</b><p>Una empresa de consumo masivo de la región encargó un tablero de desempeño y empezó, como suele pasar, por las pantallas: doce vistas con gráficos listos en tres meses. A la hora de la verdad, el EBITDA de la pantalla de resumen y el de la de escenarios diferían en unos cientos de dólares porque cada vista redondeaba y sumaba a su manera. Nadie supo cuál era el correcto, y la directora financiera pidió congelar el proyecto. Lo retomaron al revés: un núcleo de cálculo con ocho casos de prueba que debían cuadrar al centavo, una sola pantalla para editar cuatro entradas y, solo después, las demás vistas leyendo el mismo resultado. Las pantallas nuevas tardaron menos que las primeras, porque ya no tenían que decidir cuánto valía nada.</p></div><div class="ml"><b>En la práctica</b><p>Cada pieza de la pila tiene alternativas públicas y maduras. Para el grafo, además de <b>React Flow</b>, existen <b>Cytoscape.js</b> y <b>D3</b>; para los gráficos, <b>ECharts</b>, <b>Plotly</b> o <b>Recharts</b>; para validar esquemas, <b>Zod</b>, <b>Valibot</b> o <b>JSON Schema</b>; para decimales, <b>decimal.js</b> o <b>big.js</b>; para pruebas de extremo a extremo, <b>Playwright</b> o <b>Cypress</b>. Lo que no cambia de un producto a otro es la regla de dependencia: el cálculo no depende de la pantalla.</p></div><div class="prose"><p>La idea clave: <b>Se construye primero lo que demuestra que el modelo es correcto; las pantallas vienen después y nunca calculan por su cuenta.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué el motor no puede importar nada de React?</summary><p>Porque entonces su resultado podría depender del estado de la pantalla y dejaría de ser reproducible; además, no se podría mover a un servidor ni probar sin una interfaz.</p></details><details><summary>Un desarrollador propone que la pantalla de escenarios recalcule el EBITDA «para ir más rápido». ¿Qué le responde la arquitectura?</summary><p>Que no: habría dos fuentes de verdad para el cálculo. La pantalla pide la evaluación a la capa de aplicación y muestra lo que el motor devuelve.</p></details><details><summary>El motor TypeScript evalúa en 80 ms (p95) con el catálogo completo. ¿Cumple el NFR-01?</summary><p>Sí, porque el objetivo es menor a 100 ms; pero solo si se midió en una compilación de producción, con 100 ejecuciones tras calentamiento y con el equipo documentado.</p></details><details><summary>¿Por qué la cobertura de 90 % no basta para aceptar el motor?</summary><p>Porque mide cuánto código se ejecuta, no si los números son correctos. Por eso se exigen los ocho casos dorados con error de US$0,01.</p></details><details><summary>En el backlog, ¿por qué E4.1 (el árbol de valor) no se construye antes que E2.3 (escenarios y reconciliación)?</summary><p>Porque la pantalla necesita un motor que cuadre; si no, mostraría cifras sin respaldo y el primer error de cálculo se descubriría ya con la interfaz construida.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un <b>ADR</b> (<i>architecture decision record</i>) y por qué la especificación pide uno para el decimal, el DAG, el almacenamiento y la pila?<small>Pista: busca «architecture decision record Michael Nygard».</small></li><li>¿Qué es una <b>clave de idempotencia</b> (<i>idempotency key</i>) y cómo la usan las interfaces de pago para no cobrar dos veces cuando un cliente reintenta?<small>Pista: busca «idempotency key API payments».</small></li><li>¿Qué es el <b>origen</b> (<i>origin</i>) de una página web y por qué el navegador aplica reglas de seguridad distintas a una página abierta desde <code>file://</code> que a una servida por <code>https://</code>?<small>Pista: busca «same-origin policy».</small></li><li>¿Qué es una <b>prueba de mutación</b> (<i>mutation testing</i>) y qué le agrega a una cobertura de 90 %?<small>Pista: busca «mutation testing coverage».</small></li><li>¿Qué cambió de WCAG 2.1 a <b>WCAG 2.2</b>?<small>Pista: busca «What's new in WCAG 2.2».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener">WCAG 2.2, Recomendación del W3C (inglés) <small>referencia</small></a><a class="vid" href="https://martinfowler.com/articles/practical-test-pyramid.html" target="_blank" rel="noopener">La pirámide de pruebas práctica, por Ham Vocke (inglés) <small>lectura</small></a><a class="vid" href="https://alistair.cockburn.us/hexagonal-architecture" target="_blank" rel="noopener">Arquitectura hexagonal, por Alistair Cockburn (inglés) <small>lectura</small></a><a class="vid" href="https://scrumguides.org/scrum-guide.html" target="_blank" rel="noopener">Guía de Scrum: la definición de terminado (inglés) <small>referencia</small></a><a class="vid" href="https://reactflow.dev/" target="_blank" rel="noopener">React Flow: documentación (inglés) <small>referencia</small></a><a class="vid" href="https://mikemcl.github.io/decimal.js/" target="_blank" rel="noopener">decimal.js: documentación (inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="20-lab-1"]');
+  const q=s=>R.querySelector(s);
+  const NS='http://www.w3.org/2000/svg';
+  const CAPAS={
+    web:{n:'Interfaz web',x:210,y:12,w:220,h:54,sub:'React'},
+    app:{n:'Aplicación',x:210,y:104,w:220,h:54,sub:'casos de uso'},
+    eng:{n:'Motor',x:20,y:204,w:240,h:54,sub:'fórmulas y escenarios'},
+    sto:{n:'Almacenamiento',x:380,y:204,w:240,h:54,sub:'puertos y JSON'},
+    dom:{n:'Dominio',x:20,y:310,w:600,h:54,sub:'entidades, unidades, dinero'}};
+  const ORDEN=['web','app','eng','sto','dom'];
+  const OK={'web>app':'La interfaz consume los casos de uso.','app>eng':'La aplicación orquesta el motor.','app>sto':'La aplicación guarda y lee por los puertos.','app>dom':'Usa las entidades.','eng>dom':'El motor opera sobre las entidades.','sto>dom':'Guarda y lee entidades.'};
+  const MAL={
+    'web>dom':'La interfaz solo consume la aplicación; si necesita las entidades, se las entrega ella.',
+    'web>eng':'La pantalla calcularía por su cuenta: habría dos fuentes de verdad para el EBITDA.',
+    'web>sto':'La pantalla se saltaría la aplicación y sus validaciones.',
+    'app>web':'La aplicación pasaría a depender de React: no podría ser un servidor.',
+    'eng>web':'El motor dejaría de ser puro: no puede depender de React.',
+    'eng>app':'El motor llamaría a quien lo orquesta: se cierra un ciclo.',
+    'eng>sto':'El motor no lee ni guarda: recibe el modelo ya cargado.',
+    'sto>web':'El almacenamiento no puede conocer la pantalla.',
+    'sto>app':'El almacenamiento llamaría a quien lo usa: se cierra un ciclo.',
+    'sto>eng':'El almacenamiento no calcula.',
+    'dom>web':'El dominio no mira hacia arriba.','dom>app':'El dominio no mira hacia arriba.','dom>eng':'El dominio quedaría atado al cálculo y no podría usarse sin él.','dom>sto':'El dominio no mira hacia arriba.'};
+  const INI=['web>app','app>eng','app>sto','app>dom','eng>dom','sto>dom'];
+  let deps=INI.slice(),origen=null,arr=null;
+  function tok(n){return getComputedStyle(R).getPropertyValue(n).trim()||'#888'}
+  const sel1=q('#v20a-d'),sel2=q('#v20a-h');
+  ORDEN.forEach(k=>{sel1.add(new Option(CAPAS[k].n,k));sel2.add(new Option(CAPAS[k].n,k))});
+  sel1.value='web';sel2.value='eng';
+  function borde(a,b,off){ // punto del borde de a hacia b
+    const A=CAPAS[a],B=CAPAS[b];
+    const ax=A.x+A.w/2,ay=A.y+A.h/2,bx=B.x+B.w/2,by=B.y+B.h/2;
+    let dx=bx-ax,dy=by-ay;const L=Math.hypot(dx,dy)||1;const px=-dy/L*off,py=dx/L*off;
+    const t=Math.min((A.w/2)/Math.abs(dx||1e-9),(A.h/2)/Math.abs(dy||1e-9));
+    return [ax+dx*t+px,ay+dy*t+py];
+  }
+  function ciclos(){
+    const g={};ORDEN.forEach(k=>g[k]=[]);deps.forEach(d=>{const[a,b]=d.split('>');g[a].push(b)});
+    let hallado=null;const est={};
+    function dfs(u,ruta){
+      est[u]=1;ruta.push(u);
+      for(const v of g[u]){
+        if(hallado)return;
+        if(est[v]===1){hallado=ruta.slice(ruta.indexOf(v)).concat(v);return}
+        if(!est[v])dfs(v,ruta);
+      }
+      ruta.pop();est[u]=2;
+    }
+    ORDEN.forEach(k=>{if(!est[k]&&!hallado)dfs(k,[])});
+    return hallado;
+  }
+  function pintar(){
+    const svg=q('#v20a-svg');svg.innerHTML='';
+    const ink=tok('--ink'),muted=tok('--muted'),line=tok('--line'),card=tok('--card'),acc=tok('--accent'),accs=tok('--accent-soft'),warm=tok('--warm'),good=tok('--good');
+    const defs=document.createElementNS(NS,'defs');
+    [['m',muted],['w',warm]].forEach(([id,c])=>{defs.innerHTML+='<marker id="v20a-'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="'+c+'"/></marker>'});
+    svg.appendChild(defs);
+    const malas=new Set(deps.filter(d=>MAL[d]));
+    deps.forEach(d=>{
+      const[a,b]=d.split('>');const p1=borde(a,b,7),p2=borde(b,a,-7);
+      const l=document.createElementNS(NS,'line');
+      l.setAttribute('x1',p1[0]);l.setAttribute('y1',p1[1]);l.setAttribute('x2',p2[0]);l.setAttribute('y2',p2[1]);
+      const mal=malas.has(d);
+      l.setAttribute('stroke',mal?warm:muted);l.setAttribute('stroke-width',mal?2.4:2);if(mal)l.setAttribute('stroke-dasharray','6 4');
+      l.setAttribute('marker-end','url(#v20a-'+(mal?'w':'m')+')');svg.appendChild(l);
+    });
+    ORDEN.forEach(k=>{
+      const c=CAPAS[k];const g=document.createElementNS(NS,'g');g.setAttribute('data-k',k);g.style.cursor='pointer';
+      const r=document.createElementNS(NS,'rect');r.setAttribute('x',c.x);r.setAttribute('y',c.y);r.setAttribute('width',c.w);r.setAttribute('height',c.h);r.setAttribute('rx',10);
+      r.setAttribute('fill',origen===k?accs:card);r.setAttribute('stroke',origen===k?acc:line);r.setAttribute('stroke-width',origen===k?2.5:1.5);g.appendChild(r);
+      const t=document.createElementNS(NS,'text');t.setAttribute('x',c.x+c.w/2);t.setAttribute('y',c.y+23);t.setAttribute('text-anchor','middle');t.setAttribute('fill',ink);t.setAttribute('font-size','14');t.setAttribute('font-weight','700');t.textContent=c.n;g.appendChild(t);
+      const t2=document.createElementNS(NS,'text');t2.setAttribute('x',c.x+c.w/2);t2.setAttribute('y',c.y+41);t2.setAttribute('text-anchor','middle');t2.setAttribute('fill',muted);t2.setAttribute('font-size','11');t2.textContent=c.sub;g.appendChild(t2);
+      svg.appendChild(g);
+    });
+    if(arr){
+      const l=document.createElementNS(NS,'line');l.setAttribute('x1',arr[0]);l.setAttribute('y1',arr[1]);l.setAttribute('x2',arr[2]);l.setAttribute('y2',arr[3]);l.setAttribute('stroke',acc);l.setAttribute('stroke-width',2);l.setAttribute('stroke-dasharray','3 4');svg.appendChild(l);
+    }
+    const ul=q('#v20a-lista');ul.innerHTML='';
+    deps.forEach((d,i)=>{
+      const[a,b]=d.split('>');const mal=!!MAL[d];
+      const li=document.createElement('li');if(mal)li.className='mal';
+      li.innerHTML='<b>'+CAPAS[a].n+' → '+CAPAS[b].n+'</b><span>'+(mal?'Rompe la arquitectura. '+MAL[d]:'Permitida. '+(OK[d]||''))+'</span>';
+      const bt=document.createElement('button');bt.type='button';bt.textContent='Quitar';bt.setAttribute('aria-label','Quitar la dependencia '+CAPAS[a].n+' hacia '+CAPAS[b].n);bt.onclick=()=>{deps.splice(i,1);pintar()};li.appendChild(bt);ul.appendChild(li);
+    });
+    const nm=deps.filter(d=>MAL[d]).length,cic=ciclos();
+    let msg;
+    if(!nm&&!cic)msg='<b>La arquitectura se sostiene.</b> '+deps.length+' dependencias, todas hacia abajo, sin ciclos. Es el estado que una prueba de arquitectura exigiría en cada cambio.';
+    else{
+      msg='<b>'+nm+' de '+deps.length+' dependencias rompen la arquitectura.</b> ';
+      if(cic)msg+='Además hay un ciclo: '+cic.map(k=>CAPAS[k].n).join(' → ')+'. Con un ciclo ninguna de las capas se puede probar, cambiar ni reutilizar sola. ';
+      msg+='Una herramienta de revisión del repositorio (una regla de importaciones en la integración continua) debería rechazar el cambio antes de llegar a la rama principal.';
+    }
+    q('#v20a-out').innerHTML='<span>'+msg+'</span>';
+  }
+  function agregar(a,b){
+    if(a===b){q('#v20a-out').innerHTML='<span>Una capa no depende de sí misma: elige dos distintas.</span>';return}
+    const d=a+'>'+b;
+    if(deps.indexOf(d)>=0){q('#v20a-out').innerHTML='<span>Esa dependencia ya está en la lista.</span>';return}
+    deps.push(d);origen=null;pintar();
+  }
+  q('#v20a-add').onclick=()=>agregar(sel1.value,sel2.value);
+  q('#v20a-rei').onclick=()=>{deps=INI.slice();origen=null;arr=null;pintar()};
+  const svg=q('#v20a-svg');
+  function punto(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=svg.getScreenCTM().inverse();const r=p.matrixTransform(m);return[r.x,r.y]}
+  function capaEn(x,y){return ORDEN.find(k=>{const c=CAPAS[k];return x>=c.x&&x<=c.x+c.w&&y>=c.y&&y<=c.y+c.h})||null}
+  let arrastre=null;
+  svg.addEventListener('pointerdown',e=>{const[x,y]=punto(e);const k=capaEn(x,y);if(!k)return;arrastre=k;svg.setPointerCapture(e.pointerId);
+    const c=CAPAS[k];arr=[c.x+c.w/2,c.y+c.h/2,x,y];pintar()});
+  svg.addEventListener('pointermove',e=>{if(!arrastre)return;const[x,y]=punto(e);const c=CAPAS[arrastre];arr=[c.x+c.w/2,c.y+c.h/2,x,y];pintar()});
+  svg.addEventListener('pointerup',e=>{
+    if(!arrastre)return;const[x,y]=punto(e);const k=capaEn(x,y);const a=arrastre;arrastre=null;arr=null;
+    if(k&&k!==a){agregar(a,k)}
+    else if(k===a){ if(origen&&origen!==k){agregar(origen,k)} else {origen=(origen===k)?null:k;pintar()} }
+    else pintar();
+  });
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="20-lab-2"]');
+  const q=s=>R.querySelector(s);
+  const E=[
+    ['E0.1','Repositorio y CI',[]],['E0.2','Decisiones de arquitectura (ADR)',['E0.1']],
+    ['E1.1','Esquemas de dominio y contrato JSON',['E0.1','E0.2']],['E1.2','Datos semilla financieros',['E1.1']],
+    ['E2.1','AST, unidades y evaluador decimal',['E1.1']],['E2.2','DAG y validación del modelo',['E2.1']],
+    ['E2.3','Escenarios y reconciliación (T-FIN)',['E1.2','E2.2']],['E2.4','Score y sensibilidad',['E2.3']],
+    ['E3.1','Puertos de aplicación y repositorio local',['E1.1','E1.2','E2.1','E2.2','E2.3','E2.4']],['E3.2','Importar, exportar y registro',['E3.1']],
+    ['E4.1','Estructura, panorama y árbol de valor',['E2.3']],['E4.2','Panel de detalle, filtros y grafo',['E4.1']],
+    ['E5.1','Catálogo de 200 KPI y 60 procesos',['E1.1']],['E5.2','Históricos de 36 meses',['E5.1','E2.2']],
+    ['E5.3','Organización, procesos y catálogo (UI)',['E4.2','E5.1']],['E5.4','Editor de borradores y pesos',['E3.1','E3.2','E5.3']],
+    ['E6.1','Escenarios, comparador y puente (UI)',['E2.4','E4.1','E4.2']],['E6.2','Radar y oportunidades',['E6.1']],['E6.3','Iniciativas, evidencia y beneficios',['E6.2']],
+    ['E7.1','Diagnóstico por reglas y registro de IA',['E5.1','E5.2','E5.3','E5.4','E6.1','E6.2','E6.3']],['E7.2','Gobierno (UI)',['E3.1','E3.2','E5.4']],
+    ['E8.1','E2E, accesibilidad y rendimiento',['E4.1','E4.2','E5.1','E5.2','E5.3','E5.4','E6.1','E6.2','E6.3','E7.1','E7.2']],['E8.2','Build, manual y entrega',['E8.1']],
+    ['E9','Calibración, backend y agentes (P1/P2)',['E8.2']]];
+  const MAP={};E.forEach(e=>MAP[e[0]]={id:e[0],n:e[1],d:e[2]});
+  const HITO=['E0.1','E0.2','E1.1','E1.2','E2.1','E2.2','E2.3','E4.1'];
+  const GRUPOS=[['E0','Cimientos'],['E1','Dominio y contrato'],['E2','Motor'],['E3','Aplicación y datos'],['E4','Árbol y grafo'],['E5','Catálogo y editor'],['E6','Escenarios y beneficios'],['E7','Diagnóstico y gobierno'],['E8','Pruebas y entrega'],['E9','Después de la v0.1']];
+  let hecha=new Set(),sel=null;
+  const estado=id=>hecha.has(id)?'hecha':(MAP[id].d.every(x=>hecha.has(x))?'lista':'bloq');
+  function dependientes(id){const r=new Set();let ch=true;r.add(id);while(ch){ch=false;E.forEach(e=>{if(!r.has(e[0])&&e[2].some(x=>r.has(x))){r.add(e[0]);ch=true}})}r.delete(id);return r}
+  let ultimo='';
+  function clic(id){
+    const s=estado(id);
+    if(s==='lista'){hecha.add(id);ultimo='Terminaste '+id+'.';}
+    else if(s==='hecha'){const dep=[...dependientes(id)].filter(x=>hecha.has(x));hecha.delete(id);dep.forEach(x=>hecha.delete(x));ultimo='Reabriste '+id+(dep.length?' y, con ella, '+dep.join(', ')+': dependían de ella.':'.');}
+    else{const f=MAP[id].d.filter(x=>!hecha.has(x));ultimo=id+' sigue bloqueada: le falta '+f.join(', ')+'.';}
+    sel=id;pintar();
+  }
+  function pintar(){
+    const g=q('#v20b-grid');g.innerHTML='';
+    GRUPOS.forEach(([p,nom])=>{
+      const d=document.createElement('div');d.className='v20b-g';d.innerHTML='<h4>'+p+' · '+nom+'</h4>';
+      E.filter(e=>e[0].split('.')[0]===p).forEach(e=>{
+        const s=estado(e[0]);
+        const b=document.createElement('button');b.type='button';
+        b.className='v20b-e '+s+(HITO.indexOf(e[0])>=0?' hito':'')+(sel===e[0]?' sel':'');
+        b.innerHTML='<b>'+e[0]+'</b><span>'+e[1]+'</span>';
+        b.setAttribute('aria-label',e[0]+' '+e[1]+': '+(s==='hecha'?'terminada':s==='lista'?'lista para empezar':'bloqueada'));
+        b.onclick=()=>clic(e[0]);d.appendChild(b);
+      });
+      g.appendChild(d);
+    });
+    const n=hecha.size;q('#v20b-pb').style.width=(n/E.length*100)+'%';
+    const det=q('#v20b-det');
+    if(sel){const m=MAP[sel];det.innerHTML='<b>'+m.id+' · '+m.n+'</b><br>Depende de: '+(m.d.length?m.d.join(', '):'nada (es el punto de partida)')+'. '+ultimo;}
+    const hh=HITO.filter(x=>hecha.has(x)).length;
+    const listas=E.filter(e=>estado(e[0])==='lista').map(e=>e[0]);
+    let msg;
+    if(hh===HITO.length){msg='<b>Primer hito alcanzado.</b> Con solo '+HITO.length+' de las 24 épicas ya se puede cambiar el costo de material de 13,50 a 12,15 y ver el EBITDA pasar de 20 a 22,7 millones, con su fórmula y su camino. Ninguna pantalla de catálogo, organización o beneficios hizo falta: eso es construir primero lo que demuestra que el modelo es correcto.';}
+    else msg='<b>'+n+' de '+E.length+' épicas terminadas; '+hh+' de las '+HITO.length+' del primer hito.</b> '+(listas.length?'Listas para empezar ahora: '+listas.join(', ')+'.':'No queda ninguna lista.')+' Una épica bloqueada no es una épica lenta: es una que todavía no tiene sobre qué construir.';
+    q('#v20b-out').innerHTML='<span>'+msg+'</span>';
+  }
+  q('#v20b-sig').onclick=()=>{const l=E.find(e=>estado(e[0])==='lista');if(l){clic(l[0])}};
+  q('#v20b-min').onclick=()=>{hecha=new Set(HITO);sel='E4.1';ultimo='Marcaste la rebanada vertical completa.';pintar()};
+  q('#v20b-rei').onclick=()=>{hecha=new Set();sel=null;ultimo='';q('#v20b-det').innerHTML='Haz clic en una épica lista para terminarla, o en una terminada para reabrirla (se reabren también las que dependían de ella).';pintar();q('#v20b-det').innerHTML='Haz clic en una épica lista para terminarla, o en una terminada para reabrirla (se reabren también las que dependían de ella).'};
+  pintar();
+})();
+</script>
+</body>
+</html>

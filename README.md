@@ -4,7 +4,7 @@ El árbol de inductores de valor (VDT, Value Driver Tree): cómo se conecta cada
 
 **Ver en línea:** https://aaramirez.github.io/arboles-de-valor/
 
-Este repositorio solo tiene el sitio generado. El curso está en preparación: la tabla de contenido ya está publicada para revisión.
+Este repositorio solo tiene el sitio generado. Curso completo: 23 capítulos con laboratorios interactivos, diagramas y prácticas, más el código de ejemplo `evi-ejemplo.zip` (un motor de valor en Python).
 
 | # | Capítulo |
 |---|---|

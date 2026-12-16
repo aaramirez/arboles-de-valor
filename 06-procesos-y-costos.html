@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Procesos y costos · Árboles de valor: del indicador al EBITDA · Árboles de valor: del indicador al EBITDA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El árbol de inductores de valor (VDT, Value Driver Tree): cómo se conecta cada indicador de cada área con los ingresos, los costos y el EBITDA, qué fuentes y marcos lo sostienen (DuPont, gestión basada en valor, Balanced Scorecard, OKR, EPM, APQC, costeo ABC), las metodologías para construirlo, la matemática de pesos, sensibilidad y atribución, cómo repartir entre las áreas indicadores compartidos como el churn, las herramientas del mercado y una plataforma completa, EVI, con su modelo de datos, su motor de cálculo y sus agentes de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="procesos-y-costos">
+<header class="topbar"><a class="brand" href="index.html">Árboles de <b>valor</b>: del indicador al EBITDA</a><span class="eyebrow">Curso visual e interactivo · Empresas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 23</span><h1>Procesos y costos: APQC, la cadena de valor y el costeo ABC</h1><p class="lede">Sebastián Prieto tiene un indicador (el costo unitario de material) y Valeria Saavedra una línea del estado de resultados (el costo de ventas). Entre los dos hay un proceso, el que negocia y compra, y un costo, el de hacerlo. Este capítulo baja del indicador al proceso que lo produce y al costo que consume, con los catálogos y los métodos que usan las empresas: la cadena de valor de Porter, el catálogo de procesos de APQC, el costeo basado en actividades y la minería de procesos.</p><p class="descargas"><a href="06-procesos-y-costos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p><b>Alimentos Ejemplo</b> reporta 20,0 millones de EBITDA (utilidad antes de intereses, impuestos, depreciación y amortización). Cuando <b>Valeria Saavedra</b> pregunta «¿de dónde sale el costo de ventas?», el árbol contesta con inductores: unidades, costo de material, costo variable de producción. Pero cuando <b>Sebastián Prieto</b> pregunta «¿quién tiene que hacer qué para bajar el costo de material?», el árbol necesita otra pieza: el <b>proceso</b>. Un indicador no mejora solo: lo mejora un proceso (negociar, comprar, programar la planta), y cada proceso consume gente, máquinas y tiempo, que son costos. Este capítulo une las tres piezas: indicador, proceso y costo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una receta de cocina. El <b>indicador</b> es el sabor del plato; el <b>proceso</b> es la receta con sus pasos; el <b>costo</b> es lo que gastan los ingredientes, el gas y las horas de cocinero. Si quieres mejorar el sabor, no regañas al plato: revisas un paso de la receta. Y si quieres saber cuánto cuesta cada plato, no reparte el gasto del restaurante en partes iguales: miras cuánto tiempo de cocina y cuántos ingredientes usó cada uno.</p></div></section>
+<section><h2>La cadena de valor de Porter: actividades primarias y de apoyo</h2><div class="prose"><p><b>Michael Porter</b>, de la Escuela de Negocios de Harvard, propuso la <b>cadena de valor</b> (<i>value chain</i>) en su libro <i>Competitive Advantage</i> (1985). La idea: una empresa no es una caja negra, sino una secuencia de <b>actividades</b> en las que se crea (o se pierde) valor, y la diferencia entre lo que el cliente paga y lo que cuestan las actividades es el <b>margen</b>. Porter distingue cinco actividades <b>primarias</b>, las que llevan el producto al cliente: logística de entrada, operaciones, logística de salida, marketing y ventas, y servicio. Y cuatro de <b>apoyo</b>, que las sostienen a todas: aprovisionamiento (compras), desarrollo de tecnología, gestión de recursos humanos e infraestructura de la empresa.</p><p>Para <b>Alimentos Ejemplo</b>, la cadena sirve de índice: cada una de las 20 áreas del catálogo cae en una de las nueve actividades. Compras es de apoyo y alimenta a las primarias; producción es «operaciones»; el almacén y el transporte son «logística de salida». Cuando decimos que el costo de material vale US$2.700.000 de EBITDA, la cadena nos recuerda <b>en qué actividad</b> se genera esa palanca.</p></div><figure class="fig fig-esquema" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 980 440" style="min-width:940px" role="img" aria-label="La cadena de valor de Porter aplicada a Alimentos Ejemplo. Cuatro actividades de apoyo arriba: compras (aprovisionamiento), desarrollo de tecnología, gestión de recursos humanos e infraestructura de la empresa. Cinco actividades primarias abajo: logística de entrada, operaciones, logística de salida, marketing y ventas, y servicio. A la derecha, el margen. Cada actividad indica el área de Alimentos Ejemplo que la ejecuta, y compras, con el costo de material de 13,50 a 12,15 dólares, aparece resaltada.">
+  <defs><marker id="g61-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g61-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g61-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g61-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="g61-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g61-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g61-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+  <text x="30" y="28" text-anchor="start" class="t t-b" >Actividades de apoyo</text>
+  <rect x="30" y="40" width="760" height="54" rx="10" class="c-apl" />
+  <text x="410.0" y="64.5" text-anchor="middle" class="t t-b" >Compras</text>
+  <text x="410.0" y="78.5" text-anchor="middle" class="t t-s" >Sebastián Prieto: costo de material</text>
+  <rect x="30" y="102" width="760" height="54" rx="10" class="caja" />
+  <text x="410.0" y="126.5" text-anchor="middle" class="t t-b" >Tecnología</text>
+  <text x="410.0" y="140.5" text-anchor="middle" class="t t-s" >sistemas y datos</text>
+  <rect x="30" y="164" width="760" height="54" rx="10" class="caja" />
+  <text x="410.0" y="188.5" text-anchor="middle" class="t t-b" >Recursos humanos</text>
+  <text x="410.0" y="202.5" text-anchor="middle" class="t t-s" >contratación y rotación</text>
+  <rect x="30" y="226" width="760" height="54" rx="10" class="caja" />
+  <text x="410.0" y="250.5" text-anchor="middle" class="t t-b" >Infraestructura</text>
+  <text x="410.0" y="264.5" text-anchor="middle" class="t t-s" >finanzas, legal, administración</text>
+  <text x="30" y="316" text-anchor="start" class="t t-b" >Actividades primarias</text>
+  <rect x="30" y="330" width="144" height="84" rx="10" class="c-tra" />
+  <text x="102.0" y="355.0" text-anchor="middle" class="t t-b" >Logística de</text>
+  <text x="102.0" y="372.0" text-anchor="middle" class="t t-b" >entrada</text>
+  <text x="102.0" y="385.0" text-anchor="middle" class="t t-xs" >recepción de</text>
+  <text x="102.0" y="398.0" text-anchor="middle" class="t t-xs" >materias primas</text>
+  <rect x="182" y="330" width="144" height="84" rx="10" class="c-tra" />
+  <text x="254.0" y="370.0" text-anchor="middle" class="t t-b" >Operaciones</text>
+  <text x="254.0" y="383.0" text-anchor="middle" class="t t-xs" >producción en planta</text>
+  <rect x="334" y="330" width="144" height="84" rx="10" class="c-tra" />
+  <text x="406.0" y="361.5" text-anchor="middle" class="t t-b" >Logística de</text>
+  <text x="406.0" y="378.5" text-anchor="middle" class="t t-b" >salida</text>
+  <text x="406.0" y="391.5" text-anchor="middle" class="t t-xs" >almacén y transporte</text>
+  <rect x="486" y="330" width="144" height="84" rx="10" class="c-tra" />
+  <text x="558.0" y="361.5" text-anchor="middle" class="t t-b" >Marketing y</text>
+  <text x="558.0" y="378.5" text-anchor="middle" class="t t-b" >ventas</text>
+  <text x="558.0" y="391.5" text-anchor="middle" class="t t-xs" >comercial y precios</text>
+  <rect x="638" y="330" width="144" height="84" rx="10" class="c-tra" />
+  <text x="710.0" y="370.0" text-anchor="middle" class="t t-b" >Servicio</text>
+  <text x="710.0" y="383.0" text-anchor="middle" class="t t-xs" >atención posventa</text>
+  <rect x="810" y="40" width="140" height="374" rx="10" class="c-apl" />
+  <text x="880.0" y="210.5" text-anchor="middle" class="t t-b" >Margen</text>
+  <text x="880.0" y="224.5" text-anchor="middle" class="t t-s" >lo que queda: EBITDA</text>
+  <text x="880.0" y="238.5" text-anchor="middle" class="t t-s" >20,0 M, 20 % de los</text>
+  <text x="880.0" y="252.5" text-anchor="middle" class="t t-s" >ingresos</text>
+</svg></div><figcaption><b>La cadena de valor de Porter aplicada a Alimentos Ejemplo.</b> Arriba, las cuatro actividades de apoyo (compras, tecnología, recursos humanos e infraestructura); abajo, las cinco primarias (logística de entrada, operaciones, logística de salida, marketing y ventas, y servicio); a la derecha, el margen, que en la empresa es el EBITDA de 20,0 millones (20 % de los ingresos). Compras aparece resaltada porque es el ejemplo que sigue el capítulo.</figcaption></figure></section>
+<section><h2>El APQC PCF: un catálogo común de procesos</h2><div class="prose"><p>Un catálogo de procesos propio puede quedar muy bien o muy mal, pero siempre queda aislado: no se puede comparar con el de otra empresa. El <b>APQC PCF</b> (<i>Process Classification Framework</i>, marco de clasificación de procesos) es un catálogo <b>abierto y común</b> que mantiene APQC, una organización sin fines de lucro dedicada a la productividad y las prácticas de gestión, fundada en 1977. Según su documento introductorio, es una <b>taxonomía</b> (una lista ordenada), no un mapa de procesos: no dice cómo fluye el trabajo, solo cómo se llama cada pieza.</p><p>El marco organiza los procesos en cinco <b>niveles</b> de detalle: categoría, grupo de procesos, proceso, actividad y tarea. Cada elemento lleva un número jerárquico (por ejemplo, 4.2.2) y un identificador único. En la versión 6.0 de 2012 del marco «entre industrias» hay 12 categorías; en una de ellas, la 4.0 «Entregar productos y servicios», aparece el grupo 4.2 «Comprar materiales y servicios» y, dentro de él, el 4.2.2 «Seleccionar proveedores y desarrollar y mantener contratos». La categoría 6.0 es «Desarrollar y gestionar el capital humano». La introducción de 2018 habla de 13 categorías: la numeración <b>cambia entre versiones</b>, y por eso lo estable es el identificador del elemento.</p></div><figure class="fig fig-esquema" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 980 460" style="min-width:940px" role="img" aria-label="Cinco niveles del marco de clasificación de procesos de APQC. Nivel 1, categoría, por ejemplo 4.0 Entregar productos y servicios. Nivel 2, grupo de procesos, por ejemplo 4.2 Comprar materiales y servicios. Nivel 3, proceso. Nivel 4, actividad. Nivel 5, tarea. A la derecha, cómo se modela Alimentos Ejemplo: 20 áreas, 60 procesos que son tres por área, y las actividades y tareas quedan fuera del catálogo. Una nota aclara que la numeración cambia entre versiones, por lo que el identificador del elemento es el dato estable.">
+  <defs><marker id="g62-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g62-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g62-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g62-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="g62-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g62-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g62-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+  <rect x="20" y="20" width="540" height="62" rx="10" class="c-tra" />
+  <text x="290.0" y="49.0" text-anchor="middle" class="t t-b" >1 Categoría</text>
+  <text x="290.0" y="62.0" text-anchor="middle" class="t t-xs" >4.0 Entregar productos y servicios</text>
+  <rect x="60" y="94" width="520" height="62" rx="10" class="c-tra" />
+  <text x="320.0" y="123.0" text-anchor="middle" class="t t-b" >2 Grupo de procesos</text>
+  <text x="320.0" y="136.0" text-anchor="middle" class="t t-xs" >4.2 Comprar materiales y servicios</text>
+  <rect x="100" y="168" width="500" height="62" rx="10" class="c-tra" />
+  <text x="350.0" y="197.0" text-anchor="middle" class="t t-b" >3 Proceso</text>
+  <text x="350.0" y="210.0" text-anchor="middle" class="t t-xs" >4.2.2 Seleccionar proveedores y mantener contratos</text>
+  <rect x="140" y="242" width="480" height="62" rx="10" class="caja" />
+  <text x="380.0" y="271.0" text-anchor="middle" class="t t-b" >4 Actividad</text>
+  <text x="380.0" y="284.0" text-anchor="middle" class="t t-xs" >pasos que hace un equipo</text>
+  <rect x="180" y="316" width="460" height="62" rx="10" class="caja" />
+  <text x="410.0" y="345.0" text-anchor="middle" class="t t-b" >5 Tarea</text>
+  <text x="410.0" y="358.0" text-anchor="middle" class="t t-xs" >lo que hace una persona</text>
+  <rect x="650" y="20" width="300" height="62" rx="10" class="c-apl" />
+  <text x="800.0" y="48.5" text-anchor="middle" class="t t-b" >En Alimentos Ejemplo</text>
+  <text x="800.0" y="62.5" text-anchor="middle" class="t t-s" >20 áreas ≈ categorías y grupos</text>
+  <rect x="650" y="94" width="300" height="62" rx="10" class="c-apl" />
+  <text x="800.0" y="122.5" text-anchor="middle" class="t t-b" >60 procesos del catálogo</text>
+  <text x="800.0" y="136.5" text-anchor="middle" class="t t-s" >tres por área: 20 × 3</text>
+  <rect x="650" y="168" width="300" height="62" rx="10" class="caja" />
+  <text x="800.0" y="196.5" text-anchor="middle" class="t t-b" >Actividades y tareas</text>
+  <text x="800.0" y="210.5" text-anchor="middle" class="t t-s" >fuera del catálogo; las ve el equipo</text>
+  <rect x="20" y="400" width="930" height="44" rx="8" class="c-red" />
+  <text x="485" y="420" text-anchor="middle" class="t t-xs t-b" >La numeración cambia entre versiones (la 6.0 de 2012 tiene 12 categorías; la de 2018, 13): lo estable es el identificador</text>
+  <text x="485" y="437" text-anchor="middle" class="t t-xs t-b" >de cada elemento.</text>
+</svg></div><figcaption><b>Los cinco niveles del PCF y cómo se modela Alimentos Ejemplo.</b> A la izquierda, los niveles con un ejemplo de compras: categoría 4.0, grupo 4.2, proceso 4.2.2, actividad y tarea. A la derecha, la equivalencia: las 20 áreas de la empresa equivalen a categorías y grupos; los 60 procesos del catálogo son tres por área; las actividades y las tareas quedan fuera del catálogo, las ve el equipo. Una nota advierte que la numeración cambia entre versiones.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Dónde caen la compra de materiales y la rotación de personal en el PCF</h3></div><p>Vas a buscar en el documento público de APQC dos procesos de Alimentos Ejemplo: la compra de materiales y la gestión de la rotación de personal.</p><ol class="steps"><li><span>Abre la <a href="https://www.apqc.org/sites/default/files/files/PCF%20Collateral/Intro%20to%20PCF%20-%20FINAL.pdf" target="_blank" rel="noopener">introducción al PCF (PDF de APQC, en inglés)</a> y lee cómo se explican los niveles y los números.</span></li><li><span>Abre la <a href="https://dspace.uevora.pt/rdpc/bitstream/10174/20829/1/APQC_K03785_PCF_Cross_Industry_v6_July2012.pdf" target="_blank" rel="noopener">versión 6.0 entre industrias (PDF, copia de un repositorio universitario)</a> y busca «Procure materials and services» (compra de materiales) en la categoría 4.0, y «Reward and retain employees» (retener a los empleados) en la 6.0.</span></li><li><span>Anota en qué nivel cae cada uno (categoría, grupo, proceso) y cuál es su número.</span></li><li><span>Compara con los nombres de los procesos de Alimentos Ejemplo (por ejemplo, <code>PROC.PROCUREMENT.NEGOTIATION</code> y <code>PROC.HR.DEVELOPMENT</code>, el proceso del catálogo cuyo KPI (<i>key performance indicator</i>, indicador clave de desempeño) es la rotación, <code>KPI.HR.TURNOVER</code>).</span></li></ol><p><b>Qué observar:</b> la compra de materiales es un <b>grupo de procesos</b> (nivel 2) con varios procesos debajo; la rotación de personal aparece en la parte de retención de empleados, dentro del capital humano. Fíjate en que el catálogo de Alimentos Ejemplo la asigna a <code>PROC.HR.DEVELOPMENT</code> («Desarrollo»), mientras que el PCF la ubica bajo «retener»: <b>el nombre del proceso del catálogo no coincide con el del PCF</b>, y eso es parte de la lección, porque lo que une a los dos es el identificador y no el nombre. Los 60 procesos de Alimentos Ejemplo son más gruesos que el PCF (nivel 3 aproximado) y tienen un solo KPI cada uno. Si abres una versión más nueva, los números serán distintos: es normal.</p></div></section>
+<section><h2>Macroproceso, proceso y actividad: los 60 procesos de Alimentos Ejemplo</h2><div class="prose"><p>El catálogo del curso no copia el PCF completo, que tiene cientos de elementos. Tiene <b>20 áreas</b> y <b>tres procesos por área</b>, es decir, <b>60 procesos</b>. Cada proceso tiene un <b>dueño</b> (un rol, no una persona), un KPI principal y un área. Compras, por ejemplo, tiene tres:</p><div class="tbl"><table><thead><tr><th>Proceso</th><th>KPI principal</th><th>¿El árbol lo valora?</th></tr></thead><tbody><tr><td><code>PROC.PROCUREMENT.SOURCING</code> (abastecimiento)</td><td>Ahorro realizado de compras</td><td>No cuantificado: es un indicador observado</td></tr><tr><td><code>PROC.PROCUREMENT.NEGOTIATION</code> (negociación)</td><td>Costo unitario de material</td><td>Sí: 13,50 a 12,15 USD = +US$2.700.000</td></tr><tr><td><code>PROC.PROCUREMENT.PURCHASING</code> (compra)</td><td>Entrega del proveedor a tiempo</td><td>No cuantificado: es un indicador observado</td></tr></tbody></table></div><p>La jerarquía de tres niveles que usamos es <b>macroproceso</b> (el área, como Compras), <b>proceso</b> (los tres de arriba) y <b>actividad</b> (lo que hace el equipo: pedir cotizaciones, comparar, firmar). El árbol llega hasta el proceso; las actividades las ve el equipo y, si hace falta costearlas, entra el método de la siguiente sección.</p></div></section>
+<section><h2>ABC y su versión por tiempo (TDABC)</h2><div class="prose"><p>El <b>costeo basado en actividades</b> (<i>Activity-Based Costing</i>, ABC) lo propusieron <b>Robin Cooper</b> y <b>Robert Kaplan</b> en el artículo «Measure Costs Right: Make the Right Decisions» (<i>Harvard Business Review</i>, septiembre-octubre de 1988). El problema que atacaba: la contabilidad tradicional reparte los <b>costos indirectos</b> (los que no se pueden asignar a un producto directamente, como los de la planta) en proporción al volumen, y eso hace que los productos pequeños y complejos parezcan más rentables de lo que son.</p><p>El método tiene tres pasos: (1) agrupar los costos indirectos en <b>actividades</b> (cambios de línea, horas de máquina, preparación de pedidos en bodega o <i>picking</i>, inspección); (2) calcular una <b>tasa</b> por unidad de consumo de cada actividad (costo de la actividad ÷ cantidad total que se consume); (3) cargar a cada producto lo que <b>consume</b>.</p><p>Con <b>Alimentos Ejemplo</b>, los cuatro productos son los de la tabla (supuestos solo de este capítulo, armados para que las sumas coincidan con el modelo de referencia): Galletas, Pastas, Salsas y Bebidas en polvo. El costo fijo del modelo es 9,0 millones (producción fija 6,0 más logística fija 3,0). <b>Por volumen</b>, cada producto carga con su parte de las unidades: Galletas y Pastas 3,15 M cada una, Salsas 1,80 M y Bebidas 0,90 M. <b>Por actividad</b>, el costo se reparte por cambios de línea, horas de máquina, líneas de preparación de pedidos (<i>picking</i>) y lotes inspeccionados, y Bebidas en polvo (que vende pocas unidades pero exige 300 de los 600 cambios de línea y 80.000 de las 180.000 líneas de preparación de pedidos) carga con 2,85 M.</p><div class="tbl"><table><thead><tr><th>Producto</th><th>Unidades</th><th>Contribución</th><th>Margen por volumen</th><th>Margen por ABC</th></tr></thead><tbody><tr><td>Galletas</td><td>700.000</td><td>US$20.650.000</td><td>US$17.500.000</td><td>US$18.400.000</td></tr><tr><td>Pastas</td><td>700.000</td><td>US$13.650.000</td><td>US$10.500.000</td><td>US$11.480.000</td></tr><tr><td>Salsas</td><td>400.000</td><td>US$12.100.000</td><td>US$10.300.000</td><td>US$10.370.000</td></tr><tr><td>Bebidas en polvo</td><td>200.000</td><td>US$2.600.000</td><td>US$1.700.000</td><td>−US$250.000</td></tr><tr><td><b>Total</b></td><td>2.000.000</td><td>US$49.000.000</td><td>US$40.000.000</td><td>US$40.000.000</td></tr></tbody></table></div><p>El total no cambia: <b>el ABC no crea ni destruye dinero, solo cambia quién carga con él</b>. Y cambia la conclusión: con el volumen, Bebidas en polvo «gana» 1,7 M; con ABC, pierde 0,25 M.</p></div><figure class="fig fig-esquema" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 980 470" style="min-width:940px" role="img" aria-label="Costeo basado en actividades con cifras de Alimentos Ejemplo. A la izquierda, el costo fijo de 9,0 millones partido en cuatro actividades: cambios de línea 2,4 millones, horas de máquina 3,6 millones, picking 1,8 millones e inspección de lotes 1,2 millones. Cada actividad se reparte según lo que consume cada producto. A la derecha, el costo asignado: Galletas 2,25 millones, Pastas 2,17, Salsas 1,73 y Bebidas en polvo 2,85 millones, que con solo el volumen serían 0,90.">
+  <defs><marker id="g63-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g63-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g63-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g63-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="g63-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g63-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g63-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+  <text x="20" y="24" text-anchor="start" class="t t-b" >Costo fijo: 9,0 M</text>
+  <rect x="20" y="40" width="240" height="80" rx="10" class="c-red" />
+  <text x="140.0" y="77.5" text-anchor="middle" class="t t-b" >Cambios de línea</text>
+  <text x="140.0" y="91.5" text-anchor="middle" class="t t-s" >2,4 M · 600 cambios</text>
+  <rect x="20" y="138" width="240" height="80" rx="10" class="c-red" />
+  <text x="140.0" y="175.5" text-anchor="middle" class="t t-b" >Horas de máquina</text>
+  <text x="140.0" y="189.5" text-anchor="middle" class="t t-s" >3,6 M · 36.000 horas</text>
+  <rect x="20" y="236" width="240" height="80" rx="10" class="c-red" />
+  <text x="140.0" y="273.5" text-anchor="middle" class="t t-b" >Picking</text>
+  <text x="140.0" y="287.5" text-anchor="middle" class="t t-s" >1,8 M · 180.000 líneas</text>
+  <rect x="20" y="334" width="240" height="80" rx="10" class="c-red" />
+  <text x="140.0" y="371.5" text-anchor="middle" class="t t-b" >Inspección de lotes</text>
+  <text x="140.0" y="385.5" text-anchor="middle" class="t t-s" >1,2 M · 2.400 lotes</text>
+  <text x="440" y="24" text-anchor="middle" class="t t-b" >Se reparte por lo que consume cada producto</text>
+  <rect x="680" y="40" width="270" height="80" rx="10" class="caja" />
+  <text x="815.0" y="77.5" text-anchor="middle" class="t t-b" >Galletas</text>
+  <text x="815.0" y="91.5" text-anchor="middle" class="t t-s" >2,25 M</text>
+  <line x1="260" y1="80" x2="680" y2="80" class="ln" style="stroke-width:1.0" />
+  <line x1="260" y1="178" x2="680" y2="80" class="ln" style="stroke-width:1.0" />
+  <line x1="260" y1="276" x2="680" y2="80" class="ln" style="stroke-width:1.0" />
+  <line x1="260" y1="374" x2="680" y2="80" class="ln" style="stroke-width:1.0" />
+  <rect x="680" y="138" width="270" height="80" rx="10" class="caja" />
+  <text x="815.0" y="175.5" text-anchor="middle" class="t t-b" >Pastas</text>
+  <text x="815.0" y="189.5" text-anchor="middle" class="t t-s" >2,17 M</text>
+  <line x1="260" y1="80" x2="680" y2="178" class="ln" style="stroke-width:1.0" />
+  <line x1="260" y1="178" x2="680" y2="178" class="ln" style="stroke-width:1.0" />
+  <line x1="260" y1="276" x2="680" y2="178" class="ln" style="stroke-width:1.0" />
+  <line x1="260" y1="374" x2="680" y2="178" class="ln" style="stroke-width:1.0" />
+  <rect x="680" y="236" width="270" height="80" rx="10" class="caja" />
+  <text x="815.0" y="273.5" text-anchor="middle" class="t t-b" >Salsas</text>
+  <text x="815.0" y="287.5" text-anchor="middle" class="t t-s" >1,73 M</text>
+  <line x1="260" y1="80" x2="680" y2="276" class="ln" style="stroke-width:1.0" />
+  <line x1="260" y1="178" x2="680" y2="276" class="ln" style="stroke-width:1.0" />
+  <line x1="260" y1="276" x2="680" y2="276" class="ln" style="stroke-width:1.0" />
+  <line x1="260" y1="374" x2="680" y2="276" class="ln" style="stroke-width:1.0" />
+  <rect x="680" y="334" width="270" height="80" rx="10" class="c-apl" />
+  <text x="815.0" y="371.5" text-anchor="middle" class="t t-b" >Bebidas en polvo</text>
+  <text x="815.0" y="385.5" text-anchor="middle" class="t t-s" >2,85 M (con volumen: 0,90 M)</text>
+  <line x1="260" y1="80" x2="680" y2="374" class="ln" style="stroke-width:1.6" />
+  <line x1="260" y1="178" x2="680" y2="374" class="ln" style="stroke-width:1.6" />
+  <line x1="260" y1="276" x2="680" y2="374" class="ln" style="stroke-width:1.6" />
+  <line x1="260" y1="374" x2="680" y2="374" class="ln" style="stroke-width:1.6" />
+</svg></div><figcaption><b>El costo fijo de 9,0 millones, repartido por actividad.</b> A la izquierda, las cuatro actividades con su costo y su cantidad (cambios de línea 2,4 M y 600 cambios; horas de máquina 3,6 M y 36.000 horas; picking 1,8 M y 180.000 líneas; inspección de lotes 1,2 M y 2.400 lotes). Cada una se reparte entre los cuatro productos según lo que consumen. A la derecha, el costo asignado: Galletas 2,25 M, Pastas 2,17 M, Salsas 1,73 M y Bebidas en polvo 2,85 M, que por volumen serían 0,90 M.</figcaption></figure><div class="prose"><p>El ABC tradicional exige <b>entrevistar</b> a los equipos para saber cuánto tiempo dedica cada uno a cada actividad, y se vuelve caro de mantener. <b>Robert Kaplan</b> y <b>Steven Anderson</b> propusieron una versión más simple en «Time-Driven Activity-Based Costing» (<i>Harvard Business Review</i>, noviembre de 2004): el <b>TDABC</b> (<i>Time-Driven ABC</i>, ABC por tiempo). En lugar de preguntar cuánto tiempo toma todo, se calcula la <b>tasa de capacidad</b> (costo del recurso ÷ minutos prácticos disponibles) y se escribe una <b>ecuación de tiempo</b> para cada actividad, con los factores que la alargan o acortan. Con la preparación de pedidos: 1,8 M ÷ 900.000 minutos = <b>2,00 USD por minuto</b>, y la ecuación «4 minutos por línea + 2 minutos si hay unidades sueltas» da 440.000 minutos para Bebidas en polvo, que cuestan 880.000 USD.</p></div><figure class="fig fig-flujo" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 980 380" style="min-width:940px" role="img" aria-label="Costeo basado en actividades por tiempo con el picking de Alimentos Ejemplo. Paso uno: la tasa de capacidad es el costo del recurso, 1,8 millones de dólares, dividido entre los minutos prácticos, 900.000, y da 2,00 dólares por minuto. Paso dos: la ecuación de tiempo, 4 minutos por línea más 2 minutos si hay unidades sueltas. Paso tres: costo igual a minutos por tasa. Ejemplo de Bebidas en polvo: 80.000 líneas por 4 minutos más 60.000 líneas con unidades sueltas por 2 minutos son 440.000 minutos, que por 2,00 dan 880.000 dólares.">
+  <defs><marker id="g64-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g64-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g64-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g64-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="g64-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g64-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g64-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+  <rect x="20" y="24" width="290" height="120" rx="10" class="c-apl" />
+  <text x="165.0" y="74.5" text-anchor="middle" class="t t-b" >1 Tasa de capacidad</text>
+  <text x="165.0" y="88.5" text-anchor="middle" class="t t-s" >1,8 M ÷ 900.000 minutos prácticos = 2,00 USD</text>
+  <text x="165.0" y="102.5" text-anchor="middle" class="t t-s" >por minuto</text>
+  <rect x="345" y="24" width="290" height="120" rx="10" class="c-tra" />
+  <text x="490.0" y="74.5" text-anchor="middle" class="t t-b" >2 Ecuación de tiempo</text>
+  <text x="490.0" y="88.5" text-anchor="middle" class="t t-s" >4 min por línea + 2 min si hay unidades</text>
+  <text x="490.0" y="102.5" text-anchor="middle" class="t t-s" >sueltas</text>
+  <rect x="670" y="24" width="290" height="120" rx="10" class="c-red" />
+  <text x="815.0" y="81.5" text-anchor="middle" class="t t-b" >3 Costo</text>
+  <text x="815.0" y="95.5" text-anchor="middle" class="t t-s" >minutos × tasa</text>
+  <line x1="310" y1="84" x2="345" y2="84" class="ln" style="stroke-width:2" marker-end="url(#g64-muted)" />
+  <line x1="635" y1="84" x2="670" y2="84" class="ln" style="stroke-width:2" marker-end="url(#g64-muted)" />
+  <rect x="20" y="180" width="940" height="170" rx="10" class="caja" />
+  <text x="490" y="206" text-anchor="middle" class="t t-b" >Ejemplo: Bebidas en polvo</text>
+  <text x="490" y="236" text-anchor="middle" class="t t-s" >80.000 líneas × 4 min + 60.000 líneas con unidades sueltas × 2 min = 440.000 minutos</text>
+  <text x="490" y="276" text-anchor="middle" class="t t-s t-b" >440.000 minutos × 2,00 USD = 880.000 USD de picking (0,88 M)</text>
+  <text x="490" y="316" text-anchor="middle" class="t t-xs" >No hizo falta preguntar a nadie cuánto tarda cada paso: el tiempo sale de la ecuación y de los registros de los pedidos.</text>
+</svg></div><figcaption><b>TDABC con el picking de Alimentos Ejemplo.</b> Tres pasos: la tasa de capacidad (1,8 M ÷ 900.000 minutos prácticos = 2,00 USD por minuto), la ecuación de tiempo (4 minutos por línea más 2 minutos si hay unidades sueltas) y el costo (minutos × tasa). Ejemplo de Bebidas en polvo: 80.000 líneas × 4 + 60.000 líneas con unidades sueltas × 2 = 440.000 minutos × 2,00 = 880.000 USD.</figcaption></figure><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Costeo tradicional contra ABC</h3></div><p class="hint">Reparte los 9,0 millones de costo fijo de Alimentos Ejemplo por volumen o por actividad y mira qué producto deja de ser rentable. Mueve los cambios de línea de Bebidas en polvo y ve cómo cambia su margen.</p><style>
+[id="06-lab-1"] .v6l1-tab{width:100%;border-collapse:collapse;font:500 .86rem var(--f-body);margin:10px 0}
+[id="06-lab-1"] .v6l1-tab th,[id="06-lab-1"] .v6l1-tab td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right}
+[id="06-lab-1"] .v6l1-tab th:first-child,[id="06-lab-1"] .v6l1-tab td:first-child{text-align:left}
+[id="06-lab-1"] .v6l1-tab th{color:var(--muted);font:600 .78rem var(--f-display)}
+[id="06-lab-1"] .v6l1-tab td.neg{color:var(--warm);font-weight:700}
+[id="06-lab-1"] .v6l1-tab tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+[id="06-lab-1"] .v6l1-tab td.act{background:var(--accent-soft)}
+@media (max-width:480px){[id="06-lab-1"] .v6l1-tab{font-size:.74rem}}
+</style>
+<div class="btns" role="group" aria-label="Método de reparto">
+  <button type="button" data-m="vol" aria-pressed="false">Por volumen</button>
+  <button type="button" data-m="abc" aria-pressed="true">Por actividad (ABC)</button>
+</div>
+<div class="ctls">
+  <label class="ctl"><span>Cambios de línea de Bebidas en polvo (base: 300)</span><output id="v6l1-oc"></output><input type="range" id="v6l1-c" min="50" max="600" step="10" value="300"></label>
+</div>
+<table class="v6l1-tab" id="v6l1-tab"><caption class="sr-only">Margen por producto después de costo fijo, en dólares</caption></table>
+<div class="readout texto" aria-live="polite" id="v6l1-out"></div>
+<p class="hint">Productos y consumos: supuestos de este capítulo, armados para que la suma cuadre con el modelo de referencia (contribución 49,0 M, costo fijo 9,0 M, margen 40,0 M). Con 300 cambios de Bebidas, el total de cambios es 600; al mover el deslizador, el total cambia con él.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Repartir el costo fijo por volumen, por ABC y por TDABC</h3></div><p>El programa <code>cap06/abc.py</code> reproduce las tablas de este capítulo con aritmética decimal. Desde la carpeta <code>evi-ejemplo</code> (el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a> explica cómo obtenerla):</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m cap06.abc</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap06.abc 600</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m cap06.abc</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m cap06.abc 600</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira la primera tabla: la contribución por producto suma 49.000.000,00.</span></li><li><span>Compara las tres columnas de margen: por volumen, por ABC y por TDABC. La fila de Bebidas en polvo pasa de 1.700.000,00 a −250.000,00 (ABC) y −330.000,00 (TDABC).</span></li><li><span>Corre el segundo comando: 600 cambios de línea para Bebidas. Su margen por ABC baja a −650.000,00, y el de los demás productos sube.</span></li></ol><p><b>Qué observar:</b> el total de 40.000.000,00 no cambia en ninguna columna. Eso es la señal de que el método <b>reparte</b> y no inventa. Y mira cuánto se mueve el margen de un producto solo con cambiar un consumo (los cambios de línea): la decisión de «retirar el producto» depende de cómo se reparte.</p></div><div class="prose"><p><b>Una advertencia:</b> que Bebidas en polvo tenga margen negativo por ABC no significa que retirarla suba el EBITDA. Su <b>contribución</b> es 2,6 M positiva. Si se retira, se pierden esos 2,6 M y los 9,0 M de costo fijo siguen ahí (salvo que de verdad desaparezcan cambios de línea, picking y lotes). El ABC dice dónde <b>reparar el proceso</b>: bajar los 300 cambios de línea, por ejemplo con lotes más largos, antes que dónde cerrar.</p></div></section>
+<section><h2>Del proceso al KPI y del KPI a la cuenta: el triángulo que conecta operación y finanzas</h2><div class="prose"><p>Con los tres elementos se forma un <b>triángulo</b>. El <b>proceso</b> (negociar contratos) <b>produce</b> un <b>KPI</b> (el costo unitario de material). El KPI se conecta con una <b>cuenta</b> del estado de resultados por una <b>fórmula</b>: materiales = unidades × costo unitario. Y la cuenta, a su vez, es el <b>costo</b> que consume el proceso. En el modelo de referencia, bajar el costo de 13,50 a 12,15 USD mueve el costo de ventas de 60,0 M a 57,3 M y el EBITDA de 20,0 M a 22,7 M (+US$2.700.000).</p><p>Pero no todos los procesos cierran el triángulo. Los otros dos de Compras (abastecimiento y compra) tienen KPI observados (ahorro realizado, entrega del proveedor) y, en el modelo de referencia, <b>no tienen fórmula</b> que los una a una cuenta: el árbol los muestra como <b>«No cuantificado»</b>. Es la misma lógica de RR.HH.: la rotación del personal sí tiene fórmula (1.000 empleados × rotación × costo de reemplazo de 10.000 USD): bajar la rotación de 20 % a 15 % vale +US$500.000, mientras la productividad por empleado equivalente de tiempo completo (FTE, <i>full-time equivalent</i>) queda sin cifra. <b>Un proceso sin triángulo cerrado puede ser importante; solo que el árbol aún no sabe cuánto.</b></p></div><figure class="fig fig-esquema" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 980 440" style="min-width:940px" role="img" aria-label="El triángulo que conecta operación y finanzas con Compras. Vértice proceso: PROC.PROCUREMENT.NEGOTIATION, negociación. Vértice KPI: KPI.PROCUREMENT.MATERIAL_UNIT_COST, costo unitario de material, de 13,50 a 12,15 dólares. Vértice cuenta: el costo de materiales del estado de resultados, que baja 2,7 millones y sube el EBITDA en 2.700.000 dólares. Los otros dos procesos de compras, abastecimiento y compra, tienen KPI observados sin fórmula y quedan como no cuantificados.">
+  <defs><marker id="g65-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g65-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g65-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g65-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="g65-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g65-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g65-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+  <rect x="330" y="20" width="320" height="76" rx="10" class="c-red" />
+  <text x="490.0" y="49.5" text-anchor="middle" class="t t-b" >Proceso</text>
+  <text x="490.0" y="62.5" text-anchor="middle" class="t t-xs" >PROC.PROCUREMENT.NEGOTIATION: negociación de</text>
+  <text x="490.0" y="75.5" text-anchor="middle" class="t t-xs" >contratos</text>
+  <rect x="20" y="250" width="320" height="76" rx="10" class="c-tra" />
+  <text x="180.0" y="279.5" text-anchor="middle" class="t t-b" >KPI</text>
+  <text x="180.0" y="292.5" text-anchor="middle" class="t t-xs" >KPI.PROCUREMENT.MATERIAL_UNIT_COST: 13,50 a</text>
+  <text x="180.0" y="305.5" text-anchor="middle" class="t t-xs" >12,15 USD</text>
+  <rect x="640" y="250" width="320" height="76" rx="10" class="c-apl" />
+  <text x="800.0" y="285.5" text-anchor="middle" class="t t-b" >Cuenta</text>
+  <text x="800.0" y="299.5" text-anchor="middle" class="t t-s" >materiales en el costo de ventas: −2,7 M</text>
+  <line x1="400" y1="96" x2="230" y2="250" class="ln" style="stroke-width:2" marker-end="url(#g65-muted)" />
+  <text x="250" y="160" text-anchor="middle" class="t t-xs" >produce</text>
+  <line x1="340" y1="288" x2="640" y2="288" class="ln" style="stroke-width:2.4" marker-end="url(#g65-apl)" />
+  <text x="490" y="276" text-anchor="middle" class="t t-xs" >fórmula</text>
+  <line x1="800" y1="250" x2="580" y2="96" class="ln" style="stroke-width:2;stroke-dasharray:5 4" marker-end="url(#g65-muted)" />
+  <text x="720" y="160" text-anchor="middle" class="t t-xs" >consume costo</text>
+  <rect x="20" y="360" width="940" height="62" rx="8" class="caja" />
+  <text x="490" y="384" text-anchor="middle" class="t t-xs" >Los procesos de abastecimiento y de compra tienen KPI observados (ahorro realizado, entrega del proveedor): sin fórmula, quedan «No</text>
+  <text x="490" y="397" text-anchor="middle" class="t t-xs" >cuantificado».</text>
+</svg></div><figcaption><b>El triángulo de Compras.</b> En la cima, el proceso (negociación, <code>PROC.PROCUREMENT.NEGOTIATION</code>); abajo a la izquierda, el KPI (<code>KPI.PROCUREMENT.MATERIAL_UNIT_COST</code>, de 13,50 a 12,15 USD); abajo a la derecha, la cuenta (materiales en el costo de ventas, −2,7 M). El proceso produce el KPI, el KPI se une a la cuenta con una fórmula y la cuenta es el costo que consume el proceso. Una nota recuerda que los otros dos procesos de Compras quedan «No cuantificado».</figcaption></figure><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Del proceso a la cuenta</h3></div><p class="hint">Elige un proceso de Compras o de RR.HH. y sigue sus KPI hasta la línea del estado de resultados que mueven. Verás cuáles cierran el triángulo, con su valor en dólares, y cuáles quedan «No cuantificado».</p><style>
+[id="06-lab-2"] .v6l2-rad{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0}
+[id="06-lab-2"] .v6l2-rad label{display:flex;gap:6px;align-items:center;font:600 .85rem var(--f-display);color:var(--ink);cursor:pointer}
+[id="06-lab-2"] .v6l2-tri{display:grid;gap:8px;margin:10px 0}
+[id="06-lab-2"] .v6l2-n{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);font:500 .88rem var(--f-body)}
+[id="06-lab-2"] .v6l2-n b{display:block;font:700 .78rem var(--f-display);color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+[id="06-lab-2"] .v6l2-n.ok{border-color:var(--accent);background:var(--accent-soft)}
+[id="06-lab-2"] .v6l2-n.sin{border-style:dashed}
+[id="06-lab-2"] .v6l2-f{text-align:center;font:600 .8rem var(--f-display);color:var(--muted)}
+</style>
+<div class="v6l2-rad" role="radiogroup" aria-label="Proceso">
+  <label><input type="radio" name="v6l2-p" value="0" checked> Negociación (Compras)</label>
+  <label><input type="radio" name="v6l2-p" value="1"> Abastecimiento (Compras)</label>
+  <label><input type="radio" name="v6l2-p" value="2"> Compra (Compras)</label>
+  <label><input type="radio" name="v6l2-p" value="3"> Desarrollo (RR.HH.)</label>
+</div>
+<div class="ctls" id="v6l2-ctl">
+  <label class="ctl"><span id="v6l2-lbl"></span><output id="v6l2-ov"></output><input type="range" id="v6l2-v" min="0" max="100" step="1" value="100"></label>
+</div>
+<div class="v6l2-tri" id="v6l2-tri"></div>
+<div class="readout texto" aria-live="polite" id="v6l2-out"></div>
+<p class="hint">Los procesos y KPI vienen del catálogo de ejemplo. El deslizador va de la base (0) a la meta del catálogo (100). Los valores en dólares coinciden con el modelo de referencia (capítulos 2 y 3).</p></div></section>
+<section><h2>Minería de procesos: medir el proceso real con los registros de los sistemas</h2><div class="prose"><p>Hasta aquí el proceso es <b>el que se diseñó</b>. La <b>minería de procesos</b> (<i>process mining</i>) mide <b>el que ocurre</b>: toma los registros de los sistemas (el ERP, o <i>Enterprise Resource Planning</i>, sistema de planificación de recursos empresariales; compras; atención) y reconstruye el flujo real. Cada fila del registro dice tres cosas: de qué caso se trata (un pedido), qué actividad ocurrió y cuándo. Al unir las filas se obtiene un <b>mapa</b> con los caminos reales, cuántos casos siguen cada uno y cuánto tardan. La comunidad académica que lo desarrolló mantiene un portal público (processmining.org) con definiciones y herramientas libres.</p><p>En <b>Alimentos Ejemplo</b>, el proceso diseñado de compras es una línea recta (solicitar, aprobar, emitir la orden, recibir, facturar, pagar). El registro puede mostrar que una parte de los pedidos se factura antes de recibir la mercancía o que algunos se emiten antes de aprobarse. Cada desvío se mide: tiempo de ciclo, repeticiones, esperas. Es la fuente de un KPI como «tiempo de compra», y de los <b>datos</b> que el capítulo <a href="https://aaramirez.github.io/arboles-de-valor/15-datos-y-capa-semantica.html" target="_blank" rel="noopener">15</a> estudia en la capa semántica.</p></div><figure class="fig fig-esquema" id="06-diagrama-6"><div class="lienzo"><svg viewBox="0 0 980 420" style="min-width:940px" role="img" aria-label="De los registros de los sistemas al mapa del proceso real. A la izquierda, un registro de eventos de compras con tres pedidos: cada fila tiene el pedido, la actividad y la hora. A la derecha, el mapa que sale de unirlos: crear solicitud, aprobar, emitir orden, recibir mercancía, registrar factura y pagar, con un desvío frecuente: la factura se registra antes de recibir la mercancía en una parte de los casos. Las cifras son un ejemplo ilustrativo.">
+  <defs><marker id="g66-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g66-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g66-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g66-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="g66-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g66-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g66-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+  <text x="20" y="24" text-anchor="start" class="t t-b" >Registro de eventos (ejemplo)</text>
+  <rect x="20" y="40" width="90" height="30" rx="4" class="c-tra" />
+  <rect x="110" y="40" width="190" height="30" rx="4" class="c-tra" />
+  <rect x="300" y="40" width="70" height="30" rx="4" class="c-tra" />
+  <text x="65" y="60" text-anchor="middle" class="t t-xs t-b" >Pedido</text>
+  <text x="205" y="60" text-anchor="middle" class="t t-xs t-b" >Actividad</text>
+  <text x="335" y="60" text-anchor="middle" class="t t-xs t-b" >Hora</text>
+  <rect x="20" y="74" width="90" height="30" rx="4" class="caja" />
+  <rect x="110" y="74" width="190" height="30" rx="4" class="caja" />
+  <rect x="300" y="74" width="70" height="30" rx="4" class="caja" />
+  <text x="65" y="94" text-anchor="middle" class="t t-xs" >P-101</text>
+  <text x="205" y="94" text-anchor="middle" class="t t-xs" >Crear solicitud</text>
+  <text x="335" y="94" text-anchor="middle" class="t t-xs" >08:02</text>
+  <rect x="20" y="108" width="90" height="30" rx="4" class="caja" />
+  <rect x="110" y="108" width="190" height="30" rx="4" class="caja" />
+  <rect x="300" y="108" width="70" height="30" rx="4" class="caja" />
+  <text x="65" y="128" text-anchor="middle" class="t t-xs" >P-101</text>
+  <text x="205" y="128" text-anchor="middle" class="t t-xs" >Aprobar</text>
+  <text x="335" y="128" text-anchor="middle" class="t t-xs" >09:15</text>
+  <rect x="20" y="142" width="90" height="30" rx="4" class="caja" />
+  <rect x="110" y="142" width="190" height="30" rx="4" class="caja" />
+  <rect x="300" y="142" width="70" height="30" rx="4" class="caja" />
+  <text x="65" y="162" text-anchor="middle" class="t t-xs" >P-101</text>
+  <text x="205" y="162" text-anchor="middle" class="t t-xs" >Emitir orden</text>
+  <text x="335" y="162" text-anchor="middle" class="t t-xs" >09:40</text>
+  <rect x="20" y="176" width="90" height="30" rx="4" class="caja" />
+  <rect x="110" y="176" width="190" height="30" rx="4" class="caja" />
+  <rect x="300" y="176" width="70" height="30" rx="4" class="caja" />
+  <text x="65" y="196" text-anchor="middle" class="t t-xs" >P-102</text>
+  <text x="205" y="196" text-anchor="middle" class="t t-xs" >Crear solicitud</text>
+  <text x="335" y="196" text-anchor="middle" class="t t-xs" >08:10</text>
+  <rect x="20" y="210" width="90" height="30" rx="4" class="caja" />
+  <rect x="110" y="210" width="190" height="30" rx="4" class="caja" />
+  <rect x="300" y="210" width="70" height="30" rx="4" class="caja" />
+  <text x="65" y="230" text-anchor="middle" class="t t-xs" >P-102</text>
+  <text x="205" y="230" text-anchor="middle" class="t t-xs" >Emitir orden</text>
+  <text x="335" y="230" text-anchor="middle" class="t t-xs" >08:20</text>
+  <rect x="20" y="244" width="90" height="30" rx="4" class="caja" />
+  <rect x="110" y="244" width="190" height="30" rx="4" class="caja" />
+  <rect x="300" y="244" width="70" height="30" rx="4" class="caja" />
+  <text x="65" y="264" text-anchor="middle" class="t t-xs" >P-102</text>
+  <text x="205" y="264" text-anchor="middle" class="t t-xs" >Aprobar</text>
+  <text x="335" y="264" text-anchor="middle" class="t t-xs" >11:00</text>
+  <rect x="20" y="278" width="90" height="30" rx="4" class="caja" />
+  <rect x="110" y="278" width="190" height="30" rx="4" class="caja" />
+  <rect x="300" y="278" width="70" height="30" rx="4" class="caja" />
+  <text x="65" y="298" text-anchor="middle" class="t t-xs" >P-103</text>
+  <text x="205" y="298" text-anchor="middle" class="t t-xs" >Crear solicitud</text>
+  <text x="335" y="298" text-anchor="middle" class="t t-xs" >08:30</text>
+  <text x="700" y="24" text-anchor="middle" class="t t-b" >Mapa del proceso real</text>
+  <rect x="440" y="40" width="140" height="50" rx="10" class="c-red" />
+  <text x="510.0" y="69.5" text-anchor="middle" class="t t-xs t-b" >Crear solicitud</text>
+  <rect x="600" y="40" width="140" height="50" rx="10" class="c-red" />
+  <text x="670.0" y="69.5" text-anchor="middle" class="t t-xs t-b" >Aprobar</text>
+  <rect x="760" y="40" width="140" height="50" rx="10" class="c-red" />
+  <text x="830.0" y="69.5" text-anchor="middle" class="t t-xs t-b" >Emitir orden</text>
+  <rect x="760" y="160" width="140" height="50" rx="10" class="c-red" />
+  <text x="830.0" y="189.5" text-anchor="middle" class="t t-xs t-b" >Recibir mercancía</text>
+  <rect x="600" y="160" width="140" height="50" rx="10" class="c-red" />
+  <text x="670.0" y="189.5" text-anchor="middle" class="t t-xs t-b" >Registrar factura</text>
+  <rect x="440" y="160" width="140" height="50" rx="10" class="c-red" />
+  <text x="510.0" y="189.5" text-anchor="middle" class="t t-xs t-b" >Pagar</text>
+  <line x1="580" y1="65" x2="600" y2="65" class="ln" style="stroke-width:2" marker-end="url(#g66-muted)" />
+  <line x1="740" y1="65" x2="760" y2="65" class="ln" style="stroke-width:2" marker-end="url(#g66-muted)" />
+  <line x1="830" y1="90" x2="830" y2="160" class="ln" style="stroke-width:2" marker-end="url(#g66-muted)" />
+  <line x1="760" y1="185" x2="740" y2="185" class="ln" style="stroke-width:2" marker-end="url(#g66-muted)" />
+  <line x1="600" y1="185" x2="580" y2="185" class="ln" style="stroke-width:2" marker-end="url(#g66-muted)" />
+  <path d="M670 90 L670 160" class="ln" style="stroke-width:2;fill:none;stroke-dasharray:5 4" marker-end="url(#g66-warm)"/>
+  <text x="660" y="128" text-anchor="end" class="t t-xs" >desvío frecuente: ¿facturan antes de recibir?</text>
+  <rect x="440" y="250" width="500" height="110" rx="10" class="caja" />
+  <text x="690.0" y="290.0" text-anchor="middle" class="t t-b" >Lo que el mapa dice y el diseño no</text>
+  <text x="690.0" y="303.0" text-anchor="middle" class="t t-xs" >El proceso diseñado es una línea recta; el real tiene desvíos, esperas y</text>
+  <text x="690.0" y="316.0" text-anchor="middle" class="t t-xs" >repeticiones. Cada desvío es un tiempo de ciclo que se puede medir y un</text>
+  <text x="690.0" y="329.0" text-anchor="middle" class="t t-xs" >costo oculto.</text>
+</svg></div><figcaption><b>De los registros al mapa del proceso real.</b> A la izquierda, un registro de eventos de compras con tres pedidos (cada fila: pedido, actividad, hora), cifras ilustrativas. A la derecha, el mapa que sale de unirlas: crear solicitud, aprobar, emitir orden, recibir mercancía, registrar factura y pagar, con un desvío frecuente (facturar antes de recibir). Una nota dice qué agrega el mapa al diseño: desvíos, esperas y repeticiones que se pueden medir.</figcaption></figure><div class="ml"><b>En la práctica</b><p>Los registros de eventos se obtienen de los mismos sistemas que ya existen (compras, almacén, atención). Existen herramientas comerciales y de código abierto de minería de procesos; el curso de <a href="https://aaramirez.github.io/sistemas-erp/" target="_blank" rel="noopener">sistemas ERP</a> explica de dónde salen esos datos. Una advertencia: el mapa solo ve lo que el sistema registra; lo que pasa por teléfono o en una hoja de cálculo es invisible.</p></div><div class="prose"><p>La idea clave: <b>Un indicador se mejora en un proceso, y un proceso consume costos: el árbol de valor necesita los tres para ser accionable.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuáles son las actividades primarias y de apoyo de Porter?</summary><p>Primarias: logística de entrada, operaciones, logística de salida, marketing y ventas, y servicio. De apoyo: aprovisionamiento, desarrollo de tecnología, gestión de recursos humanos e infraestructura de la empresa.</p></details><details><summary>Si el PCF cambia la numeración entre versiones, ¿qué dato usarías para enlazar tu proceso con él?</summary><p>El identificador único del elemento, no el número jerárquico.</p></details><details><summary>¿Por qué el ABC no cambia el total de 40.000.000 de margen?</summary><p>Porque solo reparte los mismos 9,0 M de costo fijo de otra manera; no crea ni destruye costo.</p></details><details><summary>Bebidas en polvo tiene margen ABC de −250.000 pero contribución de +2.600.000. ¿Retirarla sube el EBITDA?</summary><p>No, mientras los costos fijos asignados sigan existiendo: se perderían los 2,6 M. El ABC señala dónde arreglar el proceso.</p></details><details><summary>¿Por qué <code>PROC.PROCUREMENT.SOURCING</code> queda «No cuantificado»?</summary><p>Porque su KPI (ahorro realizado) es observado y no tiene fórmula que lo una a una cuenta del modelo.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el <b>costeo directo</b> (<i>direct costing</i>) y en qué se distingue del costeo por absorción?<small>Pista: busca «variable costing vs absorption costing».</small></li><li>¿Qué es la <b>teoría de restricciones</b> (<i>Theory of Constraints</i>) y cómo cambia el análisis de qué producto retirar?<small>Pista: busca «throughput accounting Goldratt».</small></li><li>¿Qué es un <b>gemelo digital de la organización</b> (<i>digital twin of an organization</i>) y cómo usa la minería de procesos?<small>Pista: busca «digital twin of an organization».</small></li><li>¿Qué formato estándar se usa para intercambiar registros de eventos entre herramientas de minería de procesos?<small>Pista: busca «XES event log standard».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Value_chain" target="_blank" rel="noopener">Wikipedia: cadena de valor (inglés) <small>referencia</small></a><a class="vid" href="https://www.isc.hbs.edu/strategy/business-strategy/Pages/the-value-chain.aspx" target="_blank" rel="noopener">Harvard Institute for Strategy and Competitiveness: la cadena de valor de Porter (inglés) <small>referencia</small></a><a class="vid" href="https://www.apqc.org/sites/default/files/files/PCF%20Collateral/Intro%20to%20PCF%20-%20FINAL.pdf" target="_blank" rel="noopener">APQC: introducción al Process Classification Framework, PDF (inglés) <small>referencia</small></a><a class="vid" href="https://dspace.uevora.pt/rdpc/bitstream/10174/20829/1/APQC_K03785_PCF_Cross_Industry_v6_July2012.pdf" target="_blank" rel="noopener">APQC PCF versión 6.0 entre industrias, PDF de 2012 (inglés) <small>referencia</small></a><a class="vid" href="https://store.hbr.org/product/measure-costs-right-make-the-right-decisions/88503" target="_blank" rel="noopener">HBR: «Measure Costs Right: Make the Right Decisions», Cooper y Kaplan, 1988 (inglés) <small>artículo</small></a><a class="vid" href="https://hbr.org/2004/11/time-driven-activity-based-costing" target="_blank" rel="noopener">HBR: «Time-Driven Activity-Based Costing», Kaplan y Anderson, 2004 (inglés) <small>artículo</small></a><a class="vid" href="https://www.library.hbs.edu/working-knowledge/adding-time-to-activity-based-costing" target="_blank" rel="noopener">Harvard Business School Working Knowledge: añadir el tiempo al ABC (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Activity-based_costing" target="_blank" rel="noopener">Wikipedia: costeo basado en actividades (inglés) <small>referencia</small></a><a class="vid" href="https://www.processmining.org/" target="_blank" rel="noopener">Process Mining: portal de la comunidad académica (inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="06-lab-1"]');
+  const q=s=>R.querySelector(s), qa=s=>Array.from(R.querySelectorAll(s));
+  const P=['Galletas','Pastas','Salsas','Bebidas en polvo'];
+  const U=[700000,700000,400000,200000], PR=[52,40,55,68], CV=[22.5,20.5,24.75,55];
+  const FIJO=9000000;
+  const ACT=[[2400000,[100,80,120,300]],[3600000,[12000,14000,6000,4000]],[1800000,[40000,30000,30000,80000]],[1200000,[500,300,700,900]]];
+  const fmt=n=>{const r=Math.round(n);const s=Math.abs(r).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (r<0?'−':'')+s};
+  let met='abc';
+  function calc(cb){
+    const tu=U.reduce((a,b)=>a+b,0);
+    const con=P.map((_,i)=>U[i]*(PR[i]-CV[i]));
+    const vol=P.map((_,i)=>FIJO*U[i]/tu);
+    const abc=[0,0,0,0];
+    ACT.forEach((a,k)=>{
+      const cons=a[1].slice(); if(k===0) cons[3]=cb;
+      const t=cons.reduce((x,y)=>x+y,0);
+      cons.forEach((c,i)=>abc[i]+=a[0]*c/t);
+    });
+    return {con,vol,abc};
+  }
+  function pintar(){
+    const cb=+q('#v6l1-c').value;
+    q('#v6l1-oc').textContent=cb+' cambios';
+    const r=calc(cb);
+    let h='<tr><th>Producto</th><th>Contribución</th><th>Por volumen</th><th>Por ABC</th></tr>';
+    let tc=0,tv=0,ta=0;
+    P.forEach((p,i)=>{
+      const mv=r.con[i]-r.vol[i], ma=r.con[i]-r.abc[i];
+      tc+=r.con[i];tv+=mv;ta+=ma;
+      h+='<tr><td>'+p+'</td><td>'+fmt(r.con[i])+'</td><td class="'+(mv<0?'neg':'')+(met==='vol'?' act':'')+'">'+fmt(mv)+'</td><td class="'+(ma<0?'neg':'')+(met==='abc'?' act':'')+'">'+fmt(ma)+'</td></tr>';
+    });
+    h+='<tr class="tot"><td>Total</td><td>'+fmt(tc)+'</td><td>'+fmt(tv)+'</td><td>'+fmt(ta)+'</td></tr>';
+    q('#v6l1-tab').innerHTML=h;
+    const b=3, mv=r.con[b]-r.vol[b], ma=r.con[b]-r.abc[b];
+    const m=met==='vol'?mv:ma;
+    let t='Con el reparto <b>'+(met==='vol'?'por volumen':'por actividad')+'</b>, Bebidas en polvo deja US$'+fmt(m)+'. ';
+    if(met==='vol') t+='Parece el producto menos rentable, pero positivo. Cambia al método ABC y mira qué pasa.';
+    else if(m<0) t+='<span class="warn">Margen negativo.</span> Su contribución sigue siendo US$'+fmt(r.con[b])+': retirarla no sube el EBITDA si el costo fijo no desaparece; el ABC señala el proceso (cambios de línea) que hay que arreglar.';
+    else t+='Con '+cb+' cambios de línea el producto vuelve a dejar margen positivo: el problema era el proceso.';
+    t+=' El total sigue en US$'+fmt(ta)+': el método reparte, no crea ni destruye.';
+    q('#v6l1-out').innerHTML='<span>'+t+'</span>';
+    qa('.btns button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===met?'true':'false'));
+  }
+  qa('.btns button').forEach(x=>x.addEventListener('click',()=>{met=x.dataset.m;pintar()}));
+  q('#v6l1-c').addEventListener('input',pintar);
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="06-lab-2"]');
+  const q=s=>R.querySelector(s), qa=s=>Array.from(R.querySelectorAll(s));
+  const UNI=2000000;
+  const PS=[
+   {id:'PROC.PROCUREMENT.NEGOTIATION',kpi:'KPI.PROCUREMENT.MATERIAL_UNIT_COST',nom:'Costo unitario de material',tipo:'input',ini:13.5,meta:12.15,dec:2,u:'USD',lbl:'Costo unitario de material',
+    cuenta:'Materiales → costo de ventas (COGS) → EBITDA',val:a=>(13.5-a)*UNI},
+   {id:'PROC.PROCUREMENT.SOURCING',kpi:'KPI.PROCUREMENT.SAVINGS_REALIZED',nom:'Ahorro realizado de compras',tipo:'observed',ini:700000,meta:1500000,dec:0,u:'USD',lbl:'Ahorro realizado',
+    cuenta:'Sin fórmula en el modelo: contaría otra vez el ahorro de materiales',val:null},
+   {id:'PROC.PROCUREMENT.PURCHASING',kpi:'KPI.PROCUREMENT.SUPPLIER_DELIVERY',nom:'Entrega del proveedor a tiempo',tipo:'observed',ini:90,meta:96,dec:1,u:'%',lbl:'Entrega del proveedor a tiempo',
+    cuenta:'Sin fórmula en el modelo: es un indicador observado',val:null},
+   {id:'PROC.HR.DEVELOPMENT',kpi:'KPI.HR.TURNOVER',nom:'Rotación de personal',tipo:'input',ini:20,meta:15,dec:1,u:'%',lbl:'Rotación de personal',
+    cuenta:'Empleados cubiertos × rotación × costo de reemplazo → OPEX → EBITDA',val:a=>(20-a)/100*1000*10000}
+  ];
+  const c=(n,d)=>n.toFixed(d).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const c2=(n,d)=>{const f=n.toFixed(d);const [e,de]=f.split('.');return e.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(de?','+de:'')};
+  const mon=n=>(n<0?'−':'+')+'US$'+Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  function pintar(){
+    const p=PS[+R.querySelector('input[name=v6l2-p]:checked').value];
+    const f=(+q('#v6l2-v').value)/100;
+    const a=p.ini+(p.meta-p.ini)*f;
+    q('#v6l2-lbl').textContent=p.lbl+' (base a meta)';
+    q('#v6l2-ov').textContent=c2(a,p.dec)+' '+p.u;
+    const v=p.val?p.val(a):null;
+    q('#v6l2-tri').innerHTML=
+      '<div class="v6l2-n"><b>Proceso</b>'+p.id+'</div><div class="v6l2-f">produce ↓</div>'+
+      '<div class="v6l2-n"><b>KPI ('+(p.tipo==='input'?'inductor':'observado')+')</b>'+p.kpi+': '+c2(a,p.dec)+' '+p.u+'</div><div class="v6l2-f">'+(v===null?'sin fórmula':'fórmula')+' ↓</div>'+
+      '<div class="v6l2-n '+(v===null?'sin':'ok')+'"><b>Cuenta</b>'+p.cuenta+(v===null?'':'<br>EBITDA: <b style="display:inline;color:var(--accent);font-size:1rem">'+mon(v)+'</b>')+'</div>';
+    let m;
+    if(v===null) m='<b>'+p.nom+'</b> es un KPI '+(p.tipo==='input'?'sin relación al EBITDA en el modelo base':'observado')+'. <span class="warn">No cuantificado:</span> el árbol no sabe cuánto valen estos '+c2(a,p.dec)+' '+p.u+' en dólares.';
+    else m='El triángulo cierra: '+p.nom+' en '+c2(a,p.dec)+' '+p.u+' vale <b class="big">'+mon(v)+'</b> de EBITDA.';
+    q('#v6l2-out').innerHTML='<span>'+m+'</span>';
+  }
+  qa('input[name=v6l2-p]').forEach(i=>i.addEventListener('change',pintar));
+  q('#v6l2-v').addEventListener('input',pintar);
+  pintar();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calibrar con datos · Árboles de valor: del indicador al EBITDA · Árboles de valor: del indicador al EBITDA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El árbol de inductores de valor (VDT, Value Driver Tree): cómo se conecta cada indicador de cada área con los ingresos, los costos y el EBITDA, qué fuentes y marcos lo sostienen (DuPont, gestión basada en valor, Balanced Scorecard, OKR, EPM, APQC, costeo ABC), las metodologías para construirlo, la matemática de pesos, sensibilidad y atribución, cómo repartir entre las áreas indicadores compartidos como el churn, las herramientas del mercado y una plataforma completa, EVI, con su modelo de datos, su motor de cálculo y sus agentes de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="calibrar-con-datos">
+<header class="topbar"><a class="brand" href="index.html">Árboles de <b>valor</b>: del indicador al EBITDA</a><span class="eyebrow">Curso visual e interactivo · Empresas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 12 DE 23</span><h1>Calibrar el árbol con datos: históricos, relaciones estimadas y causalidad</h1><p class="lede">Hasta aquí las relaciones del árbol de Alimentos Ejemplo eran identidades o hipótesis. Valeria Saavedra quiere saber cuáles se pueden apoyar en la historia de la empresa. Este capítulo explica cómo se agregan los datos sin romperlos, cómo se estima una relación, por qué una correlación no autoriza a calcular y qué estado lleva cada relación del árbol según la evidencia que tenga.</p><p class="descargas"><a href="12-calibrar-con-datos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Valeria Saavedra, directora financiera de <b>Alimentos Ejemplo</b>, tiene en su árbol dos tipos de relaciones. Unas son <b>identidades</b>: ingresos = unidades × precio no se discute. Otras son <b>hipótesis</b> de las áreas: «si mejora el <b>NPS</b> (<i>Net Promoter Score</i>, puntaje de recomendación de los clientes) baja el <b>churn</b> (<i>customer churn</i>, la tasa de clientes que se van)», «si bajamos la rotación sube la productividad». Antes de dejar que una hipótesis mueva el <b>EBITDA</b> (<i>Earnings Before Interest, Taxes, Depreciation and Amortization</i>, ganancia antes de intereses, impuestos, depreciación y amortización), quiere saber qué dice la historia de la empresa. Este capítulo responde la pregunta que viene antes de cualquier simulación: <b>¿con qué evidencia entra una relación al cálculo?</b> Si necesitas repasar cómo se combina un escenario, mira el <a href="https://aaramirez.github.io/arboles-de-valor/11-escenarios-y-atribucion.html" target="_blank" rel="noopener">capítulo 11</a>; el <a href="https://aaramirez.github.io/arboles-de-valor/13-repartir-el-churn.html" target="_blank" rel="noopener">capítulo 13</a> aplica estas ideas al churn.</p><p><i>Este capítulo usa el proyecto <code>evi-ejemplo</code> (la instalación está en el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a>). Las secciones con código lo avisan: si no programas, lee el primer párrafo y salta al laboratorio.</i></p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un médico que quiere saber si un medicamento baja la fiebre. Puede mirar la historia clínica de cien pacientes y notar que los que tomaron el medicamento tuvieron menos fiebre. Eso es una <b>relación estimada con historia</b>. Pero quizá los que lo tomaron eran los menos graves. Para saberlo de verdad, tendría que dar el medicamento a unos pacientes al azar y a otros no, y comparar. Eso es <b>evidencia causal</b>. Y cada hallazgo se anota en la historia con su nivel de certeza: «sospecha», «observado» o «comprobado». Un árbol de valor hace lo mismo con cada relación que no es una identidad.</p></div></section>
+<section><h2>Flujos, saldos y razones: qué se suma, qué se toma al cierre y qué se recalcula</h2><div class="prose"><p>Antes de estimar nada hay que agregar bien los datos, porque la historia llega mensual y el árbol se pregunta por trimestres y años. Los indicadores no se agregan todos igual. Hay tres familias, y confundirlas es el error más común de un tablero.</p><p>Un <b>flujo</b> (<i>flow</i>) es lo que ocurre durante un periodo: ingresos, costos, unidades vendidas, bajas de personal. Se <b>suma</b>: los ingresos de un trimestre son los de sus tres meses. Un <b>saldo</b> (<i>stock</i>, también <i>balance</i>) es lo que hay en un instante: clientes activos, inventario, caja. Se <b>toma al cierre</b>: los clientes del trimestre son los de su último día. Sumar tres saldos mensuales no tiene sentido: si hay 200.000 clientes cada mes, no hay 600.000 en el trimestre. Una <b>razón</b> (<i>ratio</i>) es una división de dos cosas: margen EBITDA, conversión, rotación. Se <b>recalcula</b>: se agrega el numerador, se agrega el denominador y se vuelve a dividir. Promediar razones mensuales da un resultado distinto cuando los meses pesan distinto.</p></div><figure class="fig fig-comparacion" id="12-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 430" style="min-width:960px" role="img" aria-label="Tres reglas de agregación con el trimestre de septiembre a noviembre de 2026 de Alimentos Ejemplo. Un flujo, los ingresos de 7.896.302, 8.091.223 y 8.333.340, se suma y da 24.320.865. Un saldo, los clientes activos de 198.785, 199.995 y 200.000, toma el cierre, 200.000, y sumarlo daría 598.780, que no significa nada. Una razón, el margen EBITDA de 18,10, 19,68 y 20,00 por ciento, se recalcula con numerador y denominador: 4.688.239 entre 24.320.865 da 19,28 por ciento.">
+  <defs><marker id="g121-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <text x="20" y="26" text-anchor="start" class="t t-b">Septiembre, octubre y noviembre de 2026 (T4 del año fiscal 2026) → un solo número para el trimestre</text>
+  <rect x="20.0" y="44.0" width="296.0" height="360.0" rx="6" class="caja" />
+  <rect x="20.0" y="44.0" width="296.0" height="34.0" rx="6" class="c-enl" />
+  <text x="168" y="66" text-anchor="middle" class="t t-b">Flujo: se suma</text>
+  <text x="168" y="102" text-anchor="middle" class="t t-s t-m">Ingresos (USD)</text>
+  <rect x="60.0" y="141.0" width="56.0" height="79.0" rx="3" class="c-enl" />
+  <text x="88" y="236" text-anchor="middle" class="t t-xs t-mono">7.896.302</text>
+  <text x="88" y="250" text-anchor="middle" class="t t-xs t-m">sep</text>
+  <rect x="138.0" y="139.1" width="56.0" height="80.9" rx="3" class="c-enl" />
+  <text x="166" y="236" text-anchor="middle" class="t t-xs t-mono">8.091.223</text>
+  <text x="166" y="250" text-anchor="middle" class="t t-xs t-m">oct</text>
+  <rect x="216.0" y="136.7" width="56.0" height="83.3" rx="3" class="c-enl" />
+  <text x="244" y="236" text-anchor="middle" class="t t-xs t-mono">8.333.340</text>
+  <text x="244" y="250" text-anchor="middle" class="t t-xs t-m">nov</text>
+  <line x1="168.0" y1="262.0" x2="168.0" y2="288.0" class="ln" marker-end="url(#g121-a)" />
+  <text x="180" y="280" text-anchor="start" class="t t-s t-b">suma</text>
+  <rect x="50.0" y="294.0" width="236.0" height="42.0" rx="6" class="c-enl" />
+  <text x="168" y="322" text-anchor="middle" class="t t-b t-mono">24.320.865</text>
+  <text x="168" y="358" text-anchor="middle" class="t t-xs t-m">Sumar 12 meses da el año fiscal.</text>
+  <rect x="332.0" y="44.0" width="296.0" height="360.0" rx="6" class="caja" />
+  <rect x="332.0" y="44.0" width="296.0" height="34.0" rx="6" class="c-red" />
+  <text x="480" y="66" text-anchor="middle" class="t t-b">Saldo: se toma el cierre</text>
+  <text x="480" y="102" text-anchor="middle" class="t t-s t-m">Clientes activos</text>
+  <rect x="372.0" y="171.8" width="56.0" height="48.2" rx="3" class="c-red" />
+  <text x="400" y="236" text-anchor="middle" class="t t-xs t-mono">198.785</text>
+  <text x="400" y="250" text-anchor="middle" class="t t-xs t-m">sep</text>
+  <rect x="450.0" y="168.8" width="56.0" height="51.2" rx="3" class="c-red" />
+  <text x="478" y="236" text-anchor="middle" class="t t-xs t-mono">199.995</text>
+  <text x="478" y="250" text-anchor="middle" class="t t-xs t-m">oct</text>
+  <rect x="528.0" y="168.8" width="56.0" height="51.2" rx="3" class="c-red" />
+  <text x="556" y="236" text-anchor="middle" class="t t-xs t-mono">200.000</text>
+  <text x="556" y="250" text-anchor="middle" class="t t-xs t-m">nov</text>
+  <line x1="480.0" y1="262.0" x2="480.0" y2="288.0" class="ln" marker-end="url(#g121-a)" />
+  <text x="492" y="280" text-anchor="start" class="t t-s t-b">cierre</text>
+  <rect x="362.0" y="294.0" width="236.0" height="42.0" rx="6" class="c-red" />
+  <text x="480" y="322" text-anchor="middle" class="t t-b t-mono">200.000</text>
+  <text x="480" y="358" text-anchor="middle" class="t t-xs t-m">Sumarlos daría 598.780 «clientes»: no</text>
+  <text x="480" y="373" text-anchor="middle" class="t t-xs t-m">significa nada.</text>
+  <rect x="644.0" y="44.0" width="296.0" height="360.0" rx="6" class="caja" />
+  <rect x="644.0" y="44.0" width="296.0" height="34.0" rx="6" class="c-tra" />
+  <text x="792" y="66" text-anchor="middle" class="t t-b">Razón: se recalcula</text>
+  <text x="792" y="102" text-anchor="middle" class="t t-s t-m">Margen EBITDA</text>
+  <rect x="684.0" y="144.6" width="56.0" height="75.4" rx="3" class="c-tra" />
+  <text x="712" y="236" text-anchor="middle" class="t t-xs t-mono">18,10 %</text>
+  <text x="712" y="250" text-anchor="middle" class="t t-xs t-m">sep</text>
+  <rect x="762.0" y="138.0" width="56.0" height="82.0" rx="3" class="c-tra" />
+  <text x="790" y="236" text-anchor="middle" class="t t-xs t-mono">19,68 %</text>
+  <text x="790" y="250" text-anchor="middle" class="t t-xs t-m">oct</text>
+  <rect x="840.0" y="136.7" width="56.0" height="83.3" rx="3" class="c-tra" />
+  <text x="868" y="236" text-anchor="middle" class="t t-xs t-mono">20,00 %</text>
+  <text x="868" y="250" text-anchor="middle" class="t t-xs t-m">nov</text>
+  <line x1="792.0" y1="262.0" x2="792.0" y2="288.0" class="ln" marker-end="url(#g121-a)" />
+  <text x="804" y="280" text-anchor="start" class="t t-s t-b">EBITDA ÷ ingresos</text>
+  <rect x="674.0" y="294.0" width="236.0" height="42.0" rx="6" class="c-tra" />
+  <text x="792" y="322" text-anchor="middle" class="t t-b t-mono">19,28 %</text>
+  <text x="792" y="358" text-anchor="middle" class="t t-xs t-m">4.688.239 ÷ 24.320.865. Promediar 3</text>
+  <text x="792" y="373" text-anchor="middle" class="t t-xs t-m">márgenes da 19,26 %: casi igual hoy, pero</text>
+  <text x="792" y="388" text-anchor="middle" class="t t-xs t-m">sin garantía.</text>
+</svg></div><figcaption><b>Tres reglas de agregación.</b> El trimestre de septiembre a noviembre de 2026 de Alimentos Ejemplo. Los ingresos (flujo) se suman: 24.320.865 dólares. Los clientes activos (saldo) toman el cierre: 200.000, y sumarlos daría 598.780, que no significa nada. El margen EBITDA (razón) se recalcula con numerador y denominador: 4.688.239 ÷ 24.320.865 = 19,28 %.</figcaption></figure><div class="prose"><p>Con las cifras de la historia sintética de Alimentos Ejemplo, el trimestre de septiembre a noviembre de 2026 tiene estos meses:</p><div class="tbl"><table><thead><tr><th>Mes</th><th>Ingresos (USD)</th><th>Clientes activos</th><th>Margen EBITDA</th></tr></thead><tbody><tr><td>Septiembre</td><td>7.896.302</td><td>198.785</td><td>18,10 %</td></tr><tr><td>Octubre</td><td>8.091.223</td><td>199.995</td><td>19,68 %</td></tr><tr><td>Noviembre</td><td>8.333.340</td><td>200.000</td><td>20,00 %</td></tr><tr><td><b>Trimestre</b></td><td><b>24.320.865</b> (suma)</td><td><b>200.000</b> (cierre)</td><td><b>19,28 %</b> (recalculado)</td></tr></tbody></table></div><p>El margen del trimestre se calcula con la suma de los EBITDA (4.688.239) dividida entre la suma de los ingresos. Promediar los tres márgenes da 19,26 %: casi igual, pero con una diferencia que crece cuando los meses son muy distintos. En el año fiscal 2026 completo (<b>FY2026</b>, de <i>fiscal year</i>, que en este proyecto va de diciembre de 2025 a noviembre de 2026), el promedio simple de los doce márgenes es 17,46 % y el recalculado, 17,62 %: dieciséis centésimas de punto que alguien terminará notando en una reunión.</p><p>Hay dos reglas más que el motor aplica. Los <b>precios</b> se promedian <b>ponderados por las unidades</b>: un mes con más ventas pesa más. Y los indicadores sin base de ponderación (por ejemplo, el NPS) llevan un promedio simple, y se rotulan así. En <b>EVI</b> (<i>Enterprise Value Intelligence</i>, la plataforma de referencia cuya especificación estudia el curso) cada indicador declara su regla de agregación en su ficha, y una prueba de la especificación (<b>QA-14</b>, de <i>quality assurance</i>, aseguramiento de la calidad: la prueba número 14) exige que los flujos sumen, las razones se recalculen, los saldos tomen el cierre y los indicadores únicos no se sumen indebidamente. En el <a href="https://aaramirez.github.io/arboles-de-valor/15-datos-y-capa-semantica.html" target="_blank" rel="noopener">capítulo 15</a> verás dónde vive esa regla; aquí basta con saber que existe.</p></div><div class="lab" id="12-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Agregador</h3></div><p class="hint">Elige un indicador de Alimentos Ejemplo (ingresos, clientes activos, margen EBITDA, precio neto) y un periodo (trimestre o año fiscal). Mira qué da sumar, qué da promediar y qué da la regla correcta, y cuánto se equivoca cada atajo.</p><style>
+[id="12-lab-1"] .v12a-fila{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1fr);gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px}
+@media (max-width:640px){[id="12-lab-1"] .v12a-fila{grid-template-columns:minmax(0,1fr)}}
+[id="12-lab-1"] .v12a-fila.ok{border-color:var(--good);background:var(--good-soft)}
+[id="12-lab-1"] .v12a-n b{display:block;font:700 .86rem var(--f-display)}
+[id="12-lab-1"] .v12a-n span{font:500 .74rem var(--f-display);color:var(--muted)}
+[id="12-lab-1"] .v12a-barra{height:14px;border-radius:5px;background:var(--grid,var(--line));overflow:hidden}
+[id="12-lab-1"] .v12a-barra i{display:block;height:100%;background:var(--accent)}
+[id="12-lab-1"] .v12a-fila.ok .v12a-barra i{background:var(--good)}
+[id="12-lab-1"] .v12a-v{font:700 .84rem var(--f-mono);text-align:right}
+[id="12-lab-1"] .v12a-v small{display:block;font:500 .7rem var(--f-mono);color:var(--muted)}
+[id="12-lab-1"] .v12a-v small.mal{color:var(--warm)}
+[id="12-lab-1"] .v12a-meses{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:4px}
+[id="12-lab-1"] .v12a-m{border:1px solid var(--line);border-radius:6px;padding:3px 6px;font:500 .72rem var(--f-mono);background:var(--card);display:flex;justify-content:space-between;gap:4px}
+</style>
+<div class="opciones">
+  <label>Indicador
+    <select id="v12a-ind" aria-label="Indicador a agregar">
+      <option value="ing">Ingresos (flujo, USD)</option>
+      <option value="cli">Clientes activos (saldo)</option>
+      <option value="mar" selected>Margen EBITDA (razón)</option>
+      <option value="pre">Precio neto (USD por unidad)</option>
+    </select>
+  </label>
+  <label>Periodo
+    <select id="v12a-per" aria-label="Periodo de agregación"></select>
+  </label>
+</div>
+<div class="v12a-meses" id="v12a-meses" aria-label="Los meses del periodo"></div>
+<div id="v12a-filas" style="display:grid;gap:8px"></div>
+<div class="readout texto" aria-live="polite" id="v12a-out"></div>
+<p class="hint">Datos de la historia sintética de Alimentos Ejemplo (semilla 42; de diciembre de 2023 a noviembre de 2026, año fiscal de diciembre a noviembre). Las cifras de «la regla correcta» son las que imprime <code>python -m evi historico --agregar trimestre</code> y <code>--agregar anio</code>. El margen mensual es el EBITDA dividido entre los ingresos del mes.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Agregar la historia por trimestre</h3></div><p>Vas a pedirle a <code>evi-ejemplo</code> los volúmenes de ventas por trimestre y a mirar cómo se agregan indicadores de naturaleza distinta. Corre estos comandos desde la raíz del proyecto. La historia que consulta es la sintética de 36 meses que se describe en la sección siguiente.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m evi historico --kpi KPI.SALES.VOLUME --agregar trimestre</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m evi historico --kpi FIN.EBITDA --agregar trimestre</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m evi historico --kpi FIN.REVENUE --agregar trimestre</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m evi historico --kpi KPI.FIN.EBITDA_MARGIN --agregar trimestre</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m evi historico --kpi KPI.SALES.ACTIVE_CUSTOMERS --agregar anio</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m evi historico --kpi KPI.PRICING.NET_PRICE --agregar anio</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m evi historico --kpi KPI.SALES.VOLUME --agregar trimestre</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m evi historico --kpi FIN.EBITDA --agregar trimestre</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m evi historico --kpi FIN.REVENUE --agregar trimestre</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m evi historico --kpi KPI.FIN.EBITDA_MARGIN --agregar trimestre</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m evi historico --kpi KPI.SALES.ACTIVE_CUSTOMERS --agregar anio</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m evi historico --kpi KPI.PRICING.NET_PRICE --agregar anio</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira la línea que el comando imprime debajo del título para cada indicador: dice su regla de agregación («se suma», «toma el cierre», «se recalcula», «promedio ponderado»).</span></li><li><span>Toma un trimestre y comprueba a mano que <code>KPI.FIN.EBITDA_MARGIN</code> (comando 4) es <code>FIN.EBITDA</code> (2) dividido entre <code>FIN.REVENUE</code> (3).</span></li><li><span>En el comando 5, compara los clientes activos de cada año con el cierre de noviembre (200.000 en FY2026).</span></li></ol><p><b>Qué observar:</b> los ingresos y el volumen se suman; los clientes activos toman el valor del último mes (nunca se suman); el margen EBITDA se recalcula y no se promedia; el precio neto es un promedio ponderado por las unidades. Cada indicador trae su regla, y esa regla es parte de su definición.</p></div></section>
+<section><h2>Treinta y seis meses de historia sintética de Alimentos Ejemplo y su fecha de corte</h2><div class="prose"><p>Para estimar relaciones hace falta historia. Alimentos Ejemplo tiene <b>36 meses cerrados</b>, de diciembre de 2023 a noviembre de 2026, con <b>fecha de corte</b> el 30 de noviembre de 2026. Todo es <b>sintético</b>: lo genera el proyecto <code>evi-ejemplo</code> con una semilla fija (42), y la misma semilla da exactamente los mismos datos.</p><p>Cómo se genera importa, porque define qué se puede aprender de ella:</p><ul><li>Las <b>entradas</b> (clientes, precio, costo del material, rotación) llevan una <b>tendencia</b> suave, una <b>estacionalidad</b> (diciembre vende más y enero menos) y un <b>ruido</b> aleatorio.</li><li>Los <b>resultados</b> (ingresos, <b>COGS</b> o <i>Cost of Goods Sold</i>, costo de ventas, EBITDA, margen) <b>se calculan con las fórmulas del modelo</b>, mes a mes. Nunca se les agrega ruido después de calcular: si lo hicieran, la historia violaría la identidad EBITDA = ingresos − COGS − <b>OPEX</b> (<i>Operating Expenses</i>, gastos operativos).</li><li>Cada observación es una fila con <code>kpiId</code>, <code>periodStart</code>, <code>periodEnd</code>, <code>value</code>, <code>unit</code>, <code>sourceId</code>, <code>qualityStatus</code> y <code>snapshotId</code>: la entidad <i>Observation</i> de la especificación. En total son 8.064 observaciones: 224 indicadores por 36 meses.</li></ul></div><figure class="fig fig-comparacion" id="12-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:960px" role="img" aria-label="Volumen mensual de unidades de Alimentos Ejemplo en los 36 meses cerrados de diciembre de 2023 a noviembre de 2026 (historia sintética, semilla 42). Cada diciembre es un pico por la estacionalidad y enero cae. La serie sube con la tendencia: de unas 156.000 unidades en diciembre de 2023 a 166.667 en noviembre de 2026. Tres años fiscales de diciembre a noviembre, FY2024, FY2025 y FY2026. A la derecha, la fecha de corte, 30 de noviembre de 2026.">
+  <defs><marker id="g122-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <text x="20" y="26" text-anchor="start" class="t t-b">36 meses sintéticos: unidades vendidas por mes (semilla 42)</text>
+  <rect x="70.0" y="50.0" width="280.0" height="270.0" rx="0" class="c-red" style="opacity:.35"/>
+  <text x="78.0" y="66" text-anchor="start" class="t t-xs t-b">FY2024 (dic 2023 – nov 2024)</text>
+  <rect x="350.0" y="50.0" width="280.0" height="270.0" rx="0" class="caja" />
+  <text x="358.0" y="66" text-anchor="start" class="t t-xs t-b">FY2025</text>
+  <rect x="630.0" y="50.0" width="280.0" height="270.0" rx="0" class="c-red" style="opacity:.35"/>
+  <text x="638.0" y="66" text-anchor="start" class="t t-xs t-b">FY2026</text>
+  <line x1="70.0" y1="281.4" x2="910.0" y2="281.4" class="vida" />
+  <text x="64" y="285.42857142857144" text-anchor="end" class="t t-xs t-m">120 mil</text>
+  <line x1="70.0" y1="204.3" x2="910.0" y2="204.3" class="vida" />
+  <text x="64" y="208.28571428571428" text-anchor="end" class="t t-xs t-m">140 mil</text>
+  <line x1="70.0" y1="127.1" x2="910.0" y2="127.1" class="vida" />
+  <text x="64" y="131.14285714285714" text-anchor="end" class="t t-xs t-m">160 mil</text>
+  <line x1="70.0" y1="50.0" x2="910.0" y2="50.0" class="vida" />
+  <text x="64" y="54.0" text-anchor="end" class="t t-xs t-m">180 mil</text>
+  <polyline points="82.0,143.5 105.3,254.0 128.6,275.5 151.9,245.5 175.3,219.9 198.6,197.4 221.9,197.3 245.2,200.7 268.5,190.0 291.8,165.0 315.1,167.9 338.5,162.0 361.8,96.5 385.1,223.0 408.4,242.5 431.7,216.6 455.0,191.5 478.3,162.9 501.7,169.0 525.0,187.4 548.3,166.3 571.6,157.7 594.9,133.2 618.2,119.1 641.5,67.9 664.9,220.0 688.2,220.8 711.5,178.3 734.8,158.5 758.1,139.6 781.4,166.4 804.7,164.9 828.1,137.8 851.4,134.2 874.7,120.6 898.0,101.4" class="ln s-red" style="stroke-width:2.4;fill:none"/>
+  <circle cx="82.0" cy="143.5" r="4.5" class="c-fis"/>
+  <circle cx="105.3" cy="254.0" r="3" class="c-red"/>
+  <circle cx="128.6" cy="275.5" r="3" class="c-red"/>
+  <circle cx="151.9" cy="245.5" r="3" class="c-red"/>
+  <circle cx="175.3" cy="219.9" r="3" class="c-red"/>
+  <circle cx="198.6" cy="197.4" r="3" class="c-red"/>
+  <circle cx="221.9" cy="197.3" r="3" class="c-red"/>
+  <circle cx="245.2" cy="200.7" r="3" class="c-red"/>
+  <circle cx="268.5" cy="190.0" r="3" class="c-red"/>
+  <circle cx="291.8" cy="165.0" r="3" class="c-red"/>
+  <circle cx="315.1" cy="167.9" r="3" class="c-red"/>
+  <circle cx="338.5" cy="162.0" r="3" class="c-red"/>
+  <circle cx="361.8" cy="96.5" r="4.5" class="c-fis"/>
+  <circle cx="385.1" cy="223.0" r="3" class="c-red"/>
+  <circle cx="408.4" cy="242.5" r="3" class="c-red"/>
+  <circle cx="431.7" cy="216.6" r="3" class="c-red"/>
+  <circle cx="455.0" cy="191.5" r="3" class="c-red"/>
+  <circle cx="478.3" cy="162.9" r="3" class="c-red"/>
+  <circle cx="501.7" cy="169.0" r="3" class="c-red"/>
+  <circle cx="525.0" cy="187.4" r="3" class="c-red"/>
+  <circle cx="548.3" cy="166.3" r="3" class="c-red"/>
+  <circle cx="571.6" cy="157.7" r="3" class="c-red"/>
+  <circle cx="594.9" cy="133.2" r="3" class="c-red"/>
+  <circle cx="618.2" cy="119.1" r="3" class="c-red"/>
+  <circle cx="641.5" cy="67.9" r="4.5" class="c-fis"/>
+  <circle cx="664.9" cy="220.0" r="3" class="c-red"/>
+  <circle cx="688.2" cy="220.8" r="3" class="c-red"/>
+  <circle cx="711.5" cy="178.3" r="3" class="c-red"/>
+  <circle cx="734.8" cy="158.5" r="3" class="c-red"/>
+  <circle cx="758.1" cy="139.6" r="3" class="c-red"/>
+  <circle cx="781.4" cy="166.4" r="3" class="c-red"/>
+  <circle cx="804.7" cy="164.9" r="3" class="c-red"/>
+  <circle cx="828.1" cy="137.8" r="3" class="c-red"/>
+  <circle cx="851.4" cy="134.2" r="3" class="c-red"/>
+  <circle cx="874.7" cy="120.6" r="3" class="c-red"/>
+  <circle cx="898.0" cy="101.4" r="3" class="c-red"/>
+  <text x="84.0" y="133.5473585079161" text-anchor="middle" class="t t-xs t-b">dic</text>
+  <text x="361.77142857142854" y="86.50601155079633" text-anchor="middle" class="t t-xs t-b">dic</text>
+  <text x="641.5428571428571" y="57.93908305155318" text-anchor="middle" class="t t-xs t-b">dic</text>
+  <text x="385.0857142857143" y="240.97608223896665" text-anchor="middle" class="t t-xs t-m">ene: cae</text>
+  <line x1="898.0" y1="74.0" x2="898.0" y2="320.0" class="ln s-warm" style="stroke-width:2"/>
+  <text x="892.0" y="88" text-anchor="end" class="t t-xs t-b">corte: 30-nov-2026</text>
+  <rect x="20.0" y="340.0" width="920.0" height="62.0" rx="6" class="caja" />
+  <text x="40" y="362" text-anchor="start" class="t t-s">Las entradas llevan tendencia, estacionalidad y ruido; los resultados (ingresos, COGS, EBITDA) se calculan con las fórmulas, sin ruido.</text>
+  <text x="40" y="382" text-anchor="start" class="t t-s t-m">8.064 observaciones = 224 KPI × 36 meses · el año fiscal va de diciembre a noviembre · la línea base anual del modelo (100 millones) es independiente de esta historia.</text>
+</svg></div><figcaption><b>Treinta y seis meses de volumen.</b> Las unidades vendidas por mes de diciembre de 2023 a noviembre de 2026: cada diciembre es un pico y cada enero una caída; la serie sube con la tendencia. Tres años fiscales, de diciembre a noviembre. A la derecha, la fecha de corte.</figcaption></figure><div class="prose"><p>Tres detalles que conviene tener presentes. <b>El año fiscal</b> de este proyecto va de diciembre a noviembre: FY2026 es de diciembre de 2025 a noviembre de 2026, y sus ingresos son 91.663.812 dólares (FY2024: 81.395.418; FY2025: 87.160.438). <b>La línea base</b> (<i>baseline</i>) <b>anual del modelo (100.000.000 de ingresos) es independiente de la historia</b>: no es el último año móvil. Corresponde a la tasa de noviembre de 2026 anualizada (8.333.340 × 12 = 100.000.080), y presentarlo como si fuera el último año es un error que la especificación prohíbe. Y los <b>clientes activos</b> son un saldo: pasan de 179.117 en diciembre de 2023 a 200.000 en noviembre de 2026.</p></div></section>
+<section><h2>Estimar una relación: de la regresión simple a la elasticidad estimada</h2><div class="prose"><p>Con historia se puede <b>estimar</b> una relación. La herramienta más simple es la <b>regresión lineal simple</b> (<i>simple linear regression</i>): ajustar una recta <span class="math">y = a + b\,x</span> a una nube de puntos de modo que la suma de los <b>cuadrados de los errores</b> sea la menor posible (<i>mínimos cuadrados</i>, <i>least squares</i>). La pendiente <span class="math">b</span> dice cuánto cambia <span class="math">y</span>, en promedio, por cada unidad que cambia <span class="math">x</span>:</p><div class="math-display">b=\frac{\operatorname{cov}(x,y)}{\operatorname{var}(x)}</div><p>Para saber qué tan bien se ajusta la recta se usa el <span class="math">R^2</span> (<i>coefficient of determination</i>, coeficiente de determinación):</p><div class="math-display">R^2=1-\frac{\text{errores}^2}{\text{desvíos}^2}</div><p>En palabras (los desvíos son los de <span class="math">y</span> respecto de su media): la pendiente es qué tanto se mueven juntos <span class="math">x</span> e <span class="math">y</span>, dividido por qué tanto se mueve <span class="math">x</span> solo. El <span class="math">R^2</span> dice qué parte de la variación de <span class="math">y</span> explica la recta: 1 es todo; 0 es nada. El estadístico <span class="math">t</span> de la pendiente compara <span class="math">b</span> con su incertidumbre: un <span class="math">|t|</span> mayor que 2 indica que la pendiente se distingue de cero con la muestra que hay.</p><p><i>Esta sección tiene código; si no programas, lee este párrafo y salta al laboratorio.</i> El programa <code>cap12/estimar_relacion.py</code> ajusta tres rectas a la historia sintética con la biblioteca estándar (<code>statistics.linear_regression</code> y <code>statistics.correlation</code>). Estos son sus resultados (el programa los imprime con más texto; aquí van abreviados):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">1. Margen contra volumen (n = 36)</span>
+<span class="ln">  margen = -0.1405 + 0.00208029 × miles</span>
+<span class="ln">  r = +0.971  R² = 0.943  t = +23.8</span>
+<span class="ln"></span>
+<span class="ln">2. Churn contra NPS (n = 36)</span>
+<span class="ln">  churn = 0.0115 + 0.000283026 × NPS</span>
+<span class="ln">  r = +0.456  R² = 0.208  t = +3.0</span>
+<span class="ln"></span>
+<span class="ln">3. Δ% volumen contra Δ% precio (n = 35)</span>
+<span class="ln">  Δ% volumen = 0.0113 - 4.87118 × Δ% precio</span>
+<span class="ln">  r = -0.202  R² = 0.041  t = -1.2</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><figure class="fig fig-esquema" id="12-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:960px" role="img" aria-label="Regresión simple con los 36 meses sintéticos: margen EBITDA mensual contra volumen mensual en miles de unidades. Los puntos suben en línea casi recta: margen = −0,1405 + 0,00208 por miles de unidades, con R cuadrado de 0,943. Cada mil unidades más suben el margen 0,21 puntos porcentuales porque los costos fijos se reparten entre más unidades. Es una consecuencia contable, no un descubrimiento.">
+  
+  <text x="20" y="26" text-anchor="start" class="t t-b">Margen EBITDA contra volumen mensual: la recta de mínimos cuadrados</text>
+  <line x1="80.0" y1="295.4" x2="640.0" y2="295.4" class="vida" />
+  <text x="74" y="299.38461538461536" text-anchor="end" class="t t-xs t-m">10 %</text>
+  <line x1="80.0" y1="183.8" x2="640.0" y2="183.8" class="vida" />
+  <text x="74" y="187.84615384615384" text-anchor="end" class="t t-xs t-m">15 %</text>
+  <line x1="80.0" y1="72.3" x2="640.0" y2="72.3" class="vida" />
+  <text x="74" y="76.30769230769232" text-anchor="end" class="t t-xs t-m">20 %</text>
+  <line x1="126.7" y1="340.0" x2="126.7" y2="345.0" class="ln" />
+  <text x="126.66666666666666" y="360" text-anchor="middle" class="t t-xs t-m">120 mil</text>
+  <line x1="313.3" y1="340.0" x2="313.3" y2="345.0" class="ln" />
+  <text x="313.33333333333337" y="360" text-anchor="middle" class="t t-xs t-m">140 mil</text>
+  <line x1="500.0" y1="340.0" x2="500.0" y2="345.0" class="ln" />
+  <text x="500.0" y="360" text-anchor="middle" class="t t-xs t-m">160 mil</text>
+  <text x="360.0" y="380" text-anchor="middle" class="t t-s t-m">unidades vendidas en el mes</text>
+  <circle cx="460.3" cy="101.5" r="3.6" class="c-red"/>
+  <circle cx="193.0" cy="250.0" r="3.6" class="c-red"/>
+  <circle cx="141.1" cy="281.0" r="3.6" class="c-red"/>
+  <circle cx="213.7" cy="220.9" r="3.6" class="c-red"/>
+  <circle cx="275.6" cy="189.9" r="3.6" class="c-red"/>
+  <circle cx="330.0" cy="162.4" r="3.6" class="c-red"/>
+  <circle cx="330.1" cy="177.0" r="3.6" class="c-red"/>
+  <circle cx="322.0" cy="167.7" r="3.6" class="c-red"/>
+  <circle cx="347.9" cy="157.8" r="3.6" class="c-red"/>
+  <circle cx="408.5" cy="107.1" r="3.6" class="c-red"/>
+  <circle cx="401.5" cy="121.0" r="3.6" class="c-red"/>
+  <circle cx="415.6" cy="117.8" r="3.6" class="c-red"/>
+  <circle cx="574.1" cy="42.0" r="3.6" class="c-red"/>
+  <circle cx="268.1" cy="209.8" r="3.6" class="c-red"/>
+  <circle cx="221.0" cy="257.1" r="3.6" class="c-red"/>
+  <circle cx="283.6" cy="198.1" r="3.6" class="c-red"/>
+  <circle cx="344.2" cy="144.0" r="3.6" class="c-red"/>
+  <circle cx="413.4" cy="138.6" r="3.6" class="c-red"/>
+  <circle cx="398.8" cy="133.6" r="3.6" class="c-red"/>
+  <circle cx="354.1" cy="149.7" r="3.6" class="c-red"/>
+  <circle cx="405.3" cy="128.3" r="3.6" class="c-red"/>
+  <circle cx="426.1" cy="115.1" r="3.6" class="c-red"/>
+  <circle cx="485.5" cy="85.8" r="3.6" class="c-red"/>
+  <circle cx="519.6" cy="78.1" r="3.6" class="c-red"/>
+  <circle cx="643.3" cy="42.5" r="3.6" class="c-red"/>
+  <circle cx="275.2" cy="224.5" r="3.6" class="c-red"/>
+  <circle cx="273.4" cy="203.5" r="3.6" class="c-red"/>
+  <circle cx="376.2" cy="166.4" r="3.6" class="c-red"/>
+  <circle cx="424.2" cy="133.6" r="3.6" class="c-red"/>
+  <circle cx="469.8" cy="118.9" r="3.6" class="c-red"/>
+  <circle cx="405.0" cy="144.7" r="3.6" class="c-red"/>
+  <circle cx="408.7" cy="129.8" r="3.6" class="c-red"/>
+  <circle cx="474.2" cy="118.0" r="3.6" class="c-red"/>
+  <circle cx="482.9" cy="114.8" r="3.6" class="c-red"/>
+  <circle cx="515.8" cy="79.4" r="3.6" class="c-red"/>
+  <circle cx="562.2" cy="72.3" r="3.6" class="c-red"/>
+  <line x1="126.7" y1="275.0" x2="593.3" y2="43.0" class="ln s-warm" style="stroke-width:2.4"/>
+  <rect x="670.0" y="60.0" width="270.0" height="150.0" rx="6" class="caja" />
+  <text x="684" y="84" text-anchor="start" class="t t-b">La recta ajustada</text>
+  <text x="684" y="106" text-anchor="start" class="t t-s t-mono">margen = −0,1405</text>
+  <text x="684" y="122" text-anchor="start" class="t t-s t-mono">       + 0,00208 × (miles de unidades)</text>
+  <text x="684" y="148" text-anchor="start" class="t t-s t-b t-mono">R² = 0,943   r = +0,971</text>
+  <text x="684" y="170" text-anchor="start" class="t t-s">+1.000 unidades al mes ≈ +0,21 pp</text>
+  <text x="684" y="188" text-anchor="start" class="t t-s">de margen EBITDA</text>
+  <rect x="670.0" y="226.0" width="270.0" height="112.0" rx="6" class="c-fis" />
+  <text x="684" y="250" text-anchor="start" class="t t-s t-b">¿Descubrimiento?</text>
+  <text x="684" y="268" text-anchor="start" class="t t-s">No: los costos fijos se reparten</text>
+  <text x="684" y="284" text-anchor="start" class="t t-s">entre más unidades. Es una</text>
+  <text x="684" y="300" text-anchor="start" class="t t-s">consecuencia contable, y la</text>
+  <text x="684" y="316" text-anchor="start" class="t t-s">regresión solo la redescubre.</text>
+  <rect x="20.0" y="372.0" width="920.0" height="36.0" rx="6" class="caja" />
+  <text x="480" y="395" text-anchor="middle" class="t t-s">Una recta siempre se puede ajustar; la pregunta es si la relación existe fuera de la muestra y si mover X mueve Y.</text>
+</svg></div><figcaption><b>Una regresión simple.</b> Treinta y seis puntos, cada uno un mes, con el volumen en el eje horizontal y el margen EBITDA en el vertical, y la recta de mínimos cuadrados. El <span class="math">R^2</span> de 0,943 dice que la recta describe casi toda la variación. A la derecha, la lectura: cada 1.000 unidades más al mes suben el margen 0,21 puntos porcentuales, pero eso es apalancamiento operativo, no un hallazgo.</figcaption></figure><div class="prose"><p>Los tres resultados cuentan tres historias distintas.</p><p><b>El primero</b> es una relación fuerte (R² = 0,94, t = 23,8) que <b>no necesitaba la regresión</b>: el margen sube con el volumen porque los costos fijos se reparten entre más unidades. Es el apalancamiento operativo del <a href="https://aaramirez.github.io/arboles-de-valor/10-sensibilidad-y-elasticidad.html" target="_blank" rel="noopener">capítulo 10</a>, que el árbol ya calcula con una identidad. Conviene saberlo: cuando una regresión «descubre» algo que la contabilidad explica, la regresión no aporta evidencia nueva.</p><p><b>El segundo</b> da un R² de 0,21 y una pendiente <b>positiva</b>: en la historia, los meses con más NPS tienen más churn, lo contrario de lo que cualquiera espera. La sección siguiente explica por qué.</p><p><b>El tercero</b> es el que más interesa a quien quiere decidir un precio. Su pendiente, −4,87, se lee como una <b>elasticidad de la demanda al precio estimada</b> (<i>estimated price elasticity of demand</i>): por cada 1 % que sube el precio, el volumen cae 4,87 %. Pero el R² es 0,04 y <span class="math">t</span> es −1,2: la pendiente <b>no se distingue de cero</b>. Con 35 puntos, una elasticidad de −4,87 ± algo muy grande no sirve para fijar un precio. Fíjate en que no se debe confundir esta elasticidad con la del <a href="https://aaramirez.github.io/arboles-de-valor/10-sensibilidad-y-elasticidad.html" target="_blank" rel="noopener">capítulo 10</a>: aquella mide cuánto cambia el EBITDA cuando cambia una entrada, con las fórmulas del árbol; esta mide cuánto cambia la demanda cuando cambia el precio, y solo se obtiene de datos.</p><p>La <b>elasticidad estimada</b> se obtiene de una regresión en logaritmos (el logaritmo del volumen contra el del precio) o, como aquí, de cambios porcentuales. Sus condiciones: que haya <b>variación del precio</b> (si el precio casi no cambió, no hay con qué estimar), que <b>otras cosas</b> que mueven el volumen (estacionalidad, promociones, competencia) estén controladas, y que los datos sean suficientes. La regresión a fondo, con varias variables, intervalos y diagnósticos, está en <a href="https://aaramirez.github.io/aprendizaje-estadistico/" target="_blank" rel="noopener">«Aprendizaje estadístico»</a> y en <a href="https://aaramirez.github.io/mate-econometria/temario.html" target="_blank" rel="noopener">«Matemática de econometría»</a>; la serie de tiempo y su estacionalidad, en <a href="https://aaramirez.github.io/mate-series-de-tiempo/temario.html" target="_blank" rel="noopener">«Series de tiempo»</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Ajustar tres rectas a la historia</h3></div><p>Vas a correr el programa que ajusta las tres relaciones y a mirar cuáles merecen entrar al árbol. Necesitas <code>evi-ejemplo</code> (el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a> lo explica). Corre el comando desde la raíz del proyecto; el programa solo usa la biblioteca estándar.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m cap12.estimar_relacion</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m cap12.estimar_relacion</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Anota para cada relación el <span class="math">R^2</span> y el estadístico <span class="math">t</span>.</span></li><li><span>Abre <code>cap12/estimar_relacion.py</code> y cambia <code>KPI.PRICING.NET_PRICE</code> por otro indicador de la historia (por ejemplo <code>KPI.PROCUREMENT.MATERIAL_UNIT_COST</code>) para ajustar otra relación.</span></li><li><span>Pregúntate, para cada recta: si mañana el volumen cambia por una decisión, ¿cambiaría el margen igual?</span></li></ol><p><b>Qué observar:</b> la primera relación es fuerte pero ya estaba en la contabilidad; la segunda tiene una pendiente de signo absurdo; la tercera tiene una «elasticidad» de −4,87 que no se distingue de cero. Una recta siempre se puede ajustar. Que exista no dice que la relación sirva para decidir.</p></div></section>
+<section><h2>Correlación no es causalidad: el helado y los ahogados, y el churn y el NPS</h2><div class="prose"><p>Dos cosas que se mueven juntas no necesariamente se causan. El ejemplo clásico es el helado: en los meses en que se vende más helado se ahogan más personas. Nadie concluye que el helado ahoga; las dos cosas dependen de una <b>causa común</b> (<i>common cause</i> o <i>confounder</i>, variable de confusión): el calor. Con calor se vende más helado y hay más gente en el agua.</p></div><figure class="fig fig-esquema" id="12-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:960px" role="img" aria-label="Correlación sin causalidad. A la izquierda, el calor hace que se vendan más helados y que haya más gente nadando, y con ella más ahogados: helados y ahogados se mueven juntos sin que uno cause al otro. A la derecha, con los datos sintéticos de Alimentos Ejemplo, el churn y el NPS comparten la estacionalidad de diciembre y su correlación mensual es de más 0,456, con signo contrario al que dice el sentido común. Una flecha punteada marca la correlación que se observa; las flechas continuas, las causas.">
+  <defs><marker id="g124-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g124-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+  <rect x="20.0" y="40.0" width="440.0" height="330.0" rx="6" class="caja" />
+  <text x="240" y="66" text-anchor="middle" class="t t-b">El helado y los ahogados</text>
+  <rect x="170.0" y="90.0" width="140.0" height="50.0" rx="6" class="c-fis" />
+  <text x="240" y="120" text-anchor="middle" class="t t-b">Calor</text>
+  <rect x="40.0" y="230.0" width="150.0" height="50.0" rx="6" class="c-red" />
+  <text x="115" y="260" text-anchor="middle" class="t t-b">Venta de helados</text>
+  <rect x="290.0" y="230.0" width="150.0" height="50.0" rx="6" class="c-tra" />
+  <text x="365" y="260" text-anchor="middle" class="t t-b">Ahogados</text>
+  <line x1="210.0" y1="140.0" x2="125.0" y2="228.0" class="ln s-enl" marker-end="url(#g124-a)" style="stroke-width:2"/>
+  <line x1="270.0" y1="140.0" x2="355.0" y2="228.0" class="ln s-enl" marker-end="url(#g124-a)" style="stroke-width:2"/>
+  <line x1="192.0" y1="255.0" x2="288.0" y2="255.0" class="ln ln-d s-warm" marker-end="url(#g124-w)" style="stroke-width:2"/>
+  <text x="240" y="247" text-anchor="middle" class="t t-xs t-b">se mueven juntos</text>
+  <text x="240" y="316" text-anchor="middle" class="t t-s">Prohibir los helados no salva a nadie:</text>
+  <text x="240" y="334" text-anchor="middle" class="t t-s t-m">la causa es el calor, no el helado.</text>
+  <rect x="500.0" y="40.0" width="440.0" height="330.0" rx="6" class="caja" />
+  <text x="720" y="66" text-anchor="middle" class="t t-b">El churn y el NPS (datos sintéticos)</text>
+  <rect x="650.0" y="90.0" width="140.0" height="50.0" rx="6" class="c-fis" />
+  <text x="720" y="120" text-anchor="middle" class="t t-b">Estación (diciembre)</text>
+  <rect x="520.0" y="230.0" width="150.0" height="50.0" rx="6" class="c-red" />
+  <text x="595" y="260" text-anchor="middle" class="t t-b">NPS</text>
+  <rect x="770.0" y="230.0" width="150.0" height="50.0" rx="6" class="c-tra" />
+  <text x="845" y="260" text-anchor="middle" class="t t-b">Churn</text>
+  <line x1="690.0" y1="140.0" x2="605.0" y2="228.0" class="ln s-enl" marker-end="url(#g124-a)" style="stroke-width:2"/>
+  <line x1="750.0" y1="140.0" x2="835.0" y2="228.0" class="ln s-enl" marker-end="url(#g124-a)" style="stroke-width:2"/>
+  <line x1="672.0" y1="255.0" x2="768.0" y2="255.0" class="ln ln-d s-warm" marker-end="url(#g124-w)" style="stroke-width:2"/>
+  <text x="720" y="247" text-anchor="middle" class="t t-xs t-b">se mueven juntos</text>
+  <text x="720" y="316" text-anchor="middle" class="t t-s">r = +0,456 en los 36 meses: más NPS, más churn.</text>
+  <text x="720" y="334" text-anchor="middle" class="t t-s t-m">Signo absurdo: ambos siguen la estación.</text>
+</svg></div><figcaption><b>Dos correlaciones sin causalidad.</b> A la izquierda, el calor produce las dos series y la correlación observada (flecha punteada) no es una causa. A la derecha, el caso de Alimentos Ejemplo: el churn y el NPS sintéticos comparten la estacionalidad de diciembre, y su correlación mensual, +0,456, tiene el signo contrario al que dice el sentido común.</figcaption></figure><div class="prose"><p>En la historia sintética de Alimentos Ejemplo pasa algo parecido. Cada indicador del catálogo se genera con la <b>misma estacionalidad</b> (los meses de fin de año suben todos); en el churn y el NPS esa estacionalidad común produce una correlación de +0,456 a pesar de que, por la lógica de negocio, deberían moverse en sentidos opuestos. Con datos reales los efectos suelen ser menos limpios, pero la lección es la misma: <b>una correlación estimada sobre una serie con estación o tendencia puede ser puro artefacto</b>. Las precauciones habituales son comparar cambios y no niveles, quitar la estación antes de correlacionar (desestacionalizar), separar periodos y, sobre todo, preguntar por el mecanismo.</p><p>Hay cuatro explicaciones para una correlación entre <span class="math">X</span> e <span class="math">Y</span>: que <span class="math">X</span> cause <span class="math">Y</span>; que <span class="math">Y</span> cause <span class="math">X</span> (la <b>causalidad inversa</b>, como cuando se gasta más en publicidad porque las ventas suben); que una tercera cosa <span class="math">Z</span> cause las dos; y que sea <b>casualidad</b> (con suficientes series, alguna correlación fuerte aparece sola). Una regresión no distingue entre las cuatro. Solo la distingue una <b>intervención</b>: mover <span class="math">X</span> por una decisión ajena a <span class="math">Z</span> y ver si <span class="math">Y</span> responde.</p></div><div class="lab" id="12-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Correlación engañosa</h3></div><p class="hint">Genera dos series que comparten una causa común (calor) y mira cómo la regresión encuentra una relación entre ellas. Luego interviene: fuerza una de las dos por decisión propia y mira si la otra responde. Cambia la fuerza de la causa común y el ruido.</p><style>
+[id="12-lab-2"] .v12b-svg{width:100%;max-width:640px;height:auto;display:block;margin:0 auto;background:var(--card);border-radius:8px}
+[id="12-lab-2"] .v12b-svg text{font-family:var(--f-display);fill:var(--muted);font-size:11px}
+[id="12-lab-2"] .v12b-par{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+[id="12-lab-2"] .v12b-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;display:grid;gap:2px}
+[id="12-lab-2"] .v12b-caja h4{margin:0;font:700 .66rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="12-lab-2"] .v12b-caja b{font:700 1.05rem var(--f-mono)}
+[id="12-lab-2"] .v12b-caja.i{border-color:var(--warm);background:var(--warm-soft)}
+</style>
+<div class="ctls">
+  <label class="ctl">Fuerza de la causa común (el calor) <output id="v12b-of"></output><input type="range" id="v12b-f" min="0" max="100" step="5" value="80" aria-label="Fuerza con que el calor mueve las dos series"></label>
+  <label class="ctl">Ruido propio de cada serie <output id="v12b-or"></output><input type="range" id="v12b-r" min="0" max="100" step="5" value="30" aria-label="Ruido propio de cada serie"></label>
+</div>
+<div class="btns" role="group" aria-label="Observar o intervenir">
+  <button type="button" id="v12b-obs" aria-pressed="true">Solo observar</button>
+  <button type="button" id="v12b-int" aria-pressed="false">Intervenir: regalar helados en la mitad de los días</button>
+  <button type="button" id="v12b-sem">Otra muestra</button>
+</div>
+<svg class="v12b-svg" id="v12b-svg" viewBox="0 0 640 320" role="img" aria-label="Dispersión de helados vendidos y ahogados por día, con la recta de regresión"></svg>
+<div class="v12b-par">
+  <div class="v12b-caja"><h4>Correlación observada r</h4><b id="v12b-r1"></b></div>
+  <div class="v12b-caja"><h4>Pendiente: ahogados por 10 helados</h4><b id="v12b-p1"></b></div>
+  <div class="v12b-caja i"><h4>Efecto de regalar helados</h4><b id="v12b-e1">–</b></div>
+</div>
+<div class="readout texto" aria-live="polite" id="v12b-out"></div>
+<p class="hint">Es un juego inventado y sin relación con Alimentos Ejemplo: 60 días en que el calor (la causa común) mueve los helados vendidos y los ahogados, y ninguno de los dos mueve al otro. «Intervenir» elige al azar 30 días y regala helados adicionales (+30): los helados suben por decisión propia, no por el calor; si los helados causaran ahogados, los ahogados subirían en esos días.</p></div><div class="prose"><p>El árbol de valor tiene una regla: <b>una relación estimada no se vuelve fórmula por tener un R² alto</b>. En la especificación de EVI, los vínculos cuantitativos de tipo <code>ESTIMATED_DRIVER</code> solo pueden calcular si están activados y validados estructuralmente, y en la demostración se etiquetan como hipótesis. Los indicadores de churn, NPS, descuentos, <b>OEE</b> (<i>Overall Equipment Effectiveness</i>, efectividad global de los equipos) o <b>WAPE</b> (<i>Weighted Absolute Percentage Error</i>, error porcentual absoluto ponderado) se vinculan como <b>diagnóstico</b>, no como fórmula causal, mientras no tengan una descomposición coherente. La razón de fondo: si el árbol calcula con una correlación espuria, el EBITDA que simula es una ficción con aspecto de precisión.</p></div></section>
+<section><h2>Evidencia causal: experimentos, grupos de control y diferencias en diferencias</h2><div class="prose"><p>Si la regresión sobre datos pasados no alcanza, hay que <b>crear</b> la comparación. Tres caminos, de más a menos fiable.</p><p>El <b>experimento aleatorizado</b> (<i>randomized experiment</i>, <i>A/B test</i>): se elige al azar quiénes reciben el cambio (el <b>grupo tratado</b>) y quiénes no (el <b>grupo de control</b>). Como el azar reparte, en promedio, por igual todo lo demás, la diferencia entre los dos grupos se debe al cambio. Es el estándar de oro, y a menudo se puede hacer: un descuento a la mitad de los clientes de una región, una nueva ruta de entrega en la mitad de las zonas. Se estudia a fondo en <a href="https://aaramirez.github.io/mate-diseno-de-experimentos/temario.html" target="_blank" rel="noopener">«Matemática de diseño de experimentos»</a>.</p><p>Cuando no se puede aleatorizar, se buscan <b>experimentos naturales</b> y <b>comparaciones ajustadas</b>. Un método habitual en la empresa es el de <b>diferencias en diferencias</b> (<i>difference-in-differences</i>, DiD): se compara el <b>cambio</b> de un grupo que recibió el tratamiento con el <b>cambio</b> de un grupo parecido que no. La idea es restar a lo que subió el tratado lo que <b>habría subido de todos modos</b>, medido con el control.</p></div><figure class="fig fig-comparacion" id="12-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:960px" role="img" aria-label="Diferencias en diferencias con un ejemplo didáctico. Pedidos por tienda al mes antes y después de una promoción de reposición. Las tiendas con promoción pasan de 10,0 a 11,5 pedidos, un cambio de 1,5. Las tiendas de control, sin promoción, pasan de 9,0 a 9,6, un cambio de 0,6. Sin la promoción, las tratadas habrían subido 0,6, como el control (línea punteada, hasta 10,6). El efecto de la promoción es 1,5 menos 0,6 igual a 0,9 pedidos por tienda al mes.">
+  <defs><marker id="g125-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <text x="20" y="26" text-anchor="start" class="t t-b">Con control: el efecto no es lo que subió, sino lo que subió de más (datos didácticos)</text>
+  <line x1="90.0" y1="313.1" x2="530.0" y2="313.1" class="vida" />
+  <text x="84" y="317.14285714285717" text-anchor="end" class="t t-xs t-m">9</text>
+  <line x1="90.0" y1="227.4" x2="530.0" y2="227.4" class="vida" />
+  <text x="84" y="231.42857142857144" text-anchor="end" class="t t-xs t-m">10</text>
+  <line x1="90.0" y1="141.7" x2="530.0" y2="141.7" class="vida" />
+  <text x="84" y="145.71428571428572" text-anchor="end" class="t t-xs t-m">11</text>
+  <line x1="90.0" y1="56.0" x2="530.0" y2="56.0" class="vida" />
+  <text x="84" y="60.0" text-anchor="end" class="t t-xs t-m">12</text>
+  <text x="160" y="378" text-anchor="middle" class="t t-s t-b">antes</text>
+  <text x="460" y="378" text-anchor="middle" class="t t-s t-b">después</text>
+  <line x1="160.0" y1="313.1" x2="460.0" y2="261.7" class="ln s-red" style="stroke-width:2.6"/>
+  <line x1="160.0" y1="227.4" x2="460.0" y2="98.9" class="ln s-enl" style="stroke-width:2.6"/>
+  <line x1="160.0" y1="227.4" x2="460.0" y2="176.0" class="ln ln-d s-warm" style="stroke-width:2.2"/>
+  <circle cx="160.0" cy="313.1" r="5" class="c-red"/>
+  <circle cx="460.0" cy="261.7" r="5" class="c-red"/>
+  <circle cx="160.0" cy="227.4" r="5" class="c-enl"/>
+  <circle cx="460.0" cy="98.9" r="5" class="c-enl"/>
+  <text x="472" y="102.85714285714289" text-anchor="start" class="t t-s t-b">con promoción: 11,5</text>
+  <text x="472" y="265.7142857142858" text-anchor="start" class="t t-s t-b">control: 9,6</text>
+  <text x="472" y="180.00000000000003" text-anchor="start" class="t t-s t-m">sin promoción (contrafactual): 10,6</text>
+  <line x1="446.0" y1="176.0" x2="446.0" y2="98.9" class="ln s-warm" marker-end="url(#g125-a)" style="stroke-width:2"/>
+  <text x="438" y="141.42857142857136" text-anchor="end" class="t t-s t-b">efecto 0,9</text>
+  <text x="152" y="217.42857142857144" text-anchor="end" class="t t-s t-b">10,0</text>
+  <text x="152" y="333.14285714285717" text-anchor="end" class="t t-s t-b">9,0</text>
+  <rect x="660.0" y="70.0" width="280.0" height="290.0" rx="6" class="caja" />
+  <text x="676" y="96" text-anchor="start" class="t t-b">La cuenta</text>
+  <text x="676" y="124" text-anchor="start" class="t t-s t-b">Con promoción</text>
+  <text x="676" y="142" text-anchor="start" class="t t-s t-mono t-m">11,5 − 10,0</text>
+  <text x="924" y="142" text-anchor="end" class="t t-b t-mono">+1,5</text>
+  <text x="676" y="176" text-anchor="start" class="t t-s t-b">Control</text>
+  <text x="676" y="194" text-anchor="start" class="t t-s t-mono t-m">9,6 − 9,0</text>
+  <text x="924" y="194" text-anchor="end" class="t t-b t-mono">+0,6</text>
+  <text x="676" y="228" text-anchor="start" class="t t-s t-b">Diferencia de diferencias</text>
+  <text x="676" y="246" text-anchor="start" class="t t-s t-mono t-m">1,5 − 0,6</text>
+  <text x="924" y="246" text-anchor="end" class="t t-b t-mono">+0,9</text>
+  <text x="676" y="286" text-anchor="start" class="t t-s">Supuesto: sin la promoción, las</text>
+  <text x="676" y="302" text-anchor="start" class="t t-s">tiendas tratadas habrían subido</text>
+  <text x="676" y="318" text-anchor="start" class="t t-s">igual que las de control</text>
+  <text x="676" y="334" text-anchor="start" class="t t-s">(tendencias paralelas).</text>
+</svg></div><figcaption><b>Diferencias en diferencias.</b> Ejemplo didáctico: pedidos por tienda al mes antes y después de una promoción de reposición. Las tiendas con promoción pasan de 10,0 a 11,5 (+1,5); las de control, de 9,0 a 9,6 (+0,6). Sin la promoción, las tratadas habrían subido como el control (línea punteada, 10,6). El efecto es 1,5 − 0,6 = 0,9 pedidos por tienda al mes.</figcaption></figure><div class="prose"><p>Con números (datos inventados para la explicación, no de <code>evi-ejemplo</code>): Alimentos Ejemplo hace una promoción de reposición en 40 tiendas y no en otras 40 parecidas. Las 40 con promoción pasan de 10,0 a 11,5 pedidos por tienda al mes. Si solo mirara ese cambio, diría «+1,5». Pero las tiendas de control, sin promoción, pasaron de 9,0 a 9,6: todo el mercado subió. La promoción vale <span class="math">(11{,}5-10{,}0)-(9{,}6-9{,}0)=0{,}9</span> pedidos por tienda al mes. El método se apoya en un <b>supuesto de tendencias paralelas</b> (<i>parallel trends</i>): sin la promoción, las tratadas habrían evolucionado igual que las de control. Si ese supuesto es falso, el resultado también lo es. El método tiene una historia célebre: David Card y Alan Krueger lo usaron en 1994 para medir el efecto de una subida del salario mínimo en Nueva Jersey comparando sus restaurantes de comida rápida con los de Pensilvania; Card recibió por su obra empírica el Premio Nobel de Economía de 2021. El <a href="https://aaramirez.github.io/arboles-de-valor/13-repartir-el-churn.html" target="_blank" rel="noopener">capítulo 13</a> da el procedimiento paso a paso aplicado al churn.</p><p>Un resultado experimental no es automáticamente general. Un experimento en la zona norte mide el efecto en la zona norte, en esa temporada; la regla de oro es <b>escribir dónde, cuándo y con quién</b> se midió. Y un efecto promedio puede esconder que a unos clientes les sirve y a otros les perjudica (el <i>uplift</i>, el aumento que el cambio produce en cada cliente o grupo, medido contra lo que habría pasado sin él, que se verá en el <a href="https://aaramirez.github.io/arboles-de-valor/13-repartir-el-churn.html" target="_blank" rel="noopener">capítulo 13</a>).</p></div></section>
+<section><h2>El estado de una relación: hipótesis, estimada, validada; con su nivel de confianza</h2><div class="prose"><p>Con todo lo anterior, cada relación que <b>no es una identidad</b> debe llevar tres cosas: su <b>estado</b>, su <b>evidencia</b> y su <b>nivel de confianza</b>. La ficha técnica de un indicador de EVI ya prevé el <i>método de validación</i> (histórico, simulación o experimento) y el <i>nivel de confianza</i> (alto, medio o bajo), y cada arista tiene su estado, su versión, su evidencia y, cuando procede, su signo esperado y su retardo.</p></div><figure class="fig fig-esquema" id="12-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:960px" role="img" aria-label="La escalera del estado de una relación. Hipótesis: una idea del negocio sin evidencia; confianza baja; si entra a un escenario, va rotulada como hipótesis. Estimada: ajustada con historia, con su coeficiente, su intervalo y su periodo; confianza media; entra con su rango. Validada: confirmada con un experimento o una comparación ajustada, revisada por su dueño, con sus límites escritos; confianza alta. Una identidad contable no sube la escalera: siempre calcula.">
+  <defs><marker id="g126-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <text x="20" y="26" text-anchor="start" class="t t-b">Una relación sube de estado solo con evidencia</text>
+  <rect x="20.0" y="200.0" width="292.0" height="180.0" rx="6" class="caja" />
+  <rect x="20.0" y="200.0" width="292.0" height="40.0" rx="6" class="c-fis" />
+  <text x="166" y="226" text-anchor="middle" class="t t-b">Hipótesis</text>
+  <text x="166" y="262" text-anchor="middle" class="t t-s t-b">Confianza: baja</text>
+  <text x="34" y="288" text-anchor="start" class="t t-s">Una idea del negocio:</text>
+  <text x="34" y="305" text-anchor="start" class="t t-s">«bajar la rotación sube la</text>
+  <text x="34" y="322" text-anchor="start" class="t t-s">productividad».</text>
+  <text x="34" y="339" text-anchor="start" class="t t-s">Sin evidencia propia.</text>
+  <text x="34" y="370" text-anchor="start" class="t t-s t-b">En el cálculo: solo en un escenario</text>
+  <text x="34" y="387" text-anchor="start" class="t t-s t-b">rotulado «hipótesis»</text>
+  <line x1="316.0" y1="220.0" x2="334.0" y2="170.0" class="ln" marker-end="url(#g126-a)" style="stroke-width:2"/>
+  <rect x="332.0" y="150.0" width="292.0" height="230.0" rx="6" class="caja" />
+  <rect x="332.0" y="150.0" width="292.0" height="40.0" rx="6" class="c-red" />
+  <text x="478" y="176" text-anchor="middle" class="t t-b">Estimada</text>
+  <text x="478" y="212" text-anchor="middle" class="t t-s t-b">Confianza: media</text>
+  <text x="346" y="238" text-anchor="start" class="t t-s">Ajustada con la historia:</text>
+  <text x="346" y="255" text-anchor="start" class="t t-s">coeficiente, intervalo,</text>
+  <text x="346" y="272" text-anchor="start" class="t t-s">periodo y método.</text>
+  <text x="346" y="289" text-anchor="start" class="t t-s">Puede ser correlación.</text>
+  <text x="346" y="320" text-anchor="start" class="t t-s t-b">En el cálculo: con su rango</text>
+  <text x="346" y="337" text-anchor="start" class="t t-s t-b">y la advertencia de causalidad</text>
+  <line x1="628.0" y1="170.0" x2="646.0" y2="120.0" class="ln" marker-end="url(#g126-a)" style="stroke-width:2"/>
+  <rect x="644.0" y="100.0" width="292.0" height="280.0" rx="6" class="caja" />
+  <rect x="644.0" y="100.0" width="292.0" height="40.0" rx="6" class="c-enl" />
+  <text x="790" y="126" text-anchor="middle" class="t t-b">Validada</text>
+  <text x="790" y="162" text-anchor="middle" class="t t-s t-b">Confianza: alta</text>
+  <text x="658" y="188" text-anchor="start" class="t t-s">Confirmada con experimento</text>
+  <text x="658" y="205" text-anchor="start" class="t t-s">o comparación ajustada,</text>
+  <text x="658" y="222" text-anchor="start" class="t t-s">revisada por su dueño,</text>
+  <text x="658" y="239" text-anchor="start" class="t t-s">con sus límites escritos.</text>
+  <text x="658" y="270" text-anchor="start" class="t t-s t-b">En el cálculo: con su rango</text>
+  <text x="658" y="287" text-anchor="start" class="t t-s t-b">y su fecha de recalibración</text>
+  <text x="40" y="60" text-anchor="start" class="t t-s t-m">La identidad contable (ingresos = unidades × precio) no sube la escalera: calcula siempre.</text>
+  <text x="20" y="404" text-anchor="start" class="t t-s t-m">Sube con: más historia · un grupo de control · una réplica · la revisión de su dueño.   Baja con: un cambio de régimen · datos nuevos que la contradicen.</text>
+</svg></div><figcaption><b>La escalera del estado.</b> Hipótesis, estimada y validada: cada escalón pide más evidencia y permite más. Una hipótesis puede entrar a un escenario solo si va rotulada; una estimada entra con su rango y la advertencia de causalidad; una validada entra con su fecha de recalibración. La identidad contable no sube la escalera: calcula siempre.</figcaption></figure><div class="prose"><div class="tbl"><table><thead><tr><th>Estado</th><th>Qué tiene</th><th>Qué puede hacer en el árbol</th><th>Cómo sube</th></tr></thead><tbody><tr><td><b>Hipótesis</b></td><td>Una idea de un área, sin datos propios</td><td>Aparecer como vínculo descriptivo; en un escenario, solo rotulada como hipótesis</td><td>Con historia que la sustente</td></tr><tr><td><b>Estimada</b></td><td>Un ajuste con historia: coeficiente, intervalo, periodo y método</td><td>Entrar al cálculo con su rango y con el aviso «estimada, no causal»</td><td>Con un grupo de control o un experimento</td></tr><tr><td><b>Validada</b></td><td>Un experimento o una comparación ajustada, revisada por su dueño, con sus límites</td><td>Entrar al cálculo con su rango, su fecha y su dueño</td><td>Se recalibra con periodicidad; baja de estado si deja de cumplirse</td></tr></tbody></table></div><p>Dos reglas prácticas. Primera: <b>baja, no solo sube</b>. Si cambia el régimen (una nueva competencia, otro canal), una relación validada vuelve a estimada hasta volver a medirla. Segunda: <b>el estado se muestra con el número</b>. Una cifra que viene de una relación estimada y una que viene de una identidad no se presentan con la misma firmeza, y la ficha del indicador muestra de cuál es.</p></div><div class="caso"><b>Un caso real</b><p><b>Caso ilustrativo (inventado, sin cifras de una empresa real).</b> Un operador de fibra de la región creía que cada punto más de satisfacción reducía el churn de forma segura, y lo puso como regla en su plan: «si sube el NPS, el churn baja en esta proporción». La relación salía de una regresión sobre dos años de datos con un buen ajuste. Cuando el equipo de datos la miró con más cuidado, vio que las dos series se movían con la estación y que, quitada la estación, la relación se debilitaba. Hicieron un piloto con una zona de control: la mejora de atención en unos barrios, sin ella en otros parecidos. El efecto real fue bastante menor que el que decía la regla. Pasaron la relación de «validada» a «estimada» mientras duraba el piloto, y la regla del plan se reescribió con un rango.</p></div><div class="ml"><b>En la práctica</b><p>Las plataformas de planificación y de analítica permiten calibrar relaciones con datos, pero se diferencian en cuánto avisan de la fragilidad. Las herramientas de planificación por inductores permiten escribir una relación estimada como una fórmula más, a menudo sin rotularla. Las de ciencia de datos entregan el modelo con sus intervalos, pero no ligan su resultado a un estado. EVI propone etiquetar cada relación con su estado y su nivel de confianza, y no mostrar nunca un impacto no modelado como cero: usa «No cuantificado».</p></div><div class="prose"><p>La idea clave: <b>Una relación entra al cálculo solo con su evidencia y su estado: lo que es hipótesis se rotula como hipótesis.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cómo se agrega el NPS trimestral y por qué no se suma?</summary><p>Con un promedio simple, porque es una puntuación y no un flujo; sumar tres puntuaciones no tiene sentido.</p></details><details><summary>Un tablero suma los márgenes de los doce meses del año. ¿Qué error comete y cómo se corrige?</summary><p>Suma razones. Se corrige agregando por separado el EBITDA y los ingresos del año y dividiendo.</p></details><details><summary>La regresión del churn contra el NPS da R² de 0,21 y pendiente positiva. ¿La usarías para calcular el EBITDA?</summary><p>No: el signo contradice la lógica de negocio y las dos series comparten la estación; es una correlación sin evidencia causal.</p></details><details><summary>¿Qué supuesto hay que defender en una diferencia en diferencias?</summary><p>Las tendencias paralelas: sin el tratamiento, el grupo tratado habría evolucionado igual que el de control.</p></details><details><summary>¿Qué pasa con una relación validada cuando cambia el régimen del negocio?</summary><p>Baja de estado, a estimada, hasta volver a medirla.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un <b>colisionador</b> (<i>collider</i>) en un diagrama causal y por qué controlar por él crea correlaciones falsas?<small>Pista: busca «collider bias DAG».</small></li><li>¿Qué es una <b>regresión discontinua</b> (<i>regression discontinuity</i>) y cuándo permite estimar un efecto sin aleatorizar?<small>Pista: busca «regression discontinuity design».</small></li><li>¿Qué es una <b>variable instrumental</b>?<small>Pista: busca «instrumental variables explained».</small></li><li>¿Qué es un <b>intervalo de confianza</b> para una pendiente y por qué importa más que el R²?<small>Pista: busca «confidence interval regression slope».</small></li><li>¿Qué es la <b>autocorrelación</b> de una serie de tiempo y por qué una regresión sobre datos mensuales la ignora a su riesgo?<small>Pista: busca «autocorrelation time series regression».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.python.org/3/library/statistics.html" target="_blank" rel="noopener">Biblioteca estándar de Python: módulo statistics (inglés) <small>referencia</small></a><a class="vid" href="https://www.nobelprize.org/prizes/economic-sciences/2021/summary/" target="_blank" rel="noopener">Nobel de Economía 2021: David Card, Joshua Angrist y Guido Imbens (inglés) <small>lectura</small></a><a class="vid" href="https://matheusfacure.github.io/python-causality-handbook/13-Difference-in-Differences.html" target="_blank" rel="noopener">Matheus Facure, «Causal Inference for the Brave and True»: diferencias en diferencias (inglés) <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/aprendizaje-estadistico/" target="_blank" rel="noopener">«Aprendizaje estadístico»: regresión y modelos (curso) <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/ingenieria-de-datos/" target="_blank" rel="noopener">«Ingeniería de datos»: de dónde salen los históricos (curso) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="12-lab-1"]');
+  const q=s=>R.querySelector(s);
+  const D={"ing":[7432059,6103036,5819710,6215904,6521506,6827348,6827412,6800203,6966999,7268476,7262673,7350092,8149193,6557311,6316813,6678610,7029734,7364395,7314392,7095876,7366892,7491708,7826553,7968961,8618532,6695495,6692819,7276345,7533958,7764121,7458241,7490926,7812510,7896302,8091223,8333340],"ebi":[1389248,734440,619475,829000,960669,1089702,1045029,1069321,1126307,1340208,1293907,1320287,1740383,907336,740019,959192,1179985,1254096,1261929,1173131,1288572,1354687,1517898,1573149,1838753,882187,945031,1148409,1299626,1390822,1249651,1305138,1402316,1428994,1592579,1666667],"cli":[179117,179562,180245,180692,181757,181754,182896,182864,183434,183840,184545,185035,186253,187192,186928,187573,188576,189540,190524,190438,190668,190988,191730,192380,192904,193246,194653,194848,196543,196484,197311,197009,198784,198785,199995,200000],"pre":[47.7188,48.0148,47.8801,48.0653,47.9668,48.1534,48.1487,48.2531,48.4811,48.3932,48.5978,48.6889,48.5236,48.5172,48.5526,48.8154,49.0554,48.8613,49.0388,49.1503,49.1596,49.26,49.397,49.1615,49.1507,49.2626,49.3121,49.5871,49.6054,49.528,49.7793,49.8662,49.6876,49.9228,50.0391,50.0],"vol":[155747.0,127107.4,121547.6,129322.1,135958.7,141783.3,141798.5,140927.8,143705.5,150196.2,149444.5,150960.3,167942.9,135154.3,130102.5,136813.6,143301.9,150720.4,149155.2,144371.0,149856.6,152085.0,158441.9,162097.6,175349.1,135914.4,135723.7,146738.7,151877.8,156762.3,149826.1,150220.5,157232.6,158170.2,161698.0,166666.8]};
+  const MN=['dic','ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov'];
+  const mesNom=i=>MN[i%12]+' '+(i<1?2023:(i<13?2024:(i<25?2025:2026)));
+  const PER=[];
+  for(let y=0;y<3;y++){for(let t=0;t<4;t++)PER.push({n:'FY'+(2024+y)+'-T'+(t+1),ix:[0,1,2].map(k=>y*12+t*3+k)});}
+  for(let y=0;y<3;y++)PER.push({n:'FY'+(2024+y)+' (año fiscal)',ix:Array.from({length:12},(_,k)=>y*12+k)});
+  const f=(n,d)=>{const s=Math.abs(n).toFixed(d||0).replace('.',',');const [a,b]=s.split(',');return (n<0?'−':'')+a.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(b?','+b:'')};
+  const sum=(a,ix)=>ix.reduce((s,i)=>s+a[i],0);
+  q('#v12a-per').innerHTML=PER.map((p,i)=>'<option value="'+i+'"'+(i===11?' selected':'')+'>'+p.n+'</option>').join('');
+  function pintar(){
+    const ind=q('#v12a-ind').value,p=PER[+q('#v12a-per').value],ix=p.ix,n=ix.length;
+    const mar=ix.map(i=>D.ebi[i]/D.ing[i]);
+    let vals,correcta,fmt,regla,vm;
+    if(ind==='ing'){vm=ix.map(i=>D.ing[i]);fmt=x=>f(x,0);regla='flujo: se suma';
+      vals=[['Sumar los meses',sum(D.ing,ix),'flujo: aquí sumar es lo correcto'],['Promediar los meses',sum(D.ing,ix)/n,'un promedio mensual, no el total del periodo'],['Tomar el cierre',D.ing[ix[n-1]],'solo el último mes']];correcta=0}
+    else if(ind==='cli'){vm=ix.map(i=>D.cli[i]);fmt=x=>f(x,0);regla='saldo: se toma el cierre';
+      vals=[['Sumar los meses',sum(D.cli,ix),'sumar saldos no significa nada'],['Promediar los meses',sum(D.cli,ix)/n,'un promedio de saldos: sirve para otra pregunta'],['Tomar el cierre',D.cli[ix[n-1]],'el saldo del último día del periodo']];correcta=2}
+    else if(ind==='mar'){vm=mar;fmt=x=>f(x*100,2)+' %';regla='razón: se recalcula con numerador y denominador';
+      vals=[['Sumar los márgenes',mar.reduce((a,b)=>a+b,0),'sumar razones: un porcentaje que no existe'],['Promediar los márgenes',mar.reduce((a,b)=>a+b,0)/n,'trata igual a un mes chico y a uno grande'],['Recalcular: Σ EBITDA ÷ Σ ingresos',sum(D.ebi,ix)/sum(D.ing,ix),'la regla correcta']];correcta=2}
+    else {vm=ix.map(i=>D.pre[i]);fmt=x=>f(x,2);regla='precio: promedio ponderado por unidades';
+      const w=ix.reduce((s,i)=>s+D.pre[i]*D.vol[i],0)/sum(D.vol,ix);
+      vals=[['Sumar los precios',sum(D.pre,ix),'un precio sumado no es un precio'],['Promediar los precios',sum(D.pre,ix)/n,'trata igual a un mes de poca venta y a uno de mucha'],['Ponderar por unidades',w,'la regla correcta']];correcta=2}
+    q('#v12a-meses').innerHTML=ix.map((i,k)=>'<div class="v12a-m"><span>'+mesNom(i)+'</span><span>'+(ind==='mar'?f(vm[k]*100,1)+' %':fmt(vm[k]))+'</span></div>').join('');
+    const ref=vals[correcta][1];
+    const mx=Math.max(...vals.map(v=>Math.abs(v[1])));
+    q('#v12a-filas').innerHTML=vals.map((v,k)=>{
+      const err=ref?((v[1]-ref)/Math.abs(ref)*100):0;
+      return '<div class="v12a-fila'+(k===correcta?' ok':'')+'"><div class="v12a-n"><b>'+v[0]+(k===correcta?' (correcta)':'')+'</b><span>'+v[2]+'</span></div><div class="v12a-barra"><i style="width:'+Math.max(0.8,Math.abs(v[1])/mx*100)+'%"></i></div><div class="v12a-v">'+fmt(v[1])+'<small class="'+(k===correcta?'':'mal')+'">'+(k===correcta?'regla del indicador':(Math.abs(err)<0.005?'igual hoy, sin garantía':(err>0?'+':'−')+f(Math.abs(err),2)+' % contra la correcta'))+'</small></div></div>'}).join('');
+    q('#v12a-out').innerHTML='<span><b>'+p.n+': '+regla+'.</b> '+(ind==='cli'?'Sumar los '+n+' saldos da '+f(sum(D.cli,ix))+' «clientes», '+f(sum(D.cli,ix)/D.cli[ix[n-1]],1)+' veces el saldo real. ':'')+(ind==='mar'?'El promedio simple de los márgenes se aleja '+f(Math.abs(vals[1][1]-ref)*100,2)+' puntos de la regla correcta; sumarlos da un porcentaje imposible. ':'')+(ind==='pre'?'El promedio simple y el ponderado difieren en '+f(Math.abs(vals[1][1]-ref),3)+' USD por unidad. ':'')+(ind==='ing'?'Aquí lo correcto es sumar; el error sería promediar si se pide el total. ':'')+'Cada indicador declara su regla de agregación en su ficha: es parte de su definición.</span>';
+  }
+  q('#v12a-ind').addEventListener('change',pintar);
+  q('#v12a-per').addEventListener('change',pintar);
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="12-lab-2"]');
+  const q=s=>R.querySelector(s);
+  let semilla=7,modo='obs';
+  function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function norm(r){let u=0,v=0;while(!u)u=r();v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+  const f=(n,d)=>n.toFixed(d).replace('.',',').replace('-','−');
+  let datos=[];
+  function generar(){
+    const fu=+q('#v12b-f').value/100,ru=+q('#v12b-r').value/100,r=rng(semilla);
+    datos=[];
+    for(let d=0;d<60;d++){
+      const T=norm(r);                                  // calor del día (estandarizado)
+      const h=100+30*(fu*T+ru*norm(r));                 // helados vendidos
+      const a=5+2*(fu*T+ru*norm(r));                    // ahogados
+      datos.push({h:Math.max(h,5),a:Math.max(a,0),t:r()<0.5});
+    }
+  }
+  function reg(x,y){const n=x.length,mx=x.reduce((s,v)=>s+v,0)/n,my=y.reduce((s,v)=>s+v,0)/n;let sxy=0,sxx=0,syy=0;for(let i=0;i<n;i++){sxy+=(x[i]-mx)*(y[i]-my);sxx+=(x[i]-mx)**2;syy+=(y[i]-my)**2}return {b:sxx?sxy/sxx:0,r:(sxx&&syy)?sxy/Math.sqrt(sxx*syy):0,mx,my}}
+  function pintar(){
+    q('#v12b-of').textContent=q('#v12b-f').value+' %';q('#v12b-or').textContent=q('#v12b-r').value+' %';
+    const intv=modo==='int';
+    const H=datos.map(d=>d.h+(intv&&d.t?30:0)),A=datos.map(d=>d.a);
+    const obs=reg(datos.map(d=>d.h),A);
+    const hmin=Math.min(...H)-5,hmax=Math.max(...H)+5,amin=Math.min(...A)-1,amax=Math.max(...A)+1;
+    const X=v=>50+(v-hmin)/(hmax-hmin)*560,Y=v=>280-(v-amin)/(amax-amin)*250;
+    let s='<line x1="50" y1="280" x2="610" y2="280" style="stroke:var(--line)"/><line x1="50" y1="30" x2="50" y2="280" style="stroke:var(--line)"/><text x="330" y="304" text-anchor="middle">helados vendidos en el día</text><text x="14" y="155" transform="rotate(-90 14 155)" text-anchor="middle">ahogados</text>';
+    datos.forEach((d,i)=>{const z=intv&&d.t;s+='<circle cx="'+X(H[i]).toFixed(1)+'" cy="'+Y(A[i]).toFixed(1)+'" r="'+(z?5:4)+'" style="fill:'+(z?'var(--warm)':'var(--accent)')+';opacity:.75"/>'});
+    const y1=obs.my+obs.b*(hmin-obs.mx),y2=obs.my+obs.b*(hmax-obs.mx);
+    s+='<line x1="'+X(hmin)+'" y1="'+Y(y1)+'" x2="'+X(hmax)+'" y2="'+Y(y2)+'" style="stroke:var(--good);stroke-width:2.4"/>';
+    s+='<text x="610" y="22" text-anchor="end" style="fill:var(--good);font-weight:700">recta ajustada a los días sin intervención</text>';
+    if(intv)s+='<text x="610" y="40" text-anchor="end" style="fill:var(--warm);font-weight:700">naranja: días con helados regalados</text>';
+    q('#v12b-svg').innerHTML=s;
+    q('#v12b-r1').textContent=(obs.r>=0?'+':'')+f(obs.r,3);
+    q('#v12b-p1').textContent=(obs.b>=0?'+':'')+f(obs.b*10,2);
+    let msg='<b>Observando:</b> con calor y helados las dos series suben y bajan juntas, y la regresión «descubre» que cada 10 helados más van con '+f(Math.abs(obs.b*10),2)+(obs.b>=0?' ahogados más':' ahogados menos')+' (r = '+f(obs.r,2)+'). ';
+    if(intv){
+      const tr=datos.filter(d=>d.t).map(d=>d.a),co=datos.filter(d=>!d.t).map(d=>d.a);
+      const m=a=>a.reduce((s,v)=>s+v,0)/a.length;const ef=(m(tr)-m(co))/30*10;
+      q('#v12b-e1').textContent=(ef>=0?'+':'')+f(ef,2)+' por 10 helados';
+      msg+='<b>Interviniendo:</b> en los días con helados regalados (+30) los ahogados no se mueven más que por azar: la diferencia es '+f(m(tr)-m(co),2)+' ahogados por día, equivalente a '+f(ef,2)+' por cada 10 helados'+(Math.abs(ef)<0.5*Math.abs(obs.b*10)?', mucho menos que la pendiente observada ('+f(obs.b*10,2)+'). El helado no causa ahogados: la correlación venía del calor.':'. Compárala con la pendiente observada: con tan pocos días, el azar mueve esta cifra; otra muestra o más ruido lo muestran.');
+    } else {
+      q('#v12b-e1').textContent='–';
+      msg+='Pulsa «Intervenir» para ver si mover los helados mueve los ahogados. Con la fuerza de la causa común en 0 %, la correlación desaparece: no había nada que descubrir.';
+    }
+    q('#v12b-out').innerHTML='<span>'+msg+'</span>';
+    R.querySelector('#v12b-obs').setAttribute('aria-pressed',intv?'false':'true');
+    R.querySelector('#v12b-int').setAttribute('aria-pressed',intv?'true':'false');
+  }
+  ['#v12b-f','#v12b-r'].forEach(id=>q(id).addEventListener('input',()=>{generar();pintar()}));
+  q('#v12b-obs').addEventListener('click',()=>{modo='obs';pintar()});
+  q('#v12b-int').addEventListener('click',()=>{modo='int';pintar()});
+  q('#v12b-sem').addEventListener('click',()=>{semilla+=13;generar();pintar()});
+  generar();pintar();
+})();
+</script>
+</body>
+</html>

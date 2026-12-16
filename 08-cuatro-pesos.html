@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Los cuatro pesos · Árboles de valor: del indicador al EBITDA · Árboles de valor: del indicador al EBITDA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El árbol de inductores de valor (VDT, Value Driver Tree): cómo se conecta cada indicador de cada área con los ingresos, los costos y el EBITDA, qué fuentes y marcos lo sostienen (DuPont, gestión basada en valor, Balanced Scorecard, OKR, EPM, APQC, costeo ABC), las metodologías para construirlo, la matemática de pesos, sensibilidad y atribución, cómo repartir entre las áreas indicadores compartidos como el churn, las herramientas del mercado y una plataforma completa, EVI, con su modelo de datos, su motor de cálculo y sus agentes de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="cuatro-pesos">
+<header class="topbar"><a class="brand" href="index.html">Árboles de <b>valor</b>: del indicador al EBITDA</a><span class="eyebrow">Curso visual e interactivo · Empresas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 23</span><h1>Los cuatro pesos que no son lo mismo</h1><p class="lede">En el comité, Valeria Saavedra pregunta cuánto «pesa» cada palanca del negocio y recibe tres respuestas: 45 %, 6 % y 1.000.000 de dólares. Las tres son correctas y ninguna se puede sumar con otra. Este capítulo separa los cuatro pesos que un árbol de valor maneja (contable, estratégico, de sensibilidad y de oportunidad), cómo se propaga el estratégico y por qué los pesos se guardan en puntos básicos y nunca se reparten a escondidas.</p><p class="descargas"><a href="08-cuatro-pesos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Alimentos Ejemplo ya tiene su árbol en la hoja de cálculo de Valeria Saavedra, la directora financiera, y en el comité de resultados alguien hace la pregunta que parece inocente: «¿cuánto pesa cada cosa?». Valeria contesta <b>45 %</b>: los materiales son 27 de los 60 millones del costo de ventas (<b>COGS</b>, <i>cost of goods sold</i>). La directora de estrategia contesta <b>6 %</b>: es lo que el volumen de ventas pesa en el puntaje de la empresa. Un analista de planificación financiera contesta <b>1.000.000 de dólares</b>: es lo que sube el <b>EBITDA</b> (utilidad antes de intereses, impuestos, depreciación y amortización) si el precio neto sube un 1 %. Este capítulo responde la pregunta de la empresa: <b>¿qué quiere decir «peso» y cuál de los pesos sirve para cada decisión?</b></p><p><i>Este capítulo usa el proyecto <code>evi-ejemplo</code> (la instalación está en el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a> y en su <code>README.md</code>). Las secciones con código lo avisan: si no programas, lee el primer párrafo y salta al laboratorio.</i></p></div></section>
+<section><h2>Tres números de 45 %, 6 % y un millón: el ejemplo que muestra el problema</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en una familia que quiere saber «qué pesa más» en su vida. El <b>arriendo</b> es el 45 % del gasto del mes (cuánto del presupuesto ocupa). La <b>salud</b> es lo que la madre considera más importante y, si los reparte con una escala del 1 al 10, le da un 9 (una prioridad acordada). Y <b>un 1 % menos en la cuota del préstamo</b> ahorra cuarenta dólares al mes (cuánto vale mover esa palanca). Tres números, la misma palabra, y nadie piensa en sumarlos: el arriendo pesa mucho en el presupuesto, la salud pesa mucho en las decisiones y la cuota es donde más rinde un esfuerzo. Un árbol de valor tiene los mismos tres tipos de peso, y un cuarto.</p></div><div class="prose"><p>Los tres números de la reunión salen de la misma empresa y del mismo árbol:</p><ul><li><b>45 %</b> es la <i>participación contable</i> de los materiales: 27 de 60 millones.</li><li><b>6 %</b> es el peso del volumen de ventas en el puntaje de la empresa: Ventas pesa 15 % y el volumen pesa 40 % dentro de Ventas, y 15 % × 40 % = 6 %.</li><li><b>1.000.000</b> es el cambio del EBITDA si el precio neto sube un 1 % y nadie compra menos.</li></ul><p>Los tres se llaman «peso» en las conversaciones y los tres son verdaderos. Pero responden preguntas distintas: cuánto ocupa una partida en una cuenta, cuánto importa un indicador para la gerencia y cuánto vale mover un inductor. Si el comité usa el primero para decidir dónde invertir, premia al área más grande y no a la que más rinde. Si usa el tercero para calcular el bono, le paga a la gente por la suerte de tener una palanca grande y no por su desempeño.</p></div><figure class="fig fig-comparacion" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 340" style="min-width:960px" role="img" aria-label="Tres números que se llaman peso y responden preguntas distintas, con los datos de Alimentos Ejemplo. 45 %: participación contable de los materiales, 27 de 60 millones del costo de ventas. 6 %: peso del volumen en el puntaje de la empresa, 15 % de Ventas por 40 % de volumen. 1.000.000 de dólares: cambio del EBITDA si el precio neto sube 1 %. Debajo, un cuarto peso con trazo discontinuo: la participación de oportunidad.">
+  <defs><marker id="g081-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g081-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g081-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g081-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g081-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="g081-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="g081-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g081-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+  <rect x="30" y="20" width="290" height="210" rx="10" class="c-red"/>
+  <text x="175" y="72" text-anchor="middle" class="t t-b" style="font-size:36px">45 %</text>
+  <text x="175" y="100" text-anchor="middle" class="t t-b">Participación contable</text>
+  <text x="175" y="130" text-anchor="middle" class="t t-s">¿Cuánto de la cuenta</text>
+  <text x="175" y="146" text-anchor="middle" class="t t-s">ocupa esta partida?</text>
+  <line x1="60" y1="160" x2="290" y2="160" class="ln"/>
+  <text x="175" y="180" text-anchor="middle" class="t t-s t-m">Sale de:</text>
+  <text x="175" y="198" text-anchor="middle" class="t t-s">27 millones de materiales</text>
+  <text x="175" y="214" text-anchor="middle" class="t t-s">entre 60 millones de COGS</text>
+  <rect x="340" y="20" width="290" height="210" rx="10" class="c-tra"/>
+  <text x="485" y="72" text-anchor="middle" class="t t-b" style="font-size:36px">6 %</text>
+  <text x="485" y="100" text-anchor="middle" class="t t-b">Peso estratégico</text>
+  <text x="485" y="130" text-anchor="middle" class="t t-s">¿Cuánto importa este</text>
+  <text x="485" y="146" text-anchor="middle" class="t t-s">indicador para la gerencia?</text>
+  <line x1="370" y1="160" x2="600" y2="160" class="ln"/>
+  <text x="485" y="180" text-anchor="middle" class="t t-s t-m">Sale de:</text>
+  <text x="485" y="198" text-anchor="middle" class="t t-s">15 % de Ventas</text>
+  <text x="485" y="214" text-anchor="middle" class="t t-s">por 40 % de Volumen</text>
+  <rect x="650" y="20" width="290" height="210" rx="10" class="c-enl"/>
+  <text x="795" y="72" text-anchor="middle" class="t t-b" style="font-size:36px">1.000.000</text>
+  <text x="795" y="100" text-anchor="middle" class="t t-b">Sensibilidad económica</text>
+  <text x="795" y="130" text-anchor="middle" class="t t-s">¿Cuánto cambia el EBITDA</text>
+  <text x="795" y="146" text-anchor="middle" class="t t-s">si muevo este inductor?</text>
+  <line x1="680" y1="160" x2="910" y2="160" class="ln"/>
+  <text x="795" y="180" text-anchor="middle" class="t t-s t-m">Sale de:</text>
+  <text x="795" y="198" text-anchor="middle" class="t t-s">Precio neto +1 %,</text>
+  <text x="795" y="214" text-anchor="middle" class="t t-s">todo lo demás quieto</text>
+  <rect x="30" y="252" width="900" height="70" rx="10" class="caja" style="stroke-dasharray:6 4"/>
+  <text x="480" y="278" text-anchor="middle" class="t t-b">Y un cuarto peso: la participación de oportunidad</text>
+  <text x="480" y="298" text-anchor="middle" class="t t-s">¿Qué fracción del paquete de mejoras planeadas viene de esta? Solo suma 100 % dentro de su conjunto.</text>
+  <text x="480" y="314" text-anchor="middle" class="t t-s t-m">Ninguno de los cuatro se puede sumar con otro ni usar en lugar de otro.</text>
+</svg></div><figcaption><b>Tres números, tres preguntas.</b> Tres tarjetas lado a lado, con los números de Alimentos Ejemplo. La primera, 45 %, responde «¿cuánto de la cuenta ocupa esta partida?» y sale de dividir los 27 millones de materiales entre los 60 millones del costo de ventas. La segunda, 6 %, responde «¿cuánto importa este indicador para la gerencia?» y sale de 15 % de Ventas por 40 % de Volumen. La tercera, 1.000.000, responde «¿cuánto cambia el EBITDA si muevo este inductor?» y sale de subir 1 % el precio neto. Debajo, un cuarto peso con trazo discontinuo, la participación de oportunidad, que se verá al final.</figcaption></figure><div class="prose"><p>La tabla de abajo es el resumen de todo el capítulo. Vuelve a ella cada vez que una conversación use la palabra «peso»:</p><div class="tbl"><table><thead><tr><th>Concepto</th><th>Qué dice</th><th>Quién lo fija</th><th>¿Tiene que sumar 100 %?</th><th>Pregunta que responde</th></tr></thead><tbody><tr><td><b>Participación contable</b></td><td>Cuánto ocupa una partida dentro de su cuenta</td><td>La contabilidad</td><td>Sí, si las partidas cubren toda la cuenta</td><td>¿En qué se va el dinero?</td></tr><tr><td><b>Peso estratégico</b></td><td>Prioridad de gestión de un área o de un indicador</td><td>La dirección, por acuerdo</td><td>Sí, en cada grupo</td><td>¿Qué importa más para evaluar el desempeño?</td></tr><tr><td><b>Sensibilidad económica</b></td><td>Cuánto cambia el EBITDA cuando se mueve un inductor</td><td>El modelo (se calcula)</td><td>No</td><td>¿Dónde está la palanca?</td></tr><tr><td><b>Participación de oportunidad</b></td><td>El impacto de una mejora sobre la suma de las mejoras comparables</td><td>Un conjunto de escenarios</td><td>Sí, solo dentro de ese conjunto</td><td>¿Qué mejora planeada vale más?</td></tr></tbody></table></div></div></section>
+<section><h2>Participación contable: materiales sobre COGS</h2><div class="prose"><p>La <b>participación contable</b> (<i>accounting share</i>) es la fracción que una partida representa dentro del total de su cuenta. Se calcula con una división y no hay que opinar nada. En palabras: <b>lo que cuesta la partida, dividido entre lo que cuesta toda la categoría.</b></p><p>Con los números de Alimentos Ejemplo, el COGS es de 60 millones de dólares al año y tiene tres partidas:</p><div class="tbl"><table><thead><tr><th>Partida del COGS</th><th>Importe</th><th>Participación</th></tr></thead><tbody><tr><td>Materiales</td><td>US$27,0 millones</td><td>45 %</td></tr><tr><td>Producción (variable y fija)</td><td>US$24,0 millones</td><td>40 %</td></tr><tr><td>Logística directa (variable y fija)</td><td>US$9,0 millones</td><td>15 %</td></tr><tr><td><b>COGS</b></td><td><b>US$60,0 millones</b></td><td><b>100 %</b></td></tr></tbody></table></div><p>En general, para una partida <span class="math">x_i</span> de una cuenta con partidas <span class="math">x_1, \dots, x_n</span>:</p><div class="math-display">\text{participación}_i = \frac{x_i}{x_1 + x_2 + \dots + x_n}</div><p>Si las partidas cubren toda la cuenta, las participaciones suman 100 % y la cuenta <b>reconcilia</b>, como se vio en el <a href="https://aaramirez.github.io/arboles-de-valor/02-el-tronco-financiero.html" target="_blank" rel="noopener">capítulo 2</a>. El <b>OPEX</b> (<i>Operating Expenses</i>, gastos operativos) de 20 millones se reparte igual: comercial 30 %, personal administrativo 25 %, tecnología 15 %, instalaciones 10 %, investigación y desarrollo 8 %, legal y finanzas 7 % y otros 5 %.</p></div><figure class="fig fig-comparacion" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 330" style="min-width:960px" role="img" aria-label="La participación contable en dos barras. COGS de 60 millones de dólares: materiales 27 millones (45 %), producción 24 (40 %) y logística directa 9 (15 %). OPEX de 20 millones: comercial 6 (30 %), personal administrativo 5 (25 %), tecnología 3 (15 %), instalaciones 2 (10 %), investigación y desarrollo 1,6 (8 %), legal y finanzas 1,4 (7 %) y otros 1,0 (5 %). Cada barra suma 100 % de su cuenta y las dos no se comparan entre sí.">
+  <defs><marker id="g082-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g082-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g082-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g082-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g082-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="g082-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="g082-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g082-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+  <text x="30" y="32" text-anchor="start" class="t t-b">COGS (costo de ventas): US$60,0 millones = 100 %</text>
+  <rect x="30" y="44" width="405" height="56" rx="6" class="c-red"/>
+  <text x="232.5" y="68" text-anchor="middle" class="t t-b">Materiales</text>
+  <text x="232.5" y="86" text-anchor="middle" class="t t-s">27,0 M · 45 %</text>
+  <rect x="435" y="44" width="360" height="56" rx="6" class="c-tra"/>
+  <text x="615" y="68" text-anchor="middle" class="t t-b">Producción</text>
+  <text x="615" y="86" text-anchor="middle" class="t t-s">24,0 M · 40 %</text>
+  <rect x="795" y="44" width="135" height="56" rx="6" class="c-fis"/>
+  <text x="862.5" y="68" text-anchor="middle" class="t t-b">Logística directa</text>
+  <text x="862.5" y="86" text-anchor="middle" class="t t-s">9,0 M · 15 %</text>
+  <text x="30" y="142" text-anchor="start" class="t t-b">OPEX (gastos operativos): US$20,0 millones = 100 %</text>
+  <rect x="30" y="154" width="270" height="56" rx="6" class="c-red"/>
+  <text x="165" y="178" text-anchor="middle" class="t t-b">Comercial</text>
+  <text x="165" y="196" text-anchor="middle" class="t t-s">6,0 M · 30 %</text>
+  <rect x="300" y="154" width="225" height="56" rx="6" class="c-tra"/>
+  <text x="412.5" y="178" text-anchor="middle" class="t t-b">Personal adm.</text>
+  <text x="412.5" y="196" text-anchor="middle" class="t t-s">5,0 M · 25 %</text>
+  <rect x="525" y="154" width="135" height="56" rx="6" class="c-fis"/>
+  <text x="592.5" y="178" text-anchor="middle" class="t t-b">Tecnología</text>
+  <text x="592.5" y="196" text-anchor="middle" class="t t-s">3,0 M · 15 %</text>
+  <rect x="660" y="154" width="90" height="56" rx="6" class="c-enl"/>
+  <text x="705" y="178" text-anchor="middle" class="t t-b">Instal.</text>
+  <text x="705" y="196" text-anchor="middle" class="t t-s">2,0 M · 10 %</text>
+  <rect x="750" y="154" width="72" height="56" rx="6" class="c-apl"/>
+  <text x="786" y="226" text-anchor="middle" class="t t-s">I+D</text>
+  <text x="786" y="240" text-anchor="middle" class="t t-s t-m">8 %</text>
+  <text x="786" y="182" text-anchor="middle" class="t t-s">8 %</text>
+  <rect x="822" y="154" width="63" height="56" rx="6" class="c-red"/>
+  <text x="853.5" y="226" text-anchor="middle" class="t t-s">Legal</text>
+  <text x="853.5" y="240" text-anchor="middle" class="t t-s t-m">7 %</text>
+  <text x="853.5" y="182" text-anchor="middle" class="t t-s">7 %</text>
+  <rect x="885" y="154" width="45" height="56" rx="6" class="c-tra"/>
+  <text x="907.5" y="226" text-anchor="middle" class="t t-s">Otros</text>
+  <text x="907.5" y="240" text-anchor="middle" class="t t-s t-m">5 %</text>
+  <text x="907.5" y="182" text-anchor="middle" class="t t-s">5 %</text>
+  <rect x="30" y="262" width="900" height="54" rx="10" class="caja"/>
+  <text x="480" y="284" text-anchor="middle" class="t t-s">Cada barra suma 100 % de su propia cuenta. 45 % es de COGS y 30 % es de OPEX: no se pueden comparar entre sí.</text>
+  <text x="480" y="302" text-anchor="middle" class="t t-s t-m">Y la participación solo existe para partidas que se suman: el precio es un factor de los ingresos, no una parte.</text>
+</svg></div><figcaption><b>La participación contable en dos barras.</b> Arriba, el COGS de 60 millones partido en materiales 27 (45 %), producción 24 (40 %) y logística directa 9 (15 %). Abajo, el OPEX de 20 millones partido en comercial 6 (30 %), personal administrativo 5 (25 %), tecnología 3 (15 %), instalaciones 2 (10 %), investigación y desarrollo 1,6 (8 %), legal y finanzas 1,4 (7 %) y otros 1,0 (5 %). Cada barra suma 100 % de su cuenta. Una nota recuerda que las dos barras no se pueden comparar entre sí: 45 % es de COGS y 30 % es de OPEX.</figcaption></figure><div class="prose"><p>Hay tres cuidados con este peso:</p><ol class="steps"><li><span><b>Solo vale para sumas.</b> El EBITDA es ingresos menos costos, y los ingresos son <i>unidades × precio</i>. Preguntar «¿qué porcentaje de los ingresos es el precio?» no tiene sentido: el precio no es una parte de los ingresos, es un <b>factor</b>. Un factor no tiene participación; tiene sensibilidad.</span></li><li><span><b>Mide tamaño, no control.</b> Materiales es el 45 % del COGS, pero su costo unitario depende de la harina, del azúcar y de los contratos: Sebastián Prieto, el gerente de compras, solo mueve una parte.</span></li><li><span><b>Mezcla lo fijo con lo variable.</b> La producción es 40 % del COGS, pero 6 de sus 24 millones son costo fijo que no cambia si se vende más o menos. Para saber qué parte reacciona al volumen hay que mirar la sensibilidad.</span></li></ol></div></section>
+<section><h2>Peso estratégico: una prioridad acordada que suma 100 % por grupo</h2><div class="prose"><p>El <b>peso estratégico</b> (<i>strategic weight</i>) es la importancia que la dirección decide darle a un área o a un indicador cuando evalúa el desempeño. No sale de una cuenta ni de un cálculo: se <b>acuerda</b>. Es el peso de la nota final en el colegio: el examen vale 40 %, las tareas 30 %, la participación 30 %. Nadie lo calculó con una fórmula; el profesor lo decidió y lo anunció.</p><p>Alimentos Ejemplo reparte el 100 % de su puntaje entre sus 20 áreas. Son prioridades ilustrativas, no mediciones de cuánto aporta cada área al EBITDA:</p></div><figure class="fig fig-comparacion" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:960px" role="img" aria-label="Los pesos estratégicos de las 20 áreas de Alimentos Ejemplo, en barras horizontales de mayor a menor: Ventas 15 %; Producción y Compras 10 % cada una; Servicio al cliente 8 %; Marketing y Producto e innovación 7 %; Pricing, Logística y distribución, Recursos humanos y Finanzas 5 %; Calidad 4 %; Demand Planning, Tecnología y Estrategia y PMO 3 %; Datos e IA, Legal y cumplimiento, Ciberseguridad y Sostenibilidad 2 %; Infraestructura y Administración 1 %. Suman 100 %. Son prioridades acordadas, no medidas de impacto financiero.">
+  <defs><marker id="g083-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g083-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g083-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g083-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g083-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="g083-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="g083-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g083-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+  <text x="30" y="28" text-anchor="start" class="t t-b">Peso estratégico de cada área (suma 100 %)</text>
+  <text x="205" y="64" text-anchor="end" class="t t-s">Ventas</text>
+  <rect x="215" y="51" width="180" height="18" rx="3" class="c-tra"/>
+  <text x="401" y="65" text-anchor="start" class="t t-s t-m">15 %</text>
+  <text x="205" y="94" text-anchor="end" class="t t-s">Producción</text>
+  <rect x="215" y="81" width="120" height="18" rx="3" class="c-tra"/>
+  <text x="341" y="95" text-anchor="start" class="t t-s t-m">10 %</text>
+  <text x="205" y="124" text-anchor="end" class="t t-s">Compras</text>
+  <rect x="215" y="111" width="120" height="18" rx="3" class="c-tra"/>
+  <text x="341" y="125" text-anchor="start" class="t t-s t-m">10 %</text>
+  <text x="205" y="154" text-anchor="end" class="t t-s">Servicio al cliente</text>
+  <rect x="215" y="141" width="96" height="18" rx="3" class="c-tra"/>
+  <text x="317" y="155" text-anchor="start" class="t t-s t-m">8 %</text>
+  <text x="205" y="184" text-anchor="end" class="t t-s">Marketing</text>
+  <rect x="215" y="171" width="84" height="18" rx="3" class="c-tra"/>
+  <text x="305" y="185" text-anchor="start" class="t t-s t-m">7 %</text>
+  <text x="205" y="214" text-anchor="end" class="t t-s">Producto e innovación</text>
+  <rect x="215" y="201" width="84" height="18" rx="3" class="c-tra"/>
+  <text x="305" y="215" text-anchor="start" class="t t-s t-m">7 %</text>
+  <text x="205" y="244" text-anchor="end" class="t t-s">Pricing</text>
+  <rect x="215" y="231" width="60" height="18" rx="3" class="c-tra"/>
+  <text x="281" y="245" text-anchor="start" class="t t-s t-m">5 %</text>
+  <text x="205" y="274" text-anchor="end" class="t t-s">Logística y distribución</text>
+  <rect x="215" y="261" width="60" height="18" rx="3" class="c-tra"/>
+  <text x="281" y="275" text-anchor="start" class="t t-s t-m">5 %</text>
+  <text x="205" y="304" text-anchor="end" class="t t-s">Recursos humanos</text>
+  <rect x="215" y="291" width="60" height="18" rx="3" class="c-tra"/>
+  <text x="281" y="305" text-anchor="start" class="t t-s t-m">5 %</text>
+  <text x="205" y="334" text-anchor="end" class="t t-s">Finanzas</text>
+  <rect x="215" y="321" width="60" height="18" rx="3" class="c-tra"/>
+  <text x="281" y="335" text-anchor="start" class="t t-s t-m">5 %</text>
+  <text x="675" y="64" text-anchor="end" class="t t-s">Calidad</text>
+  <rect x="685" y="51" width="48" height="18" rx="3" class="c-tra"/>
+  <text x="739" y="65" text-anchor="start" class="t t-s t-m">4 %</text>
+  <text x="675" y="94" text-anchor="end" class="t t-s">Demand Planning</text>
+  <rect x="685" y="81" width="36" height="18" rx="3" class="c-tra"/>
+  <text x="727" y="95" text-anchor="start" class="t t-s t-m">3 %</text>
+  <text x="675" y="124" text-anchor="end" class="t t-s">Tecnología</text>
+  <rect x="685" y="111" width="36" height="18" rx="3" class="c-tra"/>
+  <text x="727" y="125" text-anchor="start" class="t t-s t-m">3 %</text>
+  <text x="675" y="154" text-anchor="end" class="t t-s">Estrategia y PMO</text>
+  <rect x="685" y="141" width="36" height="18" rx="3" class="c-tra"/>
+  <text x="727" y="155" text-anchor="start" class="t t-s t-m">3 %</text>
+  <text x="675" y="184" text-anchor="end" class="t t-s">Datos e IA</text>
+  <rect x="685" y="171" width="24" height="18" rx="3" class="c-tra"/>
+  <text x="715" y="185" text-anchor="start" class="t t-s t-m">2 %</text>
+  <text x="675" y="214" text-anchor="end" class="t t-s">Legal y cumplimiento</text>
+  <rect x="685" y="201" width="24" height="18" rx="3" class="c-tra"/>
+  <text x="715" y="215" text-anchor="start" class="t t-s t-m">2 %</text>
+  <text x="675" y="244" text-anchor="end" class="t t-s">Ciberseguridad</text>
+  <rect x="685" y="231" width="24" height="18" rx="3" class="c-tra"/>
+  <text x="715" y="245" text-anchor="start" class="t t-s t-m">2 %</text>
+  <text x="675" y="274" text-anchor="end" class="t t-s">Sostenibilidad</text>
+  <rect x="685" y="261" width="24" height="18" rx="3" class="c-tra"/>
+  <text x="715" y="275" text-anchor="start" class="t t-s t-m">2 %</text>
+  <text x="675" y="304" text-anchor="end" class="t t-s">Infraestructura</text>
+  <rect x="685" y="291" width="12" height="18" rx="3" class="c-tra"/>
+  <text x="703" y="305" text-anchor="start" class="t t-s t-m">1 %</text>
+  <text x="675" y="334" text-anchor="end" class="t t-s">Administración</text>
+  <rect x="685" y="321" width="12" height="18" rx="3" class="c-tra"/>
+  <text x="703" y="335" text-anchor="start" class="t t-s t-m">1 %</text>
+  <rect x="30" y="356" width="900" height="34" rx="10" class="caja"/>
+  <text x="480" y="378" text-anchor="middle" class="t t-s">Son prioridades acordadas por la dirección: no dicen cuánto aporta cada área al EBITDA.</text>
+</svg></div><figcaption><b>Los pesos estratégicos de las 20 áreas.</b> Barras horizontales de las áreas de Alimentos Ejemplo, de mayor a menor: Ventas 15 %; Producción y Compras 10 % cada una; Servicio al cliente 8 %; Marketing y Producto e innovación 7 % cada una; Pricing, Logística y distribución, Recursos humanos y Finanzas 5 % cada una; Calidad 4 %; Demand Planning e inventarios, Tecnología y Estrategia y PMO (oficina de gestión de proyectos, <i>project management office</i>) 3 % cada una; Datos e IA (inteligencia artificial), Legal y cumplimiento, Ciberseguridad y Sostenibilidad 2 % cada una; Infraestructura y Administración 1 % cada una. Suman 100 %. Una nota recuerda que son prioridades acordadas, no medidas de impacto financiero.</figcaption></figure><div class="prose"><p>Cada área tiene a su vez cuatro indicadores estratégicos con su peso local, que suma 100 % dentro del área. En Ventas: volumen vendido 40 %, conversión comercial 25 %, ticket neto 20 % y ventas por empleado comercial 15 %. En Compras: ahorro realizado 40 %, costo unitario de material 30 %, entrega del proveedor 15 % y defectos del proveedor 15 %.</p><p>Lo importante es la regla de la suma: <b>un grupo ponderado suma exactamente 100 %</b>. Eso es lo que hace al peso estratégico un reparto: si sube uno, baja otro. También por eso es una decisión humana y no un cálculo: nada en las cuentas dice que Legal deba pesar 2 % y Producción 10 %. Hay riesgo y cumplimiento que no se compensan con un puntaje alto en otra área, y por eso la especificación los trata como <b>restricciones</b> del modelo y no solo como pesos pequeños.</p><p>Cuando la decisión se vuelve difícil (¿pesa más Calidad o Logística?), existen métodos para acordarla con orden, como el proceso analítico jerárquico (<b>AHP</b>, <i>Analytic Hierarchy Process</i>) de Thomas Saaty, que el <a href="https://aaramirez.github.io/arboles-de-valor/13-repartir-el-churn.html" target="_blank" rel="noopener">capítulo 13</a> usa para repartir el churn. Aquí basta saber que su resultado es un acuerdo y no una medición.</p></div></section>
+<section><h2>Propagar el peso: peso global = peso del área × peso local</h2><div class="prose"><p>Un indicador vive dentro de un área y el área dentro de la empresa. ¿Cuánto pesa el volumen <b>en el puntaje de la empresa entera</b>? Se multiplican los pesos de la ruta:</p><div class="math-display">W_{\text{global}} = W_{\text{área}} \times W_{\text{local}}</div><p>En palabras: <b>el peso de una hoja es la fracción de la fracción</b>. Ventas tiene el 15 % de la empresa y el volumen tiene el 40 % de Ventas, así que el volumen tiene el 40 % del 15 %:</p><div class="math-display">15\,\% \times 40\,\% = 6{,}00\,\%</div><p>Hacemos lo mismo con los otros tres indicadores de Ventas y comprobamos que no se pierde nada:</p><div class="tbl"><table><thead><tr><th>Indicador de Ventas</th><th>Peso local</th><th>Peso global</th></tr></thead><tbody><tr><td>Volumen vendido</td><td>40 %</td><td>6,00 %</td></tr><tr><td>Conversión comercial</td><td>25 %</td><td>3,75 %</td></tr><tr><td>Ticket neto</td><td>20 %</td><td>3,00 %</td></tr><tr><td>Ventas por empleado comercial</td><td>15 %</td><td>2,25 %</td></tr><tr><td><b>Total del área</b></td><td><b>100 %</b></td><td><b>15,00 %</b></td></tr></tbody></table></div><p>Los cuatro pesos globales suman el peso del área. Y los 80 pesos globales de todos los indicadores estratégicos de la empresa suman 100 %: <b>la propagación reparte, no crea.</b> Cuando hay más niveles (empresa, área, grupo, indicador), se multiplican todos los pesos de la ruta.</p></div><figure class="fig fig-esquema" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:960px" role="img" aria-label="El peso baja multiplicándose. La empresa tiene 100 %. El área Ventas tiene 15 %, y las otras 19 áreas, 85 %. Debajo de Ventas, cuatro indicadores con su peso local y su peso global: Volumen 40 % local y 6,00 % global; Conversión 25 % y 3,75 %; Ticket neto 20 % y 3,00 %; Ventas por empleado comercial 15 % y 2,25 %. Los cuatro pesos globales suman 15 %. El 6 % es el peso del volumen en el puntaje, no el 6 % del EBITDA.">
+  <defs><marker id="g084-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g084-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g084-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g084-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g084-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="g084-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="g084-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g084-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+  <rect x="380" y="20" width="200" height="56" rx="10" class="c-tra"/>
+  <text x="480" y="42" text-anchor="middle" class="t t-b">Empresa</text>
+  <text x="480" y="60" text-anchor="middle" class="t t-s">peso 100 %</text>
+  <rect x="110" y="130" width="200" height="56" rx="10" class="c-tra"/>
+  <text x="210" y="152" text-anchor="middle" class="t t-b">Ventas</text>
+  <text x="210" y="170" text-anchor="middle" class="t t-s">peso del área 15 %</text>
+  <rect x="560" y="130" width="280" height="56" rx="10" class="caja"/>
+  <text x="700" y="152" text-anchor="middle" class="t t-b">Las otras 19 áreas</text>
+  <text x="700" y="170" text-anchor="middle" class="t t-s">peso 85 %</text>
+  <line x1="480" y1="76" x2="210" y2="130" class="ln" style="stroke-width:2" marker-end="url(#g084-muted)"/>
+  <line x1="480" y1="76" x2="700" y2="130" class="ln ln-d" marker-end="url(#g084-muted)"/>
+  <rect x="30" y="270" width="210" height="78" rx="10" class="c-red"/>
+  <text x="135" y="292" text-anchor="middle" class="t t-b">Volumen vendido</text>
+  <text x="135" y="312" text-anchor="middle" class="t t-s">peso local 40 %</text>
+  <text x="135" y="334" text-anchor="middle" class="t t-b">global 6,00 %</text>
+  <line x1="210" y1="186" x2="135" y2="270" class="ln" style="stroke-width:2" marker-end="url(#g084-muted)"/>
+  <text x="145" y="262" text-anchor="start" class="t t-s t-m">× 40 %</text>
+  <rect x="260" y="270" width="210" height="78" rx="10" class="c-red"/>
+  <text x="365" y="292" text-anchor="middle" class="t t-b">Conversión comercial</text>
+  <text x="365" y="312" text-anchor="middle" class="t t-s">peso local 25 %</text>
+  <text x="365" y="334" text-anchor="middle" class="t t-b">global 3,75 %</text>
+  <line x1="210" y1="186" x2="365" y2="270" class="ln" style="stroke-width:2" marker-end="url(#g084-muted)"/>
+  <text x="375" y="262" text-anchor="start" class="t t-s t-m">× 25 %</text>
+  <rect x="490" y="270" width="210" height="78" rx="10" class="c-red"/>
+  <text x="595" y="292" text-anchor="middle" class="t t-b">Ticket neto</text>
+  <text x="595" y="312" text-anchor="middle" class="t t-s">peso local 20 %</text>
+  <text x="595" y="334" text-anchor="middle" class="t t-b">global 3,00 %</text>
+  <line x1="210" y1="186" x2="595" y2="270" class="ln" style="stroke-width:2" marker-end="url(#g084-muted)"/>
+  <text x="605" y="262" text-anchor="start" class="t t-s t-m">× 20 %</text>
+  <rect x="720" y="270" width="210" height="78" rx="10" class="c-red"/>
+  <text x="825" y="292" text-anchor="middle" class="t t-b">Ventas por empleado</text>
+  <text x="825" y="312" text-anchor="middle" class="t t-s">peso local 15 %</text>
+  <text x="825" y="334" text-anchor="middle" class="t t-b">global 2,25 %</text>
+  <line x1="210" y1="186" x2="825" y2="270" class="ln" style="stroke-width:2" marker-end="url(#g084-muted)"/>
+  <text x="835" y="262" text-anchor="start" class="t t-s t-m">× 15 %</text>
+  <rect x="30" y="362" width="900" height="30" rx="8" class="caja"/>
+  <text x="480" y="382" text-anchor="middle" class="t t-s">6 % es el peso del volumen en el puntaje de la empresa, no el 6 % del EBITDA. Los cuatro globales suman 15 %.</text>
+</svg></div><figcaption><b>El peso baja multiplicándose.</b> Un árbol de tres niveles. Arriba, la empresa con 100 %. Debajo, el área Ventas con 15 %. Debajo de Ventas, sus cuatro indicadores con su peso local y su peso global: Volumen 40 % local, 6,00 % global; Conversión 25 %, 3,75 %; Ticket neto 20 %, 3,00 %; Ventas por empleado 15 %, 2,25 %. Cada arista lleva el factor que multiplica. Una franja avisa: 6 % es el peso del volumen en el puntaje, no el 6 % del EBITDA.</figcaption></figure><div class="prose"><p>Una advertencia que el diseño del árbol no debe permitir olvidar: <b>el 6 % es un peso de puntaje, no un porcentaje del EBITDA.</b> El volumen no produce «el 6 % del resultado»; para saber cuánto vale el volumen en dinero hace falta otro peso, el de sensibilidad.</p><p><i>Esta sección tiene código; si no programas, lee el párrafo anterior y salta al laboratorio.</i> En <code>evi-ejemplo</code>, el módulo <code>score.py</code> guarda los pesos como enteros en puntos básicos (se explica en la última sección) y calcula el peso global con una línea:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">peso_global = Decimal(area["pesoBps"]) * peso / BPS      # 1500 × 4000 / 10000 = 600 pb = 6,00 %</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cuatro lentes, un árbol</h3></div><p class="hint">Elige una lente (contable, estratégica, de sensibilidad o de oportunidad) y mira cómo se ordenan las mismas seis ramas de Alimentos Ejemplo: precio neto, material, producción, logística, rotación y cierre contable. Cada lente da otro orden y otras cifras, y algunas ramas no tienen valor en ciertas lentes. Pulsa una rama para ver su camino hasta el EBITDA.</p><style>
+[id="08-lab-1"] .v8l1-lentes{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+[id="08-lab-1"] .v8l1-pregunta{font:600 .9rem var(--f-display);color:var(--ink);margin:0}
+[id="08-lab-1"] .v8l1-filas{display:grid;gap:8px}
+[id="08-lab-1"] .v8l1-fila{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,2fr) minmax(0,1fr);gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;text-align:left;color:var(--ink);cursor:pointer;font:inherit;width:100%}
+@media (max-width:640px){[id="08-lab-1"] .v8l1-fila{grid-template-columns:minmax(0,1fr)}}
+[id="08-lab-1"] .v8l1-fila:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[id="08-lab-1"] .v8l1-fila[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+[id="08-lab-1"] .v8l1-fila.na{opacity:.7;border-style:dashed}
+[id="08-lab-1"] .v8l1-n b{display:block;font:700 .86rem var(--f-display)}
+[id="08-lab-1"] .v8l1-n span{font:500 .74rem var(--f-display);color:var(--muted)}
+[id="08-lab-1"] .v8l1-barra{height:16px;border-radius:5px;background:var(--grid,var(--line));overflow:hidden}
+[id="08-lab-1"] .v8l1-barra i{display:block;height:100%;background:var(--accent);transition:width .25s}
+[id="08-lab-1"] .v8l1-v{font:700 .84rem var(--f-mono);text-align:right}
+[id="08-lab-1"] .v8l1-v small{display:block;font:500 .7rem var(--f-mono);color:var(--muted)}
+[id="08-lab-1"] .v8l1-na{font:500 .76rem var(--f-display);color:var(--muted);grid-column:2 / span 2}
+@media (max-width:640px){[id="08-lab-1"] .v8l1-na{grid-column:1}}
+[id="08-lab-1"] .v8l1-ruta{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px;font:500 .8rem var(--f-display)}
+[id="08-lab-1"] .v8l1-ruta b{font:700 .66rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+[id="08-lab-1"] .v8l1-cam{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+[id="08-lab-1"] .v8l1-cam span{border:1px solid var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 8px;font:600 .74rem var(--f-display)}
+[id="08-lab-1"] .v8l1-cam i{font-style:normal;color:var(--muted)}
+</style>
+<div class="v8l1-lentes">
+  <div class="btns" role="group" aria-label="Lente con la que mirar el árbol" id="v8l1-btns">
+    <button type="button" data-l="c" aria-pressed="true">Contable</button>
+    <button type="button" data-l="e" aria-pressed="false">Estratégica</button>
+    <button type="button" data-l="s" aria-pressed="false">Sensibilidad</button>
+    <button type="button" data-l="o" aria-pressed="false">Oportunidad</button>
+  </div>
+</div>
+<p class="v8l1-pregunta" id="v8l1-q" aria-live="polite"></p>
+<div class="v8l1-filas" id="v8l1-filas" role="group" aria-label="Seis ramas del árbol de Alimentos Ejemplo"></div>
+<div class="v8l1-ruta"><b>Camino de la rama elegida hasta el EBITDA</b><div class="v8l1-cam" id="v8l1-cam"></div></div>
+<div class="readout texto" aria-live="polite" id="v8l1-out"></div>
+<p class="hint">Datos <b>sintéticos</b> de Alimentos Ejemplo (modelo de referencia de <code>evi-ejemplo</code>, base anual en USD). Contable: partida entre el total de su cuenta. Estratégica: peso del área por peso local del indicador en el puntaje. Sensibilidad: cambio del EBITDA con una mejora de 1 % (1 pp en la rotación). Oportunidad: impacto aislado entre la suma de las cinco oportunidades del portafolio. Son los mismos números de <code>python -m cap08.cuatro_pesos</code>, más el cierre contable.</p></div><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Propagador de pesos</h3></div><p class="hint">Ajusta con deslizadores los pesos de cinco grupos de áreas y de los cuatro indicadores de Ventas, y mira el peso global de cada indicador. Cuando un grupo no suma 100 % aparece la alarma y el cálculo se detiene: el motor no reparte lo que falta por su cuenta. Un botón te deja renormalizar de forma explícita, como una decisión tuya.</p><style>
+[id="08-lab-2"] .v8l2-grupo{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;display:grid;gap:6px}
+[id="08-lab-2"] .v8l2-grupo h4{margin:0;font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="08-lab-2"] .v8l2-fila{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 5.5em;gap:8px;align-items:center;font:500 .82rem var(--f-display)}
+@media (max-width:520px){[id="08-lab-2"] .v8l2-fila{grid-template-columns:minmax(0,1fr) 5em}[id="08-lab-2"] .v8l2-fila input{grid-column:1 / span 2;grid-row:2}}
+[id="08-lab-2"] .v8l2-fila output{font:700 .8rem var(--f-mono);text-align:right}
+[id="08-lab-2"] .v8l2-fila input{width:100%}
+[id="08-lab-2"] .v8l2-suma{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font:600 .82rem var(--f-display)}
+[id="08-lab-2"] .v8l2-suma .ok{color:var(--good)}
+[id="08-lab-2"] .v8l2-suma .mal{color:var(--warm)}
+[id="08-lab-2"] .v8l2-suma button{font-size:.76rem;padding:3px 10px}
+[id="08-lab-2"] .v8l2-barra{display:flex;height:22px;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:var(--grid,var(--line))}
+[id="08-lab-2"] .v8l2-barra i{display:block;height:100%;min-width:0;border-right:1px solid var(--card)}
+[id="08-lab-2"] .v8l2-barra.mal{border-color:var(--warm)}
+[id="08-lab-2"] .v8l2-tbl{width:100%;border-collapse:collapse;font:500 .8rem var(--f-display)}
+[id="08-lab-2"] .v8l2-tbl th{font:700 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:3px 6px;border-bottom:1px solid var(--line)}
+[id="08-lab-2"] .v8l2-tbl td{padding:4px 6px;border-bottom:1px dotted var(--line)}
+[id="08-lab-2"] .v8l2-tbl td:nth-child(n+2){font-family:var(--f-mono);text-align:right}
+[id="08-lab-2"] .v8l2-tbl tr.t td{font-weight:700;border-top:1px solid var(--line);border-bottom:0}
+[id="08-lab-2"] .v8l2-tbl .na{color:var(--muted)}
+[id="08-lab-2"] .v8l2-alarma{border-left:4px solid var(--warm);background:var(--warm-soft);padding:8px 12px;border-radius:0 8px 8px 0;font:500 .82rem var(--f-display)}
+</style>
+<div class="v8l2-grupo" id="v8l2-ga">
+  <h4>Grupo 1: peso de cada área en la empresa</h4>
+  <div id="v8l2-fa"></div>
+  <div class="v8l2-suma" id="v8l2-sa" aria-live="polite"></div>
+  <div class="v8l2-barra" id="v8l2-ba" aria-hidden="true"></div>
+</div>
+<div class="v8l2-grupo" id="v8l2-gk">
+  <h4>Grupo 2: peso local de los indicadores dentro de Ventas</h4>
+  <div id="v8l2-fk"></div>
+  <div class="v8l2-suma" id="v8l2-sk" aria-live="polite"></div>
+  <div class="v8l2-barra" id="v8l2-bk" aria-hidden="true"></div>
+</div>
+<table class="v8l2-tbl" aria-label="Peso global de los indicadores de Ventas"><thead><tr><th>Indicador de Ventas</th><th>Peso local</th><th>Peso global</th></tr></thead><tbody id="v8l2-tb"></tbody></table>
+<div class="btns"><button type="button" id="v8l2-rs">Restablecer</button></div>
+<div class="readout texto" aria-live="polite" id="v8l2-out"></div>
+<p class="hint">Pesos en puntos básicos (pb; 10.000 pb = 100 %), como los guarda <code>evi-ejemplo</code>. Los controles se mueven de 25 en 25 pb. El peso global es el peso del área por el peso local: 1.500 × 4.000 / 10.000 = 600 pb = 6,00 %. Los datos de partida son los de Alimentos Ejemplo (sintéticos); «otras 16 áreas» agrupa las demás.</p></div></section>
+<section><h2>Sensibilidad económica: cuánto cambia el EBITDA, sin obligación de sumar 100 %</h2><div class="prose"><p>La <b>sensibilidad económica</b> (<i>economic sensitivity</i>) mide cuánto cambia el EBITDA cuando un inductor se mueve una cantidad definida y todo lo demás queda quieto. Es el único de los cuatro pesos que <b>se calcula con el modelo</b> y no se acuerda ni se lee de una cuenta. Con las fórmulas del <a href="https://aaramirez.github.io/arboles-de-valor/02-el-tronco-financiero.html" target="_blank" rel="noopener">capítulo 2</a> y un cambio de 1 %:</p><div class="tbl"><table><thead><tr><th>Si cambia 1 %</th><th>Efecto en el EBITDA</th></tr></thead><tbody><tr><td>Precio neto sube</td><td>+1.000.000</td></tr><tr><td>Clientes activos suben (o frecuencia, o unidades por pedido)</td><td>+490.000 cada uno</td></tr><tr><td>Costo de material baja</td><td>+270.000</td></tr><tr><td>Costo variable de producción baja</td><td>+180.000</td></tr><tr><td>Costo variable de logística baja</td><td>+60.000</td></tr></tbody></table></div><p>No hay motivo para que esos números sumen 100 % de nada, ni suman: un 1 % de precio vale un millón y un 1 % de costo de logística vale sesenta mil porque el precio se aplica a 100 millones de ingresos y la logística variable, a 6 millones. El capítulo 10 explica cómo se calcula y por qué el precio vale casi cuatro veces el costo de material (1.000.000 contra 270.000); aquí solo importa que <b>no es una participación</b>. Una sensibilidad dice «dónde está la palanca», no «qué parte del resultado es de este inductor». Si alguien divide cada sensibilidad entre su suma para que den 100 %, acaba de inventar el cuarto peso, y lo hizo sin decirlo.</p><p>Dos precauciones: los impactos de varios cambios a la vez <b>no se suman</b> (el capítulo <a href="https://aaramirez.github.io/arboles-de-valor/11-escenarios-y-atribucion.html" target="_blank" rel="noopener">11</a> lo explica), y la sensibilidad solo vale mientras el modelo valga: no sabe nada de cómo reaccionan los clientes a un cambio de precio.</p></div></section>
+<section><h2>Participación de oportunidad: normalizar impactos de un conjunto de escenarios</h2><div class="prose"><p>El cuarto peso nace de una necesidad práctica: Valeria tiene cinco mejoras en la mesa y quiere saber cuánto pesa cada una <b>entre ellas</b>. La <b>participación de oportunidad</b> (<i>opportunity share</i>) toma el impacto aislado de cada mejora sobre el EBITDA, lo pasa a valor absoluto y lo divide entre la suma de los impactos de todo el conjunto:</p><div class="math-display">W_i = \frac{|\Delta \text{EBITDA}_i|}{\sum_j |\Delta \text{EBITDA}_j|}</div><p>En palabras: <b>de todo lo que se podría ganar con este paquete de mejoras, qué fracción viene de esta.</b> Las cinco oportunidades de Alimentos Ejemplo, valoradas una por una con el motor del proyecto, son:</p><div class="tbl"><table><thead><tr><th>Oportunidad</th><th>Impacto aislado en el EBITDA</th><th>Participación</th></tr></thead><tbody><tr><td>Costo de material −10 %</td><td>US$2.700.000</td><td>54,44 %</td></tr><tr><td>Mejor realización de precio (+0,9 % de precio neto)</td><td>US$900.000</td><td>18,15 %</td></tr><tr><td>Automatizar el cierre contable</td><td>US$500.000</td><td>10,08 %</td></tr><tr><td>Rotación de 20 % a 15 % (−5 pp, puntos porcentuales)</td><td>US$500.000</td><td>10,08 %</td></tr><tr><td>Logística variable −6 %</td><td>US$360.000</td><td>7,26 %</td></tr><tr><td><b>Conjunto</b></td><td><b>US$4.960.000</b></td><td><b>100 %</b> (por redondeo)</td></tr></tbody></table></div><p>Aquí sí suma 100 %, pero <b>solo dentro del conjunto</b>. Si mañana aparece una sexta oportunidad de dos millones, todas las participaciones cambian aunque ninguna de las cinco haya cambiado. Por eso la especificación advierte que no es una atribución real: depende del horizonte, de qué oportunidades se incluyeron y de que las mejoras sean realistas. Y no sirve para repartir un resultado ya ocurrido; para eso están el puente y el valor de Shapley del capítulo 11.</p><p>Hay un cuidado más: si dos mejoras reclaman el mismo ahorro (compras y producción, por ejemplo, pueden reclamar la misma rebaja de harina), la participación cuenta dos veces. Evitarlo es el trabajo del <a href="https://aaramirez.github.io/arboles-de-valor/21-oportunidades-e-iniciativas.html" target="_blank" rel="noopener">capítulo 21</a>.</p></div><figure class="fig fig-esquema" id="08-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 430" style="min-width:960px" role="img" aria-label="Cuatro pesos para el mismo inductor, el costo de material de Alimentos Ejemplo. Contable: 45 % del COGS, 27 de 60 millones; suma 100 % si la cuenta es exhaustiva. Estratégico: 3 % del puntaje de la empresa, Compras 10 % por costo unitario 30 %; suma 100 % por grupo. Sensibilidad: 270.000 dólares de EBITDA por cada 1 % de baja; no suma nada. Oportunidad: 54,44 % de un conjunto de cinco mejoras; suma 100 % solo dentro de ese conjunto. Debajo de cada uno, la pregunta que responde y un uso equivocado típico.">
+  <defs><marker id="g085-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g085-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g085-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g085-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g085-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="g085-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="g085-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g085-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+  <rect x="30" y="20" width="212" height="390" rx="10" class="c-red"/>
+  <text x="136" y="46" text-anchor="middle" class="t t-b" style="font-size:15px">Contable</text>
+  <text x="136" y="92" text-anchor="middle" class="t t-b" style="font-size:28px">45 %</text>
+  <text x="136" y="114" text-anchor="middle" class="t t-s">del COGS</text>
+  <line x1="50" y1="130" x2="222" y2="130" class="ln"/>
+  <text x="136" y="152" text-anchor="middle" class="t t-xs t-m">¿Suma 100 %?</text>
+  <text x="136" y="170" text-anchor="middle" class="t t-s">Suma 100 % si la</text>
+  <text x="136" y="186" text-anchor="middle" class="t t-s">cuenta es exhaustiva</text>
+  <line x1="50" y1="202" x2="222" y2="202" class="ln"/>
+  <text x="136" y="224" text-anchor="middle" class="t t-xs t-m">PREGUNTA QUE RESPONDE</text>
+  <text x="136" y="244" text-anchor="middle" class="t t-s">¿En qué se va</text>
+  <text x="136" y="260" text-anchor="middle" class="t t-s">el dinero?</text>
+  <line x1="50" y1="276" x2="222" y2="276" class="ln"/>
+  <text x="136" y="298" text-anchor="middle" class="t t-xs t-m">ERROR TÍPICO</text>
+  <text x="136" y="318" text-anchor="middle" class="t t-s">Premiar al área</text>
+  <text x="136" y="334" text-anchor="middle" class="t t-s">más grande</text>
+  <line x1="50" y1="350" x2="222" y2="350" class="ln"/>
+  <text x="136" y="372" text-anchor="middle" class="t t-xs t-m">Ejemplo: costo de material</text>
+  <text x="136" y="390" text-anchor="middle" class="t t-xs t-m">de Alimentos Ejemplo</text>
+  <rect x="258" y="20" width="212" height="390" rx="10" class="c-tra"/>
+  <text x="364" y="46" text-anchor="middle" class="t t-b" style="font-size:15px">Estratégico</text>
+  <text x="364" y="92" text-anchor="middle" class="t t-b" style="font-size:28px">3 %</text>
+  <text x="364" y="114" text-anchor="middle" class="t t-s">del puntaje</text>
+  <line x1="278" y1="130" x2="450" y2="130" class="ln"/>
+  <text x="364" y="152" text-anchor="middle" class="t t-xs t-m">¿Suma 100 %?</text>
+  <text x="364" y="170" text-anchor="middle" class="t t-s">Suma 100 % en</text>
+  <text x="364" y="186" text-anchor="middle" class="t t-s">cada grupo</text>
+  <line x1="278" y1="202" x2="450" y2="202" class="ln"/>
+  <text x="364" y="224" text-anchor="middle" class="t t-xs t-m">PREGUNTA QUE RESPONDE</text>
+  <text x="364" y="244" text-anchor="middle" class="t t-s">¿Qué importa más</text>
+  <text x="364" y="260" text-anchor="middle" class="t t-s">para evaluar?</text>
+  <line x1="278" y1="276" x2="450" y2="276" class="ln"/>
+  <text x="364" y="298" text-anchor="middle" class="t t-xs t-m">ERROR TÍPICO</text>
+  <text x="364" y="318" text-anchor="middle" class="t t-s">Creer que dice</text>
+  <text x="364" y="334" text-anchor="middle" class="t t-s">cuánto vale</text>
+  <line x1="278" y1="350" x2="450" y2="350" class="ln"/>
+  <text x="364" y="372" text-anchor="middle" class="t t-xs t-m">Ejemplo: costo de material</text>
+  <text x="364" y="390" text-anchor="middle" class="t t-xs t-m">de Alimentos Ejemplo</text>
+  <rect x="486" y="20" width="212" height="390" rx="10" class="c-enl"/>
+  <text x="592" y="46" text-anchor="middle" class="t t-b" style="font-size:15px">Sensibilidad</text>
+  <text x="592" y="92" text-anchor="middle" class="t t-b" style="font-size:28px">270.000</text>
+  <text x="592" y="114" text-anchor="middle" class="t t-s">USD por cada 1 %</text>
+  <line x1="506" y1="130" x2="678" y2="130" class="ln"/>
+  <text x="592" y="152" text-anchor="middle" class="t t-xs t-m">¿Suma 100 %?</text>
+  <text x="592" y="170" text-anchor="middle" class="t t-s">No suma nada</text>
+  <text x="592" y="186" text-anchor="middle" class="t t-s">(no es reparto)</text>
+  <line x1="506" y1="202" x2="678" y2="202" class="ln"/>
+  <text x="592" y="224" text-anchor="middle" class="t t-xs t-m">PREGUNTA QUE RESPONDE</text>
+  <text x="592" y="244" text-anchor="middle" class="t t-s">¿Dónde está</text>
+  <text x="592" y="260" text-anchor="middle" class="t t-s">la palanca?</text>
+  <line x1="506" y1="276" x2="678" y2="276" class="ln"/>
+  <text x="592" y="298" text-anchor="middle" class="t t-xs t-m">ERROR TÍPICO</text>
+  <text x="592" y="318" text-anchor="middle" class="t t-s">Normalizarla a 100 %</text>
+  <text x="592" y="334" text-anchor="middle" class="t t-s">sin decirlo</text>
+  <line x1="506" y1="350" x2="678" y2="350" class="ln"/>
+  <text x="592" y="372" text-anchor="middle" class="t t-xs t-m">Ejemplo: costo de material</text>
+  <text x="592" y="390" text-anchor="middle" class="t t-xs t-m">de Alimentos Ejemplo</text>
+  <rect x="714" y="20" width="212" height="390" rx="10" class="c-fis"/>
+  <text x="820" y="46" text-anchor="middle" class="t t-b" style="font-size:15px">Oportunidad</text>
+  <text x="820" y="92" text-anchor="middle" class="t t-b" style="font-size:28px">54,44 %</text>
+  <text x="820" y="114" text-anchor="middle" class="t t-s">del paquete</text>
+  <line x1="734" y1="130" x2="906" y2="130" class="ln"/>
+  <text x="820" y="152" text-anchor="middle" class="t t-xs t-m">¿Suma 100 %?</text>
+  <text x="820" y="170" text-anchor="middle" class="t t-s">100 % solo dentro</text>
+  <text x="820" y="186" text-anchor="middle" class="t t-s">de ese conjunto</text>
+  <line x1="734" y1="202" x2="906" y2="202" class="ln"/>
+  <text x="820" y="224" text-anchor="middle" class="t t-xs t-m">PREGUNTA QUE RESPONDE</text>
+  <text x="820" y="244" text-anchor="middle" class="t t-s">¿Qué mejora</text>
+  <text x="820" y="260" text-anchor="middle" class="t t-s">planeada vale más?</text>
+  <line x1="734" y1="276" x2="906" y2="276" class="ln"/>
+  <text x="820" y="298" text-anchor="middle" class="t t-xs t-m">ERROR TÍPICO</text>
+  <text x="820" y="318" text-anchor="middle" class="t t-s">Usarla para repartir</text>
+  <text x="820" y="334" text-anchor="middle" class="t t-s">un resultado pasado</text>
+  <line x1="734" y1="350" x2="906" y2="350" class="ln"/>
+  <text x="820" y="372" text-anchor="middle" class="t t-xs t-m">Ejemplo: costo de material</text>
+  <text x="820" y="390" text-anchor="middle" class="t t-xs t-m">de Alimentos Ejemplo</text>
+</svg></div><figcaption><b>Cuatro pesos para el mismo inductor.</b> Cuatro columnas de colores distintos, con el costo de material de Alimentos Ejemplo como ejemplo de lo que cada peso dice. Contable: 45 % del COGS (27 de 60 millones), suma 100 % si la cuenta es exhaustiva. Estratégico: 3 % del puntaje de la empresa (Compras 10 % por costo unitario 30 %), suma 100 % por grupo. Sensibilidad: +270.000 de EBITDA por cada 1 % de baja, no suma nada. Oportunidad: 54,44 % de un conjunto de cinco mejoras, suma 100 % solo dentro de ese conjunto. Debajo de cada una, la pregunta que responde y un uso equivocado típico.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Los cuatro pesos de cinco inductores</h3></div><p>Vas a correr un programa que calcula, con el motor de <code>evi-ejemplo</code>, los cuatro pesos de cinco inductores de Alimentos Ejemplo y los pone en una tabla. Necesitas el proyecto descargado como explica el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a>, con una terminal abierta en su carpeta. El programa está en <code>cap08/cuatro_pesos.py</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m cap08.cuatro_pesos</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m cap08.cuatro_pesos</code><button type="button" class="copiar">Copiar</button></div></div></div><p>La salida debe ser esta:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Los cuatro pesos de cada inductor (Alimentos Ejemplo, base anual, datos sintéticos)</span>
+<span class="ln"></span>
+<span class="ln">Inductor                                Contable  Estratégico  Sensibilidad (1 %)  Oportunidad</span>
+<span class="ln">----------------------------------------------------------------------------------------------</span>
+<span class="ln">Costo de material por unidad     45.00 % de COGS       3.00 %            +270,000      54.44 %</span>
+<span class="ln">Costo variable de producción     40.00 % de COGS       3.50 %            +180,000        fuera</span>
+<span class="ln">Costo variable de logística      15.00 % de COGS       1.50 %             +60,000       7.26 %</span>
+<span class="ln">Rotación del personal (1 pp)     10.00 % de OPEX       1.25 %            +100,000      10.08 %</span>
+<span class="ln">Precio neto                            no aplica       1.75 %          +1,000,000      18.15 %</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>Ordena mentalmente las filas de mayor a menor por cada columna. ¿Coincide el orden en dos columnas?</span></li><li><span>Mira la fila de <b>Precio neto</b>: ¿por qué la columna «Contable» dice «no aplica»?</span></li><li><span>Mira la fila de <b>producción</b>: dice «fuera» en oportunidad. ¿Qué significa que un inductor no tenga oportunidad registrada, y qué pasa con su peso en las otras columnas?</span></li></ol><p><b>Qué observar:</b> el costo de material tiene el mayor peso contable y de oportunidad, pero su peso estratégico (3,00 %) es menor que el de la producción (3,50 %), y su sensibilidad es poco más de la cuarta parte de la del precio. La rotación del personal es la más pequeña en lo estratégico (1,25 %) y, sin embargo, vale 100.000 por punto; su 10 % contable es del OPEX, y un porcentaje de OPEX no es comparable con los de COGS de las otras filas. Cuatro columnas, cuatro órdenes: ninguna sustituye a otra. La participación de oportunidad usa las cinco oportunidades del proyecto (las cinco suman 4.960.000 de EBITDA aislado), no solo las cuatro filas.</p></div></section>
+<section><h2>Guardar los pesos en puntos básicos enteros y no renormalizar a escondidas</h2><div class="prose"><p>Dos reglas de ingeniería protegen los pesos estratégicos, y las dos nacen de errores que ocurren de verdad.</p><p><b>Primera regla: enteros, en puntos básicos.</b> Un <b>punto básico</b> (<i>basis point</i>, pb o bps) es la centésima parte de un punto porcentual: 1 % son 100 pb y <b>10.000 pb son 100 %</b>. Ventas es 1.500 pb, el volumen es 4.000 pb dentro de Ventas, y el peso global es 1.500 × 4.000 / 10.000 = 600 pb. ¿Por qué no decimales? Porque los decimales binarios no son exactos y las sumas se desvían. En Python, <code>0.7 + 0.2 + 0.1</code> da <code>0.9999999999999999</code> y <code>0.1 + 0.2 + 0.7</code> da <code>1.0</code>: el mismo reparto «suma 100 %» o no según el orden de los sumandos. Con enteros, <code>7000 + 2000 + 1000</code> da <code>10000</code> siempre, y comprobar que un grupo suma 100 % es una igualdad exacta. Es la misma razón por la que el motor calcula el dinero con <code>Decimal</code> (el <a href="https://aaramirez.github.io/arboles-de-valor/19-motor-de-calculo.html" target="_blank" rel="noopener">capítulo 19</a> lo explica).</p><p><b>Segunda regla: no renormalizar a escondidas.</b> Supón que alguien sube Ventas de 15 % a 20 % y no toca el resto: el total pasa a 105 %. Un sistema «amable» divide todo entre 1,05 y presenta 100 %. Parece inocente, pero Marketing bajó de 7 % a 6,67 % sin que nadie lo decidiera, y el comité evalúa con pesos que nadie aprobó. La regla de EVI es la contraria: <b>si un grupo no suma 10.000 pb, el sistema lo rechaza con el error <code>WEIGHT_SUM</code> y dice cuánto suma.</b> Quien edita decide qué otro peso baja, y el resultado se guarda como una <b>nueva revisión</b> con su autor y su fecha, no como un cambio silencioso.</p></div><figure class="fig fig-flujo" id="08-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 380" style="min-width:960px" role="img" aria-label="Editar pesos sin renormalizar a escondidas. Uno: alguien propone subir Ventas de 1.500 a 2.000 puntos básicos. Dos: el sistema suma el grupo y encuentra 10.500. Tres: como no suma 10.000, lo rechaza con el error WEIGHT_SUM y muestra la diferencia: sobran 500 puntos básicos. Cuatro: la persona decide de dónde sale, por ejemplo 250 de Marketing y 250 de Pricing; la suma da 10.000 y el cambio se guarda como una nueva revisión con autor y fecha. Debajo, el camino prohibido: dividir todo entre 1,05 sin avisar.">
+  <defs><marker id="g086-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g086-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g086-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g086-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g086-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="g086-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="g086-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g086-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+  <rect x="30" y="40" width="200" height="100" rx="10" class="c-red"/>
+  <text x="130" y="62" text-anchor="middle" class="t t-b">1 · Propuesta</text>
+  <text x="130" y="80" text-anchor="middle" class="t t-s">Ventas de 1.500</text>
+  <text x="130" y="96" text-anchor="middle" class="t t-s">a 2.000 pb</text>
+  <line x1="232" y1="90" x2="258" y2="90" class="ln" style="stroke-width:2" marker-end="url(#g086-muted)"/>
+  <rect x="260" y="40" width="200" height="100" rx="10" class="c-tra"/>
+  <text x="360" y="62" text-anchor="middle" class="t t-b">2 · Suma del grupo</text>
+  <text x="360" y="80" text-anchor="middle" class="t t-s">El sistema suma</text>
+  <text x="360" y="96" text-anchor="middle" class="t t-s">10.500 pb</text>
+  <line x1="462" y1="90" x2="488" y2="90" class="ln" style="stroke-width:2" marker-end="url(#g086-muted)"/>
+  <rect x="490" y="40" width="200" height="100" rx="10" class="c-apl"/>
+  <text x="590" y="62" text-anchor="middle" class="t t-b">3 · Rechazo</text>
+  <text x="590" y="80" text-anchor="middle" class="t t-s">WEIGHT_SUM: sobran</text>
+  <text x="590" y="96" text-anchor="middle" class="t t-s">500 pb sobre 10.000</text>
+  <line x1="692" y1="90" x2="718" y2="90" class="ln" style="stroke-width:2" marker-end="url(#g086-muted)"/>
+  <rect x="720" y="40" width="200" height="100" rx="10" class="c-enl"/>
+  <text x="820" y="62" text-anchor="middle" class="t t-b">4 · Decisión y revisión</text>
+  <text x="820" y="80" text-anchor="middle" class="t t-s">Marketing −250, Pricing −250</text>
+  <text x="820" y="96" text-anchor="middle" class="t t-s">suma 10.000: nueva revisión</text>
+  <text x="30" y="30" text-anchor="start" class="t t-b k-enl">El camino correcto</text>
+  <text x="30" y="188" text-anchor="start" class="t t-b k-warm">El camino prohibido</text>
+  <rect x="30" y="200" width="590" height="100" rx="10" class="caja" style="stroke:var(--warm);stroke-dasharray:6 4"/>
+  <text x="325" y="228" text-anchor="middle" class="t t-b">Dividir todo entre 1,05 y mostrar 100 %</text>
+  <text x="325" y="250" text-anchor="middle" class="t t-s">Marketing baja de 7 % a 6,67 % sin que nadie lo decida,</text>
+  <text x="325" y="266" text-anchor="middle" class="t t-s">y el comité evalúa con pesos que nadie aprobó.</text>
+  <rect x="650" y="200" width="280" height="100" rx="10" class="caja"/>
+  <text x="790" y="228" text-anchor="middle" class="t t-b">Por eso el sistema solo valida</text>
+  <text x="790" y="250" text-anchor="middle" class="t t-s">y rechaza: no corrige nada solo.</text>
+  <text x="790" y="266" text-anchor="middle" class="t t-s">Quien edita decide qué baja.</text>
+  <text x="480" y="338" text-anchor="middle" class="t t-s t-m">Los pesos son enteros en puntos básicos (10.000 pb = 100 %): comprobar la suma es una igualdad exacta.</text>
+</svg></div><figcaption><b>Editar pesos sin renormalizar a escondidas.</b> Cuatro pasos de izquierda a derecha. Uno: alguien propone un cambio (Ventas de 1.500 a 2.000 pb). Dos: el sistema suma el grupo y encuentra 10.500 pb. Tres: como no suma 10.000, rechaza con el error WEIGHT_SUM y muestra la diferencia: sobran 500 pb. Cuatro: la persona decide de dónde sale (por ejemplo, 250 pb de Marketing y 250 de Pricing), la suma da 10.000, y el cambio se guarda como una nueva revisión con autor y fecha. Debajo, el camino prohibido: dividir todo entre 1,05 sin avisar.</figcaption></figure><div class="prose"><p><i>Esta sección tiene código; si no programas, lee el párrafo anterior y salta a la práctica.</i> El validador de <code>contrato.py</code> aplica la regla con una comparación exacta:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">if sum(pesos) != 10000:</span>
+<span class="ln">    errores.append(ErrorEVI("WEIGHT_SUM", f"los pesos suman {sum(pesos)} bps y deben sumar 10000 (100 %)", gid))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un grupo de pesos que no suma 100 %</h3></div><p>Vas a validar un modelo que trae errores a propósito y mirar el que corresponde a los pesos. Necesitas el proyecto <code>evi-ejemplo</code> con una terminal abierta en su carpeta.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m evi validar modelos/roto.json</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m evi validar modelos/roto.json</code><button type="button" class="copiar">Copiar</button></div></div></div><p>La salida debe incluir una fila como esta (hay cinco errores, de cinco tipos):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">WEIGHT_SUM         SG.PRUEBA  los pesos suman 9500 bps y deben sumar 10000 (100 %)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Después mira el puntaje de Ventas y comprueba el 6 % con tus manos:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m evi score --area ventas</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m evi score --area ventas</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la primera salida, busca la fila <code>WEIGHT_SUM</code>. ¿Cuántos puntos básicos le faltan al grupo y cuántos puntos porcentuales son?</span></li><li><span>Abre <code>modelos/roto.json</code> y busca el grupo <code>SG.PRUEBA</code>. ¿Qué pesos suman 9.500?</span></li><li><span>En la segunda salida, mira la columna «Peso global»: el volumen debe dar 6,00 %. Suma las cuatro filas.</span></li></ol><p><b>Qué observar:</b> el validador devuelve <b>todos</b> los errores juntos y dice exactamente cuánto suma el grupo (9.500 pb, faltan 500 pb, 5 pp). No corrige nada solo: ni reparte lo que falta ni descarta el grupo. Los pesos globales de Ventas (6,00 %, 3,75 %, 3,00 % y 2,25 %) suman 15,00 %, el peso del área.</p></div><div class="caso"><b>Un caso real</b><p>En una empresa de consumo masivo de la región, el comité acordó que el bono de cada gerente dependería de un «peso de impacto» calculado a partir de cuánto representaba su área en los costos. Compras, que gestionaba casi la mitad del costo de ventas, quedó con el peso más alto; Precios, que casi no aparecía en los costos, con el más bajo. Un año después, la gerencia de precios había mejorado el precio neto en un punto porcentual, lo que valía mucho más que cualquier ahorro de compras, y su bono resultó el menor. Revisaron la regla y separaron dos preguntas: el <b>tamaño</b> de una partida (participación contable) y el <b>valor</b> de su palanca (sensibilidad), y dejaron el peso del bono como una decisión de la dirección. Lo aprendido: el peso que se usa para evaluar a las personas se acuerda, y el que se usa para decidir dónde invertir se calcula.</p></div><div class="ml"><b>En la práctica</b><p>Las herramientas de análisis ayudan a ver una cuenta por dimensiones y no deben confundirse con un árbol de valor. El <b>árbol de descomposición</b> (<i>decomposition tree</i>) de <b>Power BI</b>, por ejemplo, agrega una medida y la reparte por las dimensiones que el lector elige, en el orden que prefiera: es una participación contable interactiva. No propaga fórmulas, no guarda pesos estratégicos ni calcula sensibilidades. Los <b>árboles de inductores de valor</b> (<i>Value Driver Trees</i>) de las plataformas de planificación, como <b>SAP Analytics Cloud</b>, son una función distinta: conectan inductores con resultados por fórmulas. Qué peso usa cada pantalla es una pregunta que hay que hacerle a la herramienta, y no suponer.</p></div><div class="prose"><p>La idea clave: <b>Un peso estratégico dice qué importa; una sensibilidad dice cuánto vale. Mezclarlos es el error más caro del árbol de valor.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>Compras mueve el 45 % del COGS y su peso en el puntaje es 10 %. ¿Son el mismo peso?</summary><p>No. El 45 % es la participación contable de los materiales dentro del COGS; el 10 % es el peso estratégico de Compras en el puntaje. Uno sale de una cuenta y el otro de un acuerdo.</p></details><details><summary>¿Por qué no se puede calcular la participación contable del precio neto dentro de los ingresos?</summary><p>Porque los ingresos son unidades por precio: el precio es un factor, no una partida que se sume. Los factores tienen sensibilidad, no participación.</p></details><details><summary>Ventas pesa 15 % y Conversión comercial 25 % dentro de Ventas. ¿Cuánto pesa Conversión en el puntaje de la empresa y qué significa?</summary><p>3,75 %. Es su peso en el puntaje, no un porcentaje del EBITDA.</p></details><details><summary>Un analista divide las sensibilidades de precio, clientes y costos entre su suma y presenta «pesos» que suman 100 %. ¿Qué peso acaba de calcular?</summary><p>Una participación de oportunidad, y solo vale para ese conjunto de impactos. Dejó de ser una sensibilidad.</p></details><details><summary>Alguien sube Ventas a 20 % sin tocar el resto y el sistema lo acepta dividiendo todo entre 1,05. ¿Qué regla se rompió?</summary><p>No renormalizar a escondidas: el grupo suma 10.500 pb y debió rechazarse con <code>WEIGHT_SUM</code>; quien edita decide qué baja.</p></details><details><summary>¿Por qué se guardan los pesos como enteros en puntos básicos?</summary><p>Para que comprobar que suman 100 % (10.000 pb) sea una igualdad exacta, sin errores de redondeo de los decimales binarios.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la <b>media ponderada</b> (<i>weighted average</i>) y en qué se diferencia de la media simple?<small>Pista: busca «weighted arithmetic mean».</small></li><li>¿Qué es la <b>razón de consistencia</b> del proceso analítico jerárquico (AHP) y cómo avisa que las comparaciones por pares de una persona se contradicen?<small>Pista: busca «AHP consistency ratio».</small></li><li>¿Qué es la <b>media geométrica</b> y cuándo se usa en lugar de la ponderada?<small>Pista: busca «weighted geometric mean composite index».</small></li><li>¿Qué son los métodos de <b>entropía</b> o <b>CRITIC</b> para obtener pesos a partir de los datos y no de un acuerdo?<small>Pista: busca «entropy weight method CRITIC».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Weighted_arithmetic_mean" target="_blank" rel="noopener">Media aritmética ponderada (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Basis_point" target="_blank" rel="noopener">Punto básico (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Analytic_hierarchy_process" target="_blank" rel="noopener">Proceso analítico jerárquico (inglés) <small>lectura</small></a><a class="vid" href="https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-decomposition-tree" target="_blank" rel="noopener">Árbol de descomposición de Power BI (inglés) <small>referencia</small></a><a class="vid" href="https://help.sap.com/docs/SAP_ANALYTICS_CLOUD/00f68c2e08b941f081002fd3691d86a7/f6189755175940f3a4e007c3d6b83ee5.html" target="_blank" rel="noopener">Árboles de inductores de valor en SAP Analytics Cloud (inglés) <small>referencia</small></a><a class="vid" href="https://docs.python.org/3/library/decimal.html" target="_blank" rel="noopener">El módulo <code>decimal</code> de Python (inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="08-lab-1"]');
+  const q=s=>R.querySelector(s);
+  const FILAS=[
+    {id:'precio',n:'Precio neto',a:'Pricing',ruta:['Precio neto','Ingresos','EBITDA']},
+    {id:'mat',n:'Costo de material por unidad',a:'Compras',ruta:['Costo de material','Materiales','COGS','EBITDA']},
+    {id:'prod',n:'Costo variable de producción',a:'Producción',ruta:['Costo variable de producción','Producción','COGS','EBITDA']},
+    {id:'log',n:'Costo variable de logística',a:'Logística y distribución',ruta:['Costo variable logístico','Logística directa','COGS','EBITDA']},
+    {id:'rot',n:'Rotación del personal',a:'Recursos humanos',ruta:['Rotación','Gasto de reemplazo','Personal administrativo','OPEX','EBITDA']},
+    {id:'cierre',n:'Legal y finanzas (cierre contable)',a:'Finanzas',ruta:['Legal y finanzas','OPEX','EBITDA']}
+  ];
+  /* valor numérico, texto y nota por lente; null = no aplica, con su razón */
+  const L={
+    c:{q:'¿En qué se va el dinero? Partida entre el total de su cuenta.',tit:'Contable',
+       d:{precio:{na:'No aplica: el precio es un factor de los ingresos (unidades × precio), no una partida que se sume.'},
+          mat:{v:45,t:'45 %',s:'de COGS (27 de 60 M)'},prod:{v:40,t:'40 %',s:'de COGS (24 de 60 M; incluye fijo)'},
+          log:{v:15,t:'15 %',s:'de COGS (9 de 60 M; incluye fijo)'},rot:{v:10,t:'10 %',s:'de OPEX (2 de 20 M)'},cierre:{v:7,t:'7 %',s:'de OPEX (1,4 de 20 M)'}},
+       lee:'Mide tamaño dentro de una cuenta. Los porcentajes de COGS y de OPEX son de cuentas distintas y no se comparan entre sí.'},
+    e:{q:'¿Qué importa más para evaluar el desempeño? Peso del área por peso local.',tit:'Estratégica',
+       d:{precio:{v:1.75,t:'1,75 %',s:'Pricing 5 % × precio neto 35 %'},mat:{v:3,t:'3,00 %',s:'Compras 10 % × costo de material 30 %'},
+          prod:{v:3.5,t:'3,50 %',s:'Producción 10 % × costo variable 35 %'},log:{v:1.5,t:'1,50 %',s:'Logística 5 % × costo variable 30 %'},
+          rot:{v:1.25,t:'1,25 %',s:'RR. HH. 5 % × rotación 25 %'},cierre:{v:1,t:'1,00 %',s:'Finanzas 5 % × costo por transacción 20 %'}},
+       lee:'Es una prioridad acordada: no sale de ninguna cuenta ni dice cuánto vale el indicador en dinero.'},
+    s:{q:'¿Dónde está la palanca? Cambio del EBITDA con una mejora de 1 %.',tit:'Sensibilidad',
+       d:{precio:{v:1e6,t:'+1.000.000',s:'precio +1 %'},mat:{v:270e3,t:'+270.000',s:'costo −1 %'},prod:{v:180e3,t:'+180.000',s:'costo variable −1 %'},
+          log:{v:60e3,t:'+60.000',s:'costo variable −1 %'},rot:{v:100e3,t:'+100.000',s:'rotación −1 pp'},cierre:{v:14e3,t:'+14.000',s:'partida −1 %'}},
+       lee:'Se calcula con el modelo y no suma 100 %. Precio y rotación no usan la misma unidad: 1 % relativo contra 1 punto porcentual.'},
+    o:{q:'¿Qué mejora planeada vale más? Impacto aislado entre la suma del portafolio.',tit:'Oportunidad',
+       d:{precio:{v:18.15,t:'18,15 %',s:'OP-04: +0,9 % de precio = 900.000'},mat:{v:54.44,t:'54,44 %',s:'OP-01: material −10 % = 2.700.000'},
+          prod:{na:'Fuera del conjunto: no hay oportunidad registrada para la producción, así que no tiene participación.'},
+          log:{v:7.26,t:'7,26 %',s:'OP-03: logística −6 % = 360.000'},rot:{v:10.08,t:'10,08 %',s:'OP-02: 20 % → 15 % = 500.000'},cierre:{v:10.08,t:'10,08 %',s:'OP-05: automatizar el cierre = 500.000'}},
+       lee:'Suma 100 % solo dentro de este conjunto de cinco oportunidades (4.960.000). Si entra una sexta, todas cambian.'}
+  };
+  let lente='c',sel='mat';
+  function pintar(){
+    const Lz=L[lente];
+    q('#v8l1-btns').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lente?'true':'false'));
+    q('#v8l1-q').textContent=Lz.q;
+    const con=FILAS.filter(f=>Lz.d[f.id].v!==undefined).sort((a,b)=>Lz.d[b.id].v-Lz.d[a.id].v);
+    const sin=FILAS.filter(f=>Lz.d[f.id].v===undefined);
+    const max=Math.max(...con.map(f=>Lz.d[f.id].v));
+    const filaHtml=(f,i,esNa)=>{
+      const d=Lz.d[f.id];
+      const base='<button type="button" class="v8l1-fila'+(esNa?' na':'')+'" data-id="'+f.id+'" aria-pressed="'+(f.id===sel?'true':'false')+'">'+
+        '<div class="v8l1-n"><b>'+(esNa?'':(i+1)+'. ')+f.n+'</b><span>Área: '+f.a+'</span></div>';
+      if(esNa) return base+'<div class="v8l1-na">'+d.na+'</div></button>';
+      return base+'<div class="v8l1-barra"><i style="width:'+Math.max(2,d.v/max*100)+'%"></i></div><div class="v8l1-v">'+d.t+'<small>'+d.s+'</small></div></button>';
+    };
+    q('#v8l1-filas').innerHTML=con.map((f,i)=>filaHtml(f,i,false)).join('')+sin.map(f=>filaHtml(f,0,true)).join('');
+    const f=FILAS.find(x=>x.id===sel);
+    q('#v8l1-cam').innerHTML=f.ruta.map(x=>'<span>'+x+'</span>').join('<i>→</i>');
+    const d=Lz.d[sel];
+    const primero=con[0];
+    q('#v8l1-out').innerHTML='<span><b>Lente '+Lz.tit.toLowerCase()+'.</b> Primera rama: «'+primero.n+'» ('+Lz.d[primero.id].t+'). '+
+      (d.v!==undefined?'«'+f.n+'» queda en el lugar '+(con.indexOf(f)+1)+' de '+con.length+' con '+d.t+'. ':'«'+f.n+'»: '+d.na+' ')+Lz.lee+'</span>';
+  }
+  q('#v8l1-btns').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lente=b.dataset.l;pintar();}});
+  q('#v8l1-filas').addEventListener('click',e=>{const b=e.target.closest('.v8l1-fila');if(b){sel=b.dataset.id;pintar();}});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="08-lab-2"]');
+  const q=s=>R.querySelector(s);
+  const AREAS=[['ventas','Ventas',1500,'var(--c-tra)'],['compras','Compras',1000,'var(--c-red)'],['prod','Producción',1000,'var(--c-fis)'],['rrhh','Recursos humanos',500,'var(--c-enl)'],['otras','Otras 16 áreas',6000,'var(--muted)']];
+  const KPIS=[['vol','Volumen vendido',4000],['conv','Conversión comercial',2500],['tick','Ticket neto',2000],['fte','Ventas por empleado comercial',1500]];
+  const A={},K={};
+  function reset(){AREAS.forEach(a=>A[a[0]]=a[2]);KPIS.forEach(k=>K[k[0]]=k[2]);}
+  reset();
+  const f2=n=>n.toFixed(2).replace('.',',');
+  const pc=bps=>f2(bps/100)+' %';
+  const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+  function montar(cont,lista,est,fn){
+    q(cont).innerHTML=lista.map(x=>'<label class="v8l2-fila"><span>'+x[1]+'</span><input type="range" min="0" max="10000" step="25" value="'+est[x[0]]+'" data-k="'+x[0]+'" aria-label="Peso de '+x[1]+'"><output>'+pc(est[x[0]])+'</output></label>').join('');
+    q(cont).addEventListener('input',e=>{const i=e.target;if(i.dataset.k){est[i.dataset.k]=+i.value;fn();}});
+  }
+  /* reparto proporcional con enteros de 25 pb (mayor resto): solo se usa si la persona lo pide */
+  function renorm(est){
+    const T=sum(est);if(!T)return;
+    const claves=Object.keys(est),U=400;
+    const ex=claves.map(k=>est[k]/T*U),base=ex.map(Math.floor);
+    let faltan=U-base.reduce((a,b)=>a+b,0);
+    ex.map((v,i)=>[v-base[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(faltan>0){base[i]++;faltan--;}});
+    claves.forEach((k,i)=>est[k]=base[i]*25);
+  }
+  function sumaHtml(id,est,btn){
+    const s=sum(est),ok=s===10000;
+    q(id).innerHTML=ok?'<span class="ok">Suma '+pc(s)+' ('+s+' pb): válido</span>'
+      :'<span class="mal">WEIGHT_SUM: suma '+pc(s)+' ('+s+' pb) y debe sumar 100,00 % (10.000 pb); '+(s>10000?'sobran ':'faltan ')+Math.abs(s-10000)+' pb</span><button type="button" data-r="'+btn+'">Renormalizar yo mismo</button>';
+    return ok;
+  }
+  function barra(id,lista,est,colores){
+    const s=sum(est),tope=Math.max(10000,s);
+    q(id).className='v8l2-barra'+(s!==10000?' mal':'');
+    q(id).innerHTML=lista.map((x,i)=>'<i style="width:'+(est[x[0]]/tope*100)+'%;background:'+colores[i]+'"></i>').join('');
+  }
+  function pintar(){
+    AREAS.forEach(a=>{const o=q('#v8l2-fa input[data-k="'+a[0]+'"]');o.value=A[a[0]];o.nextElementSibling.textContent=pc(A[a[0]]);});
+    KPIS.forEach(k=>{const o=q('#v8l2-fk input[data-k="'+k[0]+'"]');o.value=K[k[0]];o.nextElementSibling.textContent=pc(K[k[0]]);});
+    const okA=sumaHtml('#v8l2-sa',A,'a'),okK=sumaHtml('#v8l2-sk',K,'k');
+    barra('#v8l2-ba',AREAS,A,AREAS.map(a=>a[3]));
+    barra('#v8l2-bk',KPIS,K,['var(--c-red)','var(--c-tra)','var(--c-fis)','var(--c-enl)']);
+    const calc=okA&&okK;
+    q('#v8l2-tb').innerHTML=KPIS.map(k=>'<tr><td>'+k[1]+'</td><td>'+pc(K[k[0]])+'</td><td'+(calc?'':' class="na"')+'>'+(calc?f2(A.ventas*K[k[0]]/10000/100)+' %':'cálculo detenido')+'</td></tr>').join('')
+      +'<tr class="t"><td>Suma de los cuatro</td><td>'+pc(sum(K))+'</td><td'+(calc?'':' class="na"')+'>'+(calc?f2(A.ventas*sum(K)/10000/100)+' %':'—')+'</td></tr>';
+    let m;
+    if(calc){
+      m='<span>Todos los grupos suman 100 %. El volumen pesa '+pc(K.vol)+' dentro de Ventas y Ventas pesa '+pc(A.ventas)+' en la empresa: '+pc(K.vol)+' × '+pc(A.ventas)+' = <b>'+f2(A.ventas*K.vol/10000/100)+' %</b> del score. Los cuatro pesos globales suman '+pc(A.ventas)+', el peso del área: la propagación reparte, no crea. Y recuerda que este 6 % es un peso de puntaje, no un porcentaje del EBITDA.</span>';
+    }else{
+      m='<span class="warn">Alarma: '+(okA?'':'el grupo de áreas no suma 100 %. ')+(okK?'':'el grupo de indicadores de Ventas no suma 100 %. ')+'El motor rechaza el cambio y no calcula pesos globales: no reparte lo que falta ni divide todo entre el total a escondidas. Tú decides qué peso baja o sube; si prefieres un reparto proporcional, pídelo con el botón «Renormalizar yo mismo» y queda como decisión tuya.</span>';
+    }
+    q('#v8l2-out').innerHTML=m;
+  }
+  montar('#v8l2-fa',AREAS,A,pintar);
+  montar('#v8l2-fk',KPIS,K,pintar);
+  R.addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;renorm(b.dataset.r==='a'?A:K);pintar();});
+  q('#v8l2-rs').addEventListener('click',()=>{reset();pintar();});
+  pintar();
+})();
+</script>
+</body>
+</html>

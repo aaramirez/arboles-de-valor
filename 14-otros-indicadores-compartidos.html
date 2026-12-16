@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Otros indicadores compartidos · Árboles de valor: del indicador al EBITDA · Árboles de valor: del indicador al EBITDA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El árbol de inductores de valor (VDT, Value Driver Tree): cómo se conecta cada indicador de cada área con los ingresos, los costos y el EBITDA, qué fuentes y marcos lo sostienen (DuPont, gestión basada en valor, Balanced Scorecard, OKR, EPM, APQC, costeo ABC), las metodologías para construirlo, la matemática de pesos, sensibilidad y atribución, cómo repartir entre las áreas indicadores compartidos como el churn, las herramientas del mercado y una plataforma completa, EVI, con su modelo de datos, su motor de cálculo y sus agentes de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="otros-indicadores-compartidos">
+<header class="topbar"><a class="brand" href="index.html">Árboles de <b>valor</b>: del indicador al EBITDA</a><span class="eyebrow">Curso visual e interactivo · Empresas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 14 DE 23</span><h1>Satisfacción, OTIF, quiebres, calidad, mora y rotación: otros indicadores que se comparten como el churn</h1><p class="lede">Valeria Saavedra ya sabe cómo repartir el churn entre las áreas, pero el comité le pregunta lo mismo del OTIF, del NPS, de los quiebres de stock, de las devoluciones, de la cartera vencida y de la rotación de personal. Este capítulo recorre ocho indicadores de Alimentos Ejemplo que nacen de una cadena: qué eslabones tienen, qué área influye en cada uno y qué técnica de reparto conviene con un ejemplo numérico.</p><p class="descargas"><a href="14-otros-indicadores-compartidos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>El comité de <b>Alimentos Ejemplo</b> aprobó el método con que Valeria Saavedra repartió el churn y ahora quiere lo mismo para todo lo demás: el lunes aparece en rojo el <b>OTIF</b> (<i>On Time In Full</i>, pedidos a tiempo y completos), el jueves baja el <b>NPS</b> (<i>Net Promoter Score</i>, índice de recomendación neta) y cada director llega a la sala convencido de que el problema es de otro. Este capítulo responde una pregunta que se repite: <b>¿qué otros indicadores se comparten como el churn y cómo se reparte cada uno entre las áreas que lo mueven?</b> Si no conoces los seis métodos de reparto del churn, repásalos en el <a href="https://aaramirez.github.io/arboles-de-valor/13-repartir-el-churn.html" target="_blank" rel="noopener">capítulo 13</a>: aquí solo se nombran y se aplican.</p><p><i>Este capítulo usa el proyecto <code>evi-ejemplo</code> (la instalación está en el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a>). Las secciones con código lo avisan: si no programas, lee el primer párrafo y salta al laboratorio. Todas las cifras son sintéticas: Alimentos Ejemplo es una empresa inventada.</i></p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una carrera de relevos de cuatro corredores. El tiempo del equipo es un solo número, la suma de los cuatro tramos, y si el equipo gana un premio, el entrenador no puede darle el premio completo a cada corredor: pagaría cuatro veces. Lo justo es mirar el cronómetro de cada tramo, repartir la parte que se mide y acordar qué se hace con lo que no se puede separar, por ejemplo un mal cambio de testigo. Un indicador compartido es esa carrera.</p></div></section>
+<section><h2>Cómo reconocer un indicador compartido: resultado de cadena, varios dueños de palancas y riesgo de doble crédito</h2><div class="prose"><p>Un <b>indicador compartido</b> (<i>shared indicator</i>) es un resultado que producen varias áreas a la vez. Se reconoce porque cumple tres señales:</p><ol class="steps"><li><span><b>Es el resultado de una cadena de causas</b> (<i>causal chain</i>): cada eslabón le suma o le resta. El pedido que llega completo y a tiempo depende del pronóstico, de las compras, de la planta, del almacén y del transporte, en ese orden.</span></li><li><span><b>Tiene varios dueños de palancas</b>: cada eslabón lo gobierna un área distinta, con su presupuesto y sus metas. Nadie tiene todas las palancas.</span></li><li><span><b>Corre el riesgo del doble crédito</b> (<i>double credit</i>): si a cada área se le acredita el indicador completo en su score o en su bono, la empresa reconoce más mejora de la que existe.</span></li></ol></div><figure class="fig fig-esquema" id="14-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:960px" role="img" aria-label="Tres señales de un indicador compartido. Arriba, una cadena de cuatro eslabones, cada uno con un área dueña de sus palancas, que desemboca en un indicador compartido. Abajo, las tres señales: es el resultado de una cadena, tiene varios dueños de palancas y corre el riesgo del doble crédito, que cada área se lleve todo el mérito en su bono.">
+  <defs><marker id="f141-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="f141-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="f141-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="f141-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="f141-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="f141-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="f141-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="f141-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="f141-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker></defs>
+  <text x="20" y="26" text-anchor="start" class="t t-b">Un indicador compartido es el final de una cadena</text>
+  <rect x="20" y="44" width="165" height="66" rx="10" class="caja"/>
+  <text x="102.5" y="73.0" text-anchor="middle" class="t t-b">Eslabón 1</text>
+  <text x="102.5" y="89.0" text-anchor="middle" class="t t-s">lo que entra</text>
+  <line x1="102" y1="112" x2="102" y2="142" class="ln" style="stroke-dasharray:4 4"/>
+  <rect x="20" y="144" width="165" height="56" rx="10" class="c-apl"/>
+  <text x="102.5" y="160.0" text-anchor="middle" class="t t-b">Área A</text>
+  <text x="102.5" y="176.0" text-anchor="middle" class="t t-s t-m">dueña de las palancas de</text>
+  <text x="102.5" y="192.0" text-anchor="middle" class="t t-s t-m">este eslabón</text>
+  <line x1="187" y1="77" x2="213" y2="77" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#f141-muted)"/>
+  <rect x="215" y="44" width="165" height="66" rx="10" class="caja"/>
+  <text x="297.5" y="73.0" text-anchor="middle" class="t t-b">Eslabón 2</text>
+  <text x="297.5" y="89.0" text-anchor="middle" class="t t-s">lo que se transforma</text>
+  <line x1="297" y1="112" x2="297" y2="142" class="ln" style="stroke-dasharray:4 4"/>
+  <rect x="215" y="144" width="165" height="56" rx="10" class="c-tra"/>
+  <text x="297.5" y="160.0" text-anchor="middle" class="t t-b">Área B</text>
+  <text x="297.5" y="176.0" text-anchor="middle" class="t t-s t-m">dueña de las palancas de</text>
+  <text x="297.5" y="192.0" text-anchor="middle" class="t t-s t-m">este eslabón</text>
+  <line x1="382" y1="77" x2="408" y2="77" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#f141-muted)"/>
+  <rect x="410" y="44" width="165" height="66" rx="10" class="caja"/>
+  <text x="492.5" y="73.0" text-anchor="middle" class="t t-b">Eslabón 3</text>
+  <text x="492.5" y="89.0" text-anchor="middle" class="t t-s">lo que se mueve</text>
+  <line x1="492" y1="112" x2="492" y2="142" class="ln" style="stroke-dasharray:4 4"/>
+  <rect x="410" y="144" width="165" height="56" rx="10" class="c-red"/>
+  <text x="492.5" y="160.0" text-anchor="middle" class="t t-b">Área C</text>
+  <text x="492.5" y="176.0" text-anchor="middle" class="t t-s t-m">dueña de las palancas de</text>
+  <text x="492.5" y="192.0" text-anchor="middle" class="t t-s t-m">este eslabón</text>
+  <line x1="577" y1="77" x2="603" y2="77" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#f141-muted)"/>
+  <rect x="605" y="44" width="165" height="66" rx="10" class="caja"/>
+  <text x="687.5" y="73.0" text-anchor="middle" class="t t-b">Eslabón 4</text>
+  <text x="687.5" y="89.0" text-anchor="middle" class="t t-s">lo que llega al cliente</text>
+  <line x1="687" y1="112" x2="687" y2="142" class="ln" style="stroke-dasharray:4 4"/>
+  <rect x="605" y="144" width="165" height="56" rx="10" class="c-enl"/>
+  <text x="687.5" y="160.0" text-anchor="middle" class="t t-b">Área D</text>
+  <text x="687.5" y="176.0" text-anchor="middle" class="t t-s t-m">dueña de las palancas de</text>
+  <text x="687.5" y="192.0" text-anchor="middle" class="t t-s t-m">este eslabón</text>
+  <line x1="772" y1="77" x2="790" y2="77" class="ln" style="stroke-width:2;stroke:var(--accent)" marker-end="url(#f141-accent)"/>
+  <rect x="792" y="40" width="152" height="74" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="868.0" y="65.0" text-anchor="middle" class="t t-b">Indicador</text>
+  <text x="868.0" y="81.0" text-anchor="middle" class="t t-b">compartido</text>
+  <text x="868.0" y="97.0" text-anchor="middle" class="t t-s t-m">p. ej. OTIF o churn</text>
+  <line x1="870" y1="116" x2="870" y2="215" class="ln" style="stroke-width:2;stroke:var(--warm)" stroke-dasharray="5 4" marker-end="url(#f141-warm)"/>
+  <rect x="798" y="216" width="142" height="54" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="869.0" y="231.0" text-anchor="middle" class="t t-b">El bono de cada</text>
+  <text x="869.0" y="247.0" text-anchor="middle" class="t t-b">área</text>
+  <text x="869.0" y="263.0" text-anchor="middle" class="t t-s t-m">¿se lleva el 100 %?</text>
+  <rect x="20" y="292" width="290" height="92" rx="10" class="caja"/>
+  <text x="165.0" y="318.0" text-anchor="middle" class="t t-b">1. Resultado de cadena</text>
+  <text x="165.0" y="334.0" text-anchor="middle" class="t t-s">Ningún área lo produce sola: cada eslabón le</text>
+  <text x="165.0" y="350.0" text-anchor="middle" class="t t-s">suma o le resta. Si falla uno, falla el</text>
+  <text x="165.0" y="366.0" text-anchor="middle" class="t t-s">indicador.</text>
+  <rect x="325" y="292" width="290" height="92" rx="10" class="caja"/>
+  <text x="470.0" y="326.0" text-anchor="middle" class="t t-b">2. Varios dueños de palancas</text>
+  <text x="470.0" y="342.0" text-anchor="middle" class="t t-s">Cada eslabón tiene un dueño distinto, con su</text>
+  <text x="470.0" y="358.0" text-anchor="middle" class="t t-s">presupuesto, su equipo y sus propias metas.</text>
+  <rect x="630" y="292" width="290" height="92" rx="10" class="caja"/>
+  <text x="775.0" y="318.0" text-anchor="middle" class="t t-b">3. Riesgo de doble crédito</text>
+  <text x="775.0" y="334.0" text-anchor="middle" class="t t-s">Si cada área reclama el indicador completo,</text>
+  <text x="775.0" y="350.0" text-anchor="middle" class="t t-s">la empresa reconoce más mejora de la que</text>
+  <text x="775.0" y="366.0" text-anchor="middle" class="t t-s">existe.</text>
+</svg></div><figcaption><b>Un indicador compartido es el final de una cadena.</b> Cuatro eslabones en fila, cada uno con un área dueña de sus palancas, desembocan en un indicador (por ejemplo OTIF o churn). Una flecha discontinua lleva al bono de cada área: la pregunta es si cada una se lleva el 100 %. Abajo, las tres señales: resultado de cadena, varios dueños de palancas y riesgo de doble crédito. Si el indicador solo tiene una de las tres, no necesita un método de reparto: necesita un dueño.</figcaption></figure><div class="prose"><p>El churn es el caso más difícil: tiene seis causas y mezcla efectos de cliente con efectos de mercado. Los demás son más amables, porque casi todos tienen una <b>identidad</b>: el total se escribe como una suma o un producto de partes que se miden. Donde hay identidad, el reparto se <b>calcula</b>; donde no, se <b>estima</b> con modelos y se valida con experimentos.</p><div class="tbl"><table><thead><tr><th>Indicador</th><th>Cadena de causas</th><th>Áreas que influyen</th></tr></thead><tbody><tr><td>Satisfacción (NPS)</td><td>entrega, producto, atención, precio, facturación</td><td>Logística, Calidad, Servicio, Pricing, Finanzas</td></tr><tr><td>OTIF</td><td>pronóstico, compras, planta, almacén, transporte</td><td>Demand Planning, Compras, Producción, Logística</td></tr><tr><td>Quiebres de stock</td><td>error del pronóstico, plazo del proveedor, política de inventario</td><td>Demand Planning, Compras, Inventarios</td></tr><tr><td>Costo de no calidad</td><td>diseño, proveedor, planta, transporte</td><td>Producto, Compras, Producción, Logística, Calidad</td></tr><tr><td>Días de cobro</td><td>venta, facturación, cobranza</td><td>Ventas, Finanzas, Servicio</td></tr><tr><td>Rotación de personal</td><td>jefe directo, compensación, carga, mercado</td><td>Recursos humanos y cada jefe</td></tr><tr><td>Margen por cliente</td><td>precio, mezcla, descuentos, costo de servir</td><td>Pricing, Ventas, Logística</td></tr><tr><td>Tiempo de instalación o lanzamiento</td><td>etapas en serie</td><td>Cada área dueña de una etapa</td></tr></tbody></table></div><p>La especificación de EVI (<i>Enterprise Value Intelligence</i>), la plataforma de referencia que estudiamos desde el <a href="https://aaramirez.github.io/arboles-de-valor/17-evi-el-producto.html" target="_blank" rel="noopener">capítulo 17</a>, toma una decisión conservadora: en su primera versión <b>prohíbe</b> que un indicador compartido entre al score de dos áreas, para evitar la doble ponderación. El peso de gestión lo acuerdan las áreas (<a href="https://aaramirez.github.io/arboles-de-valor/09-el-score.html" target="_blank" rel="noopener">capítulo 9</a>); la causa se mide con el método que toque; y el beneficio en dinero se cuenta una sola vez (<a href="https://aaramirez.github.io/arboles-de-valor/21-oportunidades-e-iniciativas.html" target="_blank" rel="noopener">capítulo 21</a>).</p></div></section>
+<section><h2>Satisfacción y recomendación: NPS y CSAT, con el análisis de comentarios por tema</h2><div class="prose"><p>El <b>NPS</b> (<i>Net Promoter Score</i>, índice de recomendación neta) sale de una pregunta: «¿qué tan probable es que nos recomiende a un amigo o colega?», de 0 a 10. Quien responde 9 o 10 es <b>promotor</b> (<i>promoter</i>), de 0 a 6 es <b>detractor</b> (<i>detractor</i>) y 7 u 8 es pasivo. El NPS es el porcentaje de promotores menos el de detractores; los pasivos no entran en la resta. Lo introdujo Fred Reichheld, de Bain &amp; Company, en 2003 (la fuente oficial está en «Para saber más»). El <b>CSAT</b> (<i>Customer Satisfaction Score</i>, índice de satisfacción del cliente) es más simple y más local: el porcentaje de clientes que califican con 4 o 5, en una escala de 1 a 5, una entrega o un contacto concreto.</p></div><figure class="fig fig-comparacion" id="14-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:960px" role="img" aria-label="NPS y sus temas. Arriba, la escala de recomendación de 0 a 10: de 0 a 6 son detractores, 7 y 8 pasivos, 9 y 10 promotores. En el centro, 1.000 encuestas de tiendas de Alimentos Ejemplo: 520 promotores (52 %), 300 pasivos (30 %) y 180 detractores (18 %), de donde NPS = 52 menos 18 igual a 34. A la derecha, los 180 detractores por tema de sus comentarios: entregas 63, calidad 36, precio 31, atención 29 y facturación 21.">
+  <defs><marker id="f142-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="f142-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="f142-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="f142-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="f142-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="f142-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="f142-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="f142-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="f142-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker></defs>
+  <text x="20" y="26" text-anchor="start" class="t t-b">«¿Qué tan probable es que nos recomiende?», de 0 a 10</text>
+  <rect x="20" y="40" width="46" height="40" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="43" y="66" text-anchor="middle" class="t t-b">0</text>
+  <rect x="68" y="40" width="46" height="40" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="91" y="66" text-anchor="middle" class="t t-b">1</text>
+  <rect x="116" y="40" width="46" height="40" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="139" y="66" text-anchor="middle" class="t t-b">2</text>
+  <rect x="164" y="40" width="46" height="40" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="187" y="66" text-anchor="middle" class="t t-b">3</text>
+  <rect x="212" y="40" width="46" height="40" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="235" y="66" text-anchor="middle" class="t t-b">4</text>
+  <rect x="260" y="40" width="46" height="40" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="283" y="66" text-anchor="middle" class="t t-b">5</text>
+  <rect x="308" y="40" width="46" height="40" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="331" y="66" text-anchor="middle" class="t t-b">6</text>
+  <rect x="356" y="40" width="46" height="40" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+  <text x="379" y="66" text-anchor="middle" class="t t-b">7</text>
+  <rect x="404" y="40" width="46" height="40" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+  <text x="427" y="66" text-anchor="middle" class="t t-b">8</text>
+  <rect x="452" y="40" width="46" height="40" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+  <text x="475" y="66" text-anchor="middle" class="t t-b">9</text>
+  <rect x="500" y="40" width="46" height="40" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+  <text x="523" y="66" text-anchor="middle" class="t t-b">10</text>
+  <text x="162" y="100" text-anchor="middle" class="t t-s k-warm">detractores: 0 a 6</text>
+  <text x="378.0" y="100" text-anchor="middle" class="t t-s t-m">pasivos</text>
+  <text x="474.0" y="100" text-anchor="middle" class="t t-s" style="fill:var(--good)">promotores</text>
+  <text x="20" y="150" text-anchor="start" class="t t-b">1.000 encuestas (datos inventados)</text>
+  <rect x="20" y="164" width="270.4" height="44" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+  <rect x="290.4" y="164" width="156.0" height="44" rx="0" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+  <rect x="446.4" y="164" width="93.6" height="44" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="155.20000000000002" y="192" text-anchor="middle" class="t t-s">520 promotores · 52 %</text>
+  <text x="368.40000000000003" y="192" text-anchor="middle" class="t t-s">300 pasivos · 30 %</text>
+  <text x="493.20000000000005" y="192" text-anchor="middle" class="t t-s">180 · 18 %</text>
+  <rect x="20" y="230" width="520" height="56" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="280.0" y="254.0" text-anchor="middle" class="t t-b">NPS = % promotores − % detractores = 52 − 18 = 34</text>
+  <text x="280.0" y="270.0" text-anchor="middle" class="t t-s t-m">Los pasivos no entran en la resta. La escala va de −100 a +100.</text>
+  <rect x="20" y="306" width="520" height="92" rx="10" class="caja"/>
+  <text x="280.0" y="340.0" text-anchor="middle" class="t t-b">CSAT (satisfacción) = clientes que califican 4 o 5 de 5</text>
+  <text x="280.0" y="356.0" text-anchor="middle" class="t t-s">De 1.000 clientes, 840 califican 4 o 5: CSAT = 84 %. Mide una entrega o un</text>
+  <text x="280.0" y="372.0" text-anchor="middle" class="t t-s">contacto concreto, no la relación entera.</text>
+  <text x="600" y="150" text-anchor="start" class="t t-b">Los 180 detractores, por tema de su comentario</text>
+  <text x="600" y="184" text-anchor="start" class="t t-s">Entregas</text>
+  <rect x="600" y="190" width="189.0" height="14" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="795.0" y="201" text-anchor="start" class="t t-s t-m">63 · 35 % · Logística</text>
+  <text x="600" y="228" text-anchor="start" class="t t-s">Calidad del producto</text>
+  <rect x="600" y="234" width="108.0" height="14" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="714.0" y="245" text-anchor="start" class="t t-s t-m">36 · 20 % · Calidad</text>
+  <text x="600" y="272" text-anchor="start" class="t t-s">Precio</text>
+  <rect x="600" y="278" width="93.0" height="14" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="699.0" y="289" text-anchor="start" class="t t-s t-m">31 · 17 % · Pricing</text>
+  <text x="600" y="316" text-anchor="start" class="t t-s">Atención</text>
+  <rect x="600" y="322" width="87.0" height="14" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="693.0" y="333" text-anchor="start" class="t t-s t-m">29 · 16 % · Servicio</text>
+  <text x="600" y="360" text-anchor="start" class="t t-s">Facturación</text>
+  <rect x="600" y="366" width="63.0" height="14" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="669.0" y="377" text-anchor="start" class="t t-s t-m">21 · 12 % · Finanzas</text>
+</svg></div><figcaption><b>NPS, CSAT y los temas de los detractores.</b> Arriba, la escala de 0 a 10 con sus tres zonas. Al centro, 1.000 encuestas inventadas de tiendas de Alimentos Ejemplo: 520 promotores (52 %), 300 pasivos y 180 detractores (18 %), de donde NPS = 52 − 18 = 34; debajo, un CSAT de 84 % (840 de 1.000 califican con 4 o 5). A la derecha, los 180 detractores por el tema de su comentario: entregas 63, calidad 36, precio 31, atención 29 y facturación 21, cada uno con el área que responde.</figcaption></figure><div class="prose"><p>Por sí solo, el NPS no dice de quién es el problema. Lo que lo reparte es el <b>análisis de comentarios por tema</b>: cada detractor deja un texto libre («llegó tarde», «la bolsa vino rota», «me cobraron dos veces») y alguien, a mano o con un modelo de clasificación de texto, le asigna un tema. Esa clasificación es una <b>identidad</b>: los 180 detractores quedan en cinco temas y suman 180. Como cada detractor equivale a 0,1 puntos de NPS (1 de 1.000 encuestas es el 0,1 %), los 18 puntos que restan los detractores se reparten así:</p><div class="tbl"><table><thead><tr><th>Tema</th><th>Detractores</th><th>Puntos de NPS que resta</th><th>Área</th></tr></thead><tbody><tr><td>Entregas</td><td>63</td><td>6,3</td><td>Logística y distribución</td></tr><tr><td>Calidad del producto</td><td>36</td><td>3,6</td><td>Calidad</td></tr><tr><td>Precio</td><td>31</td><td>3,1</td><td>Pricing</td></tr><tr><td>Atención</td><td>29</td><td>2,9</td><td>Servicio al cliente</td></tr><tr><td>Facturación</td><td>21</td><td>2,1</td><td>Finanzas</td></tr><tr><td><b>Total</b></td><td><b>180</b></td><td><b>18,0</b></td><td></td></tr></tbody></table></div><p>Dos cuidados. Un comentario puede tocar dos temas («llegó tarde y nadie contestó»): hay que declarar la regla, como en el OTIF de la sección siguiente. Y lo que el cliente dice no siempre es lo que pasó: el tema declarado se <b>cruza con los registros</b>, igual que en el churn. Un detractor que habla de «precio» pero tuvo tres pedidos fallidos probablemente está molesto por la entrega.</p><p>Para ir más allá del texto se arma una <b>regresión de inductores de satisfacción</b> (<i>satisfaction driver regression</i>): la nota de cada cliente contra sus pedidos fallidos, reclamos y contactos repetidos, con la técnica del <a href="https://aaramirez.github.io/arboles-de-valor/12-calibrar-con-datos.html" target="_blank" rel="noopener">capítulo 12</a>. Sirve para estimar, no para probar causa. En el árbol, el NPS es de <b>diagnóstico</b>: no tiene fórmula hacia el <b>EBITDA</b> (<i>earnings before interest, taxes, depreciation and amortization</i>, el resultado operativo antes de intereses, impuestos, depreciación y amortización); su efecto económico pasa por el churn.</p><p><b>Técnica que conviene:</b> descomposición por tema (identidad) cruzada con registros, más modelo de inductores para contrastar. No hace falta Shapley: cada área mejora su tema por separado.</p></div></section>
+<section><h2>OTIF y nivel de servicio: pronóstico, compras, producción, almacén y transporte en una cadena</h2><div class="prose"><p>El <b>OTIF</b> (<i>On Time In Full</i>, a tiempo y completo) cuenta el porcentaje de pedidos que llegan <b>completos y a tiempo</b>, las dos cosas a la vez. Es más duro que el <b>fill rate</b> (<i>tasa de llenado</i>), que mide unidades entregadas sobre unidades pedidas: un pedido de diez líneas con nueve completas tiene un fill rate por línea de 90 % y cuenta como fallido en el OTIF. El <b>nivel de servicio</b> (<i>service level</i>) es el nombre general de la familia.</p><p>En noviembre de 2026, de una muestra de 5.000 pedidos, 4.550 llegaron completos y a tiempo: <b>OTIF = 91,00 %</b>. Los 450 fallidos tienen cada uno su causa registrada, y los eslabones son los de la cadena física de la empresa:</p></div><figure class="fig fig-flujo" id="14-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:960px" role="img" aria-label="La cadena de OTIF de Alimentos Ejemplo en noviembre de 2026. De izquierda a derecha: pronóstico de demanda, compras, planta, almacén y transporte, cada uno con los pedidos fallidos que se le reparten (74, 62, 92,5, 130,5 y 91), que suman 450 de 5.000 pedidos, por lo que 4.550 llegan completos y a tiempo: OTIF 91,00 por ciento. Las barras muestran cada reparto.">
+  <defs><marker id="f143-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="f143-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="f143-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="f143-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="f143-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="f143-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="f143-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="f143-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="f143-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker></defs>
+  <text x="20" y="26" text-anchor="start" class="t t-b">OTIF: 5.000 pedidos de noviembre de 2026, 450 fallidos (muestra sintética)</text>
+  <rect x="20" y="44" width="140" height="56" rx="10" class="c-apl"/>
+  <text x="90.0" y="68.0" text-anchor="middle" class="t t-b">Pronóstico</text>
+  <text x="90.0" y="84.0" text-anchor="middle" class="t t-s t-m">Demand Planning</text>
+  <line x1="162" y1="72" x2="178" y2="72" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#f143-muted)"/>
+  <rect x="45" y="262.7" width="90" height="107.3" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="90" y="242.7" text-anchor="middle" class="t t-b">74,0</text>
+  <text x="90" y="256.7" text-anchor="middle" class="t t-s t-m">16,44 %</text>
+  <line x1="90" y1="102" x2="90" y2="234.7" class="ln" style="stroke-dasharray:3 5;opacity:.5"/>
+  <text x="90" y="390" text-anchor="middle" class="t t-s">Pronóstico</text>
+  <rect x="180" y="44" width="140" height="56" rx="10" class="c-tra"/>
+  <text x="250.0" y="68.0" text-anchor="middle" class="t t-b">Compras</text>
+  <text x="250.0" y="84.0" text-anchor="middle" class="t t-s t-m">falta de material</text>
+  <line x1="322" y1="72" x2="338" y2="72" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#f143-muted)"/>
+  <rect x="205" y="280.1" width="90" height="89.9" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="250" y="260.1" text-anchor="middle" class="t t-b">62,0</text>
+  <text x="250" y="274.1" text-anchor="middle" class="t t-s t-m">13,78 %</text>
+  <line x1="250" y1="102" x2="250" y2="252.1" class="ln" style="stroke-dasharray:3 5;opacity:.5"/>
+  <text x="250" y="390" text-anchor="middle" class="t t-s">Compras</text>
+  <rect x="340" y="44" width="140" height="56" rx="10" class="c-red"/>
+  <text x="410.0" y="68.0" text-anchor="middle" class="t t-b">Planta</text>
+  <text x="410.0" y="84.0" text-anchor="middle" class="t t-s t-m">producción</text>
+  <line x1="482" y1="72" x2="498" y2="72" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#f143-muted)"/>
+  <rect x="365" y="235.9" width="90" height="134.1" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="410" y="215.9" text-anchor="middle" class="t t-b">92,5</text>
+  <text x="410" y="229.9" text-anchor="middle" class="t t-s t-m">20,56 %</text>
+  <line x1="410" y1="102" x2="410" y2="207.9" class="ln" style="stroke-dasharray:3 5;opacity:.5"/>
+  <text x="410" y="390" text-anchor="middle" class="t t-s">Planta</text>
+  <rect x="500" y="44" width="140" height="56" rx="10" class="c-enl"/>
+  <text x="570.0" y="68.0" text-anchor="middle" class="t t-b">Almacén</text>
+  <text x="570.0" y="84.0" text-anchor="middle" class="t t-s t-m">picking y despacho</text>
+  <line x1="642" y1="72" x2="658" y2="72" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#f143-muted)"/>
+  <rect x="525" y="180.8" width="90" height="189.2" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="570" y="160.8" text-anchor="middle" class="t t-b">130,5</text>
+  <text x="570" y="174.8" text-anchor="middle" class="t t-s t-m">29,00 %</text>
+  <line x1="570" y1="102" x2="570" y2="152.8" class="ln" style="stroke-dasharray:3 5;opacity:.5"/>
+  <text x="570" y="390" text-anchor="middle" class="t t-s">Almacén</text>
+  <rect x="660" y="44" width="140" height="56" rx="10" class="c-fis"/>
+  <text x="730.0" y="68.0" text-anchor="middle" class="t t-b">Transporte</text>
+  <text x="730.0" y="84.0" text-anchor="middle" class="t t-s t-m">ruta y entrega</text>
+  <rect x="685" y="238.1" width="90" height="131.9" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="730" y="218.1" text-anchor="middle" class="t t-b">91,0</text>
+  <text x="730" y="232.1" text-anchor="middle" class="t t-s t-m">20,22 %</text>
+  <line x1="730" y1="102" x2="730" y2="210.1" class="ln" style="stroke-dasharray:3 5;opacity:.5"/>
+  <text x="730" y="390" text-anchor="middle" class="t t-s">Transporte</text>
+  <line x1="20" y1="371" x2="820" y2="371" class="ln"/>
+  <text x="20" y="412" text-anchor="start" class="t t-s t-m">Cada barra: fallos repartidos al eslabón (un pedido con dos causas reparte medio fallo a cada una).</text>
+  <line x1="822" y1="72" x2="848" y2="72" class="ln" style="stroke-width:2;stroke:var(--accent)" marker-end="url(#f143-accent)"/>
+  <rect x="850" y="44" width="92" height="56" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="896.0" y="68.0" text-anchor="middle" class="t t-b">OTIF</text>
+  <text x="896.0" y="84.0" text-anchor="middle" class="t t-b">91,00 %</text>
+  <rect x="780" y="120" width="160" height="120" rx="10" class="caja"/>
+  <text x="860.0" y="144.0" text-anchor="middle" class="t t-b">4.550 de 5.000</text>
+  <text x="860.0" y="160.0" text-anchor="middle" class="t t-s">completos y a tiempo</text>
+  <text x="860.0" y="176.0" text-anchor="middle" class="t t-s t-m">450 fallidos: 233</text>
+  <text x="860.0" y="192.0" text-anchor="middle" class="t t-s t-m">incompletos, 317</text>
+  <text x="860.0" y="208.0" text-anchor="middle" class="t t-s t-m">tardíos, 35 con dos</text>
+  <text x="860.0" y="224.0" text-anchor="middle" class="t t-s t-m">causas</text>
+  <text x="20" y="440" text-anchor="start" class="t t-s">Suma de las barras: 74 + 62 + 92,5 + 130,5 + 91 = 450 pedidos fallidos.</text>
+</svg></div><figcaption><b>La cadena del OTIF.</b> De izquierda a derecha: pronóstico de demanda, compras, planta, almacén y transporte. Debajo de cada eslabón, una barra con los fallos que le tocan (74, 62, 92,5, 130,5 y 91), que suman los 450 pedidos fallidos de los 5.000 de noviembre de 2026. A la derecha, el resultado: 4.550 de 5.000, un OTIF de 91,00 %. Un pedido que falla por dos causas reparte medio fallo a cada una.</figcaption></figure><div class="prose"><p>El método para esta cadena es el <b>árbol de causas de cada pedido fallido</b>: por cada pedido que falla se pregunta qué eslabón lo rompió, con evidencia (el ticket del almacén, el lote de la planta, el reporte del transportista), y se pone una etiqueta de causa. Con todas las etiquetas se arma un <b>Pareto</b> (<i>Pareto chart</i>, gráfico de barras ordenadas de mayor a menor con su porcentaje acumulado). Lo que el proyecto imprime con <code>python -m evi otif --causas</code> es esto:</p><div class="tbl"><table><thead><tr><th>Causa</th><th>Pedidos que la mencionan</th><th>Fallos repartidos</th><th>%</th><th>% acumulado</th></tr></thead><tbody><tr><td>Almacén (<i>picking</i>, preparación de pedidos, y despacho)</td><td>141</td><td>130,5</td><td>29,00 %</td><td>29,00 %</td></tr><tr><td>Planta (producción)</td><td>100</td><td>92,5</td><td>20,56 %</td><td>49,56 %</td></tr><tr><td>Transporte (ruta y entrega)</td><td>97</td><td>91,0</td><td>20,22 %</td><td>69,78 %</td></tr><tr><td>Pronóstico de demanda</td><td>78</td><td>74,0</td><td>16,44 %</td><td>86,22 %</td></tr><tr><td>Compras (falta de material)</td><td>69</td><td>62,0</td><td>13,78 %</td><td>100,00 %</td></tr></tbody></table></div><p>Las <b>menciones</b> suman 485 y los <b>fallos repartidos</b> suman 450. La diferencia son los <b>35 pedidos con más de una causa</b>: contarlos enteros para cada causa sería contar 35 fallos de más. La regla del Pareto del curso es repartir un pedido con dos causas por partes iguales: una <b>convención declarada</b>, no la verdad, y otras reglas razonables cambian el orden de la tabla.</p></div><div class="lab" id="14-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Árbol de causas de un pedido fallido</h3></div><p class="hint">Marca qué eslabón falló en 50 pedidos fuera de OTIF y mira cómo se reparte la culpa entre pronóstico, compras, planta, almacén y transporte. Cambia la regla de reparto (menciones, partes iguales, aguas arriba, aguas abajo) y observa qué área sube o baja y cuánto suman las barras.</p><style>
+[id="14-lab-1"] .v14a-fila{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+[id="14-lab-1"] .v14a-fila select{min-width:0;max-width:100%}
+[id="14-lab-1"] .v14a-ped{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,178px),1fr));gap:8px}
+[id="14-lab-1"] .v14a-p{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:7px 8px;display:grid;gap:5px;font:500 .74rem var(--f-display);min-width:0}
+[id="14-lab-1"] .v14a-p.vacio{border-style:dashed}
+[id="14-lab-1"] .v14a-p.dos{border-color:var(--accent);background:var(--accent-soft)}
+[id="14-lab-1"] .v14a-p b{font:700 .72rem var(--f-mono);color:var(--ink)}
+[id="14-lab-1"] .v14a-p em{font-style:normal;color:var(--muted);font-size:.7rem;line-height:1.3}
+[id="14-lab-1"] .v14a-bt{display:flex;gap:3px;flex-wrap:wrap}
+[id="14-lab-1"] .v14a-bt button{font-size:.7rem;padding:3px 6px;min-width:30px}
+[id="14-lab-1"] .v14a-res{display:grid;gap:6px}
+[id="14-lab-1"] .v14a-r{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) minmax(0,.9fr);gap:4px 10px;align-items:center;font:500 .8rem var(--f-display)}
+@media (max-width:640px){[id="14-lab-1"] .v14a-r{grid-template-columns:minmax(0,1fr)}}
+[id="14-lab-1"] .v14a-bar{height:16px;border-radius:5px;background:var(--line);overflow:hidden}
+[id="14-lab-1"] .v14a-bar i{display:block;height:100%;background:var(--accent)}
+[id="14-lab-1"] .v14a-r.mayor .v14a-bar i{background:var(--good)}
+[id="14-lab-1"] .v14a-v{font:700 .8rem var(--f-mono);text-align:right}
+[id="14-lab-1"] .v14a-v small{display:block;font:500 .68rem var(--f-mono);color:var(--muted)}
+[id="14-lab-1"] .v14a-tot{border-top:1px solid var(--line);padding-top:4px;display:flex;justify-content:space-between;gap:10px;font:700 .82rem var(--f-display)}
+[id="14-lab-1"] .v14a-tot.mal span:last-child{color:var(--warm)}
+</style>
+<div class="v14a-fila">
+  <label>Regla de reparto
+    <select id="v14a-regla" aria-label="Regla para repartir los pedidos con dos causas">
+      <option value="iguales" selected>Partes iguales (medio pedido a cada causa)</option>
+      <option value="menciones">Menciones (cada causa se lleva el pedido entero)</option>
+      <option value="arriba">Aguas arriba (la primera causa de la cadena)</option>
+      <option value="abajo">Aguas abajo (la última causa de la cadena)</option>
+    </select>
+  </label>
+  <button type="button" id="v14a-evid">Marcar según la evidencia</button>
+  <button type="button" id="v14a-borrar">Borrar las marcas</button>
+</div>
+<div class="v14a-ped" id="v14a-ped" role="group" aria-label="Cincuenta pedidos fuera de OTIF: marca qué eslabón falló en cada uno"></div>
+<div class="v14a-res" id="v14a-res" aria-live="polite"></div>
+<div class="readout texto" aria-live="polite" id="v14a-out"></div>
+<p class="hint">Muestra sintética de 50 pedidos fallidos de Alimentos Ejemplo, con casi la misma proporción de causas que los 450 de noviembre de 2026 (el Pareto exacto de los 450 lo imprime <code>python -m evi otif --causas</code>). Cada tarjeta trae la evidencia registrada; los botones <b>P</b> (pronóstico), <b>C</b> (compras), <b>Pl</b> (planta), <b>A</b> (almacén) y <b>T</b> (transporte) son tu diagnóstico. Un pedido con dos causas se resalta.</p></div><div class="prose"><p>Si el almacén eliminara la mitad de sus fallos (65,25 de los 5.000 pedidos), el OTIF subiría de 91,00 % a casi 92,3 %, unos 1,3 puntos porcentuales (pp). Pero <b>cuánto vale eso en EBITDA</b> no tiene fórmula en el modelo de referencia: el precio neto y las unidades vendidas ya incluyen el efecto de la disponibilidad, y multiplicarlos otra vez por el OTIF sería contar dos veces. Por eso el diagnóstico del proyecto marca el OTIF como «No cuantificado»; para ponerle dinero habría que sustituir la fórmula agregada por una descomposición coherente y publicar una nueva versión del modelo.</p><p><i>Esta sección tiene código; si no programas, lee el primer párrafo de cada práctica.</i></p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El Pareto de causas del OTIF</h3></div><p>Vas a imprimir el OTIF de noviembre de 2026 y su Pareto con el proyecto <code>evi-ejemplo</code> (la instalación está en el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a>). Corre el comando desde la raíz del proyecto.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m evi otif --causas</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m evi otif --causas</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Lee la primera línea: 4.550 de 5.000 pedidos, OTIF de 91,00 %.</span></li><li><span>Suma la columna «Pedidos que la mencionan» y la de «Fallos repartidos».</span></li><li><span>Busca el porcentaje acumulado: ¿con cuántas causas llegas al 70 % de los fallos?</span></li></ol><p><b>Qué observar:</b> las menciones suman 485 y los fallos repartidos suman 450, que son los pedidos fallidos reales; los 35 pedidos con más de una causa son la diferencia. Tres causas (almacén, planta y transporte) explican casi el 70 % de los fallos, y esa concentración es la razón de ser de un Pareto.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Cuatro reglas para repartir los pedidos con dos causas</h3></div><p>Vas a repartir los mismos 450 pedidos fallidos con cuatro reglas distintas con un programa corto del capítulo, <code>cap14/reglas_otif.py</code>, que usa <code>evi.otif</code> sin modificarlo.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m cap14.reglas_otif</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m cap14.reglas_otif</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Compara las cuatro columnas: menciones, partes iguales, aguas arriba (la primera causa de la cadena se lleva todo) y aguas abajo (la última).</span></li><li><span>Mira la fila «Suma» de cada columna.</span></li><li><span>Busca la causa que más cambia entre «aguas arriba» y «aguas abajo».</span></li></ol><p><b>Qué observar:</b> solo «menciones» suma de más (485). Con «aguas arriba», el pronóstico sube de 74 a 78 y el transporte baja de 91 a 85; con «aguas abajo», el transporte sube a 97. Ninguna regla es la verdadera: la que se elige decide quién queda arriba en la tabla, y por eso se declara y se escribe junto al número.</p></div><div class="prose"><p><b>Técnica que conviene:</b> árbol de causas por pedido y Pareto con regla de reparto declarada (identidad). Si dos áreas pueden mejorar a la vez y el efecto conjunto importa, se agrega Shapley (capítulo 13); si no hay etiquetas de causa, primero hay que empezar a registrarlas.</p></div></section>
+<section><h2>Quiebres de stock y disponibilidad: el error del pronóstico, el plazo del proveedor y la política de inventario</h2><div class="prose"><p>Un <b>quiebre de stock</b> (<i>stockout</i>) ocurre cuando un producto se agota y hay demanda que no se puede atender. Lo mueven tres cosas. El <b>error del pronóstico</b> (<i>forecast error</i>): si se vendió más de lo previsto, el stock no alcanza; la medida habitual es el <b>WAPE</b> (<i>Weighted Absolute Percentage Error</i>, error porcentual absoluto ponderado: la suma de los errores absolutos dividida por la suma de la demanda real). El <b>plazo del proveedor</b> (<i>lead time</i>): si el material llega tarde, la planta para. Y la <b>política de inventario</b> (<i>inventory policy</i>): cuánto colchón se decide guardar, el <b>stock de seguridad</b> (<i>safety stock</i>).</p><p>La herramienta para repartir la variabilidad entre factores es la <b>descomposición de la varianza</b> (<i>variance decomposition</i>). La <b>varianza</b> mide cuánto se dispersa un número alrededor de su promedio; si el faltante semanal de una familia de galletas es la suma de efectos que no se mueven juntos, su varianza es la suma de las varianzas de cada efecto. Con datos inventados de Alimentos Ejemplo:</p><div class="tbl"><table><thead><tr><th>Factor</th><th>Desviación (unidades por semana)</th><th>Varianza</th><th>Parte de la varianza</th></tr></thead><tbody><tr><td>Error del pronóstico</td><td>300</td><td>90.000</td><td>64,3 %</td></tr><tr><td>Variación del plazo del proveedor</td><td>200</td><td>40.000</td><td>28,6 %</td></tr><tr><td>Otros (exactitud del inventario, mermas)</td><td>100</td><td>10.000</td><td>7,1 %</td></tr><tr><td><b>Total</b></td><td>374</td><td>140.000</td><td>100 %</td></tr></tbody></table></div></div><figure class="fig fig-comparacion" id="14-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:960px" role="img" aria-label="Descomposición de la varianza de los quiebres. Dos barras apiladas. Hoy: el error del pronóstico explica 64,3 por ciento de la varianza, la variación del plazo del proveedor 28,6 y otros 7,1, con una desviación total de 374 unidades por semana y un stock de seguridad de 617 unidades. Con un pronóstico mejor (desviación de 300 a 240): 53,5, 37,2 y 9,3 por ciento, desviación total 328 y stock de seguridad de 541 unidades.">
+  <defs><marker id="f144-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="f144-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="f144-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="f144-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="f144-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="f144-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="f144-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="f144-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="f144-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker></defs>
+  <text x="20" y="26" text-anchor="start" class="t t-b">Un faltante semanal de un producto: ¿de dónde sale su variabilidad?</text>
+  <text x="20" y="62" text-anchor="start" class="t t-s t-m">Hoy: desviación total de 374 unidades por semana (varianza 140.000)</text>
+  <rect x="20" y="70" width="385.8" height="50" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="212.9" y="92" text-anchor="middle" class="t t-s">Pronóstico</text>
+  <text x="212.9" y="108" text-anchor="middle" class="t t-s t-b">64,3 %</text>
+  <rect x="405.8" y="70" width="171.6" height="50" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+  <text x="491.6" y="92" text-anchor="middle" class="t t-s">Plazo</text>
+  <text x="491.6" y="108" text-anchor="middle" class="t t-s t-b">28,6 %</text>
+  <rect x="577.4" y="70" width="42.6" height="50" rx="0" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+  <text x="598.7" y="92" text-anchor="middle" class="t t-s">Otros</text>
+  <text x="598.7" y="108" text-anchor="middle" class="t t-s t-b">7,1 %</text>
+  <text x="20" y="172" text-anchor="start" class="t t-s t-m">Con un pronóstico mejor (σ de 300 a 240): total de 328 unidades (varianza 107.600)</text>
+  <rect x="20" y="180" width="321.0" height="50" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="180.5" y="202" text-anchor="middle" class="t t-s">Pronóstico</text>
+  <text x="180.5" y="218" text-anchor="middle" class="t t-s t-b">53,5 %</text>
+  <rect x="341.0" y="180" width="223.2" height="50" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+  <text x="452.6" y="202" text-anchor="middle" class="t t-s">Plazo</text>
+  <text x="452.6" y="218" text-anchor="middle" class="t t-s t-b">37,2 %</text>
+  <rect x="564.2" y="180" width="55.8" height="50" rx="0" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+  <text x="592.1" y="202" text-anchor="middle" class="t t-s">Otros</text>
+  <text x="592.1" y="218" text-anchor="middle" class="t t-s t-b">9,3 %</text>
+  <rect x="660" y="52" width="280" height="70" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="800.0" y="75.0" text-anchor="middle" class="t t-b">Stock de seguridad hoy</text>
+  <text x="800.0" y="91.0" text-anchor="middle" class="t t-s">1,65 × 374 ≈ 617 unidades (servicio de 95</text>
+  <text x="800.0" y="107.0" text-anchor="middle" class="t t-s">%)</text>
+  <rect x="660" y="162" width="280" height="70" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+  <text x="800.0" y="185.0" text-anchor="middle" class="t t-b">Con pronóstico mejor</text>
+  <text x="800.0" y="201.0" text-anchor="middle" class="t t-s">1,65 × 328 ≈ 541 unidades: 76 menos que</text>
+  <text x="800.0" y="217.0" text-anchor="middle" class="t t-s">hoy</text>
+  <rect x="20" y="270" width="920" height="120" rx="10" class="caja"/>
+  <text x="480.0" y="302.0" text-anchor="middle" class="t t-b">Cómo leerlo</text>
+  <text x="480.0" y="318.0" text-anchor="middle" class="t t-s">Cada sección es el cuadrado de la desviación de ese factor dividido entre la suma de los cuadrados: 300² = 90.000, 200² = 40.000 y 100² = 10.000.</text>
+  <text x="480.0" y="334.0" text-anchor="middle" class="t t-s">Es exacto cuando los factores no se mueven juntos.</text>
+  <text x="480.0" y="350.0" text-anchor="middle" class="t t-s">La política de inventario no aporta varianza: es la palanca que la cubre. Por eso la reduce quien mejora el pronóstico, y la paga o la ahorra</text>
+  <text x="480.0" y="366.0" text-anchor="middle" class="t t-s">quien define el colchón.</text>
+</svg></div><figcaption><b>La varianza de los quiebres, repartida.</b> Dos barras apiladas: hoy, el pronóstico explica 64,3 %, el plazo 28,6 % y lo demás 7,1 %, con una desviación total de 374 unidades y un stock de seguridad de unas 617; con un pronóstico mejor (la desviación baja de 300 a 240), el total baja a 328 y el stock de seguridad a unas 541, 76 unidades menos. Abajo, la regla para leerlo.</figcaption></figure><div class="prose"><p>La política de inventario no aporta varianza: es lo que <b>cubre</b> la varianza de los otros dos. El stock de seguridad se calcula como <span class="math">z \times \sigma_{total}</span>, donde <span class="math">\sigma_{total}</span> es la desviación total y <span class="math">z</span> es un factor que fija cuánto servicio se quiere (1,65 corresponde a un servicio de unos 95 %). Hoy: 1,65 × 374 ≈ 617 unidades. Si Demand Planning baja su desviación de 300 a 240, la varianza total pasa a 107.600, la desviación a 328 y el colchón a unas 541 unidades: <b>76 menos</b> que guardar y financiar. El ahorro nace en el pronóstico y lo recibe quien define el colchón: conviene acordar la meta entre las dos áreas, no que cada una la reclame completa.</p><p>Un límite: la suma de varianzas es exacta solo si los factores no se mueven juntos. Si un pronóstico malo y un proveedor tardío coinciden en las mismas semanas (temporada alta), hay covarianzas y el reparto se estima con un modelo y se declara.</p><p><b>Técnica que conviene:</b> descomposición de la varianza para repartir la incertidumbre, y reparto del colchón por la reducción que logra cada factor. Como los quiebres pasan por el volumen vendido, su efecto en el EBITDA se modela como disponibilidad dentro de las unidades, nunca como un multiplicador aparte.</p></div></section>
+<section><h2>Costo de no calidad y devoluciones: diseño, proveedor, planta y transporte; Ishikawa, Pareto y PAF</h2><div class="prose"><p>El <b>costo de no calidad</b> (<i>cost of poor quality</i>, COPQ) es lo que le cuesta a la empresa hacer mal las cosas: producto desechado, lotes reprocesados, devoluciones, reclamos. La idea de contarlo como dinero la popularizó H. James Harrington (1987) sobre el término «costos de calidad» de Feigenbaum. Una de las formas clásicas de ordenarlo es el modelo <b>PAF</b> (<i>Prevention, Appraisal, Failure</i>: prevención, evaluación y falla): lo que se <b>invierte</b> para que no haya defectos (prevención: capacitación, diseño robusto; evaluación: inspección y pruebas) y lo que se <b>paga</b> por los defectos (falla interna: <i>scrap</i> (merma de producción) y retrabajo antes de salir; falla externa: devoluciones y reclamos después de salir).</p><p>Con datos inventados de Alimentos Ejemplo, el costo de no calidad es de US$2.400.000 al año: US$300.000 de prevención, US$500.000 de evaluación, US$900.000 de falla interna y US$700.000 de falla externa. Las devoluciones (US$700.000) son la falla externa, y la pregunta es de qué eslabón vienen. Para encontrarlo se usan dos herramientas de calidad. El <b>diagrama de Ishikawa</b> (<i>fishbone diagram</i>, de espina de pescado, que popularizó Kaoru Ishikawa en la década de 1960) pone el problema en la cabeza del pescado y las familias de causas en las espinas. El <b>Pareto</b> ordena esas causas por su monto.</p></div><figure class="fig fig-esquema" id="14-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:960px" role="img" aria-label="Diagrama de Ishikawa de las devoluciones y modelo PAF. Arriba, una espina de pescado: la cabeza es devoluciones por 700.000 dólares al año y las cuatro causas raíz son el material del proveedor (245.000), la planta (210.000), el transporte y almacén (140.000) y el diseño del empaque (105.000). Abajo, el costo de no calidad de 2.400.000 dólares partido en prevención 300.000, evaluación 500.000, falla interna 900.000 y falla externa 700.000.">
+  <defs><marker id="f145-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="f145-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="f145-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="f145-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="f145-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="f145-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="f145-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="f145-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="f145-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker></defs>
+  <text x="20" y="26" text-anchor="start" class="t t-b">Devoluciones de Alimentos Ejemplo: USD 700.000 al año (datos inventados)</text>
+  <line x1="40" y1="150" x2="700" y2="150" class="ln" style="stroke-width:3"/>
+  <line x1="700" y1="150" x2="722" y2="150" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#f145-muted)"/>
+  <rect x="724" y="114" width="216" height="72" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="832.0" y="146.0" text-anchor="middle" class="t t-b">Devoluciones</text>
+  <text x="832.0" y="162.0" text-anchor="middle" class="t t-s">USD 700.000 al año</text>
+  <line x1="240" y1="98" x2="300" y2="150" class="ln"/>
+  <rect x="140" y="40" width="220" height="58" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="250.0" y="57.0" text-anchor="middle" class="t t-b">Material del proveedor</text>
+  <text x="250.0" y="73.0" text-anchor="middle" class="t t-s">USD 245.000 · 35 %</text>
+  <text x="250.0" y="89.0" text-anchor="middle" class="t t-s t-m">fuera de especificación, humedad</text>
+  <line x1="240" y1="202" x2="300" y2="150" class="ln"/>
+  <rect x="140" y="202" width="220" height="58" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="250.0" y="219.0" text-anchor="middle" class="t t-b">Diseño del empaque</text>
+  <text x="250.0" y="235.0" text-anchor="middle" class="t t-s">USD 105.000 · 15 %</text>
+  <text x="250.0" y="251.0" text-anchor="middle" class="t t-s t-m">cierre débil, etiqueta ilegible</text>
+  <line x1="530" y1="98" x2="590" y2="150" class="ln"/>
+  <rect x="430" y="40" width="220" height="58" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="540.0" y="57.0" text-anchor="middle" class="t t-b">Planta</text>
+  <text x="540.0" y="73.0" text-anchor="middle" class="t t-s">USD 210.000 · 30 %</text>
+  <text x="540.0" y="89.0" text-anchor="middle" class="t t-s t-m">sellado, lote mal envasado</text>
+  <line x1="530" y1="202" x2="590" y2="150" class="ln"/>
+  <rect x="430" y="202" width="220" height="58" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="540.0" y="219.0" text-anchor="middle" class="t t-b">Transporte y almacén</text>
+  <text x="540.0" y="235.0" text-anchor="middle" class="t t-s">USD 140.000 · 20 %</text>
+  <text x="540.0" y="251.0" text-anchor="middle" class="t t-s t-m">golpes, estiba, calor</text>
+  <text x="20" y="302" text-anchor="start" class="t t-b">Costo de no calidad (modelo PAF): USD 2.400.000</text>
+  <rect x="20" y="316" width="112.5" height="50" rx="0" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+  <text x="76.2" y="338" text-anchor="middle" class="t t-s t-b">Prevención</text>
+  <text x="76.2" y="354" text-anchor="middle" class="t t-s">USD 300.000</text>
+  <rect x="132.5" y="316" width="187.5" height="50" rx="0" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+  <text x="226.2" y="338" text-anchor="middle" class="t t-s t-b">Evaluación</text>
+  <text x="226.2" y="354" text-anchor="middle" class="t t-s">USD 500.000</text>
+  <rect x="320.0" y="316" width="337.5" height="50" rx="0" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="488.8" y="338" text-anchor="middle" class="t t-s t-b">Falla interna</text>
+  <text x="488.8" y="354" text-anchor="middle" class="t t-s">USD 900.000</text>
+  <rect x="657.5" y="316" width="262.5" height="50" rx="0" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="788.8" y="338" text-anchor="middle" class="t t-s t-b">Falla externa</text>
+  <text x="788.8" y="354" text-anchor="middle" class="t t-s">USD 700.000</text>
+  <text x="20" y="392" text-anchor="start" class="t t-s t-m">Prevención y evaluación son lo que se invierte; falla interna (antes de salir) y externa (después, como las devoluciones) es lo que cuesta no hacerlo bien.</text>
+  <text x="20" y="412" text-anchor="start" class="t t-s t-m">En el modelo de referencia no hay un nodo de devoluciones: su efecto vive dentro del precio neto y del COGS, y el indicador es de diagnóstico.</text>
+</svg></div><figcaption><b>Devoluciones de Alimentos Ejemplo, de la espina al Pareto.</b> Arriba, un diagrama de Ishikawa: en la cabeza, devoluciones de US$700.000 al año; en las espinas, material del proveedor (US$245.000, 35 %), planta (US$210.000, 30 %), transporte y almacén (US$140.000, 20 %) y diseño del empaque (US$105.000, 15 %). Abajo, el costo de no calidad total (US$2.400.000) partido en el modelo PAF: prevención, evaluación, falla interna y falla externa.</figcaption></figure><div class="prose"><p>La clave es que <b>cada devolución lleve un código de causa raíz</b> en el sistema de calidad. Con él, el reparto es una identidad: 245.000 + 210.000 + 140.000 + 105.000 = 700.000. El proveedor (Compras) se lleva 35 %, la planta (Producción) 30 %, el transporte (Logística) 20 % y el empaque (Producto) 15 %. Calidad, dueña del indicador, no es dueña de ninguna causa: mide y coordina.</p><p>Hay una trampa contable. Una devolución reduce los ingresos (el cliente recibe una nota de crédito), mientras que el <i>scrap</i> de la planta es un costo. Son cuentas distintas, y el mismo defecto puede aparecer en las dos. En el modelo de referencia no hay un nodo de devoluciones: su efecto vive dentro del precio neto y del <b>COGS</b> (<i>cost of goods sold</i>, costo de ventas), y el indicador es de diagnóstico. Antes de prometer un beneficio hay que fijar a qué cuenta pertenece.</p><p><b>Técnica que conviene:</b> Pareto con código de causa raíz (identidad) y Ishikawa para descubrir las familias de causas cuando todavía no hay códigos.</p></div></section>
+<section><h2>Mora y días de cobro (DSO): la venta a quien no debía, la factura con errores y la cobranza tardía</h2><div class="prose"><p>La <b>mora</b> (<i>delinquency</i>) es la parte de la cartera que ya pasó de su vencimiento. Los <b>días de cobro</b> o <b>DSO</b> (<i>Days Sales Outstanding</i>, días de ventas pendientes de cobro) dicen cuántos días de ventas están todavía sin cobrar: cuentas por cobrar dividido entre las ventas a crédito, por los días del periodo. Supón, para simplificar, que todas las ventas de Alimentos Ejemplo son a crédito: US$100.000.000 al año son 273.973 al día. Con un DSO de <b>45 días</b>, las cuentas por cobrar son 45 × 273.973 ≈ US$12.328.767.</p><p>El plazo acordado con los clientes es de 30 días, de modo que <b>15 días son atraso</b>. Esos 15 días son la cadena de la mora:</p><div class="tbl"><table><thead><tr><th>Causa del atraso</th><th>Área</th><th>Días de DSO</th><th>Caja inmovilizada (US$)</th></tr></thead><tbody><tr><td>Factura con errores (disputas, datos mal puestos)</td><td>Facturación (Finanzas)</td><td>5</td><td>1.369.863</td></tr><tr><td>Cobranza tardía (el recordatorio sale tarde)</td><td>Cobranza (Finanzas)</td><td>6</td><td>1.643.836</td></tr><tr><td>Venta a quien no debía pagar a tiempo (crédito mal otorgado)</td><td>Ventas y crédito</td><td>4</td><td>1.095.890</td></tr><tr><td><b>Total</b></td><td></td><td><b>15</b></td><td><b>4.109.589</b></td></tr></tbody></table></div><p>Se calcula con una <b>identidad por factura</b>: cada factura vencida tiene un código de motivo, y el atraso de cada motivo es la suma de monto × días de atraso de sus facturas, dividida entre las ventas diarias. Los códigos salen de los sistemas de facturación y de cobranza.</p><p>Hay un punto fino que se pierde seguido: <b>cada día de DSO es caja, no EBITDA</b>. Bajar el DSO en 5 días libera 5 × 273.973 ≈ US$1.369.863 de caja una sola vez, pero no mueve los ingresos ni los costos: una reducción de inventario no se registra como ahorro de EBITDA por su valor en balance, y el mismo razonamiento vale para el DSO. Lo que sí toca el estado de resultados es la <b>cartera incobrable</b> (lo que nunca se cobra), que en el modelo de referencia no tiene un nodo propio, de modo que el indicador queda en el diagnóstico como «No cuantificado». Y como la venta a quien no debía mezcla decisiones de Ventas y de Finanzas, el reparto del crédito mal otorgado conviene acordarlo: 50 y 50 es una regla válida si se declara.</p><p><b>Técnica que conviene:</b> partición del atraso por motivo de cada factura (identidad), con el peso de gestión acordado entre Ventas y Finanzas.</p></div></section>
+<section><h2>Rotación de personal: el jefe directo, la compensación, la carga de trabajo y el mercado</h2><div class="prose"><p>La rotación sí está en el árbol, con fórmula: el gasto de reemplazo es empleados cubiertos × rotación × costo incremental de reemplazo = 1.000 × 20 % × US$10.000 = US$2.000.000, y bajarla de 20 % a 15 % vale +US$500.000 (el caso T-FIN-06). Cada punto porcentual de rotación vale US$100.000. Lo que el árbol no dice es <b>por qué se van</b>.</p><p>Las <b>encuestas de salida</b> (<i>exit surveys</i>) preguntan el motivo. Con 200 bajas en el año y datos inventados, las respuestas declaradas son: compensación 70, jefe directo 50, carga de trabajo 40, mercado (una oferta externa) 30 y otros 10. Como en el churn y en el NPS, lo declarado se <b>cruza con los datos</b>: 15 de las 70 personas que dijeron «compensación» ganaban más que la mediana de su banda y salieron de equipos con rotación alta, así que probablemente se fueron por su jefe. Con esa corrección:</p><div class="tbl"><table><thead><tr><th>Motivo</th><th>Declarado</th><th>Corregido</th><th>Costo de reemplazo (US$)</th></tr></thead><tbody><tr><td>Compensación</td><td>70</td><td>55</td><td>550.000</td></tr><tr><td>Jefe directo</td><td>50</td><td>65</td><td>650.000</td></tr><tr><td>Carga de trabajo</td><td>40</td><td>40</td><td>400.000</td></tr><tr><td>Mercado</td><td>30</td><td>30</td><td>300.000</td></tr><tr><td>Otros</td><td>10</td><td>10</td><td>100.000</td></tr><tr><td><b>Total</b></td><td><b>200</b></td><td><b>200</b></td><td><b>2.000.000</b></td></tr></tbody></table></div><p>Cada baja cuesta US$10.000, de modo que el reparto en dinero es el reparto en personas por 10.000, y suma exactamente el gasto de reemplazo del árbol. Quién influye: Recursos humanos controla la compensación y el proceso de salida; el <b>jefe directo</b> controla el clima y la carga de su equipo, y el área de cada jefe responde por él; el mercado no es controlable. Para saber <i>dónde</i> está el problema de jefe se usa una <b>curva de supervivencia por equipo</b> (Kaplan-Meier, capítulo 13): si un equipo pierde a la mitad de su gente en un año y los demás no, el motivo «jefe directo» deja de ser una opinión.</p><p>Un cuidado: no se le acredita el mismo ahorro a Recursos humanos y a cada jefe. Con una meta de rotación compartida, el beneficio se cuenta una sola vez en la cuenta de gasto de reemplazo.</p><p><b>Técnica que conviene:</b> partición por motivo con cruce de datos (identidad) y curva de supervivencia por jefe; la retención que haga falta (por ejemplo, US$100.000 de programas) se resta del beneficio (<a href="https://aaramirez.github.io/arboles-de-valor/21-oportunidades-e-iniciativas.html" target="_blank" rel="noopener">capítulo 21</a>).</p></div></section>
+<section><h2>Margen por cliente y ARPU: precio, mezcla, descuentos de ventas y costo de servir</h2><div class="prose"><p>El <b>ARPU</b> (<i>Average Revenue Per User</i>, ingreso medio por usuario) es el nombre que usan los operadores de telecomunicaciones para el ingreso por cliente; en Alimentos Ejemplo sería el <b>ingreso medio por cliente activo</b>: US$100.000.000 entre 200.000 clientes son US$500 al año (5 pedidos × 2 unidades × US$50). Lo que importa es el <b>margen por cliente</b>: lo que queda tras los costos que ese cliente provoca. Los clientes no cuestan lo mismo. El <b>costo de servir</b> (<i>cost to serve</i>) es lo que cuesta atender a un tipo de cliente: visitas, entregas pequeñas, atención. Se calcula con costeo por actividades, que el <a href="https://aaramirez.github.io/arboles-de-valor/06-procesos-y-costos.html" target="_blank" rel="noopener">capítulo 6</a> explica.</p><p>Con cuatro segmentos inventados, y la contribución unitaria de US$24,50 por unidad (50 − 13,50 − 9 − 3) del modelo de referencia:</p><div class="tbl"><table><thead><tr><th>Segmento</th><th>Clientes</th><th>Ingresos</th><th>Contribución</th><th>Costo de servir</th><th>Margen tras servir</th><th>Por cliente</th></tr></thead><tbody><tr><td>Tienda de barrio</td><td>90.000</td><td>36,0 M</td><td>17,64 M</td><td>2,70 M</td><td>14,94 M</td><td>US$166</td></tr><tr><td>Minimercado</td><td>50.000</td><td>30,0 M</td><td>14,70 M</td><td>1,50 M</td><td>13,20 M</td><td>US$264</td></tr><tr><td>Cadena</td><td>20.000</td><td>20,0 M</td><td>9,80 M</td><td>0,60 M</td><td>9,20 M</td><td>US$460</td></tr><tr><td>En línea</td><td>40.000</td><td>14,0 M</td><td>6,86 M</td><td>1,20 M</td><td>5,66 M</td><td>US$142</td></tr><tr><td><b>Total</b></td><td>200.000</td><td>100,0 M</td><td>49,00 M</td><td>6,00 M</td><td>43,00 M</td><td>US$215</td></tr></tbody></table></div><p>El costo de servir suma los US$6.000.000 de gasto comercial del árbol, y el margen tras servir (43 M) menos los costos fijos de producción y logística (9 M) y el resto del <b>OPEX</b> (<i>operating expenses</i>, gastos operativos; 14 M) deja los 20 M de EBITDA. Lo que sorprende: el cliente «en línea» deja menos por cliente (US$142) que una tienda de barrio (US$166).</p><p>Cuando el ARPU cambia, se pregunta qué lo movió, y la herramienta es el puente <b>precio, volumen y mezcla</b> (<i>price-volume-mix</i>, PVM). La <b>mezcla</b> (<i>mix</i>) es cuánto pesa cada segmento. Si el año pasado el ingreso medio por cliente fue US$482,30 y este año US$500, la diferencia de US$17,70 se parte con una identidad: la <b>mezcla</b> (los clientes se movieron hacia segmentos que valen más: 4,70) y <b>dentro de cada segmento</b> (precio, descuentos y unidades por cliente: 13,00). Con las participaciones de clientes de antes (48, 25, 9 y 18 %) y de ahora (45, 25, 10 y 20 %), y el ingreso por segmento (390, 590, 980 y 330 antes; 400, 600, 1.000 y 350 ahora), sale exacto: 4,70 + 13,00 = 17,70. Pricing responde por el segundo término y Ventas y Marketing por el primero.</p><p><b>Técnica que conviene:</b> puente PVM (identidad) más costeo del costo de servir; el efecto de un descuento o una promoción sobre el precio y la demanda se prueba con un experimento, porque no es una identidad.</p></div></section>
+<section><h2>Tiempo de instalación y de lanzamiento: procesos en serie, el cuello de botella y el reparto por etapa</h2><div class="prose"><p>El último tipo es el tiempo. Cuánto tarda en darse de alta un cliente nuevo, de la firma a la primera entrega, o en lanzarse un producto, de la idea a la distribución, es la <b>suma de las etapas</b>, y cada etapa es de un área. En un proceso <b>en serie</b> (<i>serial process</i>), cada etapa espera a la anterior: el tiempo total es la suma de los tiempos y la parte de cada etapa es su tiempo dividido entre el total. Cuando algunas etapas pueden correr <b>en paralelo</b>, solo cuentan las del <b>camino crítico</b> (<i>critical path</i>): la cadena más larga fija la fecha final. Una etapa fuera del camino tiene <b>holgura</b> (<i>slack</i>): puede demorarse sin cambiar el total, hasta agotarla.</p></div><figure class="fig fig-flujo" id="14-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 430" style="min-width:960px" role="img" aria-label="Plan de lanzamiento de un producto nuevo de Alimentos Ejemplo, de 80 días. Siete etapas: idea y briefing 10 días, formulación y pruebas 30, diseño de empaque 20 en paralelo con la formulación, aprobación sanitaria 25, compra de ingredientes nuevos 15 en paralelo con la aprobación, corrida piloto 8 y distribución inicial 7. El camino crítico es idea, formulación, aprobación, piloto y distribución. Diseño de empaque y compras tienen 10 días de holgura. En serie, el total sería de 115 días.">
+  <defs><marker id="f146-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="f146-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="f146-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="f146-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="f146-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="f146-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="f146-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="f146-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="f146-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker></defs>
+  <text x="20" y="26" text-anchor="start" class="t t-b">Lanzamiento de un producto nuevo: 80 días por el camino crítico (115 si todo fuera en serie)</text>
+  <text x="20" y="70" text-anchor="start" class="t t-s t-b">A. Idea y briefing</text>
+  <text x="20" y="84" text-anchor="start" class="t t-s t-m">Producto · 10 d</text>
+  <rect x="290.0" y="56" width="80.0" height="26" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="330.0" y="74" text-anchor="middle" class="t t-s t-b">10 d</text>
+  <text x="20" y="112" text-anchor="start" class="t t-s t-b">B. Formulación y pruebas</text>
+  <text x="20" y="126" text-anchor="start" class="t t-s t-m">Producto y Calidad · 30 d</text>
+  <rect x="370.0" y="98" width="240.0" height="26" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="490.0" y="116" text-anchor="middle" class="t t-s t-b">30 d</text>
+  <text x="20" y="154" text-anchor="start" class="t t-s t-b">C. Diseño de empaque</text>
+  <text x="20" y="168" text-anchor="start" class="t t-s t-m">Marketing · 20 d</text>
+  <rect x="370.0" y="140" width="160.0" height="26" rx="4" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+  <text x="450.0" y="158" text-anchor="middle" class="t t-s t-b">20 d</text>
+  <rect x="530.0" y="149" width="80.0" height="8" rx="0" style="fill:none;stroke:var(--muted);stroke-dasharray:3 3"/>
+  <text x="570.0" y="178" text-anchor="middle" class="t t-xs t-m">holgura 10 d</text>
+  <text x="20" y="196" text-anchor="start" class="t t-s t-b">D. Aprobación sanitaria</text>
+  <text x="20" y="210" text-anchor="start" class="t t-s t-m">Calidad y Legal · 25 d</text>
+  <rect x="610.0" y="182" width="200.0" height="26" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="710.0" y="200" text-anchor="middle" class="t t-s t-b">25 d</text>
+  <text x="20" y="238" text-anchor="start" class="t t-s t-b">E. Compra de ingredientes</text>
+  <text x="20" y="252" text-anchor="start" class="t t-s t-m">Compras · 15 d</text>
+  <rect x="610.0" y="224" width="120.0" height="26" rx="4" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+  <text x="670.0" y="242" text-anchor="middle" class="t t-s t-b">15 d</text>
+  <rect x="730.0" y="233" width="80.0" height="8" rx="0" style="fill:none;stroke:var(--muted);stroke-dasharray:3 3"/>
+  <text x="770.0" y="262" text-anchor="middle" class="t t-xs t-m">holgura 10 d</text>
+  <text x="20" y="280" text-anchor="start" class="t t-s t-b">F. Corrida piloto</text>
+  <text x="20" y="294" text-anchor="start" class="t t-s t-m">Producción · 8 d</text>
+  <rect x="810.0" y="266" width="64.0" height="26" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="842.0" y="284" text-anchor="middle" class="t t-s t-b">8 d</text>
+  <text x="20" y="322" text-anchor="start" class="t t-s t-b">G. Distribución inicial</text>
+  <text x="20" y="336" text-anchor="start" class="t t-s t-m">Logística · 7 d</text>
+  <rect x="874.0" y="308" width="56.0" height="26" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="902.0" y="326" text-anchor="middle" class="t t-s t-b">7 d</text>
+  <line x1="290.0" y1="346" x2="290.0" y2="352" class="ln"/>
+  <text x="290.0" y="366" text-anchor="middle" class="t t-xs t-m">día 0</text>
+  <line x1="450.0" y1="346" x2="450.0" y2="352" class="ln"/>
+  <text x="450.0" y="366" text-anchor="middle" class="t t-xs t-m">día 20</text>
+  <line x1="610.0" y1="346" x2="610.0" y2="352" class="ln"/>
+  <text x="610.0" y="366" text-anchor="middle" class="t t-xs t-m">día 40</text>
+  <line x1="770.0" y1="346" x2="770.0" y2="352" class="ln"/>
+  <text x="770.0" y="366" text-anchor="middle" class="t t-xs t-m">día 60</text>
+  <line x1="930.0" y1="346" x2="930.0" y2="352" class="ln"/>
+  <text x="930.0" y="366" text-anchor="middle" class="t t-xs t-m">día 80</text>
+  <line x1="290" y1="349" x2="930.0" y2="349" class="ln"/>
+  <rect x="20" y="384" width="920" height="36" rx="10" class="caja"/>
+  <text x="480.0" y="398.0" text-anchor="middle" class="t t-s">Lo que se retrasa en el camino crítico retrasa todo el lanzamiento; lo que tiene holgura (C y E) puede demorarse hasta 10 días sin cambiar la</text>
+  <text x="480.0" y="414.0" text-anchor="middle" class="t t-s">fecha.</text>
+</svg></div><figcaption><b>Un lanzamiento de 80 días.</b> Siete etapas sobre una línea de días: idea (10), formulación y pruebas (30), diseño de empaque (20, en paralelo con la formulación), aprobación sanitaria (25), compra de ingredientes nuevos (15, en paralelo con la aprobación), corrida piloto (8) y distribución inicial (7). El camino crítico (en el color de acento) suma 80 días; el diseño y las compras tienen 10 días de holgura cada uno. En serie serían 115.</figcaption></figure><div class="prose"><p>Con datos inventados, el lanzamiento tarda 80 días: la formulación pesa 37,5 % (30 de 80), la aprobación sanitaria 31,25 % (25 de 80), la idea 12,5 %, el piloto 10 % y la distribución 8,75 %. El <b>cuello de botella</b> (<i>bottleneck</i>) del tiempo es la formulación. No es el cuello de botella de capacidad (la etapa más lenta de una línea limita cuántas unidades salen); aquí importa cuánto tarda una unidad en recorrerlo todo, y manda la suma del camino crítico. Marketing y Compras no responden por los 80 días hasta que agoten su holgura.</p></div><div class="lab" id="14-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tiempos en serie</h3></div><p class="hint">Alarga o acorta una etapa del alta de un cliente o del lanzamiento de un producto y mira cuánto cambia el tiempo total, qué etapa es el cuello de botella y cuáles tienen holgura. Apaga el paralelo para ver el proceso en serie y cuántos días ahorraba.</p><style>
+[id="14-lab-2"] .v14b-fila{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+[id="14-lab-2"] .v14b-fila select{min-width:0;max-width:100%}
+[id="14-lab-2"] .v14b-ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 18px}
+[id="14-lab-2"] .v14b-lienzo{width:100%;max-width:720px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+[id="14-lab-2"] .v14b-lienzo svg{display:block;width:100%;height:auto;font-family:var(--f-display)}
+[id="14-lab-2"] .v14b-tbl{display:grid;gap:4px}
+[id="14-lab-2"] .v14b-f{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr) minmax(0,.9fr) minmax(0,.9fr);gap:2px 10px;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:5px 10px;font:500 .78rem var(--f-display)}
+[id="14-lab-2"] .v14b-f.crit{border-color:var(--accent);background:var(--accent-soft)}
+[id="14-lab-2"] .v14b-f.cab{border:0;background:none;font:700 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+[id="14-lab-2"] .v14b-f span:not(:first-child){font-family:var(--f-mono);text-align:right}
+@media (max-width:640px){[id="14-lab-2"] .v14b-f{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,.8fr));font-size:.7rem;padding:5px 6px;gap:2px 4px}}
+</style>
+<div class="v14b-fila">
+  <label>Proceso
+    <select id="v14b-proc" aria-label="Proceso que se mide">
+      <option value="alta" selected>Alta de un cliente nuevo (de la firma a la primera entrega)</option>
+      <option value="lanza">Lanzamiento de un producto nuevo</option>
+    </select>
+  </label>
+  <label><input type="checkbox" id="v14b-par" checked> Hacer en paralelo lo que se pueda</label>
+  <button type="button" id="v14b-rei">Reiniciar tiempos</button>
+</div>
+<div class="v14b-ctls" id="v14b-ctls"></div>
+<div class="v14b-lienzo"><svg id="v14b-svg" viewBox="0 0 640 300" role="img" aria-label="Diagrama de barras de las etapas del proceso sobre una línea de días: las del camino crítico en el color de acento y las que tienen holgura en gris."></svg></div>
+<div class="v14b-tbl" id="v14b-tbl" aria-live="polite"></div>
+<div class="readout texto" aria-live="polite" id="v14b-out"></div>
+<p class="hint">Duraciones inventadas para Alimentos Ejemplo, en días. El <b>camino crítico</b> es la cadena de etapas que fija la fecha final; una etapa fuera de él tiene <b>holgura</b>. El reparto por etapa se calcula solo sobre el camino crítico: las etapas con holgura no pesan en el tiempo total mientras no la agoten.</p></div><div class="prose"><p><b>Técnica que conviene:</b> reparto por etapa del camino crítico (identidad). La ruta crítica cambia cuando una etapa con holgura se alarga más allá de ella: la lista de responsables cambia con ella.</p></div></section>
+<section><h2>Tabla de decisión: para cada tipo de indicador compartido, el método de reparto que conviene y la evidencia que pide</h2><div class="prose"><p>Repasando los ocho indicadores aparecen cuatro preguntas que deciden el método:</p><ol class="steps"><li><span><b>¿Hay una identidad?</b> Si el total se parte en partes que se miden, se <b>calcula</b> (método 1 del capítulo 13, el Pareto, el PVM, la ruta crítica).</span></li><li><span><b>¿Hay datos?</b> Sin identidad pero con historia y dueño por variable, se <b>estima</b> con un modelo (método 3) y se rotula como hipótesis.</span></li><li><span><b>¿Se puede experimentar?</b> Con un grupo de control, se <b>valida</b> con evidencia causal (método 4).</span></li><li><span><b>¿Hay mejoras conjuntas?</b> Si dos áreas mejoran a la vez y el efecto no es la suma, se reparte con <b>Shapley</b> (método 5).</span></li></ol><p>Y siempre, el <b>peso de gestión</b> (método 2 del capítulo 13) se acuerda al final, informado por lo anterior.</p><div class="tbl"><table><thead><tr><th>Tipo de indicador</th><th>Ejemplo</th><th>Método que conviene</th><th>Evidencia que pide</th></tr></thead><tbody><tr><td>Cadena con causa registrada</td><td>OTIF, devoluciones, mora</td><td>Partición por causa y Pareto</td><td>Código de causa por caso y regla para casos con dos causas</td></tr><tr><td>Opinión con comentarios</td><td>NPS, CSAT</td><td>Partición por tema, cruzada con registros</td><td>Clasificación de comentarios y datos operativos del cliente</td></tr><tr><td>Variabilidad de factores independientes</td><td>Quiebres de stock</td><td>Descomposición de la varianza</td><td>Historia por factor y una prueba de que no se mueven juntos</td></tr><tr><td>Motivo declarado</td><td>Rotación</td><td>Partición por motivo y supervivencia por equipo</td><td>Encuesta de salida y registros de personal</td></tr><tr><td>Promedio por segmentos</td><td>Margen por cliente, ARPU</td><td>Puente PVM y costo de servir</td><td>Ingreso y costo por segmento</td></tr><tr><td>Tiempo en etapas</td><td>Instalación, lanzamiento</td><td>Camino crítico y reparto por etapa</td><td>Tiempos por etapa y dependencias</td></tr><tr><td>Efecto conjunto de áreas</td><td>Churn con interacción</td><td>Shapley (capítulo 13)</td><td>Función de mejoras por subconjunto de áreas</td></tr><tr><td>Indicador nuevo sin datos</td><td>cualquiera</td><td>Consenso entre áreas y empezar a medir</td><td>Dueños acordados y registro de causas</td></tr></tbody></table></div></div><div class="lab" id="14-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Qué método uso?</h3></div><p class="hint">Elige un indicador compartido, responde las cuatro preguntas (¿hay identidad?, ¿hay datos?, ¿se puede experimentar?, ¿hay mejoras conjuntas?) y mira el método recomendado y la evidencia que pide. Cambia una respuesta y mira cómo se reordena.</p><style>
+[id="14-lab-3"] .v14c-fila{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+[id="14-lab-3"] .v14c-fila select{min-width:0;max-width:100%}
+[id="14-lab-3"] .v14c-preg{display:grid;gap:8px}
+[id="14-lab-3"] .v14c-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px}
+[id="14-lab-3"] .v14c-q b{font:700 .86rem var(--f-display)}
+[id="14-lab-3"] .v14c-q span{grid-column:1/-1;font:500 .76rem var(--f-display);color:var(--muted)}
+[id="14-lab-3"] .v14c-q .btns button{padding:5px 14px}
+[id="14-lab-3"] .v14c-rec{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+[id="14-lab-3"] .v14c-rec li{border:1px solid var(--line);border-left:5px solid var(--muted);border-radius:10px;background:var(--card);padding:8px 12px;display:grid;gap:2px}
+[id="14-lab-3"] .v14c-rec li.uno{border-left-color:var(--accent);background:var(--accent-soft)}
+[id="14-lab-3"] .v14c-rec li b{font:700 .88rem var(--f-display)}
+[id="14-lab-3"] .v14c-rec li em{font-style:normal;font:500 .78rem var(--f-display);color:var(--muted)}
+[id="14-lab-3"] .v14c-rec li span{font:500 .8rem var(--f-display)}
+</style>
+<div class="v14c-fila">
+  <label>Indicador compartido
+    <select id="v14c-ind" aria-label="Indicador compartido que se quiere repartir"></select>
+  </label>
+</div>
+<div class="v14c-preg" id="v14c-preg"></div>
+<ol class="v14c-rec" id="v14c-rec" aria-live="polite"></ol>
+<div class="readout texto" aria-live="polite" id="v14c-out"></div>
+<p class="hint">Las respuestas que trae cada indicador son las del texto del capítulo (de Alimentos Ejemplo); cámbialas y mira cómo se reordena la recomendación. Es una regla de decisión del curso, no una fórmula: sirve para empezar la conversación con las áreas, no para cerrarla. Los métodos 1 a 5 son los del capítulo «Repartir el churn». En los quiebres de stock la partición es la descomposición de la varianza y no hace falta Shapley.</p></div><div class="caso"><b>Un caso real</b><p>Una empresa de alimentos de la región tenía el OTIF como meta de tres directores: logística, producción y compras, y cada uno cobraba un bono completo cuando el indicador subía. El día que empezaron a registrar una causa por cada pedido fallido, el debate cambió: una parte venía de pedidos con dos causas que ninguno quería. Acordaron una regla de reparto escrita (medio fallo por causa), una meta compartida contada una vez y un bono compuesto, en vez de tres bonos completos. Las reuniones dejaron de ser sobre quién tenía la culpa.</p></div><div class="ml"><b>En la práctica</b><p>Los datos de estos indicadores ya viven en sistemas que casi toda empresa tiene: las encuestas de satisfacción las recogen el <b>CRM</b> (<i>customer relationship management</i>, el sistema de clientes) y las plataformas de experiencia de cliente; los códigos de falla y de devolución, el sistema de calidad del <b>ERP</b> (<i>enterprise resource planning</i>, el sistema que lleva la empresa); los pedidos fallidos, el sistema de gestión de almacenes y de transporte; los motivos de salida, el sistema de recursos humanos. El trabajo no es comprar una herramienta: es acordar el código de causa, obligar a llenarlo y que el reparto salga de una definición única (<a href="https://aaramirez.github.io/arboles-de-valor/15-datos-y-capa-semantica.html" target="_blank" rel="noopener">capítulo 15</a>). Un Pareto y un diagrama de Ishikawa se pueden armar en una hoja de cálculo; lo caro es tener las etiquetas.</p></div><div class="prose"><p>La idea clave: <b>Todo indicador que nace de una cadena se comparte: se reparte por eslabón cuando la cadena es una identidad y con modelos y experimentos cuando no lo es.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>Un pedido de diez líneas llega con nueve completas y a tiempo. ¿Cuenta como OTIF?</summary><p>No: el OTIF exige el pedido completo; el fill rate por línea sería 90 %, pero el pedido falla.</p></details><details><summary>¿Por qué el Pareto de OTIF suma 450 y no 485?</summary><p>Porque 35 pedidos tienen dos causas y se reparte medio fallo a cada una; las 485 son menciones.</p></details><details><summary>Con 520 promotores, 300 pasivos y 180 detractores de 1.000 encuestas, ¿cuánto es el NPS?</summary><p>52 − 18 = 34; los pasivos no entran en la resta.</p></details><details><summary>Bajar el DSO en 5 días libera cerca de 1,37 millones de dólares. ¿Es EBITDA?</summary><p>No: es caja una sola vez; el EBITDA no cambia por una reducción de capital de trabajo.</p></details><details><summary>Una etapa con 10 días de holgura se retrasa 4 días. ¿Cambia el tiempo total?</summary><p>No: sigue dentro de su holgura; cambiaría si se retrasara más de 10 días.</p></details><details><summary>¿Por qué la suma de varianzas reparte exactamente los quiebres solo a veces?</summary><p>Porque es exacta si los factores no se mueven juntos; con covarianzas hay que estimar el reparto.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Por qué un factor de 1,65 corresponde a un servicio de cerca de 95 % y cuál correspondería al 99 %?<small>Pista: busca «z-score distribución normal estándar nivel de servicio».</small></li><li>¿Qué es el método de la ruta crítica y en qué se diferencia de la técnica de evaluación de programas?<small>Pista: busca «critical path method vs program evaluation review technique».</small></li><li>¿Por qué el CSAT usa una escala de 1 a 5 y qué es una escala de Likert?<small>Pista: busca «escala de Likert 5 puntos».</small></li><li>¿Cómo clasifica un modelo de temas (<i>topic modeling</i>) los comentarios de los clientes sin que alguien los lea uno por uno?<small>Pista: busca «topic modeling comentarios de clientes».</small></li><li>¿Qué es el ciclo de conversión de efectivo (<i>cash conversion cycle</i>) y cómo se relaciona con el DSO?<small>Pista: busca «cash conversion cycle days sales outstanding».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.netpromotersystem.com/about/measuring-your-net-promoter-score/" target="_blank" rel="noopener">Net Promoter System: cómo se mide el NPS (inglés) <small>referencia</small></a><a class="vid" href="https://hbr.org/2003/12/the-one-number-you-need-to-grow" target="_blank" rel="noopener">Reichheld, «The One Number You Need to Grow», Harvard Business Review, 2003 (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Ishikawa_diagram" target="_blank" rel="noopener">Diagrama de Ishikawa (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Cost_of_poor_quality" target="_blank" rel="noopener">Costo de mala calidad, COPQ (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Pareto_chart" target="_blank" rel="noopener">Gráfico de Pareto (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Days_sales_outstanding" target="_blank" rel="noopener">Días de ventas pendientes de cobro, DSO (inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="14-lab-1"]');
+  const q=s=>R.querySelector(s);
+  const CAU=['pron','comp','plan','alm','tran'];
+  const NOM={pron:'Pronóstico',comp:'Compras',plan:'Planta',alm:'Almacén',tran:'Transporte'};
+  const AB={pron:'P',comp:'C',plan:'Pl',alm:'A',tran:'T'};
+  const EVID={pron:'el pronóstico no previó la demanda',comp:'faltó material en bodega',plan:'la planta no cerró el lote',alm:'el picking salió incompleto o tarde',tran:'la ruta llegó fuera de la ventana'};
+  /* 45 pedidos con una causa y 5 con dos, en un orden fijo pero mezclado */
+  const UNA={pron:8,comp:6,plan:9,alm:13,tran:9};
+  const DOS=[['alm','tran'],['alm','tran'],['plan','alm'],['pron','comp'],['comp','plan']];
+  let lista=[];
+  CAU.forEach(c=>{for(let i=0;i<UNA[c];i++)lista.push([c])});
+  DOS.forEach(d=>lista.push(d));
+  let s=2026;const rnd=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648};
+  for(let i=lista.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const t=lista[i];lista[i]=lista[j];lista[j]=t}
+  const PED=lista.map((c,i)=>({id:'M-'+String(i+1).padStart(2,'0'),real:c.slice().sort((a,b)=>CAU.indexOf(a)-CAU.indexOf(b))}));
+  let marca=PED.map(p=>new Set(p.real));
+  const f1=n=>(Math.round(n*10)/10).toFixed(1).replace('.',',');
+  function reparto(regla){
+    const t={};CAU.forEach(c=>t[c]=0);
+    marca.forEach(m=>{
+      const cs=CAU.filter(c=>m.has(c));
+      if(!cs.length)return;
+      if(regla==='menciones')cs.forEach(c=>t[c]+=1);
+      else if(regla==='iguales')cs.forEach(c=>t[c]+=1/cs.length);
+      else if(regla==='arriba')t[cs[0]]+=1;
+      else t[cs[cs.length-1]]+=1;
+    });
+    return t;
+  }
+  function tarjetas(){
+    q('#v14a-ped').innerHTML=PED.map((p,i)=>{
+      const m=marca[i];
+      return '<div class="v14a-p'+(m.size>1?' dos':'')+(m.size===0?' vacio':'')+'"><b>Pedido '+p.id+'</b><em>'+p.real.map(c=>EVID[c]).join('; ')+'</em><div class="v14a-bt" role="group" aria-label="Eslabones que fallaron en el pedido '+p.id+'">'
+        +CAU.map(c=>'<button type="button" data-i="'+i+'" data-c="'+c+'" aria-pressed="'+(m.has(c)?'true':'false')+'" aria-label="'+NOM[c]+'" title="'+NOM[c]+'">'+AB[c]+'</button>').join('')+'</div></div>';
+    }).join('');
+  }
+  function resultado(){
+    const regla=q('#v14a-regla').value;
+    const t=reparto(regla);
+    const con=marca.filter(m=>m.size>0).length;
+    const tot=CAU.reduce((a,c)=>a+t[c],0);
+    const mx=Math.max(...CAU.map(c=>t[c]),0.0001);
+    const orden=CAU.slice().sort((a,b)=>t[b]-t[a]);
+    q('#v14a-res').innerHTML=orden.map((c,k)=>'<div class="v14a-r'+(k===0&&tot>0?' mayor':'')+'"><span>'+NOM[c]+'</span><div class="v14a-bar"><i style="width:'+(t[c]/mx*100)+'%"></i></div><div class="v14a-v">'+f1(t[c])+'<small>'+(tot?f1(t[c]/tot*100)+' % del reparto':'—')+'</small></div></div>').join('')
+      +'<div class="v14a-tot'+(Math.abs(tot-con)>0.001?' mal':'')+'"><span>Suma del reparto</span><span>'+f1(tot)+' de '+con+' pedidos con causa</span></div>';
+    let msg;
+    if(!con){msg='No hay marcas: sin diagnóstico no hay Pareto. Pulsa «Marcar según la evidencia» o marca los eslabones de cada tarjeta.';}
+    else{
+      const dos=marca.filter(m=>m.size>1).length;
+      msg='<b>'+con+' pedidos con causa, '+dos+' con más de una.</b> ';
+      if(regla==='menciones'&&Math.abs(tot-con)>0.001)msg+='Con «menciones» las barras suman '+f1(tot)+', no '+con+': cada pedido con dos causas se cuenta dos veces y el Pareto exagera. ';
+      else if(regla==='iguales')msg+='Con «partes iguales» las barras suman exactamente los pedidos fallidos: es la regla del Pareto del curso, y es una convención, no un hecho. ';
+      else if(regla==='arriba')msg+='«Aguas arriba» le da el pedido entero a la primera causa de la cadena: favorece a quien está más abajo y castiga al pronóstico y a compras. ';
+      else if(regla==='abajo')msg+='«Aguas abajo» le da el pedido entero a la última causa de la cadena: castiga a transporte y al almacén aunque el problema haya nacido antes. ';
+      msg+='Líder con esta regla: <b>'+NOM[orden[0]]+'</b> ('+f1(t[orden[0]])+'). Cambia la regla y mira quién sube o baja: la regla es una decisión de gestión que hay que declarar.';
+    }
+    q('#v14a-out').innerHTML='<span>'+msg+'</span>';
+  }
+  function pintar(){tarjetas();resultado()}
+  q('#v14a-ped').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-i]');if(!b)return;
+    const m=marca[+b.dataset.i];const c=b.dataset.c;
+    if(m.has(c))m.delete(c);else m.add(c);
+    const sc=R.scrollTop;pintar();
+    const nb=q('#v14a-ped button[data-i="'+b.dataset.i+'"][data-c="'+c+'"]');if(nb)nb.focus({preventScroll:true});
+  });
+  q('#v14a-regla').addEventListener('change',resultado);
+  q('#v14a-evid').addEventListener('click',()=>{marca=PED.map(p=>new Set(p.real));pintar()});
+  q('#v14a-borrar').addEventListener('click',()=>{marca=PED.map(()=>new Set());pintar()});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="14-lab-2"]');
+  const q=s=>R.querySelector(s);
+  const NS='http://www.w3.org/2000/svg';
+  const PROC={
+    alta:{n:'el alta de un cliente nuevo',et:[
+      {id:'A',n:'Solicitud y documentos',a:'Ventas',d:2,p:[]},
+      {id:'B',n:'Verificación de crédito',a:'Finanzas',d:3,p:['A']},
+      {id:'C',n:'Alta en el sistema',a:'Datos maestros',d:1,p:['A']},
+      {id:'D',n:'Preparar el primer pedido',a:'Logística',d:2,p:['B','C']},
+      {id:'E',n:'Primera entrega',a:'Distribución',d:4,p:['D']}]},
+    lanza:{n:'el lanzamiento de un producto',et:[
+      {id:'A',n:'Idea y briefing',a:'Producto',d:10,p:[]},
+      {id:'B',n:'Formulación y pruebas',a:'Producto y Calidad',d:30,p:['A']},
+      {id:'C',n:'Diseño de empaque',a:'Marketing',d:20,p:['A']},
+      {id:'D',n:'Aprobación sanitaria',a:'Calidad y Legal',d:25,p:['B','C']},
+      {id:'E',n:'Compra de ingredientes',a:'Compras',d:15,p:['B']},
+      {id:'F',n:'Corrida piloto',a:'Producción',d:8,p:['D','E']},
+      {id:'G',n:'Distribución inicial',a:'Logística',d:7,p:['F']}]}};
+  let clave='alta';
+  let dias={};
+  const f0=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const f1=n=>(Math.round(n*10)/10).toFixed(1).replace('.',',');
+  function cargar(){dias={};PROC[clave].et.forEach(e=>dias[e.id]=e.d)}
+  function calcular(){
+    const et=PROC[clave].et,par=q('#v14b-par').checked;
+    const pred=e=>par?e.p:(et.indexOf(e)>0?[et[et.indexOf(e)-1].id]:[]);
+    const idx={};et.forEach(e=>idx[e.id]=e);
+    const ES={},EF={};
+    et.forEach(e=>{ES[e.id]=Math.max(0,...pred(e).map(p=>EF[p]));EF[e.id]=ES[e.id]+dias[e.id]});
+    const T=Math.max(...et.map(e=>EF[e.id]));
+    const LF={},LS={};
+    for(let i=et.length-1;i>=0;i--){
+      const e=et[i];
+      const suc=et.filter(x=>pred(x).includes(e.id));
+      LF[e.id]=suc.length?Math.min(...suc.map(x=>LS[x.id])):T;
+      LS[e.id]=LF[e.id]-dias[e.id];
+    }
+    const out=et.map(e=>({e,es:ES[e.id],ef:EF[e.id],h:LS[e.id]-ES[e.id],crit:Math.abs(LS[e.id]-ES[e.id])<1e-9&&dias[e.id]>0}));
+    return {T,out,serie:et.reduce((a,e)=>a+dias[e.id],0)};
+  }
+  function controles(){
+    q('#v14b-ctls').innerHTML=PROC[clave].et.map(e=>'<label class="ctl"><span>'+e.id+'. '+e.n+'</span><output id="v14b-o'+e.id+'"></output><input type="range" min="0" max="'+(clave==='alta'?15:60)+'" step="1" value="'+dias[e.id]+'" data-id="'+e.id+'" aria-label="Días de la etapa '+e.n+'"></label>').join('');
+  }
+  function tok(n){return getComputedStyle(R).getPropertyValue(n).trim()||'#888'}
+  function el(tag,att,par,txt){const x=document.createElementNS(NS,tag);for(const k in att)x.setAttribute(k,att[k]);if(txt!==undefined)x.textContent=txt;if(par)par.appendChild(x);return x}
+  function pintar(){
+    const r=calcular();
+    PROC[clave].et.forEach(e=>{const o=q('#v14b-o'+e.id);if(o)o.textContent=f0(dias[e.id])+' d'});
+    const svg=q('#v14b-svg');svg.innerHTML='';
+    const ink=tok('--ink'),mu=tok('--muted'),li=tok('--line'),ac=tok('--accent'),acs=tok('--accent-soft');
+    const n=r.out.length,H=44+n*34+36;
+    svg.setAttribute('viewBox','0 0 640 '+H);
+    const X0=210,W=400,K=W/Math.max(r.T,1);
+    r.out.forEach((o,i)=>{
+      const y=30+i*34;
+      el('text',{x:8,y:y+11,fill:ink,'font-size':11,'font-weight':700},svg,o.e.id+'. '+o.e.n);
+      el('text',{x:8,y:y+24,fill:mu,'font-size':10},svg,o.e.a);
+      el('rect',{x:X0+o.es*K,y:y,width:Math.max(dias[o.e.id]*K,2),height:22,rx:4,fill:o.crit?ac:li,stroke:o.crit?ac:mu},svg);
+      if(!o.crit&&o.h>0)el('rect',{x:X0+o.ef*K,y:y+8,width:o.h*K,height:6,fill:'none',stroke:mu,'stroke-dasharray':'3 3'},svg);
+      if(dias[o.e.id]*K>26)el('text',{x:X0+(o.es+dias[o.e.id]/2)*K,y:y+15,'text-anchor':'middle',fill:o.crit?tok('--card'):ink,'font-size':10,'font-weight':700},svg,dias[o.e.id]+' d');
+    });
+    const yb=30+n*34+4;
+    el('line',{x1:X0,y1:yb,x2:X0+W,y2:yb,stroke:mu},svg);
+    const paso=r.T>60?20:(r.T>25?10:5);
+    for(let d=0;d<=r.T;d+=paso){el('line',{x1:X0+d*K,y1:yb,x2:X0+d*K,y2:yb+5,stroke:mu},svg);el('text',{x:X0+d*K,y:yb+17,'text-anchor':'middle',fill:mu,'font-size':10},svg,'día '+d)}
+    el('text',{x:X0+W,y:yb+30,'text-anchor':'end',fill:ink,'font-size':11,'font-weight':700},svg,'Total: '+f0(r.T)+' días');
+    q('#v14b-tbl').innerHTML='<div class="v14b-f cab"><span>Etapa</span><span>Días</span><span>Holgura</span><span>% del total</span></div>'
+      +r.out.map(o=>'<div class="v14b-f'+(o.crit?' crit':'')+'"><span>'+o.e.id+'. '+o.e.n+'</span><span>'+f0(dias[o.e.id])+'</span><span>'+(o.crit?'crítica':f0(o.h)+' d')+'</span><span>'+(o.crit?f1(dias[o.e.id]/r.T*100)+' %':'—')+'</span></div>').join('');
+    const crit=r.out.filter(o=>o.crit);
+    const may=crit.slice().sort((a,b)=>dias[b.e.id]-dias[a.e.id])[0];
+    let msg='<b>'+PROC[clave].n.charAt(0).toUpperCase()+PROC[clave].n.slice(1)+' tarda '+f0(r.T)+' días</b>';
+    if(r.serie!==r.T)msg+=' (en serie serían '+f0(r.serie)+': el paralelo ahorra '+f0(r.serie-r.T)+')';
+    msg+='. ';
+    if(may)msg+='La etapa que más pesa del camino crítico es <b>'+may.e.n+'</b> ('+f0(dias[may.e.id])+' d, '+f1(dias[may.e.id]/r.T*100)+' % del total): es la que hay que acortar primero, y su dueña es el área de '+may.e.a+'. ';
+    const holg=r.out.filter(o=>!o.crit&&o.h>0);
+    if(holg.length)msg+='Con holgura: '+holg.map(o=>o.e.n+' ('+f0(o.h)+' d)').join(', ')+'; acortarlas no cambia la fecha, y alargarlas más allá de su holgura sí. ';
+    if(r.T===0)msg='Todas las etapas están en cero días: no hay tiempo que repartir.';
+    q('#v14b-out').innerHTML='<span>'+msg+'</span>';
+  }
+  q('#v14b-proc').addEventListener('change',e=>{clave=e.target.value;cargar();controles();pintar()});
+  q('#v14b-par').addEventListener('change',pintar);
+  q('#v14b-rei').addEventListener('click',()=>{cargar();controles();pintar()});
+  q('#v14b-ctls').addEventListener('input',e=>{const t=e.target;if(t.dataset.id){dias[t.dataset.id]=+t.value;pintar()}});
+  cargar();controles();pintar();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="14-lab-3"]');
+  const q=s=>R.querySelector(s);
+  const IND=[
+    {k:'churn',n:'Churn de clientes',r:[1,1,1,1]},
+    {k:'nps',n:'NPS y satisfacción',r:[1,1,0,0]},
+    {k:'otif',n:'OTIF y nivel de servicio',r:[1,1,0,1]},
+    {k:'quiebres',n:'Quiebres de stock',r:[1,1,0,0]},
+    {k:'calidad',n:'Costo de no calidad y devoluciones',r:[1,1,0,0]},
+    {k:'mora',n:'Mora y días de cobro (DSO)',r:[1,1,0,0]},
+    {k:'rotacion',n:'Rotación de personal',r:[1,1,1,0]},
+    {k:'margen',n:'Margen por cliente',r:[1,1,1,0]},
+    {k:'tiempo',n:'Tiempo de instalación o de lanzamiento',r:[1,1,0,0]},
+    {k:'nuevo',n:'Un indicador nuevo, sin historia',r:[0,0,0,0]}];
+  const PREG=[
+    {k:'ident',n:'¿Hay una identidad?',d:'El total es una suma, un producto o una cadena de partes que se pueden medir (motivos de baja, eslabones, etapas).'},
+    {k:'datos',n:'¿Hay datos?',d:'Hay historia suficiente, con registros por cliente, pedido o empleado y con un dueño por variable.'},
+    {k:'exper',n:'¿Se puede experimentar?',d:'Se puede dejar un grupo sin cambio (control) y comparar, o escalonar un cambio por zonas o tiendas.'},
+    {k:'conj',n:'¿Hay mejoras conjuntas?',d:'Cuando dos áreas mejoran a la vez, el efecto no es la suma de los dos por separado (hay interacción).'}];
+  const MET={
+    id:{n:'Partición (motivo, Pareto, varianza, PVM, camino crítico)',e:'Se calcula, no se estima: la suma de las partes es el total (motivo de baja, causa de un pedido, parte de la varianza, efecto de precio, volumen y mezcla, etapa del camino crítico). Pide un registro de causa por cada caso y una regla declarada para los casos con dos causas. Se valida cruzando lo declarado con los registros.'},
+    mod:{n:'Modelo de riesgo con inductores de dueño conocido (regresión, supervivencia, SHAP por grupo)',e:'Pide historia por unidad, variables con dueño y una validación fuera de la muestra. Explica, no prueba causa: el reparto que sale es una hipótesis.'},
+    cau:{n:'Evidencia causal: experimento, diferencias en diferencias o uplift',e:'Pide un grupo de control o un cambio escalonado, un periodo de medición y la revisión de un analista. Es lo que convierte una hipótesis en un número que se puede defender.'},
+    sha:{n:'Valor de Shapley con las áreas como jugadores',e:'Pide una función que diga cuánto mejora el indicador con cada subconjunto de áreas (de un modelo o de un experimento) y pocas áreas, porque crece con 2ⁿ.'},
+    con:{n:'Controlabilidad y consenso (RACI, AHP, Delphi)',e:'Pide una matriz de quién controla qué y un acuerdo firmado por las áreas. Fija el peso de gestión (bono, score), no la causa: eso se acuerda, no se mide.'}};
+  let resp=null;
+  const ind=q('#v14c-ind');
+  IND.forEach((x,i)=>ind.add(new Option(x.n,String(i))));
+  function pintarPreg(){
+    q('#v14c-preg').innerHTML=PREG.map((p,i)=>'<div class="v14c-q"><b>'+(i+1)+'. '+p.n+'</b><div class="btns" role="group" aria-label="'+p.n+'"><button type="button" data-i="'+i+'" data-v="1" aria-pressed="'+(resp[i]?'true':'false')+'">Sí</button><button type="button" data-i="'+i+'" data-v="0" aria-pressed="'+(resp[i]?'false':'true')+'">No</button></div><span>'+p.d+'</span></div>').join('');
+  }
+  function recomendar(){
+    const [id,da,ex,co]=resp;
+    const r=[];
+    if(id)r.push(['id','Primero: el indicador se parte por una identidad, así que se calcula.']);
+    else if(da)r.push(['mod','Primero: no hay identidad pero sí datos, así que se estima con un modelo y se rotula como hipótesis.']);
+    else r.push(['con','Primero: no hay identidad ni datos. Acuerda un peso de gestión provisional y empieza a registrar causas y dueños.']);
+    if(!id&&da&&ex)r.push(['cau','Después: como se puede experimentar, el experimento valida lo que el modelo sugiere.']);
+    else if(ex)r.push(['cau','Para validar: se puede experimentar, y el experimento calibra lo que la partición asigna a cada área.']);
+    if(id&&da)r.push(['mod','Para contrastar: con datos por unidad, un modelo comprueba que la partición no esconda un inductor.']);
+    if(co)r.push(['sha','Para repartir lo conjunto: hay interacción entre áreas, y Shapley reparte la mejora que logran juntas.']);
+    r.push(['con','Siempre, al final: el peso de gestión se acuerda con RACI o AHP, informado por lo anterior.']);
+    const vistos=new Set();
+    return r.filter(x=>!vistos.has(x[0])&&vistos.add(x[0]));
+  }
+  function pintar(){
+    const lista=recomendar();
+    q('#v14c-rec').innerHTML=lista.map((x,i)=>'<li class="'+(i===0?'uno':'')+'"><b>'+(i+1)+'. '+MET[x[0]].n+'</b><em>'+x[1]+'</em><span>Evidencia que pide: '+MET[x[0]].e+'</span></li>').join('');
+    const n=IND[+ind.value].n;
+    let msg='<b>'+n+'.</b> Método principal: '+(t=>t.charAt(0).toLowerCase()+t.slice(1))(MET[lista[0][0]].n.split(':')[0])+'. ';
+    if(!resp[0]&&!resp[1])msg+='Sin identidad ni datos, ninguna cifra de reparto se puede defender todavía: lo primero es medir.';
+    else if(resp[3]&&resp[0])msg+='Hay identidad y hay interacción: la partición reparte la causa y Shapley reparte lo que las áreas ganan juntas; son dos preguntas distintas y no se suman.';
+    else if(!resp[0]&&!resp[2])msg+='Sin identidad ni experimento, el modelo da una hipótesis: no la presentes como el aporte de cada área.';
+    else msg+='La recomendación cambia si cambia una respuesta: pruébalo.';
+    q('#v14c-out').innerHTML='<span>'+msg+'</span>';
+  }
+  function elegir(){resp=IND[+ind.value].r.slice();pintarPreg();pintar()}
+  ind.addEventListener('change',elegir);
+  q('#v14c-preg').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;resp[+b.dataset.i]=+b.dataset.v;pintarPreg();pintar()});
+  ind.value='0';elegir();
+})();
+</script>
+</body>
+</html>

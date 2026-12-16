@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Datos y capa semántica · Árboles de valor: del indicador al EBITDA · Árboles de valor: del indicador al EBITDA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El árbol de inductores de valor (VDT, Value Driver Tree): cómo se conecta cada indicador de cada área con los ingresos, los costos y el EBITDA, qué fuentes y marcos lo sostienen (DuPont, gestión basada en valor, Balanced Scorecard, OKR, EPM, APQC, costeo ABC), las metodologías para construirlo, la matemática de pesos, sensibilidad y atribución, cómo repartir entre las áreas indicadores compartidos como el churn, las herramientas del mercado y una plataforma completa, EVI, con su modelo de datos, su motor de cálculo y sus agentes de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="datos-y-capa-semantica">
+<header class="topbar"><a class="brand" href="index.html">Árboles de <b>valor</b>: del indicador al EBITDA</a><span class="eyebrow">Curso visual e interactivo · Empresas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 15 DE 23</span><h1>De dónde salen los números: plataforma de datos y capa semántica</h1><p class="lede">El árbol de Alimentos Ejemplo no calcula nada que no haya llegado de un sistema, y el día que el tablero de Ventas y el de Finanzas muestran márgenes distintos, Valeria Saavedra descubre que el problema no era el árbol sino que cada gráfico guardaba su propia definición. Este capítulo sigue el camino de un número desde el sistema que lo origina hasta el nodo donde se usa, y explica la capa semántica que evita que cada tablero calcule su propio EBITDA.</p><p class="descargas"><a href="15-datos-y-capa-semantica.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Alimentos Ejemplo ya tiene un árbol que va de las unidades vendidas al <b>EBITDA</b> (<i>earnings before interest, taxes, depreciation and amortization</i>, utilidad antes de intereses, impuestos, depreciación y amortización) de 20,0 millones de dólares. Falta saber de dónde sale cada hoja: el precio neto, los 200.000 clientes activos, el costo de material de 13,50 por unidad, la rotación de 20 %. Este capítulo responde una pregunta: <b>¿de qué sistema nace cada número del árbol, cómo llega hasta él y quién garantiza que todos lo calculen igual?</b></p><p><i>Este capítulo es sobre arquitectura de datos y no instala nada nuevo; la práctica usa el proyecto <code>evi-ejemplo</code> (la instalación está en el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a>). Las cifras son sintéticas y los nombres de tablas, modelos y métricas son inventados.</i></p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en la receta de una salsa que se prepara en cinco sucursales de un restaurante. Si cada cocina anota la receta a su manera, una sucursal le pone una cucharada de azúcar y otra media, y el cliente nunca sabe qué sabor va a recibir. La receta tiene que estar en un solo cuaderno, con un nombre y un dueño, y cada cocina la consulta en lugar de recordarla. La <b>capa semántica</b> es ese cuaderno: la definición de cada indicador escrita una vez, que todos los tableros leen.</p></div></section>
+<section><h2>Las fuentes: ERP, CRM, HRIS, MES, SCM e ITSM, cada sigla con lo que aporta al árbol</h2><div class="prose"><p>Un número del árbol nace en el sistema donde ocurre el hecho: la factura se emite en un sistema, la baja de un empleado se registra en otro. Estos son los seis que alimentan a Alimentos Ejemplo:</p><ul><li><b>ERP</b> (<i>enterprise resource planning</i>, el sistema que lleva la contabilidad, las compras, el inventario y la nómina): aporta el precio neto, el costo de compra y de inventario de los materiales, las unidades facturadas y el <b>libro mayor</b> (<i>general ledger</i>, el registro de todas las cuentas contables de la empresa). Si quieres ver cómo se construyen sus reportes, el curso <a href="https://aaramirez.github.io/sistemas-erp/index.html" target="_blank" rel="noopener">Sistemas ERP</a> lo explica.</li><li><b>CRM</b> (<i>customer relationship management</i>, el sistema de clientes): aporta los clientes activos, los pedidos web y los reclamos. Está en el curso <a href="https://aaramirez.github.io/sistemas-crm/index.html" target="_blank" rel="noopener">Sistemas CRM</a>.</li><li><b>HRIS</b> (<i>human resources information system</i>, el sistema de personas): aporta las bajas, los empleados cubiertos y el costo de reemplazo.</li><li><b>MES</b> (<i>manufacturing execution system</i>, el sistema que sigue las órdenes de producción en planta): aporta el consumo real de materiales (que, valorado con el costo del ERP, da el costo de material por unidad) y el costo variable de producir.</li><li><b>SCM</b> (<i>supply chain management</i>, la planificación y ejecución de la cadena de suministro): aporta el pronóstico, el almacén y el transporte, es decir, el <b>OTIF</b> (<i>On Time In Full</i>, pedidos a tiempo y completos) y los quiebres del <a href="https://aaramirez.github.io/arboles-de-valor/14-otros-indicadores-compartidos.html" target="_blank" rel="noopener">capítulo 14</a>.</li><li><b>ITSM</b> (<i>IT service management</i>, la gestión de servicios de tecnología): aporta incidentes y disponibilidad de los sistemas. No alimenta un nodo del modelo de referencia: es un diagnóstico.</li></ul></div><figure class="fig fig-esquema" id="15-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:960px" role="img" aria-label="De qué sistema sale cada entrada del árbol de Alimentos Ejemplo. A la izquierda seis sistemas fuente: ERP (ventas, compras, inventario y nómina), CRM (clientes y reclamos), HRIS (personas), MES (planta), SCM (pronóstico, almacén y transporte) e ITSM (incidentes de tecnología). A la derecha, las entradas del árbol que alimentan: precio neto, frecuencia de compra, unidades por pedido, costo de material (del ERP y del MES), clientes activos, rotación y costo de reemplazo, costo variable de producción, OTIF y quiebres, y disponibilidad de servicios.">
+  <defs><marker id="f151-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="f151-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="f151-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="f151-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="f151-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="f151-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="f151-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="f151-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="f151-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker></defs>
+  <text x="20" y="26" text-anchor="start" class="t t-b">Cada número nace donde ocurre el hecho</text>
+  <rect x="20" y="50" width="250" height="52" rx="10" class="c-apl"/>
+  <text x="145.0" y="72.0" text-anchor="middle" class="t t-b">ERP</text>
+  <text x="145.0" y="88.0" text-anchor="middle" class="t t-s">ventas, compras, inventario, nómina</text>
+  <rect x="20" y="112" width="250" height="52" rx="10" class="c-tra"/>
+  <text x="145.0" y="134.0" text-anchor="middle" class="t t-b">CRM</text>
+  <text x="145.0" y="150.0" text-anchor="middle" class="t t-s">clientes, pedidos web, reclamos</text>
+  <rect x="20" y="174" width="250" height="52" rx="10" class="c-red"/>
+  <text x="145.0" y="196.0" text-anchor="middle" class="t t-b">HRIS</text>
+  <text x="145.0" y="212.0" text-anchor="middle" class="t t-s">personas, bajas, costos de reemplazo</text>
+  <rect x="20" y="236" width="250" height="52" rx="10" class="c-enl"/>
+  <text x="145.0" y="258.0" text-anchor="middle" class="t t-b">MES</text>
+  <text x="145.0" y="274.0" text-anchor="middle" class="t t-s">órdenes y consumo en planta</text>
+  <rect x="20" y="298" width="250" height="52" rx="10" class="c-fis"/>
+  <text x="145.0" y="320.0" text-anchor="middle" class="t t-b">SCM</text>
+  <text x="145.0" y="336.0" text-anchor="middle" class="t t-s">pronóstico, almacén, transporte</text>
+  <rect x="20" y="360" width="250" height="52" rx="10" class="caja"/>
+  <text x="145.0" y="382.0" text-anchor="middle" class="t t-b">ITSM</text>
+  <text x="145.0" y="398.0" text-anchor="middle" class="t t-s">incidentes y disponibilidad de TI</text>
+  <rect x="560" y="44" width="380" height="46" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="750.0" y="63.0" text-anchor="middle" class="t t-b">Precio neto · Frecuencia · Unidades por pedido</text>
+  <text x="750.0" y="79.0" text-anchor="middle" class="t t-xs t-mono">KPI.PRICING.NET_PRICE …</text>
+  <rect x="560" y="99" width="380" height="46" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="750.0" y="118.0" text-anchor="middle" class="t t-b">Costo de material por unidad</text>
+  <text x="750.0" y="134.0" text-anchor="middle" class="t t-xs t-mono">KPI.PROCUREMENT.MATERIAL_UNIT_COST</text>
+  <rect x="560" y="154" width="380" height="46" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="750.0" y="173.0" text-anchor="middle" class="t t-b">Clientes activos</text>
+  <text x="750.0" y="189.0" text-anchor="middle" class="t t-xs t-mono">KPI.SALES.ACTIVE_CUSTOMERS</text>
+  <rect x="560" y="209" width="380" height="46" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="750.0" y="228.0" text-anchor="middle" class="t t-b">Rotación y costo de reemplazo</text>
+  <text x="750.0" y="244.0" text-anchor="middle" class="t t-xs t-mono">KPI.HR.TURNOVER</text>
+  <rect x="560" y="264" width="380" height="46" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="750.0" y="283.0" text-anchor="middle" class="t t-b">Costo variable de producción</text>
+  <text x="750.0" y="299.0" text-anchor="middle" class="t t-xs t-mono">KPI.PRODUCTION.VARIABLE_UNIT_COST</text>
+  <rect x="560" y="319" width="380" height="46" rx="10" class="caja"/>
+  <text x="750.0" y="338.0" text-anchor="middle" class="t t-b">OTIF, WAPE y quiebres</text>
+  <text x="750.0" y="354.0" text-anchor="middle" class="t t-xs t-mono">diagnóstico</text>
+  <rect x="560" y="374" width="380" height="46" rx="10" class="caja"/>
+  <text x="750.0" y="393.0" text-anchor="middle" class="t t-b">Disponibilidad de servicios</text>
+  <text x="750.0" y="409.0" text-anchor="middle" class="t t-xs t-mono">diagnóstico</text>
+  <line x1="272" y1="74" x2="558" y2="66" class="ln" style="stroke-width:1.6;stroke:var(--c-apl)" marker-end="url(#f151-apl)"/>
+  <line x1="272" y1="74" x2="558" y2="121" class="ln" style="stroke-width:1.6;stroke:var(--c-apl)" marker-end="url(#f151-apl)"/>
+  <line x1="272" y1="136" x2="558" y2="176" class="ln" style="stroke-width:1.6;stroke:var(--c-tra)" marker-end="url(#f151-tra)"/>
+  <line x1="272" y1="260" x2="558" y2="121" class="ln" style="stroke-width:1.6;stroke:var(--c-enl)" marker-end="url(#f151-enl)"/>
+  <line x1="272" y1="74" x2="558" y2="176" class="ln" style="stroke-width:1.6;stroke:var(--c-apl)" marker-end="url(#f151-apl)"/>
+  <line x1="272" y1="198" x2="558" y2="231" class="ln" style="stroke-width:1.6;stroke:var(--c-red)" marker-end="url(#f151-red)"/>
+  <line x1="272" y1="260" x2="558" y2="286" class="ln" style="stroke-width:1.6;stroke:var(--c-enl)" marker-end="url(#f151-enl)"/>
+  <line x1="272" y1="74" x2="558" y2="286" class="ln" style="stroke-width:1.6;stroke:var(--c-apl)" marker-end="url(#f151-apl)"/>
+  <line x1="272" y1="322" x2="558" y2="341" class="ln" style="stroke-width:1.6;stroke:var(--c-fis)" marker-end="url(#f151-fis)"/>
+  <line x1="272" y1="384" x2="558" y2="396" class="ln" style="stroke-width:1.6;stroke:var(--muted)" marker-end="url(#f151-muted)"/>
+  <text x="415" y="428" text-anchor="middle" class="t t-s t-m">Una entrada, una fuente de verdad (dos flechas hacia un mismo nodo: dos sistemas aportan).</text>
+</svg></div><figcaption><b>Cada número nace donde ocurre el hecho.</b> A la izquierda, los seis sistemas fuente, cada uno con lo que registra. A la derecha, las entradas del árbol y sus identificadores en el proyecto <code>evi-ejemplo</code>. Las flechas muestran de qué sistema sale cada entrada: precio, frecuencia y unidades por pedido salen del ERP; los clientes activos salen del CRM y del ERP; la rotación, de HRIS; el costo variable de producción, del MES y del ERP; el costo de material, del ERP y del MES; el OTIF, el <b>WAPE</b> (<i>Weighted Absolute Percentage Error</i>, el error porcentual ponderado del pronóstico, <a href="https://aaramirez.github.io/arboles-de-valor/14-otros-indicadores-compartidos.html" target="_blank" rel="noopener">capítulo 14</a>) y los quiebres, de SCM.</figcaption></figure><div class="prose"><p>Dos reglas valen más que cualquier herramienta. <b>Cada entrada tiene una fuente de verdad</b>: si los clientes activos se pueden contar en el CRM y en el ERP y dan dos cifras, hay que decidir cuál manda y por qué. Y <b>cada número guarda de dónde vino</b>: en el modelo de referencia, cada observación lleva su identificador de indicador (<code>kpiId</code>), el periodo, el valor, la unidad, el sistema de origen (<code>sourceId</code>), un estado de calidad (<code>qualityStatus</code>) y la foto a la que pertenece (<code>snapshotId</code>). Ese pasaporte es lo que hará posible el linaje, más adelante.</p></div></section>
+<section><h2>Integrar: ETL, ELT y el almacén o <i>lakehouse</i> (a fondo en «Ingeniería de datos»)</h2><div class="prose"><p>Los sistemas fuente no se consultan directamente desde el árbol: sus bases están hechas para registrar operaciones, no para responder preguntas, y cada una tiene su propio formato. Por eso se <b>copian</b> a una plataforma central donde se unifican.</p><ul><li>Para consultar y mostrar esos datos se usa <b>inteligencia de negocios</b> (<i>business intelligence</i>, BI), y para pedirlos, <b>SQL</b> (<i>structured query language</i>, el lenguaje de consulta de bases de datos). Un <b>almacén de datos</b> (<i>data warehouse</i>) es una base preparada para consultas analíticas, con tablas limpias y organizadas por tema (<a href="https://aaramirez.github.io/ingenieria-de-datos/05-data-warehouse.html" target="_blank" rel="noopener">capítulo 5 de Ingeniería de datos</a>).</li><li>Un <b>lago de datos</b> (<i>data lake</i>) guarda los datos tal como llegan, de cualquier forma, y un <b>lakehouse</b> combina ambos: el almacenamiento barato del lago con las tablas y los controles del almacén (<a href="https://aaramirez.github.io/ingenieria-de-datos/06-data-lake-y-lakehouse.html" target="_blank" rel="noopener">capítulo 6</a>).</li><li><b>ETL</b> (<i>extract, transform, load</i>, extraer, transformar y cargar) transforma el dato antes de guardarlo; <b>ELT</b> (<i>extract, load, transform</i>) lo guarda crudo y lo transforma dentro del almacén. Hoy lo habitual es ELT, porque el cómputo del almacén escala y el dato crudo se conserva para rehacer cualquier cálculo (<a href="https://aaramirez.github.io/ingenieria-de-datos/04-etl-y-elt.html" target="_blank" rel="noopener">capítulo 4</a>).</li></ul><ul><li>Dentro del almacén los datos se ordenan en zonas. <b>Raw</b> (<i>crudo</i>) es la copia de la fuente sin cambios. <b>Staging</b> (<i>preparación</i>) limpia esa copia: nombres, tipos y duplicados. Los <b>marts</b> (<i>data marts</i>, tablas de negocio) son las tablas ya armadas por tema, como «costo de materiales por mes», que la capa semántica consulta.</li></ul></div><figure class="fig fig-flujo" id="15-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:960px" role="img" aria-label="Del sistema fuente al árbol. Los sistemas fuente se copian a una zona cruda del almacén, se limpian y se modelan en tablas de negocio, y encima de ellas una capa semántica define cada indicador una sola vez; de ahí lo consumen el árbol de valor, los tableros de BI, las hojas de cálculo y los agentes. Abajo, la diferencia entre ETL (transformar antes de cargar) y ELT (cargar primero y transformar en el almacén).">
+  <defs><marker id="f152-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="f152-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="f152-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="f152-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="f152-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="f152-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="f152-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="f152-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="f152-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker></defs>
+  <text x="20" y="26" text-anchor="start" class="t t-b">El camino de un dato hasta el árbol</text>
+  <rect x="20" y="50" width="160" height="84" rx="10" class="c-apl"/>
+  <text x="100.0" y="88.0" text-anchor="middle" class="t t-b">Sistemas fuente</text>
+  <text x="100.0" y="104.0" text-anchor="middle" class="t t-s">ERP, CRM, HRIS, MES</text>
+  <line x1="182" y1="92" x2="206" y2="92" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#f152-muted)"/>
+  <rect x="208" y="50" width="160" height="84" rx="10" class="c-tra"/>
+  <text x="288.0" y="88.0" text-anchor="middle" class="t t-b">Ingesta</text>
+  <text x="288.0" y="104.0" text-anchor="middle" class="t t-s">copia sin cambiar (raw)</text>
+  <line x1="370" y1="92" x2="394" y2="92" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#f152-muted)"/>
+  <rect x="396" y="50" width="160" height="84" rx="10" class="c-red"/>
+  <text x="476.0" y="80.0" text-anchor="middle" class="t t-b">Almacén o lakehouse</text>
+  <text x="476.0" y="96.0" text-anchor="middle" class="t t-s">limpia (staging) y</text>
+  <text x="476.0" y="112.0" text-anchor="middle" class="t t-s">modela (marts)</text>
+  <line x1="558" y1="92" x2="582" y2="92" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#f152-muted)"/>
+  <rect x="584" y="50" width="160" height="84" rx="10" class="c-enl"/>
+  <text x="664.0" y="80.0" text-anchor="middle" class="t t-b">Capa semántica</text>
+  <text x="664.0" y="96.0" text-anchor="middle" class="t t-s">una definición por</text>
+  <text x="664.0" y="112.0" text-anchor="middle" class="t t-s">indicador</text>
+  <line x1="746" y1="92" x2="770" y2="92" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#f152-muted)"/>
+  <rect x="772" y="50" width="160" height="84" rx="10" class="c-fis"/>
+  <text x="852.0" y="80.0" text-anchor="middle" class="t t-b">Consumidores</text>
+  <text x="852.0" y="96.0" text-anchor="middle" class="t t-s">árbol, BI, hojas,</text>
+  <text x="852.0" y="112.0" text-anchor="middle" class="t t-s">agentes</text>
+  <text x="20" y="168" text-anchor="start" class="t t-b">ETL: transformar antes de cargar</text>
+  <rect x="20" y="180" width="130" height="46" rx="10" class="caja"/>
+  <text x="85.0" y="207.0" text-anchor="middle" class="t t-s">Extraer</text>
+  <line x1="152" y1="203" x2="168" y2="203" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#f152-muted)"/>
+  <rect x="170" y="180" width="130" height="46" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="235.0" y="207.0" text-anchor="middle" class="t t-s">Transformar fuera</text>
+  <line x1="302" y1="203" x2="318" y2="203" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#f152-muted)"/>
+  <rect x="320" y="180" width="130" height="46" rx="10" class="caja"/>
+  <text x="385.0" y="207.0" text-anchor="middle" class="t t-s">Cargar tabla final</text>
+  <text x="500" y="168" text-anchor="start" class="t t-b">ELT: cargar primero, transformar dentro</text>
+  <rect x="500" y="180" width="130" height="46" rx="10" class="caja"/>
+  <text x="565.0" y="207.0" text-anchor="middle" class="t t-s">Extraer</text>
+  <line x1="632" y1="203" x2="648" y2="203" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#f152-muted)"/>
+  <rect x="650" y="180" width="130" height="46" rx="10" class="caja"/>
+  <text x="715.0" y="207.0" text-anchor="middle" class="t t-s">Cargar crudo</text>
+  <line x1="782" y1="203" x2="798" y2="203" class="ln" style="stroke-width:2;stroke:var(--muted)" marker-end="url(#f152-muted)"/>
+  <rect x="800" y="180" width="130" height="46" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="865.0" y="199.0" text-anchor="middle" class="t t-s">Transformar con</text>
+  <text x="865.0" y="215.0" text-anchor="middle" class="t t-s">SQL</text>
+  <rect x="20" y="252" width="440" height="144" rx="10" class="caja"/>
+  <text x="240.0" y="304.0" text-anchor="middle" class="t t-b">ETL (extract, transform, load)</text>
+  <text x="240.0" y="320.0" text-anchor="middle" class="t t-s">La transformación ocurre en un servidor aparte, antes de que el dato</text>
+  <text x="240.0" y="336.0" text-anchor="middle" class="t t-s">llegue al almacén. Fue lo normal cuando el almacén era caro y lento;</text>
+  <text x="240.0" y="352.0" text-anchor="middle" class="t t-s">sigue siendo útil para limpiar datos sensibles antes de guardarlos.</text>
+  <rect x="500" y="252" width="440" height="144" rx="10" class="caja"/>
+  <text x="720.0" y="304.0" text-anchor="middle" class="t t-b">ELT (extract, load, transform)</text>
+  <text x="720.0" y="320.0" text-anchor="middle" class="t t-s">Se guarda el dato crudo y se transforma dentro del almacén, donde el</text>
+  <text x="720.0" y="336.0" text-anchor="middle" class="t t-s">cómputo es barato y escala. El crudo queda disponible para rehacer</text>
+  <text x="720.0" y="352.0" text-anchor="middle" class="t t-s">cualquier transformación. Es lo habitual hoy, y es el modo de dbt.</text>
+</svg></div><figcaption><b>El camino de un dato hasta el árbol.</b> Cinco etapas en fila: sistemas fuente, ingesta (copia sin cambios, zona cruda), almacén o lakehouse (limpieza y tablas de negocio), capa semántica (una definición por indicador) y consumidores (el árbol, los tableros de BI, las hojas de cálculo y los agentes). Debajo, la diferencia entre ETL, que transforma fuera antes de cargar, y ELT, que carga crudo y transforma dentro.</figcaption></figure><div class="prose"><p>Este curso no enseña a construir esa plataforma, que es otro curso completo. Lo que importa aquí es una consecuencia de diseño: entre el sistema fuente y el árbol hay <b>capas</b>, y cada capa es un lugar donde una definición puede cambiar sin que nadie se entere. Por eso lo siguiente es la capa que fija las definiciones.</p></div></section>
+<section><h2>La capa semántica y de métricas: una sola definición por indicador, como en dbt MetricFlow, Cube o LookML</h2><div class="prose"><p>Sin capa semántica, la fórmula de cada indicador vive dentro de cada gráfico, en la hoja de cálculo de quien lo armó. Con ella, la fórmula vive en un archivo versionado y los gráficos solo piden la métrica por su nombre. En Alimentos Ejemplo la palabra «margen» tiene al menos cuatro significados con el mismo punto de partida: el margen de <b>contribución</b> (ingresos menos costo variable, 49,0 millones, 49,0 %), el margen <b>bruto</b> (ingresos menos <b>COGS</b>, <i>cost of goods sold</i>, el costo de lo vendido, 40,0 millones, 40,0 %), el <b>markup</b> sobre el costo (40,0 sobre 60,0, es decir 66,7 %) y el margen <b>EBITDA</b> (20,0 %, con los gastos operativos u <b>OPEX</b>, <i>operating expenses</i>, ya restados). Los cuatro son correctos; el error es llamarlos igual.</p></div><figure class="fig fig-comparacion" id="15-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:960px" role="img" aria-label="Sin capa semántica, tres tableros calculan tres márgenes distintos con la misma palabra: el de ventas 49,0 por ciento (ingresos menos costo variable), el de finanzas 40,0 por ciento (ingresos menos costo de ventas) y el de la dirección 66,7 por ciento (margen sobre costo). Con capa semántica, una definición registrada, margen bruto igual a ingresos menos COGS entre ingresos, igual a 40 por ciento, alimenta a los tres tableros, y los otros márgenes tienen nombres distintos.">
+  <defs><marker id="f153-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="f153-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="f153-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="f153-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="f153-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="f153-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="f153-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="f153-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="f153-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker></defs>
+  <text x="20" y="26" text-anchor="start" class="t t-b">Sin capa semántica</text>
+  <text x="500" y="26" text-anchor="start" class="t t-b">Con capa semántica</text>
+  <rect x="20" y="44" width="330" height="82" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="185.0" y="81.0" text-anchor="middle" class="t t-b">Tablero de Ventas</text>
+  <text x="185.0" y="97.0" text-anchor="middle" class="t t-s">Margen = (ingresos − COGS variable) / ingresos</text>
+  <rect x="362" y="69" width="78" height="32" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="401.0" y="89.0" text-anchor="middle" class="t t-b">49,0 %</text>
+  <rect x="20" y="140" width="330" height="82" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="185.0" y="177.0" text-anchor="middle" class="t t-b">Tablero de Finanzas</text>
+  <text x="185.0" y="193.0" text-anchor="middle" class="t t-s">Margen = (ingresos − COGS) / ingresos</text>
+  <rect x="362" y="165" width="78" height="32" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="401.0" y="185.0" text-anchor="middle" class="t t-b">40,0 %</text>
+  <rect x="20" y="236" width="330" height="82" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="185.0" y="273.0" text-anchor="middle" class="t t-b">Tablero de la Dirección</text>
+  <text x="185.0" y="289.0" text-anchor="middle" class="t t-s">Margen = (ingresos − COGS) / COGS</text>
+  <rect x="362" y="261" width="78" height="32" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="401.0" y="281.0" text-anchor="middle" class="t t-b">66,7 %</text>
+  <text x="230" y="350" text-anchor="middle" class="t t-s k-warm">Tres números con el mismo nombre: 9 y 26,7 puntos de diferencia.</text>
+  <rect x="500" y="44" width="440" height="82" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="720.0" y="81.0" text-anchor="middle" class="t t-b">Capa semántica: margen_bruto</text>
+  <text x="720.0" y="97.0" text-anchor="middle" class="t t-s t-mono">= (ingresos_netos − cogs) / ingresos_netos</text>
+  <line x1="570" y1="128" x2="570" y2="168" class="ln" style="stroke-width:2;stroke:var(--accent)" marker-end="url(#f153-accent)"/>
+  <rect x="500" y="170" width="140" height="58" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+  <text x="570.0" y="195.0" text-anchor="middle" class="t t-b">Tablero de Ventas</text>
+  <text x="570.0" y="211.0" text-anchor="middle" class="t t-s">margen bruto 40,0 %</text>
+  <line x1="720" y1="128" x2="720" y2="168" class="ln" style="stroke-width:2;stroke:var(--accent)" marker-end="url(#f153-accent)"/>
+  <rect x="650" y="170" width="140" height="58" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+  <text x="720.0" y="187.0" text-anchor="middle" class="t t-b">Tablero de</text>
+  <text x="720.0" y="203.0" text-anchor="middle" class="t t-b">Finanzas</text>
+  <text x="720.0" y="219.0" text-anchor="middle" class="t t-s">margen bruto 40,0 %</text>
+  <line x1="870" y1="128" x2="870" y2="168" class="ln" style="stroke-width:2;stroke:var(--accent)" marker-end="url(#f153-accent)"/>
+  <rect x="800" y="170" width="140" height="58" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+  <text x="870.0" y="187.0" text-anchor="middle" class="t t-b">Tablero de</text>
+  <text x="870.0" y="203.0" text-anchor="middle" class="t t-b">Dirección</text>
+  <text x="870.0" y="219.0" text-anchor="middle" class="t t-s">margen bruto 40,0 %</text>
+  <rect x="500" y="252" width="440" height="96" rx="10" class="caja"/>
+  <text x="720.0" y="280.0" text-anchor="middle" class="t t-b">Los otros márgenes siguen existiendo, con otro nombre</text>
+  <text x="720.0" y="296.0" text-anchor="middle" class="t t-s t-mono">margen_contribucion = 49,0 %</text>
+  <text x="720.0" y="312.0" text-anchor="middle" class="t t-s t-mono">markup_sobre_costo = 66,7 %</text>
+  <text x="720.0" y="328.0" text-anchor="middle" class="t t-s t-mono">margen_ebitda = 20,0 %</text>
+  <rect x="20" y="372" width="920" height="52" rx="10" class="caja"/>
+  <text x="480.0" y="402.0" text-anchor="middle" class="t t-s">La capa semántica no calcula distinto: obliga a que cada palabra tenga una sola definición y a que cada definición tenga un dueño.</text>
+</svg></div><figcaption><b>Sin capa semántica, tres tableros dan tres márgenes distintos con la misma palabra.</b> Ventas muestra 49,0 %, Finanzas 40,0 % y la Dirección 66,7 %. Con la capa semántica, una definición registrada, <code>margen_bruto</code>, alimenta a los tres tableros con 40,0 %, y los otros márgenes siguen existiendo pero con otro nombre: <code>margen_contribucion</code>, <code>markup_sobre_costo</code> y <code>margen_ebitda</code>. La capa no cambia ninguna cuenta: obliga a que cada palabra tenga una sola definición y un dueño.</figcaption></figure><div class="lab" id="15-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cuatro tableros, cuatro «márgenes»</h3></div><p class="hint">Mueve el precio neto y el costo de material y mira cuatro tableros que calculan «margen» cada uno a su manera. Después activa la capa semántica: cada tablero pide la métrica por su nombre registrado y ya no se puede llamar igual a cosas distintas.</p><style>
+[id="15-lab-2"] .v15b-ctl{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+[id="15-lab-2"] .v15b-ctl label{display:grid;gap:2px;font:600 .84rem var(--f-display)}
+[id="15-lab-2"] .v15b-ctl output{font:700 .84rem var(--f-mono);color:var(--accent)}
+[id="15-lab-2"] .v15b-tab{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+[id="15-lab-2"] .v15b-t{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;display:grid;gap:2px}
+[id="15-lab-2"] .v15b-t small{font:700 .64rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="15-lab-2"] .v15b-t b{font:700 1.5rem var(--f-display)}
+[id="15-lab-2"] .v15b-t code{font:500 .7rem var(--f-mono);color:var(--muted);overflow-wrap:anywhere}
+[id="15-lab-2"] .v15b-t.mal{border-color:var(--warm);background:var(--warm-soft)}
+[id="15-lab-2"] .v15b-t.ok{border-color:var(--good);background:var(--good-soft)}
+[id="15-lab-2"] .v15b-sw{display:flex;gap:8px;align-items:center;font:600 .86rem var(--f-display)}
+</style>
+<div class="v15b-ctl">
+  <label>Precio neto por unidad <output id="v15b-po"></output><input type="range" id="v15b-p" min="46" max="54" step="0.5" value="50" aria-label="Precio neto por unidad"></label>
+  <label>Costo de material por unidad <output id="v15b-mo"></output><input type="range" id="v15b-m" min="11" max="16" step="0.5" value="13.5" aria-label="Costo de material por unidad"></label>
+</div>
+<div class="v15b-sw"><label><input type="checkbox" id="v15b-sem"> Usar la capa semántica (una definición registrada por nombre)</label></div>
+<div class="v15b-tab" id="v15b-tab" aria-live="polite"></div>
+<div class="readout texto" aria-live="polite" id="v15b-out"></div>
+<p class="hint">Alimentos Ejemplo vende 2,0 millones de unidades; el costo variable por unidad es el material más 12,00 de otros costos variables; el COGS fijo es 9,0 millones y el OPEX 20,0 millones (datos sintéticos). Con precio 50,00 y material 13,50 salen los números del curso: contribución 49,0 M, margen bruto 40,0 M y EBITDA 20,0 M.</p></div><div class="prose"><p>Tres herramientas del mercado ofrecen esta capa. Sus archivos son distintos, pero hacen lo mismo: declarar una vez qué se mide, sobre qué tabla y con qué cálculo, y generar el SQL cuando alguien lo pide. Los tres fragmentos siguientes son <b>ilustrativos</b>: están inspirados en la sintaxis de la documentación oficial, con nombres inventados de Alimentos Ejemplo, y no se han ejecutado contra una base de datos.</p><p><i>Esta sección tiene código; si no programas, lee el primer párrafo y salta al laboratorio.</i></p><p><b>dbt MetricFlow.</b> <b>dbt</b> (<i>data build tool</i>) transforma datos dentro del almacén con SQL versionado. Su motor de métricas, <b>MetricFlow</b>, define un <b>modelo semántico</b> (<i>semantic model</i>, una tabla con sus entidades, dimensiones y medidas) y sobre él <b>métricas</b> de varios tipos: simples, de razón (<i>ratio</i>), derivadas, acumuladas y de conversión, según su <a href="https://docs.getdbt.com/docs/build/about-metricflow" target="_blank" rel="noopener">documentación de MetricFlow</a>. La sintaxis siguiente es la del formato más reciente (dbt 1.12 o posterior), en el que la granularidad del tiempo se declara en la columna, junto a <code>dimension</code>; las versiones anteriores declaran <code>semantic_models:</code> y <code>measures:</code> en su lugar.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Ilustrativo: sintaxis de dbt 1.12 o posterior</span>
+<span class="ln">models:</span>
+<span class="ln">  - name: fct_ventas_mes</span>
+<span class="ln">    semantic_model:</span>
+<span class="ln">      enabled: true</span>
+<span class="ln">    agg_time_dimension: mes</span>
+<span class="ln">    columns:</span>
+<span class="ln">      - name: mes</span>
+<span class="ln">        granularity: month</span>
+<span class="ln">        dimension: { type: time }</span>
+<span class="ln">      - name: producto_id</span>
+<span class="ln">        entity: { type: foreign, name: producto }</span>
+<span class="ln">    metrics:</span>
+<span class="ln">      - name: ingresos_netos</span>
+<span class="ln">        type: simple</span>
+<span class="ln">        agg: sum</span>
+<span class="ln">        expr: ingresos_netos_usd</span>
+<span class="ln">      - name: utilidad_bruta</span>
+<span class="ln">        type: simple</span>
+<span class="ln">        agg: sum</span>
+<span class="ln">        expr: utilidad_bruta_usd</span>
+<span class="ln"></span>
+<span class="ln">metrics:</span>
+<span class="ln">  - name: margen_bruto</span>
+<span class="ln">    type: ratio</span>
+<span class="ln">    numerator: utilidad_bruta</span>
+<span class="ln">    denominator: ingresos_netos</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 27 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La métrica <code>margen_bruto</code> es una <b>razón</b>: dbt documenta el tipo <code>ratio</code> con un <code>numerator</code> y un <code>denominator</code> (<a href="https://docs.getdbt.com/docs/build/ratio" target="_blank" rel="noopener">métricas de razón</a>), y el tipo <code>derived</code> para fórmulas entre métricas, por ejemplo <code>ingresos - costo</code> (<a href="https://docs.getdbt.com/docs/build/derived" target="_blank" rel="noopener">métricas derivadas</a>). Verifica siempre la versión de dbt de tu proyecto: la forma de declarar el modelo semántico cambió.</p><p><b>Cube.</b> <b>Cube</b> define <b>cubos</b> (<i>cubes</i>, una tabla con su lógica de negocio) con medidas y dimensiones, y su documentación dice que el modelo de datos «convierte las tablas de una fuente en métricas y atributos que todos consultan de la misma manera» (<a href="https://docs.cube.dev/docs/data-modeling/overview" target="_blank" rel="noopener">modelado de datos en Cube</a>). Una medida de tipo <code>number</code> puede dividir otras dos, como en su documentación de <a href="https://docs.cube.dev/docs/data-modeling/concepts" target="_blank" rel="noopener">conceptos</a>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Ilustrativo: inspirado en la documentación de Cube</span>
+<span class="ln">cubes:</span>
+<span class="ln">  - name: ventas</span>
+<span class="ln">    sql_table: marts.fct_ventas_mes</span>
+<span class="ln">    measures:</span>
+<span class="ln">      - name: ingresos_netos</span>
+<span class="ln">        sql: ingresos_netos_usd</span>
+<span class="ln">        type: sum</span>
+<span class="ln">      - name: utilidad_bruta</span>
+<span class="ln">        sql: utilidad_bruta_usd</span>
+<span class="ln">        type: sum</span>
+<span class="ln">      - name: margen_bruto</span>
+<span class="ln">        sql: "{utilidad_bruta} / NULLIF({ingresos_netos}, 0)"</span>
+<span class="ln">        type: number</span>
+<span class="ln">        format: percent</span>
+<span class="ln">    dimensions:</span>
+<span class="ln">      - name: mes</span>
+<span class="ln">        sql: mes</span>
+<span class="ln">        type: time</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>LookML.</b> <b>Looker</b> usa <b>LookML</b>, un lenguaje para modelos semánticos: según su <a href="https://docs.cloud.google.com/looker/docs/what-is-lookml" target="_blank" rel="noopener">documentación</a>, el SQL de cada expresión se escribe una vez y Looker genera las consultas. Una medida de tipo <code>number</code> puede referirse a otras con <code>${medida}</code>, y la documentación de <a href="https://docs.cloud.google.com/looker/docs/reference/param-measure-types" target="_blank" rel="noopener">tipos de medida</a> muestra justo el ejemplo de un margen como cociente de dos medidas:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Ilustrativo: inspirado en la documentación de LookML</span>
+<span class="ln">view: ventas {</span>
+<span class="ln">  sql_table_name: marts.fct_ventas_mes ;;</span>
+<span class="ln"></span>
+<span class="ln">  measure: ingresos_netos {</span>
+<span class="ln">    type: sum</span>
+<span class="ln">    sql: ${TABLE}.ingresos_netos_usd ;;</span>
+<span class="ln">  }</span>
+<span class="ln">  measure: utilidad_bruta {</span>
+<span class="ln">    type: sum</span>
+<span class="ln">    sql: ${TABLE}.utilidad_bruta_usd ;;</span>
+<span class="ln">  }</span>
+<span class="ln">  measure: margen_bruto {</span>
+<span class="ln">    type: number</span>
+<span class="ln">    sql: ${utilidad_bruta} / NULLIF(${ingresos_netos}, 0) ;;</span>
+<span class="ln">  }</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Los tres comparten la misma idea: una medida base (<code>sum</code>), una razón entre dos medidas con protección contra división por cero, y un nombre que es el único camino para pedir ese número. Ninguna es una recomendación: son tres ejemplos del mercado, y el <a href="https://aaramirez.github.io/arboles-de-valor/16-herramientas-del-mercado.html" target="_blank" rel="noopener">capítulo 16</a> las coloca en el panorama de herramientas.</p><p>Para un árbol de valor, la capa semántica trae además una ventaja que no es evidente: los nodos del árbol son métricas, y las ramas son métricas <b>derivadas</b> de otras. El EBITDA es <code>ingresos - cogs - opex</code>. Si el árbol pide el EBITDA a la capa en lugar de recalcularlo, los tableros y el árbol no pueden discrepar.</p></div></section>
+<section><h2>Linaje, frescura y calidad: de qué tabla sale cada número y cuándo dejó de ser confiable</h2><div class="prose"><p>Con las definiciones fijas, quedan tres preguntas sobre cada número.</p><ol class="steps"><li><span><b>Linaje</b> (<i>lineage</i>): ¿de qué tablas sale? Es el recorrido hacia atrás, del nodo del árbol a la métrica, al modelo del almacén, a la tabla cruda y al sistema fuente. Un estándar abierto, <b>OpenLineage</b>, describe este recorrido con un modelo genérico de conjuntos de datos (<i>datasets</i>), trabajos (<i>jobs</i>) y ejecuciones (<i>runs</i>) (<a href="https://openlineage.io/docs/" target="_blank" rel="noopener">documentación de OpenLineage</a>); el curso de <a href="https://aaramirez.github.io/ingenieria-de-datos/12-calidad-linaje-y-gobierno.html" target="_blank" rel="noopener">Ingeniería de datos</a> lo trata a fondo.</span></li><li><span><b>Frescura</b> (<i>freshness</i>): ¿qué tan reciente es la última carga? dbt permite declararla por fuente con dos umbrales, <code>warn_after</code> (aviso) y <code>error_after</code> (error), cada uno con una cantidad y una unidad de tiempo, y la comprueba con el comando <code>dbt source freshness</code> (<a href="https://docs.getdbt.com/reference/resource-properties/freshness" target="_blank" rel="noopener">frescura en dbt</a>).</span></li><li><span><b>Calidad</b> (<i>quality</i>): ¿el dato cumple lo que se espera? Que no haya nulos en una clave, que los totales por cuenta sumen el total del libro. En el modelo de referencia, cada observación lleva un <code>qualityStatus</code>, y el comando de reconciliación del proyecto compara los totales declarados con los calculados.</span></li></ol></div><figure class="fig fig-flujo" id="15-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:960px" role="img" aria-label="El linaje de un número. De izquierda a derecha: el ERP (compras e inventario, que dan el costo) y el MES (el consumo real en planta), la tabla cruda de movimientos de inventario, el modelo de staging, la tabla de negocio de costo de materiales por mes, la métrica de la capa semántica costo de material unitario y el nodo del árbol FIN.MATERIALS, que alimenta COGS y EBITDA. Debajo de cada eslabón, un semáforo de frescura: verde si la carga es reciente y rojo si venció su límite; si un eslabón se atrasa, todo lo que está a su derecha deja de ser confiable.">
+  <defs><marker id="f154-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="f154-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="f154-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="f154-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="f154-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="f154-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="f154-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="f154-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="f154-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker></defs>
+  <text x="20" y="26" text-anchor="start" class="t t-b">De dónde sale el costo de materiales, y qué se afecta si algo se atrasa</text>
+  <rect x="20" y="50" width="140" height="70" rx="10" class="c-apl"/>
+  <text x="90.0" y="81.0" text-anchor="middle" class="t t-s t-b">ERP y MES</text>
+  <text x="90.0" y="97.0" text-anchor="middle" class="t t-xs t-m">costo y consumo</text>
+  <line x1="162" y1="85" x2="172" y2="85" class="ln" style="stroke-width:1.6;stroke:var(--muted)" marker-end="url(#f154-muted)"/>
+  <circle cx="90" cy="148" r="9" style="fill:var(--good)"/>
+  <rect x="174" y="50" width="140" height="70" rx="10" class="c-tra"/>
+  <text x="244.0" y="81.0" text-anchor="middle" class="t t-s t-b">raw.erp_movimientos</text>
+  <text x="244.0" y="97.0" text-anchor="middle" class="t t-xs t-m">copia diaria</text>
+  <line x1="316" y1="85" x2="326" y2="85" class="ln" style="stroke-width:1.6;stroke:var(--muted)" marker-end="url(#f154-muted)"/>
+  <circle cx="244" cy="148" r="9" style="fill:var(--good)"/>
+  <rect x="328" y="50" width="140" height="70" rx="10" class="c-red"/>
+  <text x="398.0" y="81.0" text-anchor="middle" class="t t-s t-b">stg_movimientos</text>
+  <text x="398.0" y="97.0" text-anchor="middle" class="t t-xs t-m">limpia y tipifica</text>
+  <line x1="470" y1="85" x2="480" y2="85" class="ln" style="stroke-width:1.6;stroke:var(--muted)" marker-end="url(#f154-muted)"/>
+  <circle cx="398" cy="148" r="9" style="fill:var(--good)"/>
+  <rect x="482" y="50" width="140" height="70" rx="10" class="c-enl"/>
+  <text x="552.0" y="81.0" text-anchor="middle" class="t t-s t-b">fct_costo_materiales_mes</text>
+  <text x="552.0" y="97.0" text-anchor="middle" class="t t-xs t-m">tabla de negocio</text>
+  <line x1="624" y1="85" x2="634" y2="85" class="ln" style="stroke-width:1.6;stroke:var(--muted)" marker-end="url(#f154-muted)"/>
+  <circle cx="552" cy="148" r="9" style="fill:var(--warm)"/>
+  <rect x="636" y="50" width="140" height="70" rx="10" class="c-fis"/>
+  <text x="706.0" y="81.0" text-anchor="middle" class="t t-s t-b">costo_material_unitario</text>
+  <text x="706.0" y="97.0" text-anchor="middle" class="t t-xs t-m">métrica semántica</text>
+  <line x1="778" y1="85" x2="788" y2="85" class="ln" style="stroke-width:1.6;stroke:var(--muted)" marker-end="url(#f154-muted)"/>
+  <circle cx="706" cy="148" r="9" style="fill:var(--warm)"/>
+  <rect x="790" y="50" width="140" height="70" rx="10" class="caja"/>
+  <text x="860.0" y="81.0" text-anchor="middle" class="t t-s t-b">MATERIAL_UNIT_COST</text>
+  <text x="860.0" y="97.0" text-anchor="middle" class="t t-xs t-m">entrada del árbol</text>
+  <circle cx="860" cy="148" r="9" style="fill:var(--warm)"/>
+  <text x="20" y="190" text-anchor="start" class="t t-s t-m">Semáforo de frescura: la carga de la tabla de negocio pasó su límite, y todo lo de la derecha se marca como no confiable.</text>
+  <line x1="630" y1="124" x2="630" y2="214" class="ln" style="stroke-width:2;stroke:var(--warm)" stroke-dasharray="5 4" marker-end="url(#f154-warm)"/>
+  <rect x="20" y="216" width="440" height="96" rx="10" class="caja"/>
+  <text x="240.0" y="252.0" text-anchor="middle" class="t t-b">Qué guarda cada observación</text>
+  <text x="240.0" y="268.0" text-anchor="middle" class="t t-s t-mono">kpiId · periodStart · periodEnd · value · unit</text>
+  <text x="240.0" y="284.0" text-anchor="middle" class="t t-s t-mono">sourceId · qualityStatus · snapshotId</text>
+  <rect x="490" y="216" width="450" height="96" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="715.0" y="252.0" text-anchor="middle" class="t t-b">Lo que se afecta hacia arriba</text>
+  <text x="715.0" y="268.0" text-anchor="middle" class="t t-s">FIN.MATERIALS = unidades × costo → FIN.COGS → FIN.EBITDA. Un costo de</text>
+  <text x="715.0" y="284.0" text-anchor="middle" class="t t-s">material desactualizado vuelve dudoso el EBITDA entero.</text>
+  <rect x="20" y="332" width="920" height="72" rx="10" class="caja"/>
+  <text x="480.0" y="356.0" text-anchor="middle" class="t t-b">Tres preguntas del linaje</text>
+  <text x="480.0" y="372.0" text-anchor="middle" class="t t-s">¿De qué tabla sale este número? (hacia atrás) · ¿Qué nodos se afectan si cambia o se atrasa? (hacia adelante) · ¿Cuándo dejó de ser confiable?</text>
+  <text x="480.0" y="388.0" text-anchor="middle" class="t t-s">(frescura y calidad)</text>
+</svg></div><figcaption><b>El linaje de un número.</b> De izquierda a derecha: el ERP, la tabla cruda de movimientos de inventario, el modelo de limpieza, la tabla de negocio de costo de materiales por mes, la métrica semántica <code>costo_material_unitario</code> y la entrada del árbol. Debajo de cada eslabón, un semáforo de frescura: si la carga de la tabla de negocio pasó su límite, todo lo que está a su derecha se marca como no confiable y arrastra a <code>FIN.MATERIALS</code>, a <code>FIN.COGS</code> y al EBITDA.</figcaption></figure><div class="prose"><p>La frescura importa por su efecto en cascada: un costo de material desactualizado no solo daña esa hoja, vuelve dudoso el COGS y, con él, el EBITDA entero, aunque la fórmula del árbol cuadre. Por eso se vigila en la fuente.</p></div><div class="lab" id="15-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El viaje de un número</h3></div><p class="hint">Haz clic en un nodo del árbol de Alimentos Ejemplo, por ejemplo el costo de materiales, y retrocede paso a paso por su linaje: métrica de la capa semántica, tabla del almacén, tabla cruda y sistema fuente. Después marca un sistema como atrasado y mira qué nodos dejan de ser confiables.</p><style>
+[id="15-lab-1"] .v15a-lienzo{width:100%;max-width:640px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+[id="15-lab-1"] .v15a-lienzo svg{display:block;width:100%;height:auto;font-family:var(--f-display)}
+[id="15-lab-1"] .v15a-g{cursor:pointer}
+[id="15-lab-1"] .v15a-g:focus{outline:none}
+[id="15-lab-1"] .v15a-g:focus-visible rect{stroke:var(--accent);stroke-width:3}
+[id="15-lab-1"] .v15a-fr{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font:500 .84rem var(--f-display)}
+[id="15-lab-1"] .v15a-fr label{display:flex;gap:6px;align-items:center}
+[id="15-lab-1"] .v15a-pasos{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+[id="15-lab-1"] .v15a-pasos li{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;background:var(--card);padding:7px 12px;display:grid;gap:1px}
+[id="15-lab-1"] .v15a-pasos li.rancio{border-left-color:var(--warm);background:var(--warm-soft)}
+[id="15-lab-1"] .v15a-pasos li small{font:700 .64rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="15-lab-1"] .v15a-pasos li b{font:700 .84rem var(--f-mono);overflow-wrap:anywhere}
+[id="15-lab-1"] .v15a-pasos li span{font:500 .78rem var(--f-display);color:var(--muted)}
+[id="15-lab-1"] .v15a-btn{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+<div class="v15a-fr" role="group" aria-label="Sistemas fuente con la carga atrasada">
+  <span>Marca un sistema fuente con la carga atrasada:</span>
+  <label><input type="checkbox" data-s="ERP"> ERP</label>
+  <label><input type="checkbox" data-s="CRM"> CRM</label>
+  <label><input type="checkbox" data-s="HRIS"> HRIS</label>
+  <label><input type="checkbox" data-s="MES"> MES</label>
+</div>
+<div class="v15a-lienzo"><svg id="v15a-svg" viewBox="0 0 640 300" role="img" aria-label="Árbol reducido de Alimentos Ejemplo: el EBITDA arriba, debajo ingresos, costo de ventas y gastos operativos, y abajo siete entradas. Pulsa un nodo para ver su linaje; los nodos afectados por un sistema atrasado aparecen resaltados."></svg></div>
+<div class="v15a-btn">
+  <button type="button" id="v15a-atras">Retroceder un paso</button>
+  <button type="button" id="v15a-todo">Mostrar todo el camino</button>
+  <button type="button" id="v15a-rei">Reiniciar</button>
+</div>
+<ol class="v15a-pasos" id="v15a-pasos" aria-live="polite"></ol>
+<div class="readout texto" aria-live="polite" id="v15a-out"></div>
+<p class="hint">Los nombres de tablas, modelos y métricas son inventados para ilustrar un almacén típico; las cifras son las del modelo de referencia de Alimentos Ejemplo (datos sintéticos). El árbol es una versión reducida: faltan la logística directa y seis partidas de gasto. Elige un nodo del árbol, retrocede paso a paso hasta el sistema fuente y después marca un sistema como atrasado para ver todo lo que deja de ser confiable.</p></div></section>
+<section><h2>Planes de cuentas y mapeo contable: del libro mayor a los nodos del árbol</h2><div class="prose"><p>Los nodos financieros del árbol (ingresos, materiales, producción, logística, OPEX) no existen como tales en la contabilidad. El libro mayor tiene <b>cuentas</b> (<i>accounts</i>) agrupadas en un <b>plan de cuentas</b> (<i>chart of accounts</i>): ventas por línea de producto, devoluciones y descuentos, materias primas, mano de obra, fletes, gastos. Para llevarlas al árbol hace falta un <b>mapeo contable</b>: una tabla de reglas que dice qué cuenta alimenta qué nodo y con qué signo (los ingresos son créditos; los costos y gastos, débitos).</p></div><figure class="fig fig-esquema" id="15-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 460" style="min-width:960px" role="img" aria-label="Del libro mayor al árbol. A la izquierda cuentas contables de ejemplo: ventas por línea de producto y devoluciones y descuentos, materias primas, mano de obra e indirectos de fábrica, fletes, y las partidas de gastos. En el centro, la regla de mapeo con su signo. A la derecha, los nodos del árbol: ingresos 100,0 millones, materiales 27,0, producción 24,0, logística 9,0 y OPEX 20,0. Abajo, la comprobación: la suma de las cuentas mapeadas debe igualar el total del libro mayor, y una cuenta sin mapear hace que no cuadre.">
+  <defs><marker id="f155-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="f155-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="f155-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="f155-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="f155-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="f155-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="f155-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="f155-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="f155-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker></defs>
+  <text x="20" y="26" text-anchor="start" class="t t-b">Plan de cuentas inventado → nodos del árbol (USD millones)</text>
+  <rect x="20" y="48" width="330" height="44" rx="10" class="caja"/>
+  <text x="185.0" y="66.0" text-anchor="middle" class="t t-b">4101-4104 Ventas por línea</text>
+  <text x="185.0" y="82.0" text-anchor="middle" class="t t-xs t-mono">saldo del periodo: 103,0</text>
+  <rect x="20" y="102" width="330" height="44" rx="10" class="caja"/>
+  <text x="185.0" y="120.0" text-anchor="middle" class="t t-b">4175 Devoluciones y descuentos</text>
+  <text x="185.0" y="136.0" text-anchor="middle" class="t t-xs t-mono">saldo del periodo: −3,0</text>
+  <rect x="20" y="156" width="330" height="44" rx="10" class="caja"/>
+  <text x="185.0" y="174.0" text-anchor="middle" class="t t-b">5101 Materias primas</text>
+  <text x="185.0" y="190.0" text-anchor="middle" class="t t-xs t-mono">saldo del periodo: 27,0</text>
+  <rect x="20" y="210" width="330" height="44" rx="10" class="caja"/>
+  <text x="185.0" y="228.0" text-anchor="middle" class="t t-b">5201-5202 Planta e indirectos</text>
+  <text x="185.0" y="244.0" text-anchor="middle" class="t t-xs t-mono">saldo del periodo: 24,0</text>
+  <rect x="20" y="264" width="330" height="44" rx="10" class="caja"/>
+  <text x="185.0" y="282.0" text-anchor="middle" class="t t-b">5301 Fletes y distribución</text>
+  <text x="185.0" y="298.0" text-anchor="middle" class="t t-xs t-mono">saldo del periodo: 9,0</text>
+  <rect x="20" y="318" width="330" height="44" rx="10" class="caja"/>
+  <text x="185.0" y="336.0" text-anchor="middle" class="t t-b">6101-6901 Gastos operativos (7 grupos)</text>
+  <text x="185.0" y="352.0" text-anchor="middle" class="t t-xs t-mono">saldo del periodo: 20,0</text>
+  <rect x="640" y="60" width="300" height="44" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="790.0" y="78.0" text-anchor="middle" class="t t-s t-b t-mono">FIN.REVENUE</text>
+  <text x="790.0" y="94.0" text-anchor="middle" class="t t-s">100,0</text>
+  <rect x="640" y="122" width="300" height="44" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="790.0" y="140.0" text-anchor="middle" class="t t-s t-b t-mono">FIN.MATERIALS</text>
+  <text x="790.0" y="156.0" text-anchor="middle" class="t t-s">27,0</text>
+  <rect x="640" y="184" width="300" height="44" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="790.0" y="202.0" text-anchor="middle" class="t t-s t-b t-mono">FIN.PRODUCTION</text>
+  <text x="790.0" y="218.0" text-anchor="middle" class="t t-s">24,0</text>
+  <rect x="640" y="246" width="300" height="44" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="790.0" y="264.0" text-anchor="middle" class="t t-s t-b t-mono">FIN.LOGISTICS</text>
+  <text x="790.0" y="280.0" text-anchor="middle" class="t t-s">9,0</text>
+  <rect x="640" y="308" width="300" height="44" rx="10" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+  <text x="790.0" y="326.0" text-anchor="middle" class="t t-s t-b t-mono">FIN.OPEX</text>
+  <text x="790.0" y="342.0" text-anchor="middle" class="t t-s">20,0</text>
+  <line x1="352" y1="70" x2="638" y2="82" class="ln" style="stroke-width:1.6;stroke:var(--accent)" marker-end="url(#f155-accent)"/>
+  <line x1="352" y1="124" x2="638" y2="82" class="ln" style="stroke-width:1.6;stroke:var(--warm)" stroke-dasharray="5 4" marker-end="url(#f155-warm)"/>
+  <line x1="352" y1="178" x2="638" y2="144" class="ln" style="stroke-width:1.6;stroke:var(--accent)" marker-end="url(#f155-accent)"/>
+  <line x1="352" y1="232" x2="638" y2="206" class="ln" style="stroke-width:1.6;stroke:var(--accent)" marker-end="url(#f155-accent)"/>
+  <line x1="352" y1="286" x2="638" y2="268" class="ln" style="stroke-width:1.6;stroke:var(--accent)" marker-end="url(#f155-accent)"/>
+  <line x1="352" y1="340" x2="638" y2="330" class="ln" style="stroke-width:1.6;stroke:var(--accent)" marker-end="url(#f155-accent)"/>
+  <text x="480" y="366" text-anchor="middle" class="t t-s t-m">Cada flecha es una regla de mapeo: cuenta → nodo, con su signo (ingresos en crédito; costos y gastos en débito).</text>
+  <rect x="20" y="384" width="440" height="62" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+  <text x="240.0" y="411.0" text-anchor="middle" class="t t-b">Comprobación 1</text>
+  <text x="240.0" y="427.0" text-anchor="middle" class="t t-s">Σ cuentas mapeadas = total del libro mayor</text>
+  <rect x="500" y="384" width="440" height="62" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+  <text x="720.0" y="411.0" text-anchor="middle" class="t t-b">Si hay una cuenta sin mapear</text>
+  <text x="720.0" y="427.0" text-anchor="middle" class="t t-s">la suma no cuadra: la reconciliación falla y nadie publica el árbol</text>
+</svg></div><figcaption><b>Del libro mayor al árbol.</b> A la izquierda, cuentas contables inventadas con su saldo en millones de dólares: ventas por línea 103,0, devoluciones y descuentos −3,0, materias primas 27,0, planta e indirectos 24,0, fletes 9,0 y gastos operativos 20,0. A la derecha, los nodos del árbol: ingresos 100,0, materiales 27,0, producción 24,0, logística 9,0 y OPEX 20,0. Cada flecha es una regla de mapeo. Abajo, la comprobación: la suma de las cuentas mapeadas debe igualar el total del libro mayor; una cuenta sin mapear hace que no cuadre.</figcaption></figure><div class="prose"><p>Dos errores se repiten. El primero es la <b>cuenta sin mapear</b>: se abre una cuenta nueva en el ERP, nadie la agrega al mapeo y el árbol queda con menos costo del real, sin aviso. El segundo es el <b>cambio de plan de cuentas</b>: si la empresa reorganiza sus cuentas, el mapeo debe versionarse, o el árbol de 2026 no se podrá comparar con el de 2025. La defensa de ambos es la reconciliación: una regla que compara, en cada carga, la suma de las cuentas mapeadas con el total contable. El proyecto <code>evi-ejemplo</code> incluye un comando que hace esa comprobación sobre el modelo de referencia (<code>python -m evi reconciliar</code>) y marca «NO CUADRA» en cada total que no coincide.</p></div></section>
+<section><h2>Datos sintéticos para prototipar sin exponer la empresa</h2><div class="prose"><p>Antes de conectar el árbol a los datos reales conviene probarlo con datos inventados: no se arriesga ninguna cifra y cualquiera puede reproducir el resultado. El proyecto genera un historial de <b>224 indicadores durante 36 meses</b>, es decir 8.064 observaciones, con una <b>semilla</b> (<i>seed</i>): un número que fija la secuencia de valores «aleatorios». Con la misma semilla sale exactamente el mismo archivo; con otra, sale uno distinto.</p><p>La prueba de que dos archivos son idénticos es un <b>hash</b> (<i>hash</i>, una huella de largo fijo que cambia por completo si cambia un solo byte del archivo). Con la semilla 42, la huella <b>SHA-256</b> (un algoritmo estándar de huella) empieza con <code>7bb64c0fa816</code>.</p><p><i>Esta sección tiene código; si no programas, lee el primer párrafo y salta a «La idea clave».</i></p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La misma semilla, el mismo archivo</h3></div><p>Vas a generar el historial sintético dos veces con la misma semilla, una vez con otra, y comparar sus huellas. Corre los comandos desde la raíz del proyecto <code>evi-ejemplo</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m evi semilla --meses 36 --semilla 42</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m evi semilla --meses 36 --semilla 42</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m evi semilla --meses 36 --semilla 43</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>certutil -hashfile salida\historico-42.csv SHA256</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m evi semilla --meses 36 --semilla 42</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m evi semilla --meses 36 --semilla 42</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m evi semilla --meses 36 --semilla 43</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>shasum -a 256 salida/historico-42.csv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-c"># en Linux, si no tienes shasum:</div><div class="cmd-l"><code>sha256sum salida/historico-42.csv</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira la línea «hash corto» de cada ejecución con la semilla 42: son iguales.</span></li><li><span>Mira la de la semilla 43: es otra.</span></li><li><span>Con el comando de huella, comprueba que el archivo <code>historico-42.csv</code> tiene el SHA-256 que empieza con <code>7bb64c0fa816</code>.</span></li></ol><p><b>Qué observar:</b> una semilla fija vuelve reproducible el conjunto: cualquier persona de la empresa, en cualquier máquina, obtiene el mismo archivo y puede discutir las mismas cifras. Si tu hash difiere, algo cambió en el generador o en el archivo, y esa alerta es lo que se busca.</p></div><div class="caso"><b>Un caso real</b><p>Una empresa de consumo de la región descubrió que su informe mensual al directorio tenía dos «ventas netas» distintas, una del tablero comercial y otra del tablero financiero, con tres meses de diferencia entre ellas. La causa no era un error: una excluía las devoluciones del mes siguiente y la otra las incluía. Resolverlo les tomó una semana de reuniones; evitarlo habría tomado una línea de código con un nombre. Registraron <code>ventas_netas</code> en una capa de métricas, con la regla de las devoluciones escrita, y retiraron la fórmula de los gráficos.</p></div><div class="ml"><b>En la práctica</b><p>Una capa semántica no se compra en un día ni se escribe entera: se empieza por los diez indicadores que más se discuten en el comité, uno por uno, con un dueño y una fecha de revisión por cada definición. Mientras tanto, la señal de que hace falta es sencilla: cada vez que dos personas llegan a una reunión con números distintos del «mismo» indicador, hay una definición que no está escrita en ningún sitio.</p></div><div class="prose"><p>La idea clave: <b>Si dos tableros calculan distinto el mismo indicador, el árbol se cae: la definición vive en una capa semántica, no en cada gráfico.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué el margen de contribución de Alimentos Ejemplo es 49,0 % y el bruto 40,0 %?</summary><p>El de contribución resta solo el costo variable (51 M) de los ingresos (100 M); el bruto resta todo el COGS (60 M), que incluye 9 M de costo fijo.</p></details><details><summary>¿Qué cambia entre ETL y ELT?</summary><p>En ETL se transforma antes de cargar; en ELT se carga el dato crudo y se transforma dentro del almacén.</p></details><details><summary>¿Qué hace una capa semántica que un tablero no hace?</summary><p>Guarda la definición de cada métrica en un solo lugar, con nombre y dueño, para que todos los tableros la consulten en lugar de recalcularla.</p></details><details><summary>¿Por qué un retraso en la carga de costos de material afecta al EBITDA?</summary><p>Porque el costo de materiales alimenta el COGS y el COGS alimenta el EBITDA: el linaje propaga la duda hacia arriba.</p></details><details><summary>¿Qué pasa si una cuenta del libro mayor no está en el mapeo contable?</summary><p>Queda fuera del árbol: la suma de las cuentas mapeadas no iguala el total del libro y la reconciliación falla.</p></details><details><summary>¿Qué garantiza una semilla fija?</summary><p>Que el generador produzca exactamente el mismo archivo, con el mismo hash, en cualquier máquina.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Por qué el promedio de promedios es un error clásico en una capa de métricas y qué es la paradoja de Simpson?<small>Pista: busca «promedio de promedios paradoja de Simpson» y «ratio metric semantic layer».</small></li><li>¿Qué es un esquema en estrella (<i>star schema</i>) y por qué los modelos semánticos lo suponen?<small>Pista: busca «star schema dimensional modeling Kimball».</small></li><li>¿Qué es la captura de cambios en los datos (<i>change data capture</i>, CDC) y cuándo es mejor que copiar tablas enteras cada noche?<small>Pista: busca «change data capture CDC ELT».</small></li><li>¿Cómo se versiona un plan de cuentas cuando la empresa se reorganiza sin perder las comparaciones históricas?<small>Pista: busca «slowly changing dimensions tipo 2».</small></li><li>¿Qué es un contrato de datos (<i>data contract</i>) entre el equipo que genera un dato y el que lo consume?<small>Pista: busca «data contracts producer consumer schema».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.getdbt.com/docs/build/about-metricflow" target="_blank" rel="noopener">dbt: acerca de MetricFlow (inglés) <small>referencia</small></a><a class="vid" href="https://docs.getdbt.com/docs/build/semantic-models" target="_blank" rel="noopener">dbt: modelos semánticos (inglés) <small>referencia</small></a><a class="vid" href="https://docs.getdbt.com/reference/resource-properties/freshness" target="_blank" rel="noopener">dbt: frescura (inglés) <small>referencia</small></a><a class="vid" href="https://docs.cube.dev/docs/data-modeling/overview" target="_blank" rel="noopener">Cube: modelado de datos (inglés) <small>referencia</small></a><a class="vid" href="https://docs.cloud.google.com/looker/docs/what-is-lookml" target="_blank" rel="noopener">Looker: qué es LookML (inglés) <small>referencia</small></a><a class="vid" href="https://openlineage.io/docs/" target="_blank" rel="noopener">OpenLineage: documentación (inglés) <small>referencia</small></a><a class="vid" href="https://aaramirez.github.io/ingenieria-de-datos/12-calidad-linaje-y-gobierno.html" target="_blank" rel="noopener">Ingeniería de datos: calidad, linaje y gobierno <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/ingenieria-de-datos/10-transformacion-con-dbt.html" target="_blank" rel="noopener">Ingeniería de datos: transformación con dbt <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="15-lab-2"]');
+  const q=s=>R.querySelector(s);
+  const U=2000000,OTROS=12,FIJO=9000000,OPEX=20000000;
+  const fm=n=>n.toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+  const fd=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function calc(){
+    const p=parseFloat(q('#v15b-p').value),m=parseFloat(q('#v15b-m').value);
+    const rev=U*p,vc=U*(m+OTROS),cogs=vc+FIJO,contrib=rev-vc,bruto=rev-cogs,ebitda=bruto-OPEX;
+    return {p,m,rev,cogs,contrib,bruto,ebitda,
+      ventas:contrib/rev*100,fin:bruto/rev*100,dir:bruto/cogs*100,eb:ebitda/rev*100};
+  }
+  function pintar(){
+    const c=calc(),sem=q('#v15b-sem').checked;
+    q('#v15b-po').textContent=fd(c.p);q('#v15b-mo').textContent=fd(c.m);
+    const t=sem?[
+      ['Tablero de Ventas','margen_contribucion',c.ventas,'(ingresos − costo variable) / ingresos'],
+      ['Tablero de Finanzas','margen_bruto',c.fin,'(ingresos − COGS) / ingresos'],
+      ['Tablero de la Dirección','markup_sobre_costo',c.dir,'(ingresos − COGS) / COGS'],
+      ['Tablero del CFO','margen_ebitda',c.eb,'EBITDA / ingresos']]
+    :[
+      ['Tablero de Ventas','Margen',c.ventas,'definición propia del gráfico'],
+      ['Tablero de Finanzas','Margen',c.fin,'definición propia del gráfico'],
+      ['Tablero de la Dirección','Margen',c.dir,'definición propia del gráfico'],
+      ['Tablero del CFO','Margen',c.eb,'definición propia del gráfico']];
+    q('#v15b-tab').innerHTML=t.map(x=>'<div class="v15b-t '+(sem?'ok':'mal')+'"><small>'+x[0]+'</small><b>'+fm(x[2])+'</b><span>'+x[1]+'</span><code>'+x[3]+'</code></div>').join('');
+    const vals=[c.ventas,c.fin,c.dir,c.eb],mx=Math.max.apply(null,vals),mn=Math.min.apply(null,vals);
+    const m=sem
+      ?'<b>Cuatro nombres, cuatro definiciones, ningún choque.</b> Cada tablero pide la métrica por su nombre registrado, así que nadie puede llamar «margen» a otra cosa. Los números siguen siendo distintos (de '+fm(mn)+' a '+fm(mx)+'), pero ahora cada uno dice qué es y todos se mueven juntos cuando cambia el precio o el material.'
+      :'<b>Cuatro tableros, cuatro «márgenes»: de '+fm(mn)+' a '+fm(mx)+'.</b> Todos son correctos con su fórmula y todos se llaman igual. El comité discute el número cuando debería discutir la definición. Activa la capa semántica y compara.';
+    q('#v15b-out').innerHTML='<span>'+m+'</span>';
+  }
+  q('#v15b-p').addEventListener('input',pintar);
+  q('#v15b-m').addEventListener('input',pintar);
+  q('#v15b-sem').addEventListener('change',pintar);
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="15-lab-1"]');
+  const q=s=>R.querySelector(s);
+  const NS='http://www.w3.org/2000/svg';
+  /* nodos: id, etiqueta, valor, posición, hijos (de qué depende) */
+  const N={
+    ebitda:{n:'EBITDA',v:'20,0 M',x:275,y:8,w:90,h:38,h_:['rev','cogs','opex'],f:'FIN.EBITDA = ingresos − COGS − OPEX'},
+    rev:{n:'Ingresos',v:'100,0 M',x:183,y:84,w:90,h:38,h_:['uni','price'],f:'FIN.REVENUE = unidades × precio neto'},
+    cogs:{n:'COGS',v:'60,0 M',x:408,y:84,w:90,h:38,h_:['mats','prod'],f:'FIN.COGS = materiales + producción + logística (aquí sin logística)'},
+    opex:{n:'OPEX',v:'20,0 M',x:543,y:84,w:90,h:38,h_:['repl'],f:'FIN.OPEX = siete partidas (aquí solo personal)'},
+    uni:{n:'Unidades',v:'2,0 M',x:93,y:160,w:90,h:38,h_:['cust','freq','upo'],f:'KPI.SALES.VOLUME = clientes × frecuencia × unidades por pedido'},
+    mats:{n:'Materiales',v:'27,0 M',x:363,y:160,w:90,h:38,h_:['uni','cmat'],f:'FIN.MATERIALS = unidades × costo de material'},
+    prod:{n:'Producción',v:'24,0 M',x:453,y:160,w:90,h:38,h_:['uni','cvar'],f:'FIN.PRODUCTION = unidades × variable + fijo'},
+    repl:{n:'Reemplazo',v:'2,0 M',x:543,y:160,w:90,h:38,h_:['turn'],f:'FIN.REPLACEMENT_EXPENSE = empleados × rotación × costo'},
+    cust:{n:'Clientes',v:'200.000',x:6,y:240,w:84,h:38,h_:[]},
+    freq:{n:'Frecuencia',v:'5',x:96,y:240,w:84,h:38,h_:[]},
+    upo:{n:'Unid./pedido',v:'2',x:186,y:240,w:84,h:38,h_:[]},
+    price:{n:'Precio neto',v:'50,00',x:276,y:240,w:84,h:38,h_:[]},
+    cmat:{n:'Costo material',v:'13,50',x:366,y:240,w:84,h:38,h_:[]},
+    cvar:{n:'Costo var. prod.',v:'9,00',x:456,y:240,w:84,h:38,h_:[]},
+    turn:{n:'Rotación',v:'20 %',x:546,y:240,w:84,h:38,h_:[]}};
+  /* linaje de las entradas: nodo, métrica semántica, tabla del almacén, tabla cruda, sistema fuente (con su módulo) */
+  const L={
+    cmat:{id:'KPI.PROCUREMENT.MATERIAL_UNIT_COST',met:'costo_material_unitario',metd:'costo de los materiales consumidos entre las unidades producidas; dueño: Compras',mart:'marts.fct_costo_materiales_mes',martd:'modelo que valora cada consumo con el costo promedio del mes',raw:'raw.erp_movimientos_inventario',rawd:'copia diaria, sin cambios',src:['ERP','MES'],srcd:'ERP (compras e inventario: el costo) y MES (el consumo real en planta)'},
+    cust:{id:'KPI.SALES.ACTIVE_CUSTOMERS',met:'clientes_activos',metd:'clientes con al menos un pedido facturado en los últimos 12 meses (un saldo: no se suma entre meses)',mart:'marts.dim_cliente_estado',martd:'un registro por cliente con su último pedido',raw:'raw.crm_cuentas + raw.erp_facturas',rawd:'dos copias diarias que se unen por el identificador de cliente',src:['CRM','ERP'],srcd:'CRM (cuentas) y ERP (facturación)'},
+    freq:{id:'KPI.SALES.PURCHASE_FREQUENCY',met:'pedidos_por_cliente',metd:'pedidos entre clientes activos, en el periodo',mart:'marts.fct_pedidos_mes',martd:'pedidos confirmados por cliente y mes',raw:'raw.erp_pedidos',rawd:'copia diaria, sin cambios',src:['ERP'],srcd:'ERP, módulo de ventas'},
+    upo:{id:'KPI.SALES.UNITS_PER_ORDER',met:'unidades_por_pedido',metd:'unidades entre pedidos confirmados',mart:'marts.fct_pedidos_mes',martd:'las líneas de cada pedido, sumadas',raw:'raw.erp_pedido_lineas',rawd:'copia diaria, sin cambios',src:['ERP'],srcd:'ERP, módulo de ventas'},
+    price:{id:'KPI.PRICING.NET_PRICE',met:'precio_neto_promedio',metd:'ingresos netos entre unidades, ponderado por cantidad (ya descuenta devoluciones y descuentos)',mart:'marts.fct_ventas_mes',martd:'facturas menos notas de crédito, por producto y mes',raw:'raw.erp_facturas_lineas + raw.erp_notas_credito',rawd:'dos copias diarias',src:['ERP'],srcd:'ERP, módulo de facturación'},
+    cvar:{id:'KPI.PRODUCTION.VARIABLE_UNIT_COST',met:'costo_variable_produccion',metd:'costo variable de producción entre unidades producidas',mart:'marts.fct_costo_produccion_mes',martd:'costo de mano de obra y consumos por orden, sumados al mes',raw:'raw.mes_ordenes_produccion + raw.erp_costos_indirectos',rawd:'copia por turno de la planta y copia diaria del ERP',src:['MES','ERP'],srcd:'MES (planta) y ERP (costos)'},
+    turn:{id:'KPI.HR.TURNOVER',met:'rotacion_anual',metd:'bajas de los últimos 12 meses entre empleados cubiertos promedio (una razón de 0 a 1)',mart:'marts.fct_rotacion_mes',martd:'movimientos de personal por mes y motivo',raw:'raw.hris_movimientos_personal',rawd:'copia diaria, con datos personales enmascarados',src:['HRIS'],srcd:'HRIS, módulo de personal'}};
+  const CAP=['Nodo del árbol','Métrica de la capa semántica','Tabla del almacén (staging y marts)','Tabla cruda (ingesta)','Sistema fuente'];
+  let sel='cmat',pasos=1,atras={ERP:false,CRM:false,HRIS:false,MES:false};
+  function hojas(id){const n=N[id];if(!n.h_.length)return [id];let r=[];n.h_.forEach(h=>hojas(h).forEach(x=>{if(!r.includes(x))r.push(x)}));return r}
+  function fuentes(id){const s=[];hojas(id).forEach(h=>L[h].src.forEach(x=>{if(!s.includes(x))s.push(x)}));return s}
+  const afect=id=>fuentes(id).some(s=>atras[s]);
+  function tok(n){return getComputedStyle(R).getPropertyValue(n).trim()||'#888'}
+  function el(t,a,p,txt){const x=document.createElementNS(NS,t);for(const k in a)x.setAttribute(k,a[k]);if(txt!==undefined)x.textContent=txt;if(p)p.appendChild(x);return x}
+  function arbol(){
+    const svg=q('#v15a-svg');svg.innerHTML='';
+    const ink=tok('--ink'),mu=tok('--muted'),li=tok('--line'),card=tok('--card'),ac=tok('--accent'),acs=tok('--accent-soft'),wa=tok('--warm'),was=tok('--warm-soft');
+    Object.keys(N).forEach(id=>N[id].h_.forEach(h=>{
+      const a=N[id],b=N[h];
+      el('line',{x1:b.x+b.w/2,y1:b.y,x2:a.x+a.w/2,y2:a.y+a.h,stroke:afect(h)&&afect(id)?wa:mu,'stroke-width':afect(h)?2:1.3},svg);
+    }));
+    Object.keys(N).forEach(id=>{
+      const n=N[id];const af=afect(id);
+      const g=el('g',{'class':'v15a-g',tabindex:0,role:'button','data-id':id,'aria-label':n.n+', '+n.v+(af?', afectado por una carga atrasada':'')+(id===sel?', elegido':'')},svg);
+      el('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:8,fill:af?was:(id===sel?acs:card),stroke:af?wa:(id===sel?ac:li),'stroke-width':id===sel?3:1.4},g);
+      el('text',{x:n.x+n.w/2,y:n.y+16,'text-anchor':'middle',fill:ink,'font-size':11,'font-weight':700},g,n.n);
+      el('text',{x:n.x+n.w/2,y:n.y+30,'text-anchor':'middle',fill:af?wa:mu,'font-size':10},g,n.v+(af?' ⚠':''));
+    });
+  }
+  function lista(){
+    const ol=q('#v15a-pasos');
+    if(L[sel]){
+      const d=L[sel];
+      const t=[[d.id,N[sel].n+' = '+N[sel].v+' (entrada)'],[d.met,d.metd],[d.mart,d.martd],[d.raw,d.rawd],[d.src.join(' + '),d.srcd]];
+      ol.innerHTML=t.slice(0,pasos).map((x,i)=>'<li class="'+(i===4&&d.src.some(s=>atras[s])?'rancio':'')+'"><small>'+(i+1)+'. '+CAP[i]+'</small><b>'+x[0]+'</b><span>'+x[1]+(i===4&&d.src.some(s=>atras[s])?' · carga atrasada':'')+'</span></li>').join('');
+    }else{
+      const n=N[sel];
+      ol.innerHTML='<li><small>Nodo calculado</small><b>'+n.f+'</b><span>No se alimenta de una tabla: se calcula con sus entradas. Su linaje es la unión del linaje de ellas.</span></li>'
+        +hojas(sel).map(h=>'<li class="'+(afect(h)?'rancio':'')+'"><small>Entrada · '+L[h].src.join(' + ')+'</small><b>'+L[h].id+'</b><span>'+L[h].mart+' ← '+L[h].raw+'</span></li>').join('');
+    }
+  }
+  function lectura(){
+    const ids=Object.keys(N),na=ids.filter(afect).length;
+    const cal=ids.filter(i=>N[i].h_.length).length;
+    const act=Object.keys(atras).filter(s=>atras[s]);
+    let m;
+    if(!act.length){
+      m='<b>'+N[sel].n+'.</b> '+(L[sel]?'Cada eslabón conoce al anterior: si alguien pregunta de dónde sale el '+N[sel].v+', se contesta con una cadena de cinco nombres, no con «lo sacamos del sistema». Retrocede un paso a la vez y mira qué puede fallar en cada uno.':'Un nodo calculado hereda el linaje de sus entradas: sus '+hojas(sel).length+' entradas vienen de '+fuentes(sel).join(', ')+'.')+' Marca un sistema como atrasado para ver el efecto hacia adelante.';
+    }else{
+      m='<b>Con '+act.join(' y ')+' atrasado'+(act.length>1?'s':'')+', '+na+' de '+ids.length+' nodos dejan de ser confiables.</b> ';
+      m+=afect('ebitda')?'El EBITDA está entre ellos: una sola carga tardía en la capa de abajo lo deja dudoso, aunque la fórmula siga cuadrando. ':'El EBITDA no está afectado, porque ninguna de sus entradas depende de ese sistema. ';
+      m+='Por eso la frescura se vigila en la fuente, con un umbral de aviso y otro de error, y no en el tablero.';
+    }
+    q('#v15a-out').innerHTML='<span>'+m+'</span>';
+  }
+  function pintar(){arbol();lista();lectura()}
+  q('#v15a-svg').addEventListener('click',e=>{const g=e.target.closest('.v15a-g');if(g){sel=g.dataset.id;pasos=1;pintar()}});
+  q('#v15a-svg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.v15a-g');if(g){e.preventDefault();sel=g.dataset.id;pasos=1;pintar();const nu=q('.v15a-g[data-id="'+sel+'"]');if(nu)nu.focus()}}});
+  q('#v15a-atras').addEventListener('click',()=>{if(L[sel]&&pasos<5){pasos++;lista()}});
+  q('#v15a-todo').addEventListener('click',()=>{pasos=5;lista()});
+  q('#v15a-rei').addEventListener('click',()=>{sel='cmat';pasos=1;Object.keys(atras).forEach(k=>atras[k]=false);R.querySelectorAll('input[data-s]').forEach(c=>c.checked=false);pintar()});
+  R.querySelectorAll('input[data-s]').forEach(c=>c.addEventListener('change',()=>{atras[c.dataset.s]=c.checked;pintar()}));
+  pintar();
+})();
+</script>
+</body>
+</html>

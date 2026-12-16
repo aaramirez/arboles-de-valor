@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escenarios y atribución · Árboles de valor: del indicador al EBITDA · Árboles de valor: del indicador al EBITDA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El árbol de inductores de valor (VDT, Value Driver Tree): cómo se conecta cada indicador de cada área con los ingresos, los costos y el EBITDA, qué fuentes y marcos lo sostienen (DuPont, gestión basada en valor, Balanced Scorecard, OKR, EPM, APQC, costeo ABC), las metodologías para construirlo, la matemática de pesos, sensibilidad y atribución, cómo repartir entre las áreas indicadores compartidos como el churn, las herramientas del mercado y una plataforma completa, EVI, con su modelo de datos, su motor de cálculo y sus agentes de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="escenarios-y-atribucion">
+<header class="topbar"><a class="brand" href="index.html">Árboles de <b>valor</b>: del indicador al EBITDA</a><span class="eyebrow">Curso visual e interactivo · Empresas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 23</span><h1>Escenarios combinados: interacciones, puente secuencial y Shapley</h1><p class="lede">Valeria Saavedra junta cuatro mejoras en un solo escenario y el árbol le dice que el EBITDA sube 5.580.600 dólares. Cuando suma lo que vale cada mejora por separado le salen 5.490.000. Este capítulo explica de dónde salen esos 90.600 dólares, cómo se reparte el total con un puente reproducible, por qué el reparto cambia con el orden y qué aporta el valor de Shapley para decidirlo con una regla justa.</p><p class="descargas"><a href="11-escenarios-y-atribucion.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Valeria Saavedra, directora financiera de <b>Alimentos Ejemplo</b>, tiene que presentar un plan al comité: subir el precio un 2 %, ganar un 3 % más de clientes, bajar los tres costos variables por unidad un 2 % y recortar el gasto operativo un 5 %. El árbol de valor le da un número, +5.580.600 dólares de <b>EBITDA</b> (<i>Earnings Before Interest, Taxes, Depreciation and Amortization</i>, ganancia antes de intereses, impuestos, depreciación y amortización), y enseguida llegan las dos preguntas de siempre: «¿por qué no es la suma de lo que vale cada cosa?» y «¿cuánto de esto le toca a cada área?». Este capítulo responde las dos. Si necesitas repasar cómo se mueve una entrada del árbol y llega al EBITDA, mira el <a href="https://aaramirez.github.io/arboles-de-valor/10-sensibilidad-y-elasticidad.html" target="_blank" rel="noopener">capítulo 10</a>; aquí se combinan esos movimientos.</p><p><i>Este capítulo usa el proyecto <code>evi-ejemplo</code> (la instalación está en el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a>). Las secciones con código lo avisan: si no programas, lee el primer párrafo y salta al laboratorio.</i></p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una cocina con dos cocineros. Uno corta las verduras y el otro prepara la salsa. Cada uno solo, en una hora, termina diez platos. Juntos terminan veintitrés, porque mientras uno corta el otro ya tiene la salsa lista y nadie espera. Esos tres platos de más no los hizo ninguno de los dos solo: salieron de <b>trabajar juntos</b>. Si quieres pagarle a cada uno «lo que produjo», tienes que decidir qué haces con esos tres platos. Un escenario combinado del árbol de valor es esa cocina, y el reparto de los platos de más es el tema del capítulo.</p></div></section>
+<section><h2>Dos cambios a la vez: precio y volumen y el término cruzado que nadie pidió</h2><div class="prose"><p>Alimentos Ejemplo vende 2.000.000 de unidades a 50 dólares: ingresos de 100.000.000. Esa cuenta es una multiplicación, y una multiplicación se puede dibujar como un rectángulo: un lado es el precio, el otro son las unidades, y el área son los ingresos. Si el precio sube un 2 %, el rectángulo crece una franja. Si las unidades suben un 3 %, crece otra franja. Pero si suben <b>las dos</b>, el rectángulo también crece en la esquina donde las franjas se encuentran.</p></div><figure class="fig fig-esquema" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:960px" role="img" aria-label="Dos cambios a la vez. A la izquierda, un rectángulo de ingresos base de 100.000.000 dólares con una franja arriba por el precio, que sube 2 por ciento y agrega 2.000.000, una franja a la derecha por los clientes, que suben 3 por ciento y agregan 3.000.000 de ingresos, y una esquina pequeña, el cruce, de 60.000, que ninguno de los dos cambios produce solo. No está a escala. A la derecha, los cruces del escenario T-FIN-07: precio por clientes 60.000, costos por clientes 30.600, y el resto cero; en total 90.600, que es la diferencia entre 5.580.600 y la suma de los impactos aislados, 5.490.000.">
+  <defs><marker id="g111-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <text x="20" y="28" text-anchor="start" class="t t-b">Ingresos = unidades × precio: dos lados de un rectángulo</text>
+  <rect x="60.0" y="100.0" width="300.0" height="240.0" rx="6" class="c-red" />
+  <text x="210" y="205" text-anchor="middle" class="t t-b">Ingresos base</text>
+  <text x="210" y="225" text-anchor="middle" class="t">100.000.000</text>
+  <text x="210" y="245" text-anchor="middle" class="t t-s t-m">(2.000.000 unidades × 50 USD)</text>
+  <rect x="60.0" y="64.0" width="300.0" height="36.0" rx="6" class="c-enl" />
+  <text x="210" y="87" text-anchor="middle" class="t t-s t-b">Precio +2 %: +2.000.000</text>
+  <rect x="360.0" y="100.0" width="54.0" height="240.0" rx="6" class="c-tra" />
+  <text x="387" y="220" text-anchor="middle" class="t t-s t-b" transform="rotate(-90 387 220)">Clientes +3 %: +3.000.000</text>
+  <rect x="360.0" y="64.0" width="54.0" height="36.0" rx="6" class="c-fis" />
+  <line x1="414.0" y1="80.0" x2="470.0" y2="60.0" class="ln" marker-end="url(#g111-a)" />
+  <text x="476" y="56" text-anchor="start" class="t t-s t-b">El cruce: 2 % × 3 % × 100.000.000</text>
+  <text x="476" y="72" text-anchor="start" class="t t-s t-b">= 60.000</text>
+  <text x="476" y="90" text-anchor="start" class="t t-s t-m">dinero que sale de combinar los dos</text>
+  <text x="476" y="106" text-anchor="start" class="t t-s t-m">y que ninguno produce solo</text>
+  <text x="60" y="362" text-anchor="start" class="t t-s t-m">Los cambios no están a escala: el cruce real es de seis diezmilésimas del rectángulo.</text>
+  <text x="60" y="380" text-anchor="start" class="t t-s">Si pides «el efecto del precio», ¿se lo das al precio o a los clientes?</text>
+  <text x="540" y="150" text-anchor="start" class="t t-b">Los cruces de T-FIN-07 (dos no nulos, USD)</text>
+  <rect x="540.0" y="164.0" width="400.0" height="30.0" rx="6" class="c-fis" />
+  <text x="556" y="184" text-anchor="start" class="t t-s">precio × clientes</text>
+  <text x="924" y="184" text-anchor="end" class="t t-s t-b t-mono">60.000</text>
+  <rect x="540.0" y="202.0" width="400.0" height="30.0" rx="6" class="c-fis" />
+  <text x="556" y="222" text-anchor="start" class="t t-s">costos × clientes</text>
+  <text x="924" y="222" text-anchor="end" class="t t-s t-b t-mono">30.600</text>
+  <rect x="540.0" y="240.0" width="400.0" height="30.0" rx="6" class="caja" />
+  <text x="556" y="260" text-anchor="start" class="t t-s">precio × costos</text>
+  <text x="924" y="260" text-anchor="end" class="t t-s t-b t-mono">0</text>
+  <rect x="540.0" y="278.0" width="400.0" height="30.0" rx="6" class="caja" />
+  <text x="556" y="298" text-anchor="start" class="t t-s">opex × todos los demás</text>
+  <text x="924" y="298" text-anchor="end" class="t t-s t-b t-mono">0</text>
+  <line x1="540.0" y1="320.0" x2="940.0" y2="320.0" class="ln" />
+  <text x="556" y="342" text-anchor="start" class="t t-s t-b">Interacción total</text>
+  <text x="924" y="342" text-anchor="end" class="t t-s t-b t-mono">90.600</text>
+  <text x="540" y="370" text-anchor="start" class="t t-s t-m">= 5.580.600 (escenario) − 5.490.000 (suma de los aislados)</text>
+</svg></div><figcaption><b>El cruce.</b> A la izquierda, los ingresos como rectángulo: arriba la franja del precio (+2 %, o sea 2.000.000), a la derecha la de los clientes (+3 %, o sea 3.000.000 de ingresos) y en la esquina el <b>cruce</b>, 2 % × 3 % × 100.000.000 = 60.000. No está a escala: el cruce real es mucho más chico que las franjas. A la derecha, los cruces de T-FIN-07 (dos no nulos), sumados: 90.600.</figcaption></figure><div class="prose"><p>Con números: los ingresos base son 100.000.000. Con precio +2 % solo son 102.000.000 (+2.000.000). Con clientes +3 % solo son 103.000.000 (+3.000.000). Con los dos, son 102.000.000 × 1,03 = 105.060.000, es decir, <b>+5.060.000</b>, y no los 5.000.000 que da la suma. Los 60.000 de diferencia son 0,02 × 0,03 × 100.000.000: el <b>término cruzado</b> (<i>cross term</i>, también <i>interacción</i>, <i>interaction</i>). Nadie lo pidió: aparece solo, porque los ingresos son un <b>producto</b>.</p><p>En general, si un resultado es <span class="math">R = P \times Q</span> y los dos factores cambian en proporciones <span class="math">a</span> y <span class="math">b</span>, el cambio total es</p><div class="math-display">\Delta R = R\,(a + b + a\,b)</div><p>En palabras: lo que aporta cada uno por separado, más el producto de los dos. Mientras <span class="math">a</span> y <span class="math">b</span> sean pequeños, el producto <span class="math">ab</span> es minúsculo (con 2 % y 3 % es 0,06 %); crece rápido cuando los cambios son grandes. Un árbol de valor está lleno de productos (ingresos = unidades × precio; unidades = clientes × frecuencia × unidades por pedido; materiales = unidades × costo de material), de modo que <b>las interacciones son la regla, no la excepción</b>. La especificación de <b>EVI</b> (<i>Enterprise Value Intelligence</i>, la plataforma de referencia cuya especificación estudia el curso) lo dice así: en escenarios combinados hay que informar las interacciones y no sumar impactos aislados como si fueran independientes.</p><p>Una consecuencia que se olvida: dos mejoras pueden valer mucho juntas y poco por separado, o al revés. Un cambio de precio sobre clientes que se van no vale lo mismo que sobre clientes que se quedan.</p></div></section>
+<section><h2>El escenario T-FIN-07: +5,58 millones de EBITDA y por qué no es la suma de sus partes</h2><div class="prose"><p>El <b>caso dorado</b> (<i>golden case</i>, un caso de prueba cuyo resultado correcto ya se conoce) T-FIN-07 de la especificación junta cuatro <b>grupos de cambios</b>: precio +2 %; clientes activos +3 %; los tres costos variables unitarios (material, producción y logística) −2 %; y todas las partidas de <b>OPEX</b> (<i>Operating Expenses</i>, gastos operativos) −5 %. El motor evalúa el resultado, con el <b>COGS</b> (<i>Cost of Goods Sold</i>, costo de ventas) partido en variable y fijo, así:</p><div class="tbl"><table><thead><tr><th>Concepto</th><th>Base</th><th>Escenario T-FIN-07</th></tr></thead><tbody><tr><td>Unidades</td><td>2.000.000</td><td>2.060.000</td></tr><tr><td>Precio neto</td><td>50,00</td><td>51,00</td></tr><tr><td>Ingresos</td><td>100.000.000</td><td>105.060.000</td></tr><tr><td>COGS variable</td><td>51.000.000</td><td>51.479.400</td></tr><tr><td>COGS fijo</td><td>9.000.000</td><td>9.000.000</td></tr><tr><td>OPEX</td><td>20.000.000</td><td>19.000.000</td></tr><tr><td><b>EBITDA</b></td><td><b>20.000.000</b></td><td><b>25.580.600</b></td></tr></tbody></table></div><p>El cambio es +5.580.600 (un 27,9 % del EBITDA base y un margen que pasa de 20,00 % a 24,35 %). Ahora mide cada grupo <b>solo</b>, con los otros tres en su valor base:</p><div class="tbl"><table><thead><tr><th>Grupo de cambios</th><th>Impacto aislado (USD)</th></tr></thead><tbody><tr><td>Precio +2 %</td><td>2.000.000</td></tr><tr><td>Clientes +3 %</td><td>1.470.000</td></tr><tr><td>Tres costos variables −2 %</td><td>1.020.000</td></tr><tr><td>OPEX −5 %</td><td>1.000.000</td></tr><tr><td><b>Suma de los aislados</b></td><td><b>5.490.000</b></td></tr><tr><td><b>Cambio real del escenario</b></td><td><b>5.580.600</b></td></tr><tr><td><b>Interacción</b></td><td><b>+90.600</b></td></tr></tbody></table></div><p>Fíjate en que el cliente +3 % aislado vale 1.470.000 y no los 3.000.000 de ingresos que parecen: cada unidad adicional trae su propio costo variable, y lo que queda es la contribución unitaria, 24,50 dólares por 60.000 unidades. La interacción de 90.600 tiene dos fuentes exactas. La primera es el cruce de precio con clientes: 60.000, el que ya conoces. La segunda es el cruce de costos con clientes: al vender 3 % más unidades, el ahorro de 2 % en el costo por unidad se aplica a más unidades, y eso son 3 % × 1.020.000 = 30.600. Precio y costos no se cruzan (cambiar el precio no cambia el costo de una unidad) y el OPEX no se cruza con nada, porque en este modelo es un monto que no depende del volumen. Sesenta mil más treinta mil seiscientos son los 90.600.</p></div></section>
+<section><h2>El puente secuencial (<i>bridge</i>): un orden explícito y una suma que reconcilia</h2><div class="prose"><p>El comité no quiere oír «hay una interacción de 90.600». Quiere una tabla donde cada área vea cuánto aportó su cambio y donde la suma dé 5.580.600. Esa tabla es el <b>puente</b> (<i>bridge</i>, también <i>waterfall</i>, «cascada»), y se arma con un procedimiento muy simple:</p><ol class="steps"><li><span>Fija un <b>orden</b> de los cambios: por ejemplo, precio, clientes, costos, opex.</span></li><li><span>Calcula el EBITDA base.</span></li><li><span>Aplica el primer cambio y calcula el EBITDA. La diferencia con el paso anterior es su <b>contribución</b>.</span></li><li><span>Aplica el segundo cambio <b>encima del primero</b> y repite. Y así hasta el último.</span></li></ol><p>El motor lo hace por ti. En el orden por defecto, los pasos son:</p><div class="tbl"><table><thead><tr><th>Paso</th><th>Cambio</th><th>EBITDA antes</th><th>EBITDA después</th><th>Contribución</th><th>% del total</th></tr></thead><tbody><tr><td>1</td><td>Precio</td><td>20.000.000</td><td>22.000.000</td><td>+2.000.000</td><td>35,84 %</td></tr><tr><td>2</td><td>Clientes</td><td>22.000.000</td><td>23.530.000</td><td>+1.530.000</td><td>27,42 %</td></tr><tr><td>3</td><td>Costos</td><td>23.530.000</td><td>24.580.600</td><td>+1.050.600</td><td>18,83 %</td></tr><tr><td>4</td><td>Opex</td><td>24.580.600</td><td>25.580.600</td><td>+1.000.000</td><td>17,92 %</td></tr></tbody></table></div></div><figure class="fig fig-comparacion" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:960px" role="img" aria-label="Puente secuencial de EBITDA de T-FIN-07 en el orden precio, clientes, costos, opex. Parte de 20.000.000, el precio suma 2.000.000 y llega a 22.000.000, los clientes suman 1.530.000 y llegan a 23.530.000, los costos suman 1.050.600 y llegan a 24.580.600, el opex suma 1.000.000 y llega a 25.580.600. Las contribuciones suman 5.580.600, el cambio total.">
+  
+  <text x="20" y="28" text-anchor="start" class="t t-b">Puente de EBITDA de T-FIN-07, en el orden precio → clientes → costos → opex (millones de USD)</text>
+  <line x1="70.0" y1="340.0" x2="870.0" y2="340.0" class="vida" />
+  <text x="62" y="344.0" text-anchor="end" class="t t-s t-m">19</text>
+  <line x1="70.0" y1="300.0" x2="870.0" y2="300.0" class="vida" />
+  <text x="62" y="304.0" text-anchor="end" class="t t-s t-m">20</text>
+  <line x1="70.0" y1="260.0" x2="870.0" y2="260.0" class="vida" />
+  <text x="62" y="264.0" text-anchor="end" class="t t-s t-m">21</text>
+  <line x1="70.0" y1="220.0" x2="870.0" y2="220.0" class="vida" />
+  <text x="62" y="224.0" text-anchor="end" class="t t-s t-m">22</text>
+  <line x1="70.0" y1="180.0" x2="870.0" y2="180.0" class="vida" />
+  <text x="62" y="184.0" text-anchor="end" class="t t-s t-m">23</text>
+  <line x1="70.0" y1="140.0" x2="870.0" y2="140.0" class="vida" />
+  <text x="62" y="144.0" text-anchor="end" class="t t-s t-m">24</text>
+  <line x1="70.0" y1="100.0" x2="870.0" y2="100.0" class="vida" />
+  <text x="62" y="104.0" text-anchor="end" class="t t-s t-m">25</text>
+  <line x1="70.0" y1="60.0" x2="870.0" y2="60.0" class="vida" />
+  <text x="62" y="64.0" text-anchor="end" class="t t-s t-m">26</text>
+  <rect x="90.0" y="300.0" width="90.0" height="40.0" rx="6" class="c-fis" />
+  <text x="135.0" y="292.0" text-anchor="middle" class="t t-b">20,00</text>
+  <text x="135.0" y="360" text-anchor="middle" class="t t-s t-b">EBITDA base</text>
+  <rect x="230.0" y="220.0" width="90.0" height="80.0" rx="6" class="c-enl" />
+  <text x="275.0" y="212.0" text-anchor="middle" class="t t-b">+2,00</text>
+  <line x1="180.0" y1="300.0" x2="230.0" y2="300.0" class="ln ln-d" />
+  <text x="275.0" y="360" text-anchor="middle" class="t t-s t-b">precio</text>
+  <rect x="370.0" y="158.8" width="90.0" height="61.2" rx="6" class="c-enl" />
+  <text x="415.0" y="150.79999999999995" text-anchor="middle" class="t t-b">+1,53</text>
+  <line x1="320.0" y1="220.0" x2="370.0" y2="220.0" class="ln ln-d" />
+  <text x="415.0" y="360" text-anchor="middle" class="t t-s t-b">clientes</text>
+  <rect x="510.0" y="116.8" width="90.0" height="42.0" rx="6" class="c-enl" />
+  <text x="555.0" y="108.77599999999998" text-anchor="middle" class="t t-b">+1,05</text>
+  <line x1="460.0" y1="158.8" x2="510.0" y2="158.8" class="ln ln-d" />
+  <text x="555.0" y="360" text-anchor="middle" class="t t-s t-b">costos</text>
+  <rect x="650.0" y="76.8" width="90.0" height="40.0" rx="6" class="c-enl" />
+  <text x="695.0" y="68.77600000000001" text-anchor="middle" class="t t-b">+1,00</text>
+  <line x1="600.0" y1="116.8" x2="650.0" y2="116.8" class="ln ln-d" />
+  <text x="695.0" y="360" text-anchor="middle" class="t t-s t-b">opex</text>
+  <rect x="790.0" y="76.8" width="90.0" height="263.2" rx="6" class="c-red" />
+  <text x="835.0" y="68.77600000000001" text-anchor="middle" class="t t-b">25,58</text>
+  <text x="835.0" y="360" text-anchor="middle" class="t t-s t-b">EBITDA con el escenario</text>
+  <line x1="740.0" y1="76.8" x2="790.0" y2="76.8" class="ln ln-d" />
+  <text x="275.0" y="376" text-anchor="middle" class="t t-s t-m">35,84 %</text>
+  <text x="415.0" y="376" text-anchor="middle" class="t t-s t-m">27,42 %</text>
+  <text x="555.0" y="376" text-anchor="middle" class="t t-s t-m">18,83 %</text>
+  <text x="695.0" y="376" text-anchor="middle" class="t t-s t-m">17,92 %</text>
+  <rect x="20.0" y="392.0" width="920.0" height="36.0" rx="6" class="caja" />
+  <text x="480" y="415" text-anchor="middle" class="t t-s">2,00 + 1,53 + 1,0506 + 1,00 = 5,5806 millones: la suma reconcilia con el cambio total, siempre.</text>
+</svg></div><figcaption><b>El puente de T-FIN-07.</b> Cada barra verde es la contribución de un cambio, apoyada sobre el EBITDA que dejó el cambio anterior; la primera barra parte de 20 millones y la última llega a 25,58. Debajo de cada barra, su porcentaje del total. Lo importante: las cuatro contribuciones suman exactamente el cambio total, sin residuo.</figcaption></figure><div class="prose"><p>La propiedad que hace útil al puente es que <b>reconcilia</b>: la suma de las contribuciones es, por construcción, el cambio total, porque cada paso empieza donde terminó el anterior. En EVI es el requisito <b>FR-21</b> (<i>functional requirement 21</i>, el requisito funcional número 21 de la especificación): el puente se acepta solo si su total coincide con el cambio del EBITDA dentro de la tolerancia (un centavo). Mira lo que pasó con la interacción: el cambio de clientes aislado valía 1.470.000, pero en el puente aparece con 1.530.000. Los 60.000 de diferencia son el cruce con el precio, que ya estaba aplicado, y el puente se los dio a quien llegó <b>después</b>.</p><p><i>Esta sección tiene código; si no programas, lee este párrafo y salta al laboratorio.</i> En <code>evi/puente.py</code>, la función <code>puente</code> recibe los grupos en el orden de aplicación y acumula sus ajustes: para cada grupo vuelve a evaluar el modelo con todos los ajustes acumulados hasta ese punto y guarda la diferencia con el EBITDA anterior. Es corto a propósito, para que veas que un puente no es magia: son evaluaciones del mismo motor, una tras otra. El comando <code>python -m evi puente T-FIN-07</code> imprime la tabla de arriba.</p></div></section>
+<section><h2>El problema del orden: el mismo total repartido de otra manera</h2><div class="prose"><p>Si el orden fuera irrelevante, el puente sería un reparto perfecto. No lo es. Invierte el orden (opex, costos, clientes, precio) y los pasos cambian:</p><div class="tbl"><table><thead><tr><th>Paso</th><th>Cambio</th><th>Contribución</th></tr></thead><tbody><tr><td>1</td><td>Opex</td><td>+1.000.000</td></tr><tr><td>2</td><td>Costos</td><td>+1.020.000</td></tr><tr><td>3</td><td>Clientes</td><td>+1.500.600</td></tr><tr><td>4</td><td>Precio</td><td>+2.060.000</td></tr><tr><td></td><td><b>Total</b></td><td><b>+5.580.600</b></td></tr></tbody></table></div><p>El total es el mismo, pero ahora el precio recibe 2.060.000 (antes 2.000.000) y los clientes 1.500.600 (antes 1.530.000). Nadie hizo nada distinto: lo único que cambió es quién «llegó primero» a la interacción. El que llega primero se lleva solo su efecto aislado; el que llega después se lleva su efecto más los cruces con todo lo que ya estaba.</p></div><figure class="fig fig-comparacion" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:960px" role="img" aria-label="El mismo total repartido de cuatro maneras, en dólares de EBITDA. Precio: aislado 2.000.000, puente en el orden por defecto 2.000.000, puente en el orden inverso 2.060.000, Shapley 2.030.000. Clientes: 1.470.000, 1.530.000, 1.500.600 y 1.515.300. Costos: 1.020.000, 1.050.600, 1.020.000 y 1.035.300. Opex: 1.000.000 en los cuatro. Las sumas son 5.490.000 para los aislados, que no reconcilian, y 5.580.600 para los otros tres.">
+  
+  <text x="20" y="28" text-anchor="start" class="t t-b">Un mismo cambio de 5.580.600, cuatro repartos (USD)</text>
+  <rect x="20.0" y="40.0" width="14.0" height="14.0" rx="3" class="c-fis" />
+  <text x="40" y="52" text-anchor="start" class="t t-s">Aislado (los demás en la base)</text>
+  <rect x="252.0" y="40.0" width="14.0" height="14.0" rx="3" class="c-red" />
+  <text x="272" y="52" text-anchor="start" class="t t-s">Puente: precio → clientes → costos → opex</text>
+  <rect x="514.0" y="40.0" width="14.0" height="14.0" rx="3" class="c-tra" />
+  <text x="534" y="52" text-anchor="start" class="t t-s">Puente: opex → costos → clientes → precio</text>
+  <rect x="776.0" y="40.0" width="14.0" height="14.0" rx="3" class="c-enl" />
+  <text x="796" y="52" text-anchor="start" class="t t-s">Shapley (los 24 órdenes)</text>
+  <text x="20" y="114" text-anchor="start" class="t t-b">precio</text>
+  <rect x="110.0" y="76.0" width="533.3" height="16.0" rx="3" class="c-fis" />
+  <text x="651.3333333333334" y="88" text-anchor="start" class="t t-s t-mono">2.000.000</text>
+  <rect x="110.0" y="95.0" width="533.3" height="16.0" rx="3" class="c-red" />
+  <text x="651.3333333333334" y="107" text-anchor="start" class="t t-s t-mono">2.000.000</text>
+  <rect x="110.0" y="114.0" width="549.3" height="16.0" rx="3" class="c-tra" />
+  <text x="667.3333333333334" y="126" text-anchor="start" class="t t-s t-mono">2.060.000</text>
+  <rect x="110.0" y="133.0" width="541.3" height="16.0" rx="3" class="c-enl" />
+  <text x="659.3333333333334" y="145" text-anchor="start" class="t t-s t-mono">2.030.000</text>
+  <text x="20" y="206" text-anchor="start" class="t t-b">clientes</text>
+  <rect x="110.0" y="168.0" width="392.0" height="16.0" rx="3" class="c-fis" />
+  <text x="510.0" y="180" text-anchor="start" class="t t-s t-mono">1.470.000</text>
+  <rect x="110.0" y="187.0" width="408.0" height="16.0" rx="3" class="c-red" />
+  <text x="526.0" y="199" text-anchor="start" class="t t-s t-mono">1.530.000</text>
+  <rect x="110.0" y="206.0" width="400.2" height="16.0" rx="3" class="c-tra" />
+  <text x="518.1600000000001" y="218" text-anchor="start" class="t t-s t-mono">1.500.600</text>
+  <rect x="110.0" y="225.0" width="404.1" height="16.0" rx="3" class="c-enl" />
+  <text x="522.08" y="237" text-anchor="start" class="t t-s t-mono">1.515.300</text>
+  <text x="20" y="298" text-anchor="start" class="t t-b">costos</text>
+  <rect x="110.0" y="260.0" width="272.0" height="16.0" rx="3" class="c-fis" />
+  <text x="390.0" y="272" text-anchor="start" class="t t-s t-mono">1.020.000</text>
+  <rect x="110.0" y="279.0" width="280.2" height="16.0" rx="3" class="c-red" />
+  <text x="398.16" y="291" text-anchor="start" class="t t-s t-mono">1.050.600</text>
+  <rect x="110.0" y="298.0" width="272.0" height="16.0" rx="3" class="c-tra" />
+  <text x="390.0" y="310" text-anchor="start" class="t t-s t-mono">1.020.000</text>
+  <rect x="110.0" y="317.0" width="276.1" height="16.0" rx="3" class="c-enl" />
+  <text x="394.08000000000004" y="329" text-anchor="start" class="t t-s t-mono">1.035.300</text>
+  <text x="20" y="390" text-anchor="start" class="t t-b">opex</text>
+  <rect x="110.0" y="352.0" width="266.7" height="16.0" rx="3" class="c-fis" />
+  <text x="384.6666666666667" y="364" text-anchor="start" class="t t-s t-mono">1.000.000</text>
+  <rect x="110.0" y="371.0" width="266.7" height="16.0" rx="3" class="c-red" />
+  <text x="384.6666666666667" y="383" text-anchor="start" class="t t-s t-mono">1.000.000</text>
+  <rect x="110.0" y="390.0" width="266.7" height="16.0" rx="3" class="c-tra" />
+  <text x="384.6666666666667" y="402" text-anchor="start" class="t t-s t-mono">1.000.000</text>
+  <rect x="110.0" y="409.0" width="266.7" height="16.0" rx="3" class="c-enl" />
+  <text x="384.6666666666667" y="421" text-anchor="start" class="t t-s t-mono">1.000.000</text>
+  <line x1="110.0" y1="70.0" x2="110.0" y2="434.0" class="ln" />
+  <rect x="20.0" y="444.0" width="920.0" height="56.0" rx="6" class="caja" />
+  <text x="40" y="466" text-anchor="start" class="t t-s">Suma: aislados 5.490.000 (no reconcilia: faltan 90.600 de interacción) · los otros tres 5.580.600 (reconcilian).</text>
+  <text x="40" y="486" text-anchor="start" class="t t-s t-m">El opex no interactúa con nada: valga el método que valga, recibe 1.000.000.</text>
+</svg></div><figcaption><b>Cuatro repartos del mismo total.</b> Para cada cambio, cuatro barras: su efecto aislado, su contribución en el puente de orden por defecto, en el puente de orden inverso y su valor de Shapley (la sección siguiente). Los aislados suman 5.490.000 y no reconcilian; los otros tres suman 5.580.600. El opex vale lo mismo en todos los métodos porque no tiene interacciones.</figcaption></figure><div class="prose"><p>Esto no es un defecto del puente, es una propiedad de cualquier reparto secuencial, y tiene una consecuencia práctica: <b>un puente sin su orden escrito es un número sin definición</b>, igual que «ventas» sin decir qué documento cuenta. Por eso la especificación de EVI exige un puente con orden explícito y reproducible. En este caso la diferencia entre órdenes es pequeña (el precio pasa de 35,84 % a 36,91 % del total) porque la interacción es solo el 1,6 % del cambio. Con mejoras más grandes, el orden pesaría mucho más. Y en la vida real el orden puede volverse una discusión política: el área que va primera se lleva su efecto «limpio»; la última carga con los cruces, que pueden ser a su favor.</p><p>Hay dos órdenes que se usan por costumbre. El <b>orden del estado de resultados</b> va de arriba hacia abajo: ingresos (precio y volumen), costos, gastos. Tiene la ventaja de que se lee como el estado de resultados y todos lo reconocen. El <b>orden por tamaño</b> pone primero el cambio mayor. Ninguno es «el correcto»; lo correcto es escribirlo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Dos órdenes, dos puentes</h3></div><p>Vas a correr el puente de T-FIN-07 con el orden por defecto y con el inverso y a comparar. Necesitas <code>evi-ejemplo</code> descargado (el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a> y el <code>README.md</code> del proyecto lo explican). Los comandos se corren desde la raíz del proyecto.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m evi puente T-FIN-07</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m evi puente T-FIN-07 --orden opex,costos,clientes,precio</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m evi puente T-FIN-07</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m evi puente T-FIN-07 --orden opex,costos,clientes,precio</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Anota la contribución de cada cambio en el primer orden y en el segundo.</span></li><li><span>Suma cada columna y compárala con el cambio total (+5.580.600).</span></li><li><span>Mira la última parte de la salida («Impacto de cada cambio SOLO»): ¿cambia al invertir el orden?</span></li><li><span>Prueba un tercer orden, por ejemplo <code>--orden clientes,precio,costos,opex</code>, y mira cómo se mueve la contribución del precio.</span></li></ol><p><b>Qué observar:</b> la suma es siempre +5.580.600 y la línea «reconcilia con el cambio total: sí» no falla con ningún orden. Lo que cambia es el reparto: el precio recibe 2.000.000 o 2.060.000 según llegue antes o después de los clientes. Los impactos aislados no cambian con el orden, y su suma (5.490.000) queda 90.600 por debajo: esa es la interacción.</p></div><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Puente de EBITDA</h3></div><p class="hint">Reordena los cuatro cambios del escenario combinado con los botones de subir y bajar, o elige uno de los órdenes de ejemplo, y mira la cascada, la tabla de contribuciones y cuánto recibe cada cambio frente a su efecto aislado. El total no se mueve; el reparto sí. Escribe el orden junto al número, como pide la regla del capítulo.</p><style>
+[id="11-lab-1"] .v11a-orden{display:grid;gap:6px}
+[id="11-lab-1"] .v11a-fila{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 10px}
+[id="11-lab-1"] .v11a-fila b{font:700 .88rem var(--f-display)}
+[id="11-lab-1"] .v11a-fila span.d{font:500 .74rem var(--f-display);color:var(--muted);display:block}
+[id="11-lab-1"] .v11a-num{font:700 .8rem var(--f-mono);color:var(--accent);background:var(--accent-soft);border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+[id="11-lab-1"] .v11a-fila button{padding:3px 9px;font-size:.8rem}
+[id="11-lab-1"] .v11a-fila button:disabled{opacity:.35;cursor:default}
+[id="11-lab-1"] .v11a-svg{width:100%;max-width:640px;height:auto;display:block;margin:0 auto}
+[id="11-lab-1"] .v11a-svg text{font-family:var(--f-display);fill:var(--ink)}
+[id="11-lab-1"] .v11a-tabla{width:100%;border-collapse:collapse;font:500 .8rem var(--f-mono)}
+[id="11-lab-1"] .v11a-tabla th{font:700 .68rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;padding:3px 6px;border-bottom:1px solid var(--line)}
+[id="11-lab-1"] .v11a-tabla th:first-child,[id="11-lab-1"] .v11a-tabla td:first-child{text-align:left}
+[id="11-lab-1"] .v11a-tabla td{text-align:right;padding:3px 6px;border-bottom:1px dotted var(--line)}
+[id="11-lab-1"] .v11a-tabla tr.t td{font-weight:700;border-top:1px solid var(--line)}
+[id="11-lab-1"] .v11a-pos{color:var(--good)}
+[id="11-lab-1"] .v11a-neg{color:var(--warm)}
+</style>
+<div class="btns" role="group" aria-label="Órdenes de ejemplo">
+  <button type="button" data-o="precio,clientes,costos,opex" aria-pressed="true">Por defecto: precio, clientes, costos, opex</button>
+  <button type="button" data-o="opex,costos,clientes,precio" aria-pressed="false">Inverso</button>
+  <button type="button" data-o="clientes,precio,costos,opex" aria-pressed="false">Clientes primero</button>
+  <button type="button" data-o="costos,opex,precio,clientes" aria-pressed="false">Costos y opex primero</button>
+</div>
+<div class="v11a-orden" id="v11a-orden" aria-label="Orden de aplicación de los cambios"></div>
+<svg class="v11a-svg" id="v11a-svg" viewBox="0 0 640 300" role="img" aria-label="Cascada del puente de EBITDA en el orden elegido"></svg>
+<div style="overflow-x:auto"><table class="v11a-tabla" id="v11a-tabla"></table></div>
+<div class="readout texto" aria-live="polite" id="v11a-out"></div>
+<p class="hint">Los cuatro cambios son los de T-FIN-07: precio +2 %, clientes +3 %, los tres costos variables unitarios −2 % y todo el OPEX −5 %. El modelo es el de referencia de Alimentos Ejemplo (base anual, USD); el cálculo reproduce al dólar lo que imprime <code>python -m evi puente T-FIN-07</code>.</p></div></section>
+<section><h2>El valor de Shapley: repartir las interacciones promediando todos los órdenes, y por qué no prueba causalidad</h2><div class="prose"><p>Si el reparto depende del orden y no hay un orden natural, una salida razonable es no escoger: <b>promediar sobre todos los órdenes posibles</b>. Con cuatro cambios hay 4! = 24 órdenes. Para cada uno se arma el puente; para cada cambio se promedian sus 24 contribuciones. Ese promedio se llama <b>valor de Shapley</b> (<i>Shapley value</i>), por Lloyd Shapley, que lo propuso en 1953 en «A Value for n-Person Games» para repartir lo que gana una <b>coalición</b> (<i>coalition</i>, un subconjunto de los jugadores) entre sus miembros; en 2012 recibió el Premio Nobel de Economía, compartido con Alvin Roth, por sus trabajos sobre asignaciones estables.</p></div><figure class="fig fig-esquema" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:960px" role="img" aria-label="Shapley como promedio de 24 órdenes. Cada fila tiene 24 cuadros, uno por orden posible. Precio aporta 2.000.000 en 12 órdenes y 2.060.000 en las otras 12: promedio 2.030.000. Clientes aporta 1.470.000 en 8 órdenes, 1.500.600 en 4, 1.530.000 en 4 y 1.560.600 en 8: promedio 1.515.300. Costos aporta 1.020.000 en 12 órdenes y 1.050.600 en 12: promedio 1.035.300. Opex aporta 1.000.000 en los 24. La suma de los promedios es 5.580.600.">
+  
+  <text x="20" y="28" text-anchor="start" class="t t-b">Cada cuadro es uno de los 24 órdenes (4! = 24) en que pueden «entrar» los cuatro cambios</text>
+  <text x="20" y="82" text-anchor="start" class="t t-b">precio</text>
+  <rect x="110.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="134.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="158.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="182.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="206.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="230.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="254.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="278.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="302.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="326.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="350.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="374.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <text x="252" y="106" text-anchor="middle" class="t t-xs t-mono">2.000.000</text>
+  <rect x="398.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="422.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="446.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="470.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="494.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="518.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="542.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="566.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="590.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="614.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="638.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="662.0" y="60.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <text x="540" y="106" text-anchor="middle" class="t t-xs t-mono">2.060.000</text>
+  <text x="706" y="74" text-anchor="start" class="t t-xs t-m">promedio</text>
+  <text x="706" y="92" text-anchor="start" class="t t-b t-mono">2.030.000</text>
+  <text x="20" y="156" text-anchor="start" class="t t-b">clientes</text>
+  <rect x="110.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="134.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="158.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="182.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="206.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="230.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="254.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="278.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <text x="204" y="180" text-anchor="middle" class="t t-xs t-mono">1.470.000</text>
+  <rect x="302.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-fis" />
+  <rect x="326.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-fis" />
+  <rect x="350.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-fis" />
+  <rect x="374.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-fis" />
+  <text x="348" y="180" text-anchor="middle" class="t t-xs t-mono">1.500.600</text>
+  <rect x="398.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-enl" />
+  <rect x="422.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-enl" />
+  <rect x="446.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-enl" />
+  <rect x="470.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-enl" />
+  <text x="444" y="180" text-anchor="middle" class="t t-xs t-mono">1.530.000</text>
+  <rect x="494.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="518.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="542.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="566.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="590.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="614.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="638.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="662.0" y="134.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <text x="588" y="180" text-anchor="middle" class="t t-xs t-mono">1.560.600</text>
+  <text x="706" y="148" text-anchor="start" class="t t-xs t-m">promedio</text>
+  <text x="706" y="166" text-anchor="start" class="t t-b t-mono">1.515.300</text>
+  <text x="20" y="230" text-anchor="start" class="t t-b">costos</text>
+  <rect x="110.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="134.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="158.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="182.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="206.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="230.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="254.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="278.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="302.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="326.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="350.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="374.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <text x="252" y="254" text-anchor="middle" class="t t-xs t-mono">1.020.000</text>
+  <rect x="398.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="422.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="446.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="470.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="494.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="518.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="542.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="566.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="590.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="614.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="638.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <rect x="662.0" y="208.0" width="21.0" height="28.0" rx="3" class="c-tra" />
+  <text x="540" y="254" text-anchor="middle" class="t t-xs t-mono">1.050.600</text>
+  <text x="706" y="222" text-anchor="start" class="t t-xs t-m">promedio</text>
+  <text x="706" y="240" text-anchor="start" class="t t-b t-mono">1.035.300</text>
+  <text x="20" y="304" text-anchor="start" class="t t-b">opex</text>
+  <rect x="110.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="134.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="158.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="182.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="206.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="230.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="254.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="278.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="302.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="326.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="350.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="374.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="398.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="422.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="446.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="470.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="494.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="518.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="542.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="566.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="590.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="614.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="638.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <rect x="662.0" y="282.0" width="21.0" height="28.0" rx="3" class="c-red" />
+  <text x="396" y="328" text-anchor="middle" class="t t-xs t-mono">1.000.000</text>
+  <text x="706" y="296" text-anchor="start" class="t t-xs t-m">promedio</text>
+  <text x="706" y="314" text-anchor="start" class="t t-b t-mono">1.000.000</text>
+  <rect x="20.0" y="360.0" width="920.0" height="38.0" rx="6" class="caja" />
+  <text x="480" y="384" text-anchor="middle" class="t t-s">2.030.000 + 1.515.300 + 1.035.300 + 1.000.000 = 5.580.600: el reparto es exacto.</text>
+</svg></div><figcaption><b>Shapley en una imagen.</b> Cada fila es un cambio y cada cuadro uno de los 24 órdenes. El color dice cuánto aportó el cambio en ese orden. El precio aporta 2.000.000 cuando entra antes que los clientes (12 órdenes) y 2.060.000 cuando entra después (otras 12): su valor de Shapley es el promedio, 2.030.000. Los clientes tienen cuatro valores distintos, porque dependen de qué entró antes. El opex siempre aporta lo mismo.</figcaption></figure><div class="prose"><p>La definición formal, con <span class="math">N</span> el conjunto de los <span class="math">n</span> cambios (o «jugadores»), <span class="math">v(S)</span> lo que vale la coalición <span class="math">S</span> (aquí, el cambio del EBITDA cuando solo se aplican los cambios de <span class="math">S</span>) y <span class="math">\varphi_i</span> el valor del jugador <span class="math">i</span>:</p><div class="math-display">\varphi_i=\sum_{S\subseteq N\setminus\{i\}}\frac{|S|!\,(n-|S|-1)!}{n!}\,\Big[v(S\cup\{i\})-v(S)\Big]</div><p>La lectura en palabras: la contribución marginal de <span class="math">i</span> (cuánto sube el valor cuando <span class="math">i</span> se suma a lo que ya había) promediada sobre todas las formas de que <span class="math">i</span> llegue. La fracción es la cantidad de órdenes en que a <span class="math">i</span> lo precede exactamente el conjunto <span class="math">S</span>, dividida entre el total de órdenes.</p><p>Con los números de T-FIN-07 el reparto sale así:</p><div class="tbl"><table><thead><tr><th>Cambio</th><th>Aislado</th><th>Shapley</th><th>% del total</th></tr></thead><tbody><tr><td>Precio</td><td>2.000.000</td><td>2.030.000</td><td>36,38 %</td></tr><tr><td>Clientes</td><td>1.470.000</td><td>1.515.300</td><td>27,15 %</td></tr><tr><td>Costos</td><td>1.020.000</td><td>1.035.300</td><td>18,55 %</td></tr><tr><td>Opex</td><td>1.000.000</td><td>1.000.000</td><td>17,92 %</td></tr><tr><td><b>Suma</b></td><td><b>5.490.000</b></td><td><b>5.580.600</b></td><td><b>100 %</b></td></tr></tbody></table></div><p>Hay un truco que ayuda a entenderlo. Cuando las interacciones son solo de <b>a pares</b>, como aquí, Shapley reparte cada una <b>por mitades</b> entre los dos que la forman. El cruce precio-clientes (60.000) da 30.000 al precio y 30.000 a los clientes; el cruce costos-clientes (30.600) da 15.300 a cada uno. Entonces: precio = 2.000.000 + 30.000 = 2.030.000; clientes = 1.470.000 + 30.000 + 15.300 = 1.515.300; costos = 1.020.000 + 15.300 = 1.035.300. Coincide con la salida del motor, y el opex, sin cruces, conserva su 1.000.000.</p><p>Shapley tiene cuatro propiedades que lo hacen difícil de objetar:</p><ul><li><b>Eficiencia</b>: lo repartido suma el total, sin residuo.</li><li><b>Simetría</b>: dos cambios que aportan lo mismo en toda coalición reciben lo mismo.</li><li><b>Jugador nulo</b>: un cambio que no suma nada en ninguna coalición recibe cero.</li><li><b>Aditividad</b>: el reparto de dos juegos sumados es la suma de los repartos.</li></ul><p>Son los axiomas con que Shapley lo caracterizó: es el <b>único</b> reparto que cumple las cuatro. Pero tiene dos límites que hay que decir en voz alta.</p><p><b>Costo.</b> Con <span class="math">n</span> jugadores hay <span class="math">n!</span> órdenes y <span class="math">2^n</span> coaliciones. Con 4 jugadores son 24 y 16; con 8, 40.320 y 256; con 20, más de 2×10¹⁸ órdenes y un millón de coaliciones. El proyecto limita el cálculo exacto a ocho jugadores. Con más, se usa una <b>aproximación por muestreo</b> de órdenes o se agrupan los cambios (como hace T-FIN-07: cuatro grupos, no trece ajustes).</p><p><b>Lo que no dice.</b> Shapley reparte una <b>cuenta</b>, no explica un mecanismo. Tiene el mismo problema que cualquier número de este capítulo: dice cuánto vale el cambio combinado según el <b>modelo</b>, y asigna crédito de forma justa <b>dado ese modelo</b>. Si el modelo es una identidad contable, el crédito es sólido. Si el modelo incluye relaciones estimadas, el crédito hereda su fragilidad. Y no responde «¿qué habría pasado sin el cambio?»: eso es causalidad, y se contesta con experimentos (el <a href="https://aaramirez.github.io/arboles-de-valor/12-calibrar-con-datos.html" target="_blank" rel="noopener">capítulo 12</a> y el <a href="https://aaramirez.github.io/arboles-de-valor/13-repartir-el-churn.html" target="_blank" rel="noopener">capítulo 13</a>). Por eso la especificación de EVI lo dice en una frase: «No usar Shapley como prueba de causalidad».</p></div><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Shapley paso a paso</h3></div><p class="hint">Activa o desactiva cada uno de los cuatro cambios y mira lo que vale cada coalición, la tabla de los 24 órdenes con la contribución marginal de cada cambio y su promedio. Cambia el tamaño de los cambios y mira cuándo crece la interacción y cuánto se separa Shapley del efecto aislado.</p><style>
+[id="11-lab-2"] .v11b-par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media (max-width:760px){[id="11-lab-2"] .v11b-par{grid-template-columns:minmax(0,1fr)}}
+[id="11-lab-2"] .v11b-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;display:grid;gap:6px;align-content:start;min-width:0}
+[id="11-lab-2"] .v11b-caja h4{margin:0;font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="11-lab-2"] .v11b-scroll{max-height:250px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+[id="11-lab-2"] table{width:100%;border-collapse:collapse;font:500 .74rem var(--f-mono);min-width:420px}
+[id="11-lab-2"] th{position:sticky;top:0;background:var(--paper);font:700 .66rem var(--f-display);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:4px 6px;text-align:right}
+[id="11-lab-2"] th:first-child,[id="11-lab-2"] td:first-child{text-align:left}
+[id="11-lab-2"] td{padding:3px 6px;text-align:right;border-bottom:1px dotted var(--line)}
+[id="11-lab-2"] tr.prom td{font-weight:700;background:var(--accent-soft);color:var(--accent)}
+[id="11-lab-2"] .v11b-b{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:6px;align-items:center;font:600 .78rem var(--f-display)}
+[id="11-lab-2"] .v11b-b i{display:block;height:12px;border-radius:4px;background:var(--grid,var(--line))}
+[id="11-lab-2"] .v11b-b i em{display:block;height:100%;border-radius:4px;background:var(--accent)}
+[id="11-lab-2"] .v11b-b i em.a{background:var(--muted);opacity:.55;height:50%}
+[id="11-lab-2"] .v11b-b span.v{font:600 .74rem var(--f-mono);text-align:right}
+[id="11-lab-2"] .v11b-chk{display:flex;flex-wrap:wrap;gap:6px 14px;font:600 .82rem var(--f-display)}
+[id="11-lab-2"] .v11b-chk label{display:flex;gap:5px;align-items:center}
+</style>
+<div class="ctls">
+  <label class="ctl">Precio <output id="v11b-op"></output><input type="range" id="v11b-p" min="0" max="10" step="0.5" value="2" aria-label="Aumento del precio en por ciento"></label>
+  <label class="ctl">Clientes <output id="v11b-oc"></output><input type="range" id="v11b-c" min="0" max="10" step="0.5" value="3" aria-label="Aumento de clientes en por ciento"></label>
+  <label class="ctl">Costos variables (reducción) <output id="v11b-ok"></output><input type="range" id="v11b-k" min="0" max="10" step="0.5" value="2" aria-label="Reducción de los costos variables en por ciento"></label>
+  <label class="ctl">OPEX (reducción) <output id="v11b-oo"></output><input type="range" id="v11b-o" min="0" max="10" step="0.5" value="5" aria-label="Reducción del OPEX en por ciento"></label>
+</div>
+<div class="v11b-par">
+  <div class="v11b-caja">
+    <h4>¿Qué vale una coalición? Marca los cambios que se aplican</h4>
+    <div class="v11b-chk" id="v11b-chk" role="group" aria-label="Coalición"></div>
+    <div id="v11b-vs" class="readout texto"></div>
+  </div>
+  <div class="v11b-caja"><h4>Shapley contra el efecto aislado</h4><div id="v11b-bars"></div></div>
+</div>
+<div class="btns" role="group" aria-label="Recorrido de los órdenes">
+  <button type="button" id="v11b-paso" class="primary">Paso: el siguiente orden</button>
+  <button type="button" id="v11b-auto">Iniciar</button>
+  <button type="button" id="v11b-todo">Mostrar los 24</button>
+  <button type="button" id="v11b-reset">Reiniciar</button>
+</div>
+<div class="v11b-scroll"><table id="v11b-tab"></table></div>
+<div class="readout texto" aria-live="polite" id="v11b-out"></div>
+<p class="hint">Cada fila es un orden en que los cuatro cambios «entran»; cada celda, cuánto sube el EBITDA con ese cambio dado lo que ya había entrado. La última fila promedia lo recorrido hasta ahora. Con los tamaños iniciales (2 %, 3 %, 2 %, 5 %) el promedio final es el de <code>python -m evi shapley T-FIN-07 --ordenes</code>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El Shapley de T-FIN-07 y sus 24 órdenes</h3></div><p>Vas a pedirle al motor el reparto de Shapley y la tabla de todos los órdenes, y a comprobar que el promedio de cada columna es su valor de Shapley. Corre estos comandos desde la raíz de <code>evi-ejemplo</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m evi shapley T-FIN-07</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m evi shapley T-FIN-07 --ordenes</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m evi shapley T-FIN-07</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m evi shapley T-FIN-07 --ordenes</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En la tabla de 24 filas, cuenta cuántas veces el precio aporta 2.000.000 y cuántas 2.060.000.</span></li><li><span>Haz lo mismo con el opex: ¿cuántos valores distintos tiene?</span></li><li><span>Calcula a mano el promedio de la columna de precio (12 × 2.000.000 + 12 × 2.060.000, entre 24) y compáralo con la salida.</span></li></ol><p><b>Qué observar:</b> el precio vale 2.000.000 en 12 órdenes y 2.060.000 en otros 12, y su promedio es el 2.030.000 que imprime el motor. El opex vale 1.000.000 en los 24 órdenes. La última línea dice «reparto exacto: sí» y «Shapley reparte la cuenta; no prueba causalidad».</p></div></section>
+<section><h2>Incertidumbre: rangos, escenarios y simulación de Monte Carlo</h2><div class="prose"><p>Un escenario como T-FIN-07 es una <b>apuesta de todo o nada</b>: supone que cada cambio se logra al 100 %. Pero nadie sabe de antemano cuánto del +2 % de precio va a sostenerse ni cuántos de los clientes nuevos van a llegar. Tres herramientas, de la más simple a la más completa:</p><ul><li><b>Rangos.</b> En vez de un número, dos: «entre 2,3 y 4,2 millones». Honestos pero incompletos: no dicen cuál es más probable.</li><li><b>Escenarios</b> con nombre: pesimista, base y optimista, cada uno un conjunto de ajustes. Son tres puntos, no un mapa. Se usan para comunicar, con la regla de que cada escenario escribe sus supuestos.</li><li><b>Simulación de Monte Carlo</b> (<i>Monte Carlo simulation</i>): se sortea muchas veces el valor de cada incertidumbre con una distribución supuesta, se evalúa el modelo en cada sorteo y se mira cómo se reparte el resultado. El nombre y la técnica vienen de los trabajos de Stanislaw Ulam, John von Neumann y Nicholas Metropolis en Los Álamos, en los años cuarenta; el nombre alude al casino de Mónaco, por el azar.</li></ul><p>El procedimiento, paso a paso:</p><ol class="steps"><li><span>Elige las <b>entradas inciertas</b> (aquí, la fracción lograda de cada uno de los cuatro cambios).</span></li><li><span>Asigna a cada una una <b>distribución</b> (un mínimo, un valor más probable y un máximo, por ejemplo una triangular) y <b>escribe por qué</b>.</span></li><li><span>Sortea un valor para cada una, evalúa el modelo con el motor y guarda el resultado.</span></li><li><span>Repite miles de veces.</span></li><li><span>Resume con <b>percentiles</b> (<i>percentiles</i>: el valor bajo el cual queda ese porcentaje de los sorteos; P5, mediana, P95) y probabilidades («¿cuántas veces gano al menos tres millones?»).</span></li></ol></div><figure class="fig fig-flujo" id="11-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:960px" role="img" aria-label="Flujo de una simulación de Monte Carlo sobre T-FIN-07 en cinco pasos. Participantes: el analista, el generador de azar con semilla fija, el motor de cálculo y el resumen. Uno: el analista entrega al generador las distribuciones de las cuatro fracciones logradas, con mínimo, valor más probable y máximo, y la semilla. Dos: el generador sortea una fracción lograda para cada cambio y se la pasa al motor. Tres: el motor evalúa el árbol y entrega al resumen el cambio del EBITDA de ese sorteo. Cuatro: se repite el sorteo, cinco mil veces. Cinco: el resumen entrega al analista los percentiles P5, mediana y P95 y las probabilidades. A la derecha, las fases: preparar, repetir y resumir.">
+  <defs><marker id="g116-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="g116-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+  <rect x="290" y="146" width="500" height="150" rx="10" class="caja" style="stroke-dasharray:6 4"/>
+  <text x="780" y="164" text-anchor="end" class="t t-xs t-b t-m">se repite 5.000 veces</text>
+  <rect x="40" y="14" width="160" height="56" rx="10" class="caja"/>
+  <text x="120" y="38" text-anchor="middle" class="t t-b">Analista</text>
+  <text x="120" y="56" text-anchor="middle" class="t t-s t-m">escribe los supuestos</text>
+  <rect x="250" y="14" width="160" height="56" rx="10" class="caja"/>
+  <text x="330" y="38" text-anchor="middle" class="t t-b">Generador de azar</text>
+  <text x="330" y="56" text-anchor="middle" class="t t-s t-m">semilla fija</text>
+  <rect x="460" y="14" width="160" height="56" rx="10" class="caja"/>
+  <text x="540" y="38" text-anchor="middle" class="t t-b">Motor evi</text>
+  <text x="540" y="56" text-anchor="middle" class="t t-s t-m">evalúa el árbol</text>
+  <rect x="670" y="14" width="160" height="56" rx="10" class="caja"/>
+  <text x="750" y="38" text-anchor="middle" class="t t-b">Resumen</text>
+  <text x="750" y="56" text-anchor="middle" class="t t-s t-m">ordena y cuenta</text>
+  <line x1="120" y1="70" x2="120" y2="370" class="vida"/>
+  <line x1="330" y1="70" x2="330" y2="370" class="vida"/>
+  <line x1="540" y1="70" x2="540" y2="370" class="vida"/>
+  <line x1="750" y1="70" x2="750" y2="370" class="vida"/>
+  <line x1="122" y1="112" x2="328" y2="112" class="ln s-enl" style="stroke-width:2" marker-end="url(#g116-enl)"/>
+  <text x="124" y="104" class="t t-s">① Distribuciones y semilla</text>
+  <line x1="332" y1="190" x2="538" y2="190" class="ln s-enl" style="stroke-width:2" marker-end="url(#g116-enl)"/>
+  <text x="338" y="182" class="t t-s">② Un sorteo por cambio</text>
+  <line x1="542" y1="228" x2="748" y2="228" class="ln s-enl" style="stroke-width:2" marker-end="url(#g116-enl)"/>
+  <text x="548" y="220" class="t t-s">③ Cambio del EBITDA</text>
+  <line x1="748" y1="272" x2="332" y2="272" class="ln s-warm" style="stroke-width:2" marker-end="url(#g116-warm)"/>
+  <text x="556" y="264" class="t t-s">④ Otro sorteo</text>
+  <line x1="748" y1="346" x2="122" y2="346" class="ln s-enl" style="stroke-width:2.6" marker-end="url(#g116-enl)"/>
+  <text x="136" y="338" class="t t-s">⑤ P5, mediana, P95 y probabilidades</text>
+  <g class="t t-xs t-b">
+    <path d="M850 96v26" class="ln s-enl" style="stroke-width:3"/><text x="860" y="106" class="k-enl">Preparar</text>
+    <path d="M850 150v140" class="ln s-warm" style="stroke-width:3"/><text x="860" y="214" class="k-warm">Repetir</text>
+    <path d="M850 330v26" class="ln s-enl" style="stroke-width:3"/><text x="860" y="340" class="k-enl">Resumir</text>
+  </g>
+  <rect x="30" y="378" width="810" height="50" rx="10" class="caja"/>
+  <text x="435" y="400" text-anchor="middle" class="t t-s">La misma semilla da los mismos 5.000 sorteos: el resultado se puede reproducir.</text>
+  <text x="435" y="418" text-anchor="middle" class="t t-s t-m">Los supuestos del paso ① se escriben junto al número, porque la respuesta sale de ellos.</text>
+</svg></div><figcaption><b>Una simulación de Monte Carlo en cinco pasos.</b> Cuatro participantes arriba: el analista, el generador de azar (con semilla fija), el motor <code>evi</code> y el resumen. El tiempo corre hacia abajo. ① El analista entrega las distribuciones y la semilla. ② El generador sortea una fracción lograda para cada cambio y se la pasa al motor. ③ El motor evalúa el árbol y entrega el cambio del EBITDA de ese sorteo. ④ Se repite, 5.000 veces (el recuadro punteado). ⑤ El resumen devuelve P5, mediana, P95 y probabilidades. A la derecha, las tres fases: preparar, repetir y resumir.</figcaption></figure><div class="prose"><p>El motor ya es una función pura que evalúa el modelo en una fracción de milisegundo en una computadora corriente, así que mil sorteos son, como mucho, un segundo. Con el supuesto didáctico de la práctica (el precio se logra a la mitad en lo más probable, los clientes al 70 %, los costos al 80 % y el opex al 90 %), 5.000 sorteos dan una mediana de unos 3,3 millones, con un rango del 90 % de 2,3 a 4,2 millones, y ningún sorteo llega al plan completo de 5,58 millones.</p></div><figure class="fig fig-comparacion" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:960px" role="img" aria-label="Histograma de 5.000 sorteos del cambio del EBITDA de T-FIN-07 cuando cada uno de los cuatro cambios se logra solo en una fracción de lo planeado. Los resultados van de 1,2 a 5,0 millones, con mediana de 3,31 millones, P5 de 2,33 y P95 de 4,21. El plan completo, 5,58 millones, queda a la derecha de todos los sorteos: es el techo y no el centro.">
+  
+  <text x="20" y="28" text-anchor="start" class="t t-b">5.000 futuros posibles de T-FIN-07: el cambio del EBITDA según cuánto se logre de cada cambio (USD)</text>
+  <line x1="60.0" y1="306.0" x2="60.0" y2="311.0" class="ln" />
+  <text x="60.0" y="326" text-anchor="middle" class="t t-s t-m">0 M</text>
+  <line x1="203.3" y1="306.0" x2="203.3" y2="311.0" class="ln" />
+  <text x="203.33333333333331" y="326" text-anchor="middle" class="t t-s t-m">1 M</text>
+  <line x1="346.7" y1="306.0" x2="346.7" y2="311.0" class="ln" />
+  <text x="346.66666666666663" y="326" text-anchor="middle" class="t t-s t-m">2 M</text>
+  <line x1="490.0" y1="306.0" x2="490.0" y2="311.0" class="ln" />
+  <text x="490.0" y="326" text-anchor="middle" class="t t-s t-m">3 M</text>
+  <line x1="633.3" y1="306.0" x2="633.3" y2="311.0" class="ln" />
+  <text x="633.3333333333333" y="326" text-anchor="middle" class="t t-s t-m">4 M</text>
+  <line x1="776.7" y1="306.0" x2="776.7" y2="311.0" class="ln" />
+  <text x="776.6666666666667" y="326" text-anchor="middle" class="t t-s t-m">5 M</text>
+  <line x1="920.0" y1="306.0" x2="920.0" y2="311.0" class="ln" />
+  <text x="920.0" y="326" text-anchor="middle" class="t t-s t-m">6 M</text>
+  <line x1="60.0" y1="306.0" x2="920.0" y2="306.0" class="ln" />
+  <rect x="203.3" y="305.7" width="34.8" height="0.3" rx="1" class="c-red" />
+  <rect x="239.2" y="304.7" width="34.8" height="1.3" rx="1" class="c-red" />
+  <rect x="275.0" y="303.3" width="34.8" height="2.7" rx="1" class="c-red" />
+  <rect x="310.8" y="293.4" width="34.8" height="12.6" rx="1" class="c-red" />
+  <rect x="346.7" y="275.6" width="34.8" height="30.4" rx="1" class="c-red" />
+  <rect x="382.5" y="234.3" width="34.8" height="71.7" rx="1" class="c-red" />
+  <rect x="418.3" y="181.3" width="34.8" height="124.7" rx="1" class="c-red" />
+  <rect x="454.2" y="124.4" width="34.8" height="181.6" rx="1" class="c-red" />
+  <rect x="490.0" y="109.6" width="34.8" height="196.4" rx="1" class="c-red" />
+  <rect x="525.8" y="76.0" width="34.8" height="230.0" rx="1" class="c-red" />
+  <rect x="561.7" y="106.4" width="34.8" height="199.6" rx="1" class="c-red" />
+  <rect x="597.5" y="155.0" width="34.8" height="151.0" rx="1" class="c-red" />
+  <rect x="633.3" y="220.6" width="34.8" height="85.4" rx="1" class="c-red" />
+  <rect x="669.2" y="271.6" width="34.8" height="34.4" rx="1" class="c-red" />
+  <rect x="705.0" y="289.6" width="34.8" height="16.4" rx="1" class="c-red" />
+  <rect x="740.8" y="301.2" width="34.8" height="4.8" rx="1" class="c-red" />
+  <line x1="394.1" y1="62.0" x2="394.1" y2="306.0" class="ln ln-d s-warm" style="stroke-width:2"/>
+  <text x="394.10025333333334" y="58" text-anchor="middle" class="t t-xs t-b">P5 2.330.932</text>
+  <line x1="534.5" y1="62.0" x2="534.5" y2="306.0" class="ln ln-d s-enl" style="stroke-width:2"/>
+  <text x="534.51704" y="58" text-anchor="middle" class="t t-xs t-b">mediana 3.310.584</text>
+  <line x1="662.8" y1="62.0" x2="662.8" y2="306.0" class="ln ln-d s-warm" style="stroke-width:2"/>
+  <text x="662.7828866666666" y="58" text-anchor="middle" class="t t-xs t-b">P95 4.205.462</text>
+  <line x1="859.9" y1="96.0" x2="859.9" y2="306.0" class="ln s-fis" style="stroke-width:3"/>
+  <text x="853.8860000000001" y="92" text-anchor="end" class="t t-s t-b">Plan completo</text>
+  <text x="853.8860000000001" y="108" text-anchor="end" class="t t-s t-b t-mono">5.580.600</text>
+  <rect x="20.0" y="350.0" width="920.0" height="52.0" rx="6" class="caja" />
+  <text x="40" y="372" text-anchor="start" class="t t-s">Supuesto didáctico: cada cambio se logra en una fracción sorteada entre un mínimo y un máximo, con una más probable (precio la mitad, opex 90 %).</text>
+  <text x="40" y="392" text-anchor="start" class="t t-s t-m">Ningún sorteo llega al plan: para lograrlo habría que cumplir los cuatro cambios al 100 % a la vez.</text>
+</svg></div><figcaption><b>Cinco mil futuros de T-FIN-07.</b> El histograma muestra cómo se reparte el cambio del EBITDA cuando cada cambio se cumple solo en parte. Las líneas punteadas marcan P5, la mediana y P95; la línea sólida de la derecha es el plan completo, que queda fuera de todos los sorteos: el escenario del comité es el techo, no el centro.</figcaption></figure><div class="prose"><p>Tres advertencias. Primera: la salida de Monte Carlo es tan buena como las distribuciones de entrada, y esas son <b>supuestos</b>: se escriben, se discuten y se guardan junto al resultado. Segunda: si las entradas no son independientes (si cuando el precio sube los clientes bajan), hay que sortearlas juntas, con una relación; si no son independientes, la dispersión del total sale mal (más grande o más chica según el signo de la relación). Tercera: el mismo escenario con las mismas distribuciones y la <b>misma semilla</b> (<i>seed</i>, el número inicial del generador de azar) da el mismo resultado; sin semilla fija nadie puede reproducirlo. La simulación, a fondo, está en el curso de <a href="https://aaramirez.github.io/mate-simulacion/temario.html" target="_blank" rel="noopener">Matemática de simulación</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>T-FIN-07 con incertidumbre</h3></div><p>Vas a correr una simulación de Monte Carlo sobre el motor de <code>evi-ejemplo</code>. El programa es <code>cap11/monte_carlo.py</code>: sortea cuánto de cada cambio se logra, evalúa el modelo 5.000 veces con semilla fija y resume. Tarda unos segundos.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m cap11.monte_carlo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap11.monte_carlo --sorteos 500</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m cap11.monte_carlo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m cap11.monte_carlo --sorteos 500</code><button type="button" class="copiar">Copiar</button></div></div></div><p>La salida debe ser parecida a esta (con la misma semilla, igual):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Plan (todo se cumple al 100 %): +5,580,600</span>
+<span class="ln">Cambio del EBITDA (USD):</span>
+<span class="ln">  mínimo           1,227,467</span>
+<span class="ln">  P5               2,330,932</span>
+<span class="ln">  P25              2,887,190</span>
+<span class="ln">  mediana          3,310,584</span>
+<span class="ln">  P75              3,689,879</span>
+<span class="ln">  P95              4,205,462</span>
+<span class="ln">  máximo           4,958,508</span>
+<span class="ln">  media            3,288,813</span>
+<span class="ln"></span>
+<span class="ln">Probabilidad de ganar al menos 3,000,000: 68.3%</span>
+<span class="ln">Probabilidad de llegar al plan completo (+5,580,600): 0.0%</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>Compara la corrida de 5.000 sorteos con la de <code>--sorteos 500</code>: ¿cuánto se mueve la mediana?</span></li><li><span>Abre <code>cap11/monte_carlo.py</code> y cambia el valor más probable del precio de 0,5 a 0,9 en <code>SUPUESTOS</code>: mira cuánto sube la mediana.</span></li><li><span>Cambia la semilla (<code>SEMILLA</code>) y comprueba que la forma general se mantiene, aunque los números cambien un poco.</span></li></ol><p><b>Qué observar:</b> el plan de 5,58 millones queda fuera de la distribución, porque exige que los cuatro cambios se cumplan al 100 % a la vez. La mediana es mucho menor (unos 3,3 millones) y el resultado depende de los supuestos que escribiste: cuando cambias un supuesto, cambia la respuesta.</p></div><div class="caso"><b>Un caso real</b><p>Un fabricante de bienes de consumo de la región presentaba cada año un plan de EBITDA con tres «palancas» (precio, volumen y compras) y un puente en el orden en que las tenía el presupuesto: primero volumen, después precio, después compras. El responsable de compras nunca llegaba a su meta en la discusión, aunque en las cuentas siempre cumplía. Cuando el equipo de finanzas escribió el orden en el encabezado del puente y mostró también el efecto aislado de cada palanca, vio que compras ocupaba el último lugar y, como el último en el orden absorbe los cruces con las otras dos palancas, su cifra en el puente no era la de su meta aislada, mientras que volumen, primero, se llevaba su efecto limpio. Pasaron a reportar el puente en el orden del estado de resultados, con el efecto aislado al lado y la interacción en una línea propia («efecto combinado»), y la discusión se terminó.</p></div><div class="ml"><b>En la práctica</b><p>Las herramientas de planificación llaman <b>puente</b> o <b>cascada</b> a esta figura y la dibujan por defecto: los gráficos de cascada de Power BI, los informes de puente de EPM (<i>Enterprise Performance Management</i>, gestión del desempeño empresarial) y las hojas de cálculo con gráfico de cascada. Casi todas aplican <b>un orden fijo</b> (el de las filas) sin decirlo en el título. En el aprendizaje automático, Shapley se usa mucho para explicar modelos con SHAP (<i>SHapley Additive exPlanations</i>, en Python la biblioteca <code>shap</code>; <a href="https://aaramirez.github.io/arboles-de-valor/13-repartir-el-churn.html" target="_blank" rel="noopener">capítulo 13</a>). EVI exige en su especificación un puente con orden explícito en P0 (<i>priority 0</i>, la prioridad más alta: lo que la primera versión debe cumplir) y deja la atribución Shapley y el análisis de incertidumbre para P1 (<i>priority 1</i>, la etapa siguiente).</p></div><div class="prose"><p>La idea clave: <b>Los impactos aislados no se suman: el total se reparte con un método declarado, y el método se escribe junto al número.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuánto sube el EBITDA si solo suben los clientes un 3 %, y por qué no son 3.000.000?</summary><p>1.470.000: cada unidad adicional trae sus costos variables y aporta la contribución unitaria de 24,50 dólares (60.000 unidades × 24,50).</p></details><details><summary>¿Por qué el OPEX no tiene cruces en T-FIN-07?</summary><p>Porque sus partidas son montos que no dependen del volumen ni del precio en este modelo: su efecto es el mismo en cualquier combinación.</p></details><details><summary>Precio +2 % y clientes +3 % valen 2.000.000 y 1.470.000 por separado. ¿Cuánto valen juntos, ignorando los costos y el opex?</summary><p>3.530.000: los 3.470.000 de la suma más 60.000 de interacción (0,02 × 0,03 × 100.000.000).</p></details><details><summary>¿Por qué un puente reconcilia siempre pero su reparto cambia con el orden?</summary><p>Reconcilia porque cada paso empieza donde acabó el anterior; cambia porque el que llega después recibe su efecto más los cruces con lo que ya estaba.</p></details><details><summary>¿Qué propiedad de Shapley garantiza que no sobre ni falte dinero?</summary><p>La eficiencia: la suma de los valores de Shapley es exactamente el valor de la coalición completa.</p></details><details><summary>¿Cuántos órdenes hay con 6 cambios?</summary><p>6! = 720; el valor de Shapley promedia las 720 contribuciones de cada cambio.</p></details><details><summary>Un escenario da +5,58 millones y la simulación da una mediana de 3,3 millones. ¿Se contradicen?</summary><p>No: el escenario supone cumplir los cuatro cambios al 100 %; la simulación supone que se cumplen en una fracción incierta. Responden preguntas distintas.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un <b>juego superaditivo</b> (<i>superadditive game</i>) y qué dice sobre cuándo conviene cooperar?<small>Pista: busca «superadditive cooperative game».</small></li><li>¿Qué es el <b>núcleo</b> (<i>core</i>) de un juego cooperativo y en qué se diferencia de Shapley?<small>Pista: busca «core of a cooperative game vs Shapley value».</small></li><li>¿Qué es el <b>error estándar</b> de una estimación de Monte Carlo y cómo cambia al pasar de 500 a 5.000 sorteos?<small>Pista: busca «Monte Carlo standard error square root of N».</small></li><li>¿En qué se diferencia la <b>distribución PERT</b> (<i>Program Evaluation and Review Technique</i>) de la triangular, y por qué se usa en estimaciones de tres puntos?<small>Pista: busca «PERT beta distribution three-point estimate».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.nobelprize.org/prizes/economic-sciences/2012/summary/" target="_blank" rel="noopener">Premio Nobel de Economía 2012: Alvin Roth y Lloyd Shapley (inglés) <small>referencia</small></a><a class="vid" href="https://arxiv.org/abs/1705.07874" target="_blank" rel="noopener">Lundberg y Lee, «A Unified Approach to Interpreting Model Predictions» (SHAP, 2017, inglés) <small>lectura</small></a><a class="vid" href="https://christophm.github.io/interpretable-ml-book/shap.html" target="_blank" rel="noopener">Christoph Molnar, «Interpretable Machine Learning»: valores de Shapley (inglés) <small>lectura</small></a><a class="vid" href="https://docs.python.org/3/library/random.html" target="_blank" rel="noopener">Biblioteca estándar de Python: <code>random.triangular</code> (inglés) <small>referencia</small></a><a class="vid" href="https://aaramirez.github.io/mate-simulacion/temario.html" target="_blank" rel="noopener">«Matemática de simulación»: curso sobre Monte Carlo <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="11-lab-1"]');
+  const q=s=>R.querySelector(s);
+  const NOM={precio:'Precio +2 %',clientes:'Clientes +3 %',costos:'Costos variables −2 %',opex:'OPEX −5 %'};
+  const DET={precio:'51,00 USD por unidad',clientes:'206.000 clientes activos',costos:'material, producción y logística por unidad',opex:'las ocho entradas de OPEX'};
+  const f=n=>{const s=Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (n<0?'−':'')+s};
+  function ebitda(S){
+    const p=S.has('precio')?0.02:0,c=S.has('clientes')?0.03:0,k=S.has('costos')?0.02:0,o=S.has('opex')?0.05:0;
+    const u=200000*(1+c)*5*2;
+    return u*50*(1+p)-u*25.5*(1-k)-9000000-20000000*(1-o);
+  }
+  let orden=['precio','clientes','costos','opex'];
+  const BASE=ebitda(new Set());
+  function calcular(){
+    let S=new Set(),antes=BASE;const pasos=[];
+    orden.forEach(k=>{S.add(k);const d=ebitda(S);pasos.push({k,antes,despues:d,c:d-antes});antes=d});
+    return pasos;
+  }
+  function pintar(){
+    const pasos=calcular(),total=pasos[pasos.length-1].despues-BASE;
+    const aislado={};['precio','clientes','costos','opex'].forEach(k=>aislado[k]=ebitda(new Set([k]))-BASE);
+    q('#v11a-orden').innerHTML=orden.map((k,i)=>'<div class="v11a-fila"><span class="v11a-num">'+(i+1)+'</span><div><b>'+NOM[k]+'</b><span class="d">'+DET[k]+'</span></div><button type="button" data-i="'+i+'" data-d="-1" aria-label="Subir '+NOM[k]+'"'+(i===0?' disabled':'')+'>▲</button><button type="button" data-i="'+i+'" data-d="1" aria-label="Bajar '+NOM[k]+'"'+(i===3?' disabled':'')+'>▼</button></div>').join('');
+    // cascada
+    const lo=19.5e6,hi=26e6,x0=40,w=580,y0=20,h=220;
+    const Y=v=>y0+h-(v-lo)/(hi-lo)*h;
+    let s='';
+    [20,22,24,26].forEach(v=>{s+='<line x1="'+x0+'" x2="'+(x0+w)+'" y1="'+Y(v*1e6)+'" y2="'+Y(v*1e6)+'" style="stroke:var(--line);stroke-dasharray:3 4"/><text x="'+(x0-6)+'" y="'+(Y(v*1e6)+4)+'" font-size="11" text-anchor="end" style="fill:var(--muted)">'+v+'</text>'});
+    const cols=pasos.length+2,bw=64,gap=(w-cols*bw)/(cols);
+    const xs=i=>x0+gap/2+i*(bw+gap);
+    s+='<rect x="'+xs(0)+'" y="'+Y(BASE)+'" width="'+bw+'" height="'+(Y(lo)-Y(BASE))+'" rx="4" style="fill:var(--card);stroke:var(--muted)"/><text x="'+(xs(0)+bw/2)+'" y="'+(Y(BASE)-6)+'" font-size="11" font-weight="700" text-anchor="middle">20,00 M</text><text x="'+(xs(0)+bw/2)+'" y="262" font-size="11" text-anchor="middle">Base</text>';
+    pasos.forEach((p,i)=>{
+      const x=xs(i+1);
+      s+='<rect x="'+x+'" y="'+Y(p.despues)+'" width="'+bw+'" height="'+Math.max(2,Y(p.antes)-Y(p.despues))+'" rx="4" style="fill:var(--good-soft);stroke:var(--good)"/>';
+      s+='<text x="'+(x+bw/2)+'" y="'+(Y(p.despues)-6)+'" font-size="11" font-weight="700" text-anchor="middle">+'+(p.c/1e6).toFixed(2).replace('.',',')+'</text>';
+      s+='<text x="'+(x+bw/2)+'" y="262" font-size="10.5" text-anchor="middle">'+NOM[p.k].split(' ')[0]+'</text>';
+    });
+    const xf=xs(pasos.length+1);
+    s+='<rect x="'+xf+'" y="'+Y(BASE+total)+'" width="'+bw+'" height="'+(Y(lo)-Y(BASE+total))+'" rx="4" style="fill:var(--accent-soft);stroke:var(--accent)"/><text x="'+(xf+bw/2)+'" y="'+(Y(BASE+total)-6)+'" font-size="11" font-weight="700" text-anchor="middle">'+(((BASE+total)/1e6).toFixed(2)).replace('.',',')+' M</text><text x="'+(xf+bw/2)+'" y="262" font-size="11" text-anchor="middle">Escenario</text>';
+    s+='<text x="320" y="290" font-size="11" text-anchor="middle" style="fill:var(--muted)">Orden: '+orden.map(k=>k).join(' → ')+'</text>';
+    q('#v11a-svg').innerHTML=s;
+    // tabla
+    let t='<tr><th>Cambio</th><th>Contribución</th><th>% del total</th><th>Aislado</th><th>Diferencia</th></tr>';
+    let sumAis=0;
+    pasos.forEach(p=>{const a=aislado[p.k];sumAis+=a;const d=p.c-a;t+='<tr><td>'+NOM[p.k]+'</td><td>'+f(p.c)+'</td><td>'+(p.c/total*100).toFixed(2).replace('.',',')+' %</td><td>'+f(a)+'</td><td class="'+(d>0.5?'v11a-pos':'')+'">'+(d>0.5?'+':'')+f(d)+'</td></tr>'});
+    t+='<tr class="t"><td>Suma</td><td>'+f(total)+'</td><td>100 %</td><td>'+f(sumAis)+'</td><td>+'+f(total-sumAis)+'</td></tr>';
+    q('#v11a-tabla').innerHTML=t;
+    const primero=pasos[0].k,ultimo=pasos[3].k;
+    q('#v11a-out').innerHTML='<span><b>Total: +'+f(total)+' dólares, en cualquier orden.</b> Con el orden «'+orden.join(' → ')+'», '+NOM[ultimo].toLowerCase()+' llega al final y recibe '+(pasos[3].c-aislado[ultimo]>0.5?'su efecto aislado más '+f(pasos[3].c-aislado[ultimo])+' de interacción':'justo su efecto aislado')+'; '+NOM[primero].toLowerCase()+' llega primero y recibe solo su efecto aislado ('+f(aislado[primero])+'). La interacción total, '+f(total-sumAis)+', se reparte entre los que llegan después. Un puente sin su orden escrito es un número sin definición.</span>';
+    R.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===orden.join(',')?'true':'false'));
+  }
+  q('#v11a-orden').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b||b.disabled)return;
+    const i=+b.dataset.i,d=+b.dataset.d,j=i+d;
+    if(j<0||j>3)return;
+    [orden[i],orden[j]]=[orden[j],orden[i]];pintar();
+  });
+  R.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{orden=b.dataset.o.split(',');pintar()}));
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="11-lab-2"]');
+  const q=s=>R.querySelector(s);
+  const K=['precio','clientes','costos','opex'];
+  const NOM={precio:'Precio',clientes:'Clientes',costos:'Costos',opex:'OPEX'};
+  const ABR={precio:'Pre',clientes:'Cli',costos:'Cos',opex:'Ope'};
+  const f=n=>{const s=Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (n<0?'−':'')+s};
+  const sz={precio:.02,clientes:.03,costos:.02,opex:.05};
+  function eb(S){
+    const p=S.has('precio')?sz.precio:0,c=S.has('clientes')?sz.clientes:0,k=S.has('costos')?sz.costos:0,o=S.has('opex')?sz.opex:0;
+    const u=200000*(1+c)*10;
+    return u*50*(1+p)-u*25.5*(1-k)-9000000-20000000*(1-o);
+  }
+  const BASE=eb(new Set());
+  const v=S=>eb(S)-BASE;
+  function perms(a){if(a.length<=1)return [a];const r=[];a.forEach((x,i)=>perms(a.slice(0,i).concat(a.slice(i+1))).forEach(p=>r.push([x].concat(p))));return r}
+  const ORD=perms(K);
+  let ver=0,activo=new Set(K),auto=false,t0=0;
+  let filas=[];
+  function calc(){
+    filas=ORD.map(o=>{const S=new Set(),m={};o.forEach(k=>{const a=v(S);S.add(k);m[k]=v(S)-a});return {o,m}});
+  }
+  function fmtPct(x){return x.toFixed(1).replace('.',',')+' %'}
+  function pintar(){
+    ['p','c','k','o'].forEach((k,i)=>{q('#v11b-o'+k).textContent=fmtPct(+q('#v11b-'+k).value)});
+    const prom={},aisl={};let tot=0;
+    K.forEach(k=>{prom[k]=filas.reduce((s,r)=>s+r.m[k],0)/24;aisl[k]=v(new Set([k]));tot+=prom[k]});
+    const sumA=K.reduce((s,k)=>s+aisl[k],0);
+    const parcial={};K.forEach(k=>{parcial[k]=ver?filas.slice(0,ver).reduce((s,r)=>s+r.m[k],0)/ver:0});
+    let h='<tr><th>Orden</th>'+K.map(k=>'<th>'+NOM[k]+'</th>').join('')+'</tr>';
+    filas.slice(0,ver).forEach(r=>{h+='<tr><td>'+r.o.map(k=>ABR[k]).join('→')+'</td>'+K.map(k=>'<td>'+f(r.m[k])+'</td>').join('')+'</tr>'});
+    h+='<tr class="prom"><td>Promedio de '+ver+(ver===1?' orden':' órdenes')+'</td>'+K.map(k=>'<td>'+(ver?f(parcial[k]):'–')+'</td>').join('')+'</tr>';
+    q('#v11b-tab').innerHTML=h;
+    const sc=q('.v11b-scroll');sc.scrollTop=sc.scrollHeight;
+    const mx=Math.max(1,...K.map(k=>Math.max(prom[k],aisl[k])));
+    q('#v11b-bars').innerHTML=K.map(k=>'<div class="v11b-b"><span>'+NOM[k]+'</span><i><em style="width:'+(prom[k]/mx*100)+'%"></em><em class="a" style="width:'+(aisl[k]/mx*100)+'%;margin-top:-6px"></em></i><span class="v">'+f(prom[k])+' <small style="color:var(--muted)">(aisl. '+f(aisl[k])+')</small></span></div>').join('')
+      +'<div class="v11b-b" style="grid-template-columns:90px minmax(0,1fr)"><span>Suma</span><span class="v" style="text-align:left">Shapley '+f(tot)+' · aislados '+f(sumA)+' · interacción '+f(tot-sumA)+'</span></div>';
+    // coalición
+    const S=new Set(K.filter(k=>activo.has(k)));
+    q('#v11b-chk').innerHTML=K.map(k=>'<label><input type="checkbox" data-k="'+k+'"'+(activo.has(k)?' checked':'')+'> '+NOM[k]+'</label>').join('');
+    const suma=[...S].reduce((s,k)=>s+aisl[k],0);
+    q('#v11b-vs').innerHTML='<span>Coalición {'+([...S].map(k=>NOM[k]).join(', ')||'ninguno')+'}: el EBITDA sube <b>'+f(v(S))+'</b>. La suma de sus efectos aislados es '+f(suma)+'; la diferencia, <b>'+f(v(S)-suma)+'</b>, es la interacción dentro de la coalición.</span>';
+    const mayor=K.slice().sort((a,b)=>(prom[b]-aisl[b])-(prom[a]-aisl[a]))[0];
+    q('#v11b-out').innerHTML='<span><b>Shapley suma '+f(tot)+'</b>, exactamente el cambio total ('+f(v(new Set(K)))+'). Los efectos aislados suman '+f(sumA)+': faltan '+f(tot-sumA)+' de interacción, que Shapley reparte promediando los 24 órdenes. '+(tot-sumA>1?'«'+NOM[mayor]+'» recibe la mayor parte ('+f(prom[mayor]-aisl[mayor])+' sobre su efecto aislado). ':'Con estos tamaños no hay interacción apreciable: cada cambio recibe su efecto aislado. ')+'Llevas '+ver+' de 24 órdenes. Shapley reparte la cuenta; no prueba causalidad.</span>';
+  }
+  function leer(){sz.precio=+q('#v11b-p').value/100;sz.clientes=+q('#v11b-c').value/100;sz.costos=+q('#v11b-k').value/100;sz.opex=+q('#v11b-o').value/100;calc();pintar()}
+  ['p','c','k','o'].forEach(k=>q('#v11b-'+k).addEventListener('input',leer));
+  q('#v11b-chk').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)activo.add(k);else activo.delete(k);pintar()});
+  q('#v11b-paso').addEventListener('click',()=>{if(ver<24)ver++;pintar()});
+  q('#v11b-todo').addEventListener('click',()=>{ver=24;parar();pintar()});
+  q('#v11b-reset').addEventListener('click',()=>{ver=0;parar();pintar()});
+  function parar(){auto=false;q('#v11b-auto').textContent='Iniciar'}
+  function bucle(t){
+    if(!auto)return;
+    if(t-t0>260){t0=t;if(ver<24){ver++;pintar()}else{parar();return}}
+    requestAnimationFrame(bucle);
+  }
+  q('#v11b-auto').addEventListener('click',()=>{
+    if(auto){parar();return}
+    if(ver>=24)ver=0;
+    auto=true;q('#v11b-auto').textContent='Pausa';t0=0;requestAnimationFrame(bucle);
+  });
+  leer();
+})();
+</script>
+</body>
+</html>

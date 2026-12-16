@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sensibilidad y elasticidad · Árboles de valor: del indicador al EBITDA · Árboles de valor: del indicador al EBITDA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El árbol de inductores de valor (VDT, Value Driver Tree): cómo se conecta cada indicador de cada área con los ingresos, los costos y el EBITDA, qué fuentes y marcos lo sostienen (DuPont, gestión basada en valor, Balanced Scorecard, OKR, EPM, APQC, costeo ABC), las metodologías para construirlo, la matemática de pesos, sensibilidad y atribución, cómo repartir entre las áreas indicadores compartidos como el churn, las herramientas del mercado y una plataforma completa, EVI, con su modelo de datos, su motor de cálculo y sus agentes de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="sensibilidad-y-elasticidad">
+<header class="topbar"><a class="brand" href="index.html">Árboles de <b>valor</b>: del indicador al EBITDA</a><span class="eyebrow">Curso visual e interactivo · Empresas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 23</span><h1>Sensibilidad, elasticidad y el gráfico de tornado</h1><p class="lede">Sebastián Prieto, de compras, pide inversión para bajar el costo de material; el gerente comercial pide inversión para subir el precio. Valeria Saavedra necesita saber, antes de decidir, cuánto mueve el EBITDA un cambio de 1 % en cada inductor. Este capítulo enseña a calcularlo sin derivadas a mano, a presentarlo como gráfico de tornado y a reconocer dónde la sensibilidad deja de ser cierta.</p><p class="descargas"><a href="10-sensibilidad-y-elasticidad.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Alimentos Ejemplo tiene 19 entradas en su árbol y un presupuesto de esfuerzo limitado. El gerente de ventas dice que subir el precio es lo mejor; Sebastián Prieto, el gerente de compras, dice que bajar el costo de material; la directora de recursos humanos, que reducir la rotación. Valeria Saavedra, la directora financiera, no quiere opiniones: quiere un número comparable. Este capítulo responde la pregunta de la empresa: <b>¿dónde está la palanca, cuánto vale y hasta dónde se puede confiar en esa cifra?</b> (Los pesos del <a href="https://aaramirez.github.io/arboles-de-valor/08-cuatro-pesos.html" target="_blank" rel="noopener">capítulo 8</a> dicen qué importa; aquí se mide cuánto vale.)</p><p><i>Este capítulo usa el proyecto <code>evi-ejemplo</code> (la instalación está en el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a> y en su <code>README.md</code>). Las secciones con código lo avisan: si no programas, lee el primer párrafo y salta al laboratorio.</i></p></div></section>
+<section><h2>La palanca: por qué subir el precio un 1 % vale cinco veces más que bajar un 1 % los gastos fijos</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en una balanza de cocina con distintos brazos. Empujar 1 cm el brazo largo mueve la aguja cinco veces más que empujar 1 cm el brazo corto. La <b>sensibilidad</b> (<i>sensitivity</i>) de un inductor es la longitud de su brazo: cuánto se mueve el EBITDA por cada empujón del mismo tamaño. No dice que el brazo largo sea más fácil de empujar (subir el precio 1 % puede ser mucho más difícil que bajar 1 % el costo de la luz) ni que valga la pena. Dice cuánto rinde el empujón si se logra.</p></div><div class="prose"><p>El resultado que se mueve en todo el capítulo es el <b>EBITDA</b> (<i>Earnings Before Interest, Taxes, Depreciation and Amortization</i>, ganancia antes de intereses, impuestos, depreciación y amortización): lo que queda de los ingresos después del costo de ventas y de los gastos operativos.</p><p>Con el modelo de Alimentos Ejemplo (ingresos de 100 millones, <b>COGS</b> (<i>Cost of Goods Sold</i>, costo de ventas) de 60, <b>OPEX</b> (<i>Operating Expenses</i>, gastos operativos) de 20, EBITDA de 20) y moviendo un solo inductor un 1 % mientras los demás se quedan quietos:</p><div class="tbl"><table><thead><tr><th>Si mejora 1 %</th><th>Efecto en el EBITDA</th></tr></thead><tbody><tr><td>Precio neto sube</td><td>+1.000.000</td></tr><tr><td>Los tres costos variables unitarios bajan (material, producción, logística)</td><td>+510.000</td></tr><tr><td>Clientes activos suben (o frecuencia, o unidades por pedido)</td><td>+490.000 cada uno</td></tr><tr><td>Todos los gastos operativos (OPEX) bajan</td><td>+200.000</td></tr><tr><td>Las dos partidas fijas del costo de ventas bajan</td><td>+90.000</td></tr><tr><td>Rotación de personal baja 1 punto porcentual (de 20 % a 19 %)</td><td>+100.000</td></tr></tbody></table></div><p>El precio vale cinco veces lo que vale bajar un 1 % todo el OPEX (1.000.000 contra 200.000). Mirado de otro modo: un 1 % de precio es el 5 % del EBITDA y un 1 % de OPEX es el 1 %.</p></div><figure class="fig fig-comparacion" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 360" style="min-width:960px" role="img" aria-label="La palanca de cada inductor de Alimentos Ejemplo: cambio del EBITDA ante una mejora de 1 %, de mayor a menor. Precio neto +1.000.000. Los tres costos variables unitarios +510.000 (material 270.000, producción 180.000, logística 60.000). Clientes, frecuencia o unidades por pedido +490.000 cada uno. Todo el OPEX +200.000. Rotación menos 1 punto porcentual +100.000. Costos fijos del costo de ventas +90.000. El precio vale cinco veces el OPEX. Son efectos aislados, con todo lo demás quieto.">
+  <defs><marker id="g101-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g101-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g101-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g101-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g101-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="g101-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="g101-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g101-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+  <text x="30" y="28" text-anchor="start" class="t t-b">Cambio del EBITDA (USD) con una mejora de 1 % en cada inductor</text>
+  <text x="300" y="72" text-anchor="end" class="t t-s">Precio neto</text>
+  <rect x="320" y="54" width="520" height="28" rx="3" class="c-enl"/>
+  <text x="848" y="73" text-anchor="start" class="t t-b t-s">+1.000.000</text>
+  <text x="300" y="116" text-anchor="end" class="t t-s">Los tres costos variables unitarios</text>
+  <rect x="320" y="98" width="140.4" height="28" rx="3" class="c-red"/>
+  <rect x="460.4" y="98" width="93.6" height="28" rx="3" class="c-tra"/>
+  <rect x="554" y="98" width="31.2" height="28" rx="3" class="c-fis"/>
+  <text x="593.2" y="117" text-anchor="start" class="t t-b t-s">+510.000</text>
+  <text x="663.2" y="117" text-anchor="start" class="t t-xs t-m">= 270.000 + 180.000 + 60.000</text>
+  <text x="300" y="160" text-anchor="end" class="t t-s">Clientes, frecuencia o unidades/pedido (c/u)</text>
+  <rect x="320" y="142" width="254.8" height="28" rx="3" class="c-enl"/>
+  <text x="582.8" y="161" text-anchor="start" class="t t-b t-s">+490.000</text>
+  <text x="300" y="204" text-anchor="end" class="t t-s">Todo el OPEX</text>
+  <rect x="320" y="186" width="104" height="28" rx="3" class="c-apl"/>
+  <text x="432" y="205" text-anchor="start" class="t t-b t-s">+200.000</text>
+  <text x="300" y="248" text-anchor="end" class="t t-s">Rotación, −1 punto porcentual</text>
+  <rect x="320" y="230" width="52" height="28" rx="3" class="c-apl"/>
+  <text x="380" y="249" text-anchor="start" class="t t-b t-s">+100.000</text>
+  <text x="300" y="292" text-anchor="end" class="t t-s">Costos fijos del COGS</text>
+  <rect x="320" y="274" width="46.8" height="28" rx="3" class="c-apl"/>
+  <text x="374.8" y="293" text-anchor="start" class="t t-b t-s">+90.000</text>
+  <rect x="30" y="322" width="900" height="30" rx="8" class="caja"/>
+  <text x="480" y="342" text-anchor="middle" class="t t-s">El precio (+1.000.000) vale cinco veces lo que vale bajar 1 % todo el OPEX (+200.000). Efectos aislados, lo demás quieto.</text>
+</svg></div><figcaption><b>La palanca de cada inductor.</b> Barras horizontales con el cambio del EBITDA de Alimentos Ejemplo ante una mejora de 1 %, de mayor a menor: precio neto +1.000.000; los tres costos variables unitarios +510.000 (material 270.000, producción 180.000, logística 60.000); clientes, frecuencia y unidades por pedido +490.000 cada uno; todo el OPEX +200.000; rotación −1 pp +100.000; costos fijos del COGS +90.000. Una marca señala que el precio es cinco veces el OPEX. Una nota recuerda que son efectos aislados, con todo lo demás quieto.</figcaption></figure><div class="prose"><p>¿Por qué el precio, con apenas un 1 %, vale tanto? Porque cada dólar que sube el precio llega <b>íntegro</b> al EBITDA: no tiene un costo variable pegado. Un cliente adicional trae su ingreso pero también lo que cuesta atenderlo (25,50 dólares de costo variable por unidad), y solo deja la contribución unitaria de 24,50. El 1 % del volumen son 20.000 unidades por 24,50, es decir 490.000, y no un millón.</p><p>Hay un detalle que conviene saber, porque circula una versión simplificada de este ejemplo en la que <b>todo</b> el costo de ventas es variable. En esa versión el volumen +1 % vale 400.000 (el 1 % de 40 millones de margen) y bajar 1 % los costos variables, 600.000. En Alimentos Ejemplo, 9 de los 60 millones del costo de ventas son fijos, así que el volumen vale <b>490.000</b> y los costos variables unitarios <b>510.000</b>. La cuenta cambia porque cambia la clasificación entre variable y fija, la misma que se explicó en el <a href="https://aaramirez.github.io/arboles-de-valor/02-el-tronco-financiero.html" target="_blank" rel="noopener">capítulo 2</a>. Con otra clasificación, otro tornado.</p></div></section>
+<section><h2>Derivada parcial y elasticidad, con números de Alimentos Ejemplo</h2><div class="prose"><p>La <b>derivada parcial</b> (<i>partial derivative</i>) de una función de varias variables dice cuánto cambia la función cuando una sola variable se mueve y las otras se quedan fijas. Para el EBITDA es una pendiente: <b>dólares de EBITDA por cada unidad de la entrada</b>. Si el precio sube un dólar (de 50 a 51) y se venden 2.000.000 de unidades, el EBITDA sube 2.000.000 dólares:</p><div class="math-display">\frac{\partial\,\text{EBITDA}}{\partial\,\text{precio}} = \text{unidades} = 2.000.000 \ \text{USD por cada USD de precio}</div><p>Para el costo de material la derivada es −2.000.000 (por cada dólar que sube el costo por unidad, el EBITDA baja dos millones), y para los clientes activos es 245 dólares por cliente (cada cliente trae 5 pedidos × 2 unidades × 24,50 de contribución).</p><p>El problema de la derivada es que <b>tiene unidades</b>: dólares por dólar, dólares por cliente. Comparar la de un precio con la de un cliente no tiene sentido. La <b>elasticidad</b> (<i>elasticity</i>) arregla eso con una receta: se multiplica la derivada por el valor de la entrada y se divide entre el EBITDA, de modo que todo queda en porcentajes:</p><div class="math-display">E_i = \frac{\partial\,\text{EBITDA}}{\partial x_i} \cdot \frac{x_i}{\text{EBITDA}}</div><p>En palabras: <b>cuántos por ciento cambia el EBITDA cuando la entrada cambia un 1 %</b>. Con los números de Alimentos Ejemplo:</p><div class="tbl"><table><thead><tr><th>Entrada</th><th>Derivada</th><th>Valor base</th><th>Elasticidad</th></tr></thead><tbody><tr><td>Precio neto</td><td>2.000.000</td><td>50</td><td>2.000.000 × 50 / 20.000.000 = <b>5,00</b></td></tr><tr><td>Clientes activos</td><td>245</td><td>200.000</td><td>245 × 200.000 / 20.000.000 = <b>2,45</b></td></tr><tr><td>Costo de material</td><td>−2.000.000</td><td>13,50</td><td>−2.000.000 × 13,50 / 20.000.000 = <b>−1,35</b></td></tr></tbody></table></div><p>Una elasticidad de 5,00 se lee «un 1 % más de precio mueve el EBITDA un 5 %», que son los 1.000.000 de la tabla anterior sobre 20 millones. La de los clientes (2,45) dice que un 1 % de clientes mueve el EBITDA un 2,45 %, y la del costo de material (−1,35), que un 1 % más de costo lo baja un 1,35 %. La elasticidad del precio es 5 porque equivale a ingresos / EBITDA (100 / 20):.</p></div><figure class="fig fig-esquema" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:960px" role="img" aria-label="De la pendiente a la elasticidad. Gráfica del EBITDA, de 19 a 21 millones, contra el precio neto, de 49,50 a 50,50 dólares, con una recta que pasa por el punto base (50 dólares, 20 millones). Con precio 50,50 el EBITDA es 21 millones: avanzar 0,50 dólares sube 1 millón, es decir, una pendiente de 2.000.000 por dólar. La elasticidad es la pendiente por el precio dividida entre el EBITDA: 2.000.000 por 50 entre 20.000.000 da 5,00.">
+  <defs><marker id="g102-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g102-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g102-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g102-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g102-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="g102-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="g102-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g102-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+  <line x1="100" y1="300" x2="100" y2="50" class="ln"/>
+  <line x1="100" y1="300" x2="580" y2="300" class="ln"/>
+  <text x="40" y="40" text-anchor="start" class="t t-xs t-m">EBITDA (millones de USD)</text>
+  <text x="340" y="346" text-anchor="middle" class="t t-xs t-m">Precio neto (USD por unidad)</text>
+  <line x1="100" y1="300" x2="100" y2="306" class="ln"/>
+  <text x="100" y="322" text-anchor="middle" class="t t-s t-m">49,50</text>
+  <line x1="330" y1="300" x2="330" y2="306" class="ln"/>
+  <text x="330" y="322" text-anchor="middle" class="t t-s t-m">50,00</text>
+  <line x1="560" y1="300" x2="560" y2="306" class="ln"/>
+  <text x="560" y="322" text-anchor="middle" class="t t-s t-m">50,50</text>
+  <line x1="94" y1="300" x2="100" y2="300" class="ln"/>
+  <text x="88" y="304" text-anchor="end" class="t t-s t-m">19</text>
+  <line x1="94" y1="180" x2="100" y2="180" class="ln"/>
+  <text x="88" y="184" text-anchor="end" class="t t-s t-m">20</text>
+  <line x1="94" y1="60" x2="100" y2="60" class="ln"/>
+  <text x="88" y="64" text-anchor="end" class="t t-s t-m">21</text>
+  <line x1="100" y1="300" x2="560" y2="60" class="ln" style="stroke:var(--c-red);stroke-width:3"/>
+  <line x1="330" y1="180" x2="560" y2="180" class="ln ln-d"/>
+  <line x1="560" y1="180" x2="560" y2="60" class="ln ln-d"/>
+  <circle cx="330.0" cy="180.0" r="6" style="fill:var(--c-red)"/>
+  <circle cx="560.0" cy="60.0" r="6" style="fill:var(--c-enl)"/>
+  <text x="342" y="204" text-anchor="start" class="t t-s">base: 50,00 · 20 M</text>
+  <text x="548" y="52" text-anchor="end" class="t t-s">50,50 · 21 M</text>
+  <text x="445" y="172" text-anchor="middle" class="t t-s t-m">+0,50</text>
+  <text x="568" y="124" text-anchor="start" class="t t-s t-m">+1 M</text>
+  <rect x="620" y="40" width="310" height="92" rx="10" class="c-red"/>
+  <text x="775" y="62" text-anchor="middle" class="t t-b">1 · La pendiente</text>
+  <text x="775" y="80" text-anchor="middle" class="t t-s">2.000.000 USD de EBITDA</text>
+  <text x="775" y="96" text-anchor="middle" class="t t-s">por cada USD de precio</text>
+  <line x1="775" y1="133" x2="775" y2="147" class="ln" style="stroke-width:2" marker-end="url(#g102-muted)"/>
+  <rect x="620" y="148" width="310" height="92" rx="10" class="c-tra"/>
+  <text x="775" y="170" text-anchor="middle" class="t t-b">2 · Se multiplica por el precio</text>
+  <text x="775" y="188" text-anchor="middle" class="t t-s">2.000.000 × 50 = 100.000.000</text>
+  <text x="775" y="204" text-anchor="middle" class="t t-s">(los ingresos)</text>
+  <line x1="775" y1="241" x2="775" y2="255" class="ln" style="stroke-width:2" marker-end="url(#g102-muted)"/>
+  <rect x="620" y="256" width="310" height="92" rx="10" class="c-enl"/>
+  <text x="775" y="278" text-anchor="middle" class="t t-b">3 · Se divide entre el EBITDA</text>
+  <text x="775" y="296" text-anchor="middle" class="t t-s">100.000.000 / 20.000.000</text>
+  <text x="775" y="312" text-anchor="middle" class="t t-s">= 5,00 (elasticidad)</text>
+  <text x="775" y="372" text-anchor="middle" class="t t-s t-m">Lectura: 1 % más de precio mueve el EBITDA 5 %.</text>
+</svg></div><figcaption><b>De la pendiente a la elasticidad.</b> Una gráfica del EBITDA (eje vertical, de 19 a 21 millones) contra el precio neto (eje horizontal, de 49,50 a 50,50 dólares) con una recta que pasa por el punto base (50; 20 millones). Se marca un segundo punto: precio 50,50 con EBITDA 21 millones. La pendiente, 2.000.000 por dólar, se dibuja como un triángulo: avanzar 50 centavos y subir un millón. Debajo, la receta de la elasticidad en tres pasos: pendiente × precio / EBITDA = 2.000.000 × 50 / 20.000.000 = 5,00. Una nota aclara que la elasticidad es un cambio porcentual del EBITDA por cada 1 % de la entrada.</figcaption></figure><div class="prose"><p>Un cuidado de vocabulario: la «elasticidad» de este capítulo es la del <b>EBITDA respecto de un inductor</b>. La <b>elasticidad de la demanda</b> (<i>price elasticity of demand</i>), que mide cómo cambia lo que compran los clientes cuando cambia el precio, es otra cosa, y el economista Alfred Marshall la definió en sus <i>Principles of Economics</i> de 1890. La última sección vuelve sobre ella, porque es lo que el modelo no ve.</p></div></section>
+<section><h2>Diferencias centrales: calcular la elasticidad perturbando el modelo hacia arriba y hacia abajo</h2><div class="prose"><p>Derivar a mano cada fórmula no escala: el árbol de Alimentos Ejemplo tiene 16 fórmulas y la empresa real, miles. El motor hace algo más simple: <b>perturba el modelo y mira</b>. Toma la entrada, la sube una fracción pequeña <span class="math">h</span> (por ejemplo 1 %), evalúa el modelo completo y anota el EBITDA. Después la baja <span class="math">h</span> y repite. La elasticidad se estima con las dos evaluaciones, a la manera de una <b>diferencia central</b> (<i>central difference</i>):</p><div class="math-display">E_i \approx \frac{\text{EBITDA}\big(x_i(1+h)\big) - \text{EBITDA}\big(x_i(1-h)\big)}{2h \cdot \text{EBITDA}_{\text{base}}}</div><p>En palabras: <b>la diferencia entre lo que pasa hacia arriba y hacia abajo, dividida entre el tamaño total del salto.</b> Con el precio y <span class="math">h = 1\ \%</span>: EBITDA sube a 21.000.000 con +1 % y baja a 19.000.000 con −1 %; la diferencia es 2.000.000 y se divide entre 2 × 0,01 × 20.000.000 = 400.000: da <b>5,00</b>.</p><p>Cuando la entrada es una razón y el cambio se hace en <b>puntos porcentuales</b> (modo <code>pp</code>, que se explica en la sección siguiente), el salto <span class="math">h</span> no es una fracción del valor sino un número de puntos, y el denominador cambia: en lugar de <span class="math">2h</span> se usa <b>2h dividido entre el valor base</b> de la entrada, <span class="math">2h / x_0</span>. Con la rotación (base 0,20) y <span class="math">h = 1</span> pp = 0,01, queda <span class="math">2 \times 0{,}01 / 0{,}20 = 0{,}10</span>: el EBITDA cambia −200.000 entre los dos escenarios, eso es −1 % del EBITDA, y −1 % / 0,10 da la elasticidad de <b>−0,10</b>.</p></div><figure class="fig fig-flujo" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 352" style="min-width:960px" role="img" aria-label="Perturbar el modelo hacia arriba y hacia abajo, con el precio neto de Alimentos Ejemplo. Uno: el modelo base, precio 50 y EBITDA 20.000.000. Dos: escenario hacia arriba, precio 50,50 (más 1 %), el motor evalúa todo el árbol y da 21.000.000. Tres: escenario hacia abajo, precio 49,50 (menos 1 %), da 19.000.000. Cuatro: se restan, 2.000.000. Cinco: se divide entre 2 por h por el EBITDA base, 400.000, y da la elasticidad 5,00. Las demás entradas no se tocan y la base nunca se modifica. En modo puntos porcentuales, para una razón como la rotación, el denominador es 2h dividido entre el valor base.">
+  <defs><marker id="g103-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g103-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g103-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g103-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g103-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="g103-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="g103-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g103-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+  <rect x="30" y="40" width="164" height="100" rx="10" class="c-red"/>
+  <text x="112" y="62" text-anchor="middle" class="t t-b">1 · Base</text>
+  <text x="112" y="80" text-anchor="middle" class="t t-s">precio 50,00</text>
+  <text x="112" y="96" text-anchor="middle" class="t t-s">EBITDA 20.000.000</text>
+  <line x1="196" y1="90" x2="212" y2="90" class="ln" style="stroke-width:2" marker-end="url(#g103-muted)"/>
+  <rect x="214" y="40" width="164" height="100" rx="10" class="c-enl"/>
+  <text x="296" y="62" text-anchor="middle" class="t t-b">2 · Hacia arriba</text>
+  <text x="296" y="80" text-anchor="middle" class="t t-s">precio 50,50 (+1 %)</text>
+  <text x="296" y="96" text-anchor="middle" class="t t-s">EBITDA 21.000.000</text>
+  <line x1="380" y1="90" x2="396" y2="90" class="ln" style="stroke-width:2" marker-end="url(#g103-muted)"/>
+  <rect x="398" y="40" width="164" height="100" rx="10" class="c-apl"/>
+  <text x="480" y="62" text-anchor="middle" class="t t-b">3 · Hacia abajo</text>
+  <text x="480" y="80" text-anchor="middle" class="t t-s">precio 49,50 (−1 %)</text>
+  <text x="480" y="96" text-anchor="middle" class="t t-s">EBITDA 19.000.000</text>
+  <line x1="564" y1="90" x2="580" y2="90" class="ln" style="stroke-width:2" marker-end="url(#g103-muted)"/>
+  <rect x="582" y="40" width="164" height="100" rx="10" class="c-tra"/>
+  <text x="664" y="62" text-anchor="middle" class="t t-b">4 · Se restan</text>
+  <text x="664" y="80" text-anchor="middle" class="t t-s">21.000.000 − 19.000.000</text>
+  <text x="664" y="96" text-anchor="middle" class="t t-s">= 2.000.000</text>
+  <line x1="748" y1="90" x2="764" y2="90" class="ln" style="stroke-width:2" marker-end="url(#g103-muted)"/>
+  <rect x="766" y="40" width="164" height="100" rx="10" class="c-fis"/>
+  <text x="848" y="62" text-anchor="middle" class="t t-b">5 · Se divide</text>
+  <text x="848" y="80" text-anchor="middle" class="t t-s">2.000.000 / 400.000</text>
+  <text x="848" y="96" text-anchor="middle" class="t t-s">= 5,00</text>
+  <text x="480" y="176" text-anchor="middle" class="t t-s">El motor evalúa el árbol entero en cada paso 2 y 3: no deriva ninguna fórmula a mano.</text>
+  <rect x="30" y="206" width="900" height="120" rx="10" class="caja"/>
+  <text x="480" y="234" text-anchor="middle" class="t t-s t-mono">elasticidad ≈ [EBITDA(x·(1+h)) − EBITDA(x·(1−h))] / (2·h·EBITDA base)</text>
+  <text x="480" y="258" text-anchor="middle" class="t t-s">400.000 = 2 × 0,01 × 20.000.000. Las demás entradas no se tocan y la base nunca se modifica.</text>
+  <text x="480" y="280" text-anchor="middle" class="t t-s t-m">Se publica con su h y su sentido: «h = 1 %, diferencia central».</text>
+  <text x="480" y="304" text-anchor="middle" class="t t-s">En modo pp (una razón, como la rotación) el denominador es 2h dividido entre el valor base: 2 × 0,01 / 0,20 = 0,10.</text>
+</svg></div><figcaption><b>Perturbar el modelo hacia arriba y hacia abajo.</b> Cinco pasos de izquierda a derecha con el precio neto de Alimentos Ejemplo. Uno: el modelo base con precio 50 y EBITDA de 20.000.000. Dos: escenario hacia arriba, precio 50,50 (+1 %), el motor evalúa todo el árbol y da 21.000.000. Tres: escenario hacia abajo, precio 49,50 (−1 %), da 19.000.000. Cuatro: se restan, 21.000.000 − 19.000.000 = 2.000.000. Cinco: se divide entre 2 × h × EBITDA base = 400.000 y da la elasticidad, 5,00. Debajo, una nota: las demás entradas no se tocan, y la base nunca se modifica. Una segunda nota recuerda que en modo pp (una razón como la rotación) el denominador es 2h dividido entre el valor base: 2 × 0,01 / 0,20 = 0,10.</figcaption></figure><div class="prose"><p>Hacia delante (solo +h) o hacia el centro (±h) dan lo mismo mientras el resultado sea una línea recta de la entrada, y en el EBITDA de Alimentos Ejemplo lo es: cada entrada, sola, entra de forma lineal. Pero hay resultados que <b>no</b> son rectas. El <b>margen EBITDA</b> (EBITDA sobre ingresos) es un cociente: con el precio +1 % es 21 / 101 = 20,79 % (+0,79 pp), y con −1 % es 19 / 99 = 19,19 % (−0,81 pp). Los dos lados no son simétricos, y la diferencia central, que los promedia, estima la pendiente mejor que mirar solo hacia un lado. El laboratorio de abajo te deja comprobarlo.</p><p>La especificación pone tres condiciones para publicar una elasticidad: la entrada y el EBITDA base <b>no pueden ser cero</b> (no hay un cambio porcentual sobre cero), <b>los dos escenarios tienen que ser válidos</b> (si bajar la rotación 5 puntos la deja negativa, no hay elasticidad), y hay que <b>decir el h y el sentido</b> que se usó.</p><p><i>Esta sección tiene código; si no programas, lee el párrafo anterior y salta al laboratorio.</i> En <code>evi-ejemplo</code>, <code>sensibilidad.py</code> hace exactamente eso con una división:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">arriba = motor.ebitda_de(modelo, [Override(nodo.id, modo, h)])</span>
+<span class="ln">abajo = motor.ebitda_de(modelo, [Override(nodo.id, modo, -h)])</span>
+<span class="ln">elasticidad = ((arriba - abajo) / ebitda0) / (delta_x / x0)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>Porcentaje relativo contra puntos porcentuales: de 20 % a 15 % son −5 pp, no −5 %</h2><div class="prose"><p>Hay entradas que son montos o precios (50 dólares, 6 millones) y entradas que son <b>razones</b> (la rotación es 0,20). A una razón se le puede aplicar un cambio de dos maneras que parecen iguales y no lo son:</p><ul><li><b>Relativo:</b> −5 % de 20 % es 20 % × 0,95 = <b>19 %</b>. Se baja una veintena de lo que había.</li><li><b>Puntos porcentuales</b> (<i>percentage points</i>, pp): −5 pp de 20 % es 20 % − 5 % = <b>15 %</b>. Se resta cinco unidades de la razón.</li></ul><p>Pasar de 20 % a 15 % es una baja de <b>5 pp</b>, que como cambio relativo es −25 %. Decir «bajó 5 %» sin aclarar puede querer decir cualquiera de las dos, y en dinero la diferencia es grande. En el motor de Alimentos Ejemplo, con 1.000 empleados cubiertos y 10.000 dólares de costo de reemplazo por persona que se va:</p><div class="tbl"><table><thead><tr><th>Cambio de la rotación</th><th>Rotación final</th><th>Empleados que se van</th><th>Gasto de reemplazo</th><th>Cambio del EBITDA</th></tr></thead><tbody><tr><td>Relativo, −5 %</td><td>19 %</td><td>190</td><td>1.900.000</td><td>+100.000</td></tr><tr><td>Puntos porcentuales, −5 pp</td><td>15 %</td><td>150</td><td>1.500.000</td><td><b>+500.000</b></td></tr></tbody></table></div><p>Cinco veces de diferencia por una sola palabra. Por eso el modelo guarda el cambio en puntos porcentuales como −0,05 y por eso, para una razón, el motor exige decir el modo: <code>--pp</code> o <code>--rel</code>. En el tornado hay una consecuencia: <b>el precio se perturba en porcentaje relativo y la rotación en puntos porcentuales</b>, así que las dos barras no están en la misma unidad. Un punto porcentual de rotación (de 20 % a 19 %) es un cambio relativo del 5 % de la razón, y eso es lo que explica que valga 100.000 y no 20.000.</p></div><figure class="fig fig-comparacion" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 330" style="min-width:960px" role="img" aria-label="Dos maneras de bajar la rotación de Alimentos Ejemplo en una escala de 25 % a 10 %. La base es 20 %. Menos 5 % relativo: 20 % por 0,95 da 19 %, y el EBITDA sube 100.000. Menos 5 puntos porcentuales: 20 % menos 5 pp da 15 %, y el EBITDA sube 500.000. De 20 % a 15 % son menos 5 pp, que equivalen a menos 25 % relativo. El motor guarda menos 0,05 y el modo decide qué hacer con ese número.">
+  <defs><marker id="g104-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g104-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g104-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g104-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g104-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="g104-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="g104-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g104-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+  <line x1="80" y1="150" x2="880" y2="150" class="ln" style="stroke-width:2"/>
+  <line x1="80" y1="144" x2="80" y2="156" class="ln"/>
+  <text x="80" y="176" text-anchor="middle" class="t t-s t-m">25 %</text>
+  <line x1="346.7" y1="144" x2="346.7" y2="156" class="ln"/>
+  <text x="346.7" y="176" text-anchor="middle" class="t t-s t-m">20 %</text>
+  <line x1="613.3" y1="144" x2="613.3" y2="156" class="ln"/>
+  <text x="613.3" y="176" text-anchor="middle" class="t t-s t-m">15 %</text>
+  <line x1="880" y1="144" x2="880" y2="156" class="ln"/>
+  <text x="880" y="176" text-anchor="middle" class="t t-s t-m">10 %</text>
+  <circle cx="346.66666666666663" cy="150" r="7" style="fill:var(--ink)"/>
+  <text x="346.7" y="132" text-anchor="middle" class="t t-b t-s">base 20 %</text>
+  <line x1="346.7" y1="112" x2="400" y2="112" class="ln" style="stroke:var(--c-tra);stroke-width:3" marker-end="url(#g104-tra)"/>
+  <text x="416" y="116" text-anchor="start" class="t t-b t-s k-tra">19 %</text>
+  <line x1="346.7" y1="200" x2="613.3" y2="200" class="ln" style="stroke:var(--c-enl);stroke-width:3" marker-end="url(#g104-enl)"/>
+  <text x="613.3" y="222" text-anchor="middle" class="t t-b t-s k-enl">15 %</text>
+  <rect x="30" y="244" width="430" height="70" rx="10" class="c-tra"/>
+  <text x="245" y="266" text-anchor="middle" class="t t-b t-s">−5 % relativo: 20 % × 0,95 = 19 %</text>
+  <text x="245" y="286" text-anchor="middle" class="t t-s">190 personas se van · reemplazo 1.900.000</text>
+  <text x="245" y="303" text-anchor="middle" class="t t-b t-s">EBITDA +100.000</text>
+  <rect x="500" y="244" width="430" height="70" rx="10" class="c-enl"/>
+  <text x="715" y="266" text-anchor="middle" class="t t-b t-s">−5 pp: 20 % − 5 pp = 15 %</text>
+  <text x="715" y="286" text-anchor="middle" class="t t-s">150 personas se van · reemplazo 1.500.000</text>
+  <text x="715" y="303" text-anchor="middle" class="t t-b t-s">EBITDA +500.000</text>
+  <text x="480" y="36" text-anchor="middle" class="t t-s t-m">De 20 % a 15 % son −5 pp, que son −25 % relativos. El motor guarda −0,05 y el modo decide.</text>
+</svg></div><figcaption><b>Dos maneras de bajar la rotación.</b> Una escala horizontal de rotación de 25 % a 10 %. En la parte de arriba, la base en 20 %. Una flecha corta hacia 19 % lleva la etiqueta «−5 % relativo: 20 % × 0,95», con el cambio del EBITDA +100.000. Una flecha larga hacia 15 % lleva «−5 pp: 20 % − 5 pp», con +500.000. Abajo, la regla: de 20 % a 15 % son −5 pp, que son −25 % relativos; el motor guarda −0,05 y el modo (<code>percentagePoints</code>) decide qué se hace con ese número.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Cinco puntos contra cinco por ciento</h3></div><p>Vas a bajar la rotación de Alimentos Ejemplo de las dos maneras y a comparar el EBITDA. Necesitas el proyecto <code>evi-ejemplo</code> con una terminal abierta en su carpeta.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m evi escenario --pp KPI.HR.TURNOVER=-0.05</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m evi escenario --rel KPI.HR.TURNOVER=-0.05</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m evi escenario --pp KPI.HR.TURNOVER=-0.05</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m evi escenario --rel KPI.HR.TURNOVER=-0.05</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>En cada salida, mira la tabla de entrada: la columna «Escenario» debe decir 0.1500 con <code>--pp</code> y 0.1900 con <code>--rel</code>.</span></li><li><span>Mira el delta del EBITDA: +500.000 con <code>--pp</code> y +100.000 con <code>--rel</code>.</span></li><li><span>Mira el camino de propagación hasta el EBITDA: ¿por qué nodos pasa el cambio?</span></li></ol><p><b>Qué observar:</b> el mismo número, −0,05, produce dos escenarios distintos según el modo. Con <code>--pp</code> la rotación pasa de 20 % a 15 % y el EBITDA sube 500.000 (2,5 % del EBITDA base); con <code>--rel</code> pasa de 20 % a 19 % y sube 100.000. El camino es el mismo: rotación, gasto de reemplazo, personal administrativo, OPEX y EBITDA.</p></div></section>
+<section><h2>El gráfico de tornado y el ranking de inductores</h2><div class="prose"><p>Con todas las sensibilidades calculadas hace falta mostrarlas para decidir. El <b>gráfico de tornado</b> (<i>tornado chart</i>) es un gráfico de barras horizontales, una por entrada, con dos lados: a la izquierda el efecto de empeorar la entrada y a la derecha el efecto de mejorarla. Se ordenan de la barra más larga (arriba) a la más corta (abajo), y la figura queda con forma de embudo o de tornado. Se lee de un vistazo qué entradas dominan el resultado.</p><p>Con un cambio de ±1 %, el tornado de Alimentos Ejemplo queda así, por impacto sobre el EBITDA (en dólares) y elasticidad:</p><div class="tbl"><table><thead><tr><th>Entrada</th><th>Impacto de +1 % o +1 pp</th><th>Elasticidad</th></tr></thead><tbody><tr><td>Precio neto</td><td>+1.000.000</td><td>5,00</td></tr><tr><td>Clientes activos</td><td>+490.000</td><td>2,45</td></tr><tr><td>Frecuencia de compra</td><td>+490.000</td><td>2,45</td></tr><tr><td>Unidades por pedido</td><td>+490.000</td><td>2,45</td></tr><tr><td>Costo de material</td><td>−270.000</td><td>−1,35</td></tr><tr><td>Costo variable de producción</td><td>−180.000</td><td>−0,90</td></tr><tr><td>Rotación (+1 pp)</td><td>−100.000</td><td>−0,10</td></tr><tr><td>Gasto comercial, fijo de producción, costo variable logístico</td><td>−60.000 cada uno</td><td>−0,30</td></tr></tbody></table></div><p>Las tres entradas del volumen empatan en el segundo lugar porque el volumen es el producto de clientes por frecuencia por unidades por pedido: subir cualquiera de las tres un 1 % sube el volumen un 1 %. El tornado también muestra que de las 19 entradas, siete tienen un impacto de 100.000 o más y doce quedan por debajo.</p></div><figure class="fig fig-comparacion" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:960px" role="img" aria-label="El tornado de Alimentos Ejemplo con una perturbación de 1 %. Barras a ambos lados de una línea central: a la derecha el cambio que mejora el EBITDA y a la izquierda el que lo empeora, del mismo largo porque cada entrada sola mueve el EBITDA en línea recta. Precio neto 1.000.000; clientes, frecuencia y unidades por pedido 490.000 cada uno; costo de material 270.000; costo variable de producción 180.000; rotación 100.000 por punto porcentual; gasto comercial, fijo de producción y costo variable de logística 60.000 cada uno; nómina administrativa y tecnología 30.000 cada una. El precio y la rotación no están en la misma unidad: 1 % relativo contra 1 punto porcentual.">
+  <defs><marker id="g105-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g105-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g105-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g105-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g105-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="g105-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="g105-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g105-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+  <text x="580" y="28" text-anchor="middle" class="t t-xs t-m">Cambio del EBITDA (USD)</text>
+  <text x="570" y="46" text-anchor="end" class="t t-s k-warm">◄ el cambio que lo empeora</text>
+  <text x="590" y="46" text-anchor="start" class="t t-s k-enl">el cambio que lo mejora ►</text>
+  <text x="250" y="75" text-anchor="end" class="t t-s">Precio neto</text>
+  <rect x="280" y="61" width="300" height="22" rx="3" class="c-apl"/>
+  <rect x="580" y="61" width="300" height="22" rx="3" class="c-enl"/>
+  <text x="886" y="77" text-anchor="start" class="t t-s t-m">+1.000.000</text>
+  <text x="250" y="105" text-anchor="end" class="t t-s">Clientes activos</text>
+  <rect x="433" y="91" width="147" height="22" rx="3" class="c-apl"/>
+  <rect x="580" y="91" width="147" height="22" rx="3" class="c-enl"/>
+  <text x="733" y="107" text-anchor="start" class="t t-s t-m">+490.000</text>
+  <text x="250" y="135" text-anchor="end" class="t t-s">Frecuencia de compra</text>
+  <rect x="433" y="121" width="147" height="22" rx="3" class="c-apl"/>
+  <rect x="580" y="121" width="147" height="22" rx="3" class="c-enl"/>
+  <text x="733" y="137" text-anchor="start" class="t t-s t-m">+490.000</text>
+  <text x="250" y="165" text-anchor="end" class="t t-s">Unidades por pedido</text>
+  <rect x="433" y="151" width="147" height="22" rx="3" class="c-apl"/>
+  <rect x="580" y="151" width="147" height="22" rx="3" class="c-enl"/>
+  <text x="733" y="167" text-anchor="start" class="t t-s t-m">+490.000</text>
+  <text x="250" y="195" text-anchor="end" class="t t-s">Costo de material</text>
+  <rect x="499" y="181" width="81" height="22" rx="3" class="c-apl"/>
+  <rect x="580" y="181" width="81" height="22" rx="3" class="c-enl"/>
+  <text x="667" y="197" text-anchor="start" class="t t-s t-m">+270.000</text>
+  <text x="250" y="225" text-anchor="end" class="t t-s">Costo variable de producción</text>
+  <rect x="526" y="211" width="54" height="22" rx="3" class="c-apl"/>
+  <rect x="580" y="211" width="54" height="22" rx="3" class="c-enl"/>
+  <text x="640" y="227" text-anchor="start" class="t t-s t-m">+180.000</text>
+  <text x="250" y="255" text-anchor="end" class="t t-s">Rotación (por 1 pp, no 1 %)</text>
+  <rect x="550" y="241" width="30" height="22" rx="3" class="c-apl"/>
+  <rect x="580" y="241" width="30" height="22" rx="3" class="c-enl"/>
+  <text x="616" y="257" text-anchor="start" class="t t-s t-m">+100.000</text>
+  <text x="250" y="285" text-anchor="end" class="t t-s">Gasto comercial</text>
+  <rect x="562" y="271" width="18" height="22" rx="3" class="c-apl"/>
+  <rect x="580" y="271" width="18" height="22" rx="3" class="c-enl"/>
+  <text x="604" y="287" text-anchor="start" class="t t-s t-m">+60.000</text>
+  <text x="250" y="315" text-anchor="end" class="t t-s">Fijo de producción</text>
+  <rect x="562" y="301" width="18" height="22" rx="3" class="c-apl"/>
+  <rect x="580" y="301" width="18" height="22" rx="3" class="c-enl"/>
+  <text x="604" y="317" text-anchor="start" class="t t-s t-m">+60.000</text>
+  <text x="250" y="345" text-anchor="end" class="t t-s">Costo variable de logística</text>
+  <rect x="562" y="331" width="18" height="22" rx="3" class="c-apl"/>
+  <rect x="580" y="331" width="18" height="22" rx="3" class="c-enl"/>
+  <text x="604" y="347" text-anchor="start" class="t t-s t-m">+60.000</text>
+  <text x="250" y="375" text-anchor="end" class="t t-s">Nómina administrativa</text>
+  <rect x="571" y="361" width="9" height="22" rx="3" class="c-apl"/>
+  <rect x="580" y="361" width="9" height="22" rx="3" class="c-enl"/>
+  <text x="595" y="377" text-anchor="start" class="t t-s t-m">+30.000</text>
+  <text x="250" y="405" text-anchor="end" class="t t-s">Tecnología</text>
+  <rect x="571" y="391" width="9" height="22" rx="3" class="c-apl"/>
+  <rect x="580" y="391" width="9" height="22" rx="3" class="c-enl"/>
+  <text x="595" y="407" text-anchor="start" class="t t-s t-m">+30.000</text>
+  <line x1="580" y1="52" x2="580" y2="418" class="ln" style="stroke-width:2"/>
+  <text x="480" y="430" text-anchor="middle" class="t t-s t-m">El precio (1 % relativo) y la rotación (1 pp) no están en la misma unidad.</text>
+</svg></div><figcaption><b>El tornado de Alimentos Ejemplo.</b> Barras a ambos lados de una línea central, una fila por entrada y con una perturbación de 1 %: a la derecha, el cambio que mejora el EBITDA y a la izquierda el que lo empeora, del mismo largo porque cada entrada, sola, mueve el EBITDA en línea recta. De arriba abajo: precio neto 1.000.000; clientes, frecuencia y unidades por pedido 490.000 cada uno; costo de material 270.000; costo variable de producción 180.000; rotación 100.000 por punto porcentual; gasto comercial, fijo de producción y costo variable de logística 60.000 cada uno; nómina administrativa y tecnología 30.000 cada una. Una nota recuerda que el precio y la rotación no están en la misma unidad: 1 % relativo contra 1 pp.</figcaption></figure><div class="prose"><p>Un ranking con el mismo 1 % para todos es un buen primer filtro y tiene tres límites. Primero, mueve cada entrada la <b>misma cantidad relativa</b>, aunque en la vida real unas se mueven mucho y otras apenas: el precio puede moverse 2 % con dificultad y el costo de material 10 % con una buena negociación. Por eso el análisis de decisión usa rangos <b>realistas</b> para cada entrada (lo que se podría lograr), y eso ya es la participación de oportunidad del <a href="https://aaramirez.github.io/arboles-de-valor/08-cuatro-pesos.html" target="_blank" rel="noopener">capítulo 8</a>. Segundo, el tornado suma nada: los impactos de varios cambios a la vez tienen interacciones (<a href="https://aaramirez.github.io/arboles-de-valor/11-escenarios-y-atribucion.html" target="_blank" rel="noopener">capítulo 11</a>). Tercero, no distingue lo fácil de lo difícil ni lo que cuesta.</p></div><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tornado en vivo</h3></div><p class="hint">Elige el tamaño de la perturbación (de 0,5 % a 10 %) y mira cómo el motor mueve las 19 entradas de Alimentos Ejemplo, una por una, hacia arriba y hacia abajo. El gráfico se reordena y muestra el impacto en dólares; cambia el resultado entre EBITDA y margen EBITDA para ver cuándo los dos lados dejan de ser simétricos, y pulsa una barra para ver su camino hasta el EBITDA.</p><style>
+[id="10-lab-1"] .v10l1-top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+[id="10-lab-1"] .v10l1-top .ctl{min-width:min(100%,280px);flex:1 1 280px;display:grid;grid-template-columns:auto minmax(0,1fr) 4.5em;gap:8px;align-items:center;font:500 .82rem var(--f-display)}
+[id="10-lab-1"] .v10l1-top output{font:700 .82rem var(--f-mono);text-align:right}
+[id="10-lab-1"] .v10l1-ley{display:flex;flex-wrap:wrap;gap:4px 16px;font:500 .76rem var(--f-display);color:var(--muted)}
+[id="10-lab-1"] .v10l1-ley i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+[id="10-lab-1"] .v10l1-filas{display:grid;gap:3px}
+[id="10-lab-1"] .v10l1-fila{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr) 7.2em;gap:0 6px;align-items:center;border:1px solid transparent;border-radius:8px;background:transparent;padding:2px 6px;text-align:left;color:var(--ink);cursor:pointer;font:inherit;width:100%}
+@media (max-width:560px){[id="10-lab-1"] .v10l1-fila{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}[id="10-lab-1"] .v10l1-nm{grid-column:1 / span 3}[id="10-lab-1"] .v10l1-vl{grid-column:1 / span 3;text-align:left!important}}
+[id="10-lab-1"] .v10l1-fila:hover{background:var(--card)}
+[id="10-lab-1"] .v10l1-fila:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+[id="10-lab-1"] .v10l1-fila[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+[id="10-lab-1"] .v10l1-nm{font:600 .76rem var(--f-display)}
+[id="10-lab-1"] .v10l1-nm small{display:block;font:500 .66rem var(--f-display);color:var(--muted)}
+[id="10-lab-1"] .v10l1-izq,[id="10-lab-1"] .v10l1-der{height:18px;display:flex;background:var(--grid,var(--line));opacity:1}
+[id="10-lab-1"] .v10l1-izq{justify-content:flex-end;border-radius:4px 0 0 4px}
+[id="10-lab-1"] .v10l1-der{border-radius:0 4px 4px 0}
+[id="10-lab-1"] .v10l1-izq i{display:block;height:100%;background:var(--warm)}
+[id="10-lab-1"] .v10l1-der i{display:block;height:100%;background:var(--good)}
+[id="10-lab-1"] .v10l1-vl{font:700 .72rem var(--f-mono);text-align:right}
+[id="10-lab-1"] .v10l1-ruta{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px;font:500 .8rem var(--f-display)}
+[id="10-lab-1"] .v10l1-ruta b{font:700 .66rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+[id="10-lab-1"] .v10l1-cam{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+[id="10-lab-1"] .v10l1-cam span{border:1px solid var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 8px;font:600 .74rem var(--f-display)}
+[id="10-lab-1"] .v10l1-cam i{font-style:normal;color:var(--muted)}
+</style>
+<div class="v10l1-top">
+  <label class="ctl"><span>Perturbación h</span><input type="range" id="v10l1-h" min="0.5" max="10" step="0.5" value="1"><output id="v10l1-ho"></output></label>
+  <div class="btns" role="group" aria-label="Resultado que se mide" id="v10l1-res">
+    <button type="button" data-r="e" aria-pressed="true">EBITDA (USD)</button>
+    <button type="button" data-r="m" aria-pressed="false">Margen EBITDA (pp)</button>
+  </div>
+</div>
+<div class="v10l1-ley"><span><i style="background:var(--warm)"></i>el cambio que empeora el resultado</span><span><i style="background:var(--good)"></i>el cambio que lo mejora</span><span>Montos y precios: ± h relativo. Rotación: ± h en puntos porcentuales.</span></div>
+<div class="v10l1-filas" id="v10l1-filas" role="group" aria-label="Las 19 entradas ordenadas por impacto"></div>
+<div class="v10l1-ruta"><b>Camino de la entrada elegida hasta el EBITDA</b><div class="v10l1-cam" id="v10l1-cam"></div></div>
+<div class="readout texto" aria-live="polite" id="v10l1-out"></div>
+<p class="hint">Alimentos Ejemplo, base anual en USD (datos sintéticos). Cada entrada se mueve sola, hacia arriba y hacia abajo, y las demás quedan quietas. Con h = 1 % y EBITDA obtienes los números de <code>python -m evi sensibilidad --h 0.01</code>. El EBITDA es una línea recta de cada entrada, así que sus dos lados son iguales; el margen EBITDA es un cociente y no.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El tornado del motor</h3></div><p>Vas a correr la sensibilidad de <code>evi-ejemplo</code> con dos tamaños de perturbación y a comparar. Necesitas el proyecto con una terminal abierta en su carpeta.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m evi sensibilidad --h 0.01</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m evi sensibilidad --h 0.05</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m evi sensibilidad --h 0.01</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m evi sensibilidad --h 0.05</code><button type="button" class="copiar">Copiar</button></div></div></div><p>La primera salida empieza así (abreviada):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Entrada                             Unidad                  Base  Modo  Impacto en EBITDA (+h)  Elasticidad  Tornado</span>
+<span class="ln">KPI.PRICING.NET_PRICE               USD/unit               50.00  rel            +1,000,000.00         5.00  +##############################</span>
+<span class="ln">KPI.SALES.ACTIVE_CUSTOMERS          customer          200,000.00  rel              +490,000.00         2.45  +##############</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>Con <code>--h 0.01</code>, busca la fila de rotación: ¿qué modo (<code>rel</code> o <code>pp</code>) usa y qué impacto tiene?</span></li><li><span>Con <code>--h 0.05</code>, ¿por cuánto se multiplican los impactos? ¿Cambia la elasticidad?</span></li><li><span>¿Qué filas tienen la misma cifra en la primera salida? ¿Qué tienen en común?</span></li></ol><p><b>Qué observar:</b> el precio y la rotación no se perturban en la misma unidad: el precio, en porcentaje relativo, y la rotación, en puntos porcentuales (modo <code>pp</code>). Con <code>--h 0.05</code> los impactos se multiplican por cinco (el precio pasa a +5.000.000 y la rotación a −500.000 por 5 pp) y la elasticidad no cambia, porque en este modelo cada entrada, sola, mueve el EBITDA en línea recta. La rotación, con un impacto de −100.000 por punto, tiene una elasticidad de −0,10 porque ese punto es el 5 % de una rotación de 20 %. Las tres entradas del volumen empatan en +490.000.</p></div></section>
+<section><h2>Apalancamiento operativo y lo que el modelo no ve: la elasticidad de la demanda y la capacidad</h2><div class="prose"><p>El <b>apalancamiento operativo</b> (<i>operating leverage</i>) mide cuánto se amplifica un cambio de las ventas al llegar a la ganancia operativa cuando hay costos fijos. El <b>grado de apalancamiento operativo</b> es la contribución total dividida entre la ganancia operativa. En Alimentos Ejemplo la contribución total (ingresos menos costos variables) es 100 − 51 = 49 millones y el EBITDA es 20, así que:</p><div class="math-display">\text{grado de apalancamiento} = \frac{49}{20} = 2{,}45</div><p>Es exactamente la elasticidad del volumen: un 1 % más de unidades vendidas mueve el EBITDA un 2,45 %. Los costos fijos son la razón: 29 de los 49 millones de contribución se van en costos fijos (9 de producción y logística y 20 de OPEX), y solo lo que sobra, 20, llega al EBITDA. Cuanto más cerca del <b>punto de equilibrio operativo</b> (<i>break-even point</i>: el nivel de ventas en que el EBITDA sería cero) está la empresa, más se amplifica el cambio.</p><p>Todo lo anterior supone que <b>lo demás se queda quieto</b>. Tres cosas del mundo real rompen ese supuesto:</p><ol class="steps"><li><span><b>La demanda reacciona.</b> Si el precio sube un 1 % y los clientes compran menos, los 1.000.000 se encogen. Se puede medir con una <b>elasticidad de la demanda</b> <span class="math">\varepsilon</span>: la caída del volumen en porcentaje por cada 1 % de aumento del precio. Con un +1 % de precio, la contribución unitaria pasa de 24,50 a 25,00, así que el volumen puede caer hasta un 2 % (1 − 24,50 / 25,00) antes de perder EBITDA: el punto de equilibrio de la demanda es <span class="math">\varepsilon = 2{,}0</span>. Con una elasticidad de 1,0 el aumento de precio aún deja +500.000; con 3,0, <b>destruye</b> 500.000. Con un aumento de 5 % el equilibrio baja a 1,85, porque el volumen se pierde sobre un margen mayor.</span></li><li><span><b>La capacidad limita.</b> Si el precio baja para ganar volumen, el modelo cree que la fábrica puede producir lo que haga falta. La planta tiene un tope, y por encima de él no hay más ventas, hay pedidos sin atender.</span></li><li><span><b>Las entradas interactúan.</b> Cambios simultáneos se afectan entre sí (más clientes con más precio), y el impacto conjunto no es la suma de los aislados. El capítulo <a href="https://aaramirez.github.io/arboles-de-valor/11-escenarios-y-atribucion.html" target="_blank" rel="noopener">11</a> lo trata, y el <a href="https://aaramirez.github.io/arboles-de-valor/12-calibrar-con-datos.html" target="_blank" rel="noopener">12</a> enseña a estimar una elasticidad de la demanda con datos en lugar de suponerla.</span></li></ol></div><figure class="fig fig-esquema" id="10-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 420" style="min-width:960px" role="img" aria-label="Cuándo subir el precio deja de convenir. Cambio del EBITDA, de más 1.000.000 a menos 500.000 dólares, contra la elasticidad de la demanda, de 0 a 3, para un aumento de precio de 1 %. Una recta baja desde más 1.000.000 con elasticidad 0, pasa por más 500.000 con 1, cruza el cero en 2,0 (punto de equilibrio) y llega a menos 500.000 con 3. A la izquierda del equilibrio subir el precio conviene y a la derecha destruye EBITDA. Con un aumento de 5 % el punto de equilibrio baja a 1,85.">
+  <defs><marker id="g106-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g106-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g106-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g106-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g106-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="g106-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="g106-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g106-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker></defs>
+  <rect x="110" y="60" width="400" height="173.3" rx="0" class="c-enl" style="opacity:.22"/>
+  <rect x="510" y="233.3" width="200" height="86.7" rx="0" class="c-apl" style="opacity:.22"/>
+  <line x1="110" y1="233.3" x2="710" y2="233.3" class="ln" style="stroke-width:1.5"/>
+  <line x1="110" y1="60" x2="110" y2="320" class="ln"/>
+  <line x1="104" y1="60" x2="110" y2="60" class="ln"/>
+  <text x="98" y="64" text-anchor="end" class="t t-s t-m">+1.000.000</text>
+  <line x1="104" y1="146.7" x2="110" y2="146.7" class="ln"/>
+  <text x="98" y="150.7" text-anchor="end" class="t t-s t-m">+500.000</text>
+  <line x1="104" y1="233.3" x2="110" y2="233.3" class="ln"/>
+  <text x="98" y="237.3" text-anchor="end" class="t t-s t-m">0</text>
+  <line x1="104" y1="320" x2="110" y2="320" class="ln"/>
+  <text x="98" y="324" text-anchor="end" class="t t-s t-m">−500.000</text>
+  <line x1="110" y1="320" x2="110" y2="326" class="ln"/>
+  <text x="110" y="342" text-anchor="middle" class="t t-s t-m">0</text>
+  <line x1="310" y1="320" x2="310" y2="326" class="ln"/>
+  <text x="310" y="342" text-anchor="middle" class="t t-s t-m">1</text>
+  <line x1="510" y1="320" x2="510" y2="326" class="ln"/>
+  <text x="510" y="342" text-anchor="middle" class="t t-s t-m">2</text>
+  <line x1="710" y1="320" x2="710" y2="326" class="ln"/>
+  <text x="710" y="342" text-anchor="middle" class="t t-s t-m">3</text>
+  <text x="410" y="362" text-anchor="middle" class="t t-xs t-m">Elasticidad de la demanda (ε)</text>
+  <line x1="110" y1="60" x2="710" y2="320" class="ln" style="stroke:var(--c-red);stroke-width:3"/>
+  <circle cx="510.0" cy="233.33333333333331" r="7" style="fill:var(--ink)"/>
+  <text x="496" y="257.3" text-anchor="end" class="t t-b t-s">equilibrio: ε = 2,0</text>
+  <text x="290" y="68" text-anchor="middle" class="t t-s" style="fill:var(--good)">subir el precio</text>
+  <text x="290" y="84" text-anchor="middle" class="t t-s" style="fill:var(--good)">conviene</text>
+  <text x="570" y="290" text-anchor="middle" class="t t-s" style="fill:var(--warm)">subir el precio</text>
+  <text x="570" y="306" text-anchor="middle" class="t t-s" style="fill:var(--warm)">destruye EBITDA</text>
+  <text x="30" y="40" text-anchor="start" class="t t-xs t-m">Cambio del EBITDA con +1 % de precio (USD)</text>
+  <rect x="740" y="60" width="190" height="260" rx="10" class="caja"/>
+  <text x="835" y="86" text-anchor="middle" class="t t-b t-s">Con +1 % de precio</text>
+  <text x="835" y="110" text-anchor="middle" class="t t-s">contribución por unidad:</text>
+  <text x="835" y="128" text-anchor="middle" class="t t-s">24,50 → 25,00</text>
+  <text x="835" y="146" text-anchor="middle" class="t t-s"></text>
+  <text x="835" y="164" text-anchor="middle" class="t t-s">el volumen puede caer</text>
+  <text x="835" y="182" text-anchor="middle" class="t t-s">hasta 2 % (1 − 24,5/25)</text>
+  <text x="835" y="200" text-anchor="middle" class="t t-s">antes de perder EBITDA:</text>
+  <text x="835" y="218" text-anchor="middle" class="t t-s"></text>
+  <text x="835" y="236" text-anchor="middle" class="t t-s">ε de equilibrio = 2,0</text>
+  <rect x="740" y="332" width="190" height="62" rx="10" class="caja"/>
+  <text x="835" y="356" text-anchor="middle" class="t t-b t-s">Con +5 % de precio</text>
+  <text x="835" y="376" text-anchor="middle" class="t t-s">el equilibrio baja a ε = 1,85</text>
+</svg></div><figcaption><b>Cuándo subir el precio deja de convenir.</b> Una gráfica del cambio del EBITDA (eje vertical, de +1.000.000 a −500.000) contra la elasticidad de la demanda ε (eje horizontal, de 0 a 3), para un aumento de precio de 1 %. Una recta baja desde +1.000.000 con ε = 0, pasa por +500.000 con ε = 1, cruza el cero en ε = 2,0 (punto de equilibrio, marcado) y llega a −500.000 con ε = 3. La zona de la izquierda, «subir el precio convendría», y la de la derecha, «subir el precio destruye EBITDA». Debajo, una nota: con +5 % de precio, el punto de equilibrio es ε = 1,85.</figcaption></figure><div class="prose"><p>Por eso la sensibilidad es un <b>mapa de palancas</b> y no un pronóstico. Dice dónde mirar primero y cuánto vale cada empujón con el modelo tal como está, pero no sabe que los clientes se van si el precio sube, ni que la fábrica no da para más. La sensibilidad vale mientras el modelo valga.</p><p><i>Esta sección tiene código; si no programas, lee el párrafo anterior y salta a la práctica.</i> El programa de la práctica usa el motor tal cual: sube el precio y, a la vez, mueve los clientes activos con una elasticidad supuesta, y busca por <b>bisección</b> (<i>bisection</i>: se prueba el punto medio de un intervalo, se descarta la mitad donde no está la solución y se repite hasta acercarse) la elasticidad de equilibrio.</p></div><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Precio contra volumen</h3></div><p class="hint">Cambia el precio y activa una demanda elástica: arrastra la elasticidad de la demanda y mira el EBITDA en la curva. Verás desde qué elasticidad una subida de precio destruye EBITDA (el punto de equilibrio) y, si activas el tope de capacidad, por qué bajar el precio para ganar volumen también tiene un límite.</p><style>
+[id="10-lab-2"] .v10l2-ctls{display:grid;gap:4px}
+[id="10-lab-2"] .v10l2-ctls .ctl{display:grid;grid-template-columns:11em minmax(0,1fr) 5em;gap:8px;align-items:center;font:500 .82rem var(--f-display)}
+@media (max-width:520px){[id="10-lab-2"] .v10l2-ctls .ctl{grid-template-columns:minmax(0,1fr) 5em}[id="10-lab-2"] .v10l2-ctls .ctl input{grid-column:1 / span 2;grid-row:2}}
+[id="10-lab-2"] .v10l2-ctls output{font:700 .8rem var(--f-mono);text-align:right}
+[id="10-lab-2"] .v10l2-ctls input[type=range]{width:100%}
+[id="10-lab-2"] .v10l2-lienzo{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px;max-width:640px}
+[id="10-lab-2"] .v10l2-lienzo svg{display:block;width:100%;height:auto;font-family:var(--f-display)}
+[id="10-lab-2"] .v10l2-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;max-width:640px}
+[id="10-lab-2"] .v10l2-card{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;display:grid;gap:2px}
+[id="10-lab-2"] .v10l2-card small{font:700 .62rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="10-lab-2"] .v10l2-card b{font:700 1.1rem var(--f-mono);color:var(--ink)}
+[id="10-lab-2"] .v10l2-card.mal b{color:var(--warm)}
+[id="10-lab-2"] .v10l2-card.bien b{color:var(--good)}
+</style>
+<div class="v10l2-ctls">
+  <label class="ctl"><span>Cambio del precio neto</span><input type="range" id="v10l2-p" min="-10" max="10" step="0.5" value="1"><output id="v10l2-po"></output></label>
+  <label class="ctl"><span>Elasticidad de la demanda ε</span><input type="range" id="v10l2-e" min="0" max="4" step="0.1" value="1"><output id="v10l2-eo"></output></label>
+  <label><input type="checkbox" id="v10l2-cap"> Tope de capacidad de la planta: 2.100.000 unidades (supuesto del laboratorio)</label>
+</div>
+<div class="v10l2-lienzo"><svg id="v10l2-svg" viewBox="0 0 640 300" role="img" aria-label="Cambio del EBITDA en dólares según el cambio del precio neto de menos 10 % a más 10 %. Una línea punteada muestra el caso en que nadie reacciona y una línea sólida, el caso con la elasticidad de la demanda elegida. Un punto marca el cambio de precio elegido."></svg></div>
+<div class="v10l2-res" id="v10l2-res" aria-live="polite"></div>
+<div class="readout texto" aria-live="polite" id="v10l2-out"></div>
+<div class="btns"><button type="button" id="v10l2-rs">Restablecer</button></div>
+<p class="hint">Modelo de Alimentos Ejemplo (datos sintéticos): 2.000.000 de unidades, precio 50, costos variables 25,50 por unidad y costos fijos de 29 millones (9 de producción y logística y 20 de OPEX). Si el precio cambia p, el volumen cambia −ε × p. Es una demanda de juguete a propósito: el motor solo mueve el precio y los clientes, como en <code>python -m cap10.precio_y_demanda</code>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El punto de equilibrio de una subida de precio</h3></div><p>Vas a correr un programa que sube el precio un 1 % y hace que los clientes activos reaccionen con una elasticidad de la demanda, y a ver desde qué elasticidad el EBITDA baja. Está en <code>cap10/precio_y_demanda.py</code>. Necesitas el proyecto con una terminal abierta en su carpeta.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m cap10.precio_y_demanda</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap10.precio_y_demanda 0.05</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m cap10.precio_y_demanda</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m cap10.precio_y_demanda 0.05</code><button type="button" class="copiar">Copiar</button></div></div></div><p>La primera salida incluye esta tabla (abreviada: la real tiene siete filas, con pasos de 0,5):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">ε (elasticidad de la demanda)       Clientes      Δ EBITDA (USD)</span>
+<span class="ln">0                                    200,000       +1,000,000.00</span>
+<span class="ln">1                                    198,000         +500,000.00</span>
+<span class="ln">2                                    196,000               +0.00</span>
+<span class="ln">3                                    194,000         -500,000.00</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>Con +1 % de precio, ¿en qué elasticidad el EBITDA queda igual? ¿Coincide con el 2,0 del texto?</span></li><li><span>Corre el programa con <code>0.05</code> (+5 % de precio): ¿cuál es ahora el punto de equilibrio?</span></li><li><span>Con ε = 0 el cambio es +1.000.000: ¿de dónde sale ese valor en la tabla de sensibilidades?</span></li></ol><p><b>Qué observar:</b> con ε = 0 (nadie compra menos) se recupera el +1.000.000 del tornado, y con ε = 2,0 el aumento de precio se come exactamente su propio beneficio. Con +5 % el punto de equilibrio baja a 1,8519. Por eso los resultados de la sensibilidad se leen como «si nadie reacciona»: el programa muestra lo que cuesta suponerlo cuando la demanda sí reacciona. Aquí la reacción se modela moviendo solo los clientes activos, un modelo simple y a propósito.</p></div><div class="caso"><b>Un caso real</b><p><b>Caso ilustrativo (inventado, sin cifras de una empresa real).</b> Un fabricante de alimentos de la región decidió subir sus precios porque su análisis de sensibilidad mostraba que el precio era la palanca más grande. La sensibilidad estaba bien calculada, pero suponía que el volumen no cambiaba. Los clientes de menor tamaño, las tiendas de barrio, redujeron sus pedidos más de lo previsto y las cadenas negociaron descuentos de compensación. El EBITDA mejoró mucho menos de lo previsto. Cuando repitieron el análisis, calcularon un punto de equilibrio de la elasticidad de la demanda para cada segmento y lo compararon con la elasticidad que habían medido en subidas anteriores: en las tiendas de barrio quedaba por encima. Aprendieron que el tornado dice dónde mirar y que la decisión pide además la reacción del mercado.</p></div><div class="ml"><b>En la práctica</b><p>El análisis de sensibilidad se hace hoy con herramientas corrientes. En <b>Excel</b>, una <i>tabla de datos</i> (<i>data table</i>) sustituye distintos valores de una o dos entradas en una fórmula y muestra cómo cambia cada resultado; es el tornado hecho a mano. En <b>Power BI Desktop</b>, un <i>parámetro</i> (<i>what-if parameter</i>) guarda una variable que el lector mueve con un control deslizante y ve cómo cambia un gráfico, que es el mismo gesto del laboratorio de este capítulo. En los dos casos el cálculo es el del motor del curso (cambiar una entrada, recalcular y comparar) y el cuidado también: se calcula con el modelo tal cual, y el modelo no sabe cómo reacciona el mercado.</p></div><div class="prose"><p>La idea clave: <b>La sensibilidad dice dónde está la palanca, pero solo dentro del rango en que el modelo es cierto.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué un 1 % más de clientes vale 490.000 y no 1.000.000 como un 1 % más de precio?</summary><p>Porque cada cliente adicional trae su ingreso pero también sus costos variables: solo aporta la contribución unitaria de 24,50 dólares por unidad. El precio no trae costo pegado.</p></details><details><summary>La elasticidad del precio es 5,00. ¿Qué quiere decir?</summary><p>Que un 1 % más de precio mueve el EBITDA un 5 %, es decir, 1.000.000 sobre 20 millones, si todo lo demás queda quieto.</p></details><details><summary>¿Qué se hace en una diferencia central?</summary><p>Se evalúa el modelo con la entrada subida y bajada una fracción h, se restan los resultados y se divide entre 2·h·EBITDA base.</p></details><details><summary>La rotación pasa de 20 % a 15 %. ¿Cuántos puntos porcentuales y cuánto en cambio relativo?</summary><p>Son −5 pp, que equivalen a −25 % relativo. Decir «5 %» sin aclarar es ambiguo, y en dinero la diferencia es 500.000 contra 100.000.</p></details><details><summary>¿Por qué el precio y la rotación no están en la misma unidad en el tornado?</summary><p>El precio se perturba en porcentaje relativo y la rotación, que es una razón, en puntos porcentuales.</p></details><details><summary>¿Desde qué elasticidad de la demanda subir el precio un 1 % destruye EBITDA en Alimentos Ejemplo?</summary><p>Desde 2,0: es la caída de volumen (2 %) que se come exactamente el aumento de la contribución unitaria, de 24,50 a 25,00.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la <b>regla de la cadena</b> y cómo ayuda a derivar el EBITDA respecto de una entrada profunda del árbol?<small>Pista: busca «chain rule partial derivative».</small></li><li>¿Qué diferencia hay entre una <b>sensibilidad local</b> (una entrada a la vez) y una <b>global</b> (todas a la vez, con muestreo)?<small>Pista: busca «global sensitivity analysis Sobol indices».</small></li><li>¿Qué es la <b>elasticidad arco</b> frente a la elasticidad puntual?<small>Pista: busca «arc elasticity midpoint method».</small></li><li>¿En qué se distingue el <b>punto de equilibrio contable</b> (utilidad cero) del <b>punto de equilibrio de caja</b> (flujo de caja cero), y por qué un EBITDA positivo no garantiza el segundo?<small>Pista: busca «accounting break-even versus cash break-even point».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Sensitivity_analysis" target="_blank" rel="noopener">Análisis de sensibilidad (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Tornado_diagram" target="_blank" rel="noopener">Diagrama de tornado (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Price_elasticity_of_demand" target="_blank" rel="noopener">Elasticidad precio de la demanda (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Operating_leverage" target="_blank" rel="noopener">Apalancamiento operativo (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Partial_derivative" target="_blank" rel="noopener">Derivada parcial (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Finite_difference" target="_blank" rel="noopener">Diferencias finitas (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Contribution_margin" target="_blank" rel="noopener">Margen de contribución (inglés) <small>lectura</small></a><a class="vid" href="https://support.microsoft.com/en-us/office/calculate-multiple-results-by-using-a-data-table-e95e2487-6ca6-4413-ad12-77542a5ea50b" target="_blank" rel="noopener">Tablas de datos de Excel (inglés) <small>referencia</small></a><a class="vid" href="https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-what-if" target="_blank" rel="noopener">Parámetros de hipótesis de Power BI (inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="10-lab-1"]');
+  const q=s=>R.querySelector(s);
+  const B={cust:200000,freq:5,upo:2,price:50,mat:13.5,pvar:9,pfix:6e6,lvar:3,lfix:3e6,comm:6e6,pay:3e6,emp:1000,turn:0.2,rc:10000,it:3e6,fac:2e6,rnd:1.6e6,leg:1.4e6,oth:1e6};
+  function calc(s){
+    const vol=s.cust*s.freq*s.upo,rev=vol*s.price;
+    const cogs=vol*s.mat+vol*s.pvar+s.pfix+vol*s.lvar+s.lfix;
+    const opex=s.comm+s.pay+s.emp*s.turn*s.rc+s.it+s.fac+s.rnd+s.leg+s.oth;
+    const e=rev-cogs-opex;return {e:e,m:e/rev*100};
+  }
+  const IN=[
+    ['cust','Clientes activos','pedidos',['Clientes activos','Volumen','Ingresos y costos variables','EBITDA']],
+    ['freq','Frecuencia de compra','pedidos',['Frecuencia de compra','Volumen','Ingresos y costos variables','EBITDA']],
+    ['upo','Unidades por pedido','unidades',['Unidades por pedido','Volumen','Ingresos y costos variables','EBITDA']],
+    ['price','Precio neto','USD',['Precio neto','Ingresos','EBITDA']],
+    ['mat','Costo de material','USD',['Costo de material','Materiales','COGS','EBITDA']],
+    ['pvar','Costo variable de producción','USD',['Costo variable de producción','Producción','COGS','EBITDA']],
+    ['pfix','Fijo de producción','USD',['Fijo de producción','Producción','COGS','EBITDA']],
+    ['lvar','Costo variable de logística','USD',['Costo variable logístico','Logística directa','COGS','EBITDA']],
+    ['lfix','Fijo logístico','USD',['Fijo logístico','Logística directa','COGS','EBITDA']],
+    ['comm','Gasto comercial','USD',['Comercial','OPEX','EBITDA']],
+    ['pay','Nómina administrativa','USD',['Nómina administrativa','Personal administrativo','OPEX','EBITDA']],
+    ['emp','Empleados cubiertos','FTE',['Empleados cubiertos','Gasto de reemplazo','Personal administrativo','OPEX','EBITDA']],
+    ['turn','Rotación (en pp)','pp',['Rotación','Gasto de reemplazo','Personal administrativo','OPEX','EBITDA']],
+    ['rc','Costo de reemplazo','USD',['Costo de reemplazo','Gasto de reemplazo','Personal administrativo','OPEX','EBITDA']],
+    ['it','Tecnología','USD',['Tecnología','OPEX','EBITDA']],
+    ['fac','Instalaciones','USD',['Instalaciones','OPEX','EBITDA']],
+    ['rnd','Investigación y desarrollo','USD',['I+D','OPEX','EBITDA']],
+    ['leg','Legal y finanzas','USD',['Legal y finanzas','OPEX','EBITDA']],
+    ['oth','Otros gastos operativos','USD',['Otros','OPEX','EBITDA']]
+  ];
+  let h=0.01,res='e',sel='price';
+  function fm(n,d){const s=Math.abs(n).toFixed(d);let[e,f]=s.split('.');e=e.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (n<0&&+s!==0?'−':'')+e+(f?','+f:'');}
+  const sg=(n,d)=>(n>0.0000001?'+':'')+fm(n,d);
+  function mover(id,signo){
+    const s=Object.assign({},B);
+    if(id==='turn')s.turn=B.turn+signo*h;else s[id]=B[id]*(1+signo*h);
+    return s;
+  }
+  function filas(){
+    const f0=calc(B);
+    return IN.map(([id,n,u,ruta])=>{
+      const up=calc(mover(id,1)),dn=calc(mover(id,-1));
+      const dU=up[res]-f0[res],dD=dn[res]-f0[res];
+      return {id:id,n:n,ruta:ruta,dU:dU,dD:dD,peor:Math.min(dU,dD),mejor:Math.max(dU,dD),mag:Math.max(Math.abs(dU),Math.abs(dD)),up:up,dn:dn,f0:f0,pp:id==='turn'};
+    }).sort((a,b)=>b.mag-a.mag||a.n.localeCompare(b.n));
+  }
+  function pintar(){
+    q('#v10l1-ho').textContent=fm(h*100,1)+' %';
+    q('#v10l1-res').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===res?'true':'false'));
+    const F=filas(),max=F[0].mag,d=res==='e'?0:3,fmt=x=>res==='e'?sg(x,0):sg(x,2)+' pp';
+    q('#v10l1-filas').innerHTML=F.map(r=>'<button type="button" class="v10l1-fila" data-id="'+r.id+'" aria-pressed="'+(r.id===sel?'true':'false')+'">'+
+      '<span class="v10l1-nm">'+r.n+'<small>'+(r.pp?'± '+fm(h*100,1)+' pp':'± '+fm(h*100,1)+' % relativo')+'</small></span>'+
+      '<span class="v10l1-izq"><i style="width:'+(Math.abs(Math.min(r.peor,0))/max*100)+'%"></i></span>'+
+      '<span class="v10l1-der"><i style="width:'+(Math.max(r.mejor,0)/max*100)+'%"></i></span>'+
+      '<span class="v10l1-vl">'+fmt(r.peor)+' / '+fmt(r.mejor)+'</span></button>').join('');
+    const r=F.find(x=>x.id===sel);
+    q('#v10l1-cam').innerHTML=r.ruta.map(x=>'<span>'+x+'</span>').join('<i>→</i>');
+    let m='<span><b>'+F[0].n+'</b> encabeza el tornado con h = '+fm(h*100,1)+' %: '+(res==='e'?'US$'+fm(F[0].mag,0):fm(F[0].mag,2)+' pp de margen')+'. ';
+    m+='Elegida: <b>'+r.n+'</b> ('+fmt(r.peor)+' al empeorar, '+fmt(r.mejor)+' al mejorar). ';
+    if(res==='e'){
+      const x0=r.pp?B.turn:B[r.id],dx=r.pp?2*h:2*h*B[r.id];
+      const E=((r.up.e-r.dn.e)/r.f0.e)/(dx/x0);
+      m+='Elasticidad con diferencia central: ('+fm(r.up.e,0)+' − '+fm(r.dn.e,0)+') / (2·'+fm(h,3)+'·'+fm(r.f0.e,0)+') ≈ <b>'+fm(E,2)+'</b>'+(r.pp?' (la rotación se mide por 1 % relativo de su valor, no por pp)':'')+'. Los dos lados son iguales: el EBITDA es una recta de cada entrada.';
+    }else{
+      const asim=Math.abs(Math.abs(r.dU)-Math.abs(r.dD));
+      m+='Con el margen (un cociente) los dos lados '+(asim<0.005?'casi coinciden en esta entrada':'ya no son simétricos: difieren en '+fm(asim,2)+' pp')+'. La diferencia central promedia ambos lados y estima la pendiente mejor que mirar solo uno.';
+    }
+    q('#v10l1-out').innerHTML=m+'</span>';
+  }
+  q('#v10l1-h').addEventListener('input',e=>{h=+e.target.value/100;pintar();});
+  q('#v10l1-res').addEventListener('click',e=>{const b=e.target.closest('button');if(b){res=b.dataset.r;pintar();}});
+  q('#v10l1-filas').addEventListener('click',e=>{const b=e.target.closest('.v10l1-fila');if(b){sel=b.dataset.id;pintar();const n=q('.v10l1-fila[data-id="'+sel+'"]');if(n)n.focus();}});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="10-lab-2"]');
+  const q=s=>R.querySelector(s);
+  const NS='http://www.w3.org/2000/svg';
+  const CAPU=2100000;
+  function fm(n,d){const s=Math.abs(n).toFixed(d);let[e,f]=s.split('.');e=e.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (n<0&&+s!==0?'−':'')+e+(f?','+f:'');}
+  const sg=(n,d)=>(n>0.5*Math.pow(10,-d)?'+':'')+fm(n,d);
+  function unidades(p,e,cap){let u=2e6*Math.max(0,1-e*p);if(cap)u=Math.min(u,CAPU);return u;}
+  function ebitda(p,e,cap){const u=unidades(p,e,cap);return u*(50*(1+p)-25.5)-29e6;}
+  const base=20e6;
+  function col(v){return getComputedStyle(R).getPropertyValue(v).trim();}
+  function el(tag,at,txt){const x=document.createElementNS(NS,tag);for(const a in at)x.setAttribute(a,at[a]);if(txt!==undefined)x.textContent=txt;return x;}
+  function pintar(){
+    const p=+q('#v10l2-p').value/100,e=+q('#v10l2-e').value,cap=q('#v10l2-cap').checked;
+    q('#v10l2-po').textContent=sg(p*100,1)+' %';q('#v10l2-eo').textContent=fm(e,1);
+    const svg=q('#v10l2-svg');svg.innerHTML='';
+    const ink=col('--ink')||'#111',mut=col('--muted')||'#666',line=col('--line')||'#ccc',acc=col('--accent')||'#2a4fd6',good=col('--good')||'#16845a',warm=col('--warm')||'#d4492f';
+    const L=78,Rr=620,T=16,B=252;
+    let lo=0,hi=0;
+    for(let i=-100;i<=100;i++){const pp=i/1000;[ebitda(pp,0,false)-base,ebitda(pp,e,cap)-base].forEach(v=>{lo=Math.min(lo,v);hi=Math.max(hi,v);});}
+    const pad=(hi-lo)*0.08||1e5;lo-=pad;hi+=pad;
+    const X=pp=>L+(pp+0.1)/0.2*(Rr-L),Y=v=>B-(v-lo)/(hi-lo)*(B-T);
+    svg.appendChild(el('rect',{x:L,y:T,width:Rr-L,height:B-T,fill:'none',stroke:line}));
+    const paso=hi-lo>8e6?4e6:hi-lo>3e6?2e6:1e6;
+    for(let v=Math.ceil(lo/paso)*paso;v<=hi;v+=paso){svg.appendChild(el('line',{x1:L,x2:Rr,y1:Y(v),y2:Y(v),stroke:line,'stroke-dasharray':v===0?'0':'2 4'}));svg.appendChild(el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end','font-size':10.5,fill:mut},(v>0?'+':'')+fm(v/1e6,v%1e6?1:0)+' M'));}
+    [-10,-5,0,5,10].forEach(t=>{svg.appendChild(el('line',{x1:X(t/100),x2:X(t/100),y1:B,y2:B+5,stroke:mut}));svg.appendChild(el('text',{x:X(t/100),y:B+18,'text-anchor':'middle','font-size':10.5,fill:mut},(t>0?'+':'')+t+' %'));});
+    svg.appendChild(el('text',{x:(L+Rr)/2,y:290,'text-anchor':'middle','font-size':11,fill:mut},'Cambio del precio neto (el cambio del EBITDA, en millones de USD, va en el eje vertical)'));
+    const curva=(e2,cp,estilo)=>{const pts=[];for(let i=-100;i<=100;i++){const pp=i/1000;pts.push(X(pp).toFixed(1)+','+Y(ebitda(pp,e2,cp)-base).toFixed(1));}return el('polyline',Object.assign({points:pts.join(' '),fill:'none','stroke-linejoin':'round'},estilo));};
+    svg.appendChild(curva(0,false,{stroke:mut,'stroke-width':2,'stroke-dasharray':'5 4'}));
+    svg.appendChild(curva(e,cap,{stroke:acc,'stroke-width':3.2}));
+    const d=ebitda(p,e,cap)-base;
+    svg.appendChild(el('line',{x1:X(p),x2:X(p),y1:Y(0),y2:Y(d),stroke:ink,'stroke-dasharray':'3 3'}));
+    svg.appendChild(el('circle',{cx:X(p),cy:Y(d),r:7,fill:d>=0?good:warm}));
+    svg.appendChild(el('text',{x:L+8,y:T+14,'font-size':11,fill:mut},'- - nadie reacciona (ε = 0)'));
+    svg.appendChild(el('text',{x:L+8,y:T+30,'font-size':11,fill:acc,'font-weight':700},'— con ε = '+fm(e,1)+(cap?' y tope de capacidad':'')));
+    /* tarjetas */
+    const u=unidades(p,e,cap),sin=ebitda(p,0,false)-base;
+    let eq=null;
+    if(Math.abs(p)>1e-9){const cu1=50*(1+p)-25.5;eq=(1-24.5/cu1)/p;}
+    const t=(tt,v,c)=>'<div class="v10l2-card'+(c?' '+c:'')+'"><small>'+tt+'</small><b>'+v+'</b></div>';
+    q('#v10l2-res').innerHTML=t('Δ EBITDA con ε = '+fm(e,1),'US$'+sg(d,0),d>0?'bien':d<0?'mal':'')+t('Δ EBITDA si nadie reacciona','US$'+sg(sin,0))+t('Unidades vendidas',fm(u,0)+(cap&&2e6*(1-e*p)>CAPU?' (tope)':''))+t('Elasticidad de equilibrio',eq===null?'—':fm(eq,2));
+    let m='<span>';
+    if(Math.abs(p)<1e-9)m+='El precio no cambió: el EBITDA queda en 20.000.000. Mueve el precio.';
+    else{
+      m+='Con el precio '+(p>0?'+':'')+fm(p*100,1)+' % y si nadie reacciona, el EBITDA cambiaría US$'+sg(sin,0)+'. Con ε = '+fm(e,1)+' el volumen cambia '+sg(-e*p*100,1)+' % y el resultado es <b>US$'+sg(d,0)+'</b>. ';
+      if(p>0)m+='La subida deja de convenir desde ε ≈ <b>'+fm(eq,2)+'</b>: '+(e>eq?'estás por encima, y <span class="warn">subir el precio destruye EBITDA</span>.':'estás por debajo, y la subida todavía crea EBITDA.');
+      else m+='Bajar el precio solo conviene si ε supera ≈ <b>'+fm(eq,2)+'</b>: '+(e>eq?'lo superas.':'no lo superas, y <span class="warn">la baja de precio pierde EBITDA</span>.');
+      if(cap&&p<0&&2e6*(1-e*p)>CAPU)m+=' <span class="warn">El tope de capacidad corta las ventas en 2.100.000 unidades: el pedido extra no se puede atender y el beneficio de bajar el precio se queda corto.</span>';
+    }
+    q('#v10l2-out').innerHTML=m+'</span>';
+  }
+  ['#v10l2-p','#v10l2-e'].forEach(s=>q(s).addEventListener('input',pintar));
+  q('#v10l2-cap').addEventListener('change',pintar);
+  q('#v10l2-rs').addEventListener('click',()=>{q('#v10l2-p').value=1;q('#v10l2-e').value=1;q('#v10l2-cap').checked=false;pintar();});
+  new MutationObserver(()=>pintar()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
+  if(window.matchMedia)window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>pintar());
+  pintar();
+})();
+</script>
+</body>
+</html>

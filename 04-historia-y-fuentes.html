@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Historia y fuentes · Árboles de valor: del indicador al EBITDA · Árboles de valor: del indicador al EBITDA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El árbol de inductores de valor (VDT, Value Driver Tree): cómo se conecta cada indicador de cada área con los ingresos, los costos y el EBITDA, qué fuentes y marcos lo sostienen (DuPont, gestión basada en valor, Balanced Scorecard, OKR, EPM, APQC, costeo ABC), las metodologías para construirlo, la matemática de pesos, sensibilidad y atribución, cómo repartir entre las áreas indicadores compartidos como el churn, las herramientas del mercado y una plataforma completa, EVI, con su modelo de datos, su motor de cálculo y sus agentes de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="historia-y-fuentes">
+<header class="topbar"><a class="brand" href="index.html">Árboles de <b>valor</b>: del indicador al EBITDA</a><span class="eyebrow">Curso visual e interactivo · Empresas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 23</span><h1>De DuPont a la gestión basada en valor: la historia y las fuentes del árbol</h1><p class="lede">Sebastián Prieto, el gerente de compras de Alimentos Ejemplo, le pregunta a Valeria Saavedra si el árbol de valor no será otra moda de consultoría. Valeria responde con un siglo de historia: una fórmula de la química DuPont, un libro de 1986, el valor económico agregado, los árboles de la consultoría y las herramientas de planificación. Este capítulo recorre cada fuente con las fechas que se pueden comprobar, aprende a leer cada tipo de fuente con ojo crítico y termina en lo que ninguna resuelve.</p><p class="descargas"><a href="04-historia-y-fuentes.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Después de tres capítulos, <b>Sebastián Prieto</b> levanta la mano en la reunión: «Valeria, ¿esto del árbol de valor no es otra moda? El año pasado fue el cuadro de mando, antes fueron los OKR (<i>Objectives and Key Results</i>, objetivos y resultados clave)». <b>Valeria Saavedra</b> sonríe: la pregunta es buena y tiene respuesta. El árbol de <b>Alimentos Ejemplo</b> descompone el <b>EBITDA</b> (<i>Earnings Before Interest, Taxes, Depreciation and Amortization</i>, ganancia antes de intereses, impuestos, depreciación y amortización) en ingresos, costo de ventas (<b>COGS</b>, <i>Cost of Goods Sold</i>) y gastos operativos (<b>OPEX</b>, <i>Operating Expenses</i>), y cada uno en sus inductores. Esa forma de pensar tiene más de cien años, y los límites del método (qué peso darle a cada rama, cuándo una relación es causa, cómo no contar dos veces) están documentados desde hace décadas. Este capítulo recorre las fuentes en orden cronológico, dice qué pregunta respondió cada una y qué se debe verificar antes de citarla.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en la receta de una salsa de familia. Parece una sola receta, pero tiene capas: la de la abuela (sofrito, sal, tiempo), la que le agregó la madre (una hierba nueva) y la que escribió el nieto con medidas exactas para que salga igual en una fábrica. Nadie inventó la salsa de un día para otro, y para saber qué hace cada ingrediente tienes que conocer <b>quién lo agregó y para qué problema</b>. El árbol de valor es igual: una receta con capas, y cada capa resuelve una pregunta que la anterior dejó abierta.</p></div><figure class="fig fig-esquema" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 1060 500" style="min-width:1060px" role="img" aria-label="Un siglo de fuentes del árbol de valor en cuatro carriles. Finanzas: fórmula de DuPont hacia 1914, valor económico agregado (EVA) en 1983 y Rappaport en 1986. Estrategia: objetivos y resultados clave (OKR) en Intel en 1983, cuadro de mando integral en 1992, OKR en Google en 1999 y mapas estratégicos en 2000. Procesos y costos: cadena de valor de Porter en 1985, costeo basado en actividades (ABC) en 1988 y costeo por tiempo (TDABC) en 2004. Medición: ley de Goodhart en 1975 y su formulación por Strathern en 1997. Debajo: lo que ninguna fuente resuelve son los pesos, la causalidad y el doble conteo.">
+  <defs><marker id="g41-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g41-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g41-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g41-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="g41-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g41-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g41-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+  <rect x="10" y="13" width="1040" height="92" rx="8" class="caja" />
+  <text x="22" y="33" text-anchor="start" class="t t-b" >Finanzas</text>
+  <rect x="10" y="113" width="1040" height="92" rx="8" class="caja" />
+  <text x="22" y="133" text-anchor="start" class="t t-b" >Estrategia</text>
+  <rect x="10" y="213" width="1040" height="92" rx="8" class="caja" />
+  <text x="22" y="233" text-anchor="start" class="t t-b" >Procesos y costos</text>
+  <rect x="10" y="313" width="1040" height="92" rx="8" class="caja" />
+  <text x="22" y="333" text-anchor="start" class="t t-b" >Medición</text>
+  <circle cx="190" cy="33" r="7" class="c-apl"/>
+  <text x="190" y="54" text-anchor="middle" class="t t-s t-b" >1914</text>
+  <text x="190" y="68" text-anchor="middle" class="t t-xs" >DuPont</text>
+  <circle cx="266" cy="333" r="7" class="c-fis"/>
+  <text x="266" y="354" text-anchor="middle" class="t t-s t-b" >1975</text>
+  <text x="266" y="368" text-anchor="middle" class="t t-xs" >Goodhart</text>
+  <circle cx="342" cy="33" r="7" class="c-apl"/>
+  <text x="342" y="54" text-anchor="middle" class="t t-s t-b" >1983</text>
+  <text x="342" y="68" text-anchor="middle" class="t t-xs" >EVA: valor</text>
+  <text x="342" y="80" text-anchor="middle" class="t t-xs" >económico</text>
+  <text x="342" y="92" text-anchor="middle" class="t t-xs" >agregado</text>
+  <circle cx="418" cy="133" r="7" class="c-tra"/>
+  <text x="418" y="154" text-anchor="middle" class="t t-s t-b" >1983</text>
+  <text x="418" y="168" text-anchor="middle" class="t t-xs" >OKR en Intel</text>
+  <text x="418" y="180" text-anchor="middle" class="t t-xs" >(objetivos y</text>
+  <text x="418" y="192" text-anchor="middle" class="t t-xs" >resultados)</text>
+  <circle cx="494" cy="233" r="7" class="c-red"/>
+  <text x="494" y="254" text-anchor="middle" class="t t-s t-b" >1985</text>
+  <text x="494" y="268" text-anchor="middle" class="t t-xs" >Cadena de</text>
+  <text x="494" y="280" text-anchor="middle" class="t t-xs" >valor</text>
+  <circle cx="570" cy="33" r="7" class="c-apl"/>
+  <text x="570" y="54" text-anchor="middle" class="t t-s t-b" >1986</text>
+  <text x="570" y="68" text-anchor="middle" class="t t-xs" >Rappaport</text>
+  <circle cx="646" cy="233" r="7" class="c-red"/>
+  <text x="646" y="254" text-anchor="middle" class="t t-s t-b" >1988</text>
+  <text x="646" y="268" text-anchor="middle" class="t t-xs" >Costeo ABC</text>
+  <text x="646" y="280" text-anchor="middle" class="t t-xs" >(basado en</text>
+  <text x="646" y="292" text-anchor="middle" class="t t-xs" >actividades)</text>
+  <circle cx="722" cy="133" r="7" class="c-tra"/>
+  <text x="722" y="154" text-anchor="middle" class="t t-s t-b" >1992</text>
+  <text x="722" y="168" text-anchor="middle" class="t t-xs" >Cuadro de</text>
+  <text x="722" y="180" text-anchor="middle" class="t t-xs" >mando</text>
+  <text x="722" y="192" text-anchor="middle" class="t t-xs" >integral</text>
+  <circle cx="798" cy="333" r="7" class="c-fis"/>
+  <text x="798" y="354" text-anchor="middle" class="t t-s t-b" >1997</text>
+  <text x="798" y="368" text-anchor="middle" class="t t-xs" >Strathern:</text>
+  <text x="798" y="380" text-anchor="middle" class="t t-xs" >la frase</text>
+  <circle cx="874" cy="133" r="7" class="c-tra"/>
+  <text x="874" y="154" text-anchor="middle" class="t t-s t-b" >1999</text>
+  <text x="874" y="168" text-anchor="middle" class="t t-xs" >OKR en</text>
+  <text x="874" y="180" text-anchor="middle" class="t t-xs" >Google</text>
+  <circle cx="950" cy="133" r="7" class="c-tra"/>
+  <text x="950" y="154" text-anchor="middle" class="t t-s t-b" >2000</text>
+  <text x="950" y="168" text-anchor="middle" class="t t-xs" >Mapas</text>
+  <text x="950" y="180" text-anchor="middle" class="t t-xs" >estratégicos</text>
+  <circle cx="1026" cy="233" r="7" class="c-red"/>
+  <text x="1026" y="254" text-anchor="middle" class="t t-s t-b" >2004</text>
+  <text x="1026" y="268" text-anchor="middle" class="t t-xs" >TDABC:</text>
+  <text x="1026" y="280" text-anchor="middle" class="t t-xs" >costeo por</text>
+  <text x="1026" y="292" text-anchor="middle" class="t t-xs" >tiempo</text>
+  <rect x="10" y="418" width="1040" height="60" rx="10" class="c-red" />
+  <text x="530" y="444" text-anchor="middle" class="t t-b" >Lo que ninguna fuente resuelve del todo: los pesos, la causalidad y el doble conteo</text>
+  <text x="530" y="464" text-anchor="middle" class="t t-s t-m" >Los carriles no están a escala de años: cada punto es un hito, ordenado de izquierda a derecha por fecha.</text>
+</svg></div><figcaption><b>Un siglo de fuentes en cuatro carriles.</b> Una línea de tiempo de 1914 a 2004 con cuatro carriles: finanzas (la fórmula de DuPont, el valor económico agregado o EVA, y Rappaport), estrategia (los OKR, el cuadro de mando integral y los mapas estratégicos), procesos y costos (la cadena de valor de Porter, el costeo basado en actividades o ABC, <i>Activity-Based Costing</i>, y el costeo por tiempo o TDABC, <i>Time-Driven Activity-Based Costing</i>) y medición (la ley de Goodhart y la frase de Strathern). Cada punto lleva su año; el cuadro del final dice lo que ninguna fuente resuelve: los pesos, la causalidad y el doble conteo.</figcaption></figure></section>
+<section><h2>1914 y 1919: la fórmula de DuPont y el primer árbol del retorno sobre la inversión</h2><div class="prose"><p>Un tendero de barrio puede ganar mucho por cada venta (vende caro y de poco movimiento) o ganar poco por venta pero vender mil veces al día (el puesto de pan). Los dos pueden rendir lo mismo sobre el dinero que pusieron en el negocio. La <b>rentabilidad</b> (<i>profitability</i>) tiene dos palancas que se <b>multiplican</b>: cuánto queda de cada dólar vendido y cuántas veces al año se vende el mismo capital.</p><p>Esa es la idea de la <b>fórmula de DuPont</b> (<i>DuPont formula</i>), llamada así por la empresa química estadounidense donde nació. El archivo histórico de Hagley, la biblioteca que guarda los papeles de la compañía, cuenta que <b>Donaldson Brown</b>, entonces subtesorero (<i>Assistant Treasurer</i>), ideó hacia <b>1914</b> una medida que combinaba las ganancias, el capital de trabajo y la inversión en plantas y propiedades en una sola cifra: el <b>retorno sobre la inversión</b> (<i>return on investment</i>, ROI). En <b>1919</b>, según el mismo archivo, la empresa abrió su «sala de gráficos» (<i>Chart Room</i>), donde la dirección veía por cada negocio las ventas, los gastos, las ganancias, los activos y el ROI con diez años de historia; se usó durante más de cincuenta años y, en 1950, DuPont la mostró por primera vez fuera de la empresa en una conferencia de la American Management Association. (Son dos fechas distintas, 1914 para la medida y 1919 para la sala: un buen ejemplo de por qué conviene abrir el archivo y no repetir lo que dice un resumen.)</p><p>Veámoslo con <b>Alimentos Ejemplo</b>. El curso no modela balance ni impuestos, así que esta sección usa tres supuestos solo de este capítulo: una utilidad neta de US$8,0 millones sobre los US$100,0 millones de ingresos, activos de US$80,0 millones y patrimonio de US$50,0 millones. El EBITDA de US$20,0 millones <b>no</b> es utilidad neta, y por eso no se enchufa tal cual:</p><ul><li><b>Margen neto</b> = utilidad ÷ ingresos = 8,0 ÷ 100,0 = <b>8,0 %</b>: de cada dólar vendido quedan ocho centavos.</li><li><b>Rotación de activos</b> (<i>asset turnover</i>) = ingresos ÷ activos = 100,0 ÷ 80,0 = <b>1,25 veces</b>: cada dólar de activos produce 1,25 dólares de ventas al año.</li><li><b>Retorno sobre los activos</b> (<i>return on assets</i>, ROA) = 8,0 % × 1,25 = <b>10,0 %</b>. Es la fórmula original: margen por rotación.</li><li><b>Apalancamiento</b> (<i>equity multiplier</i>) = activos ÷ patrimonio = 80,0 ÷ 50,0 = <b>1,6 veces</b>: parte de los activos se financia con deuda.</li><li><b>Retorno sobre el patrimonio</b> (<i>return on equity</i>, ROE) = 10,0 % × 1,6 = <b>16,0 %</b>, que es 8,0 ÷ 50,0, la utilidad sobre lo que pusieron los accionistas.</li></ul><p>En general, <span class="math">\text{ROE} = \dfrac{U}{V} \times \dfrac{V}{A} \times \dfrac{A}{P}</span>, con <span class="math">U</span> la utilidad, <span class="math">V</span> las ventas, <span class="math">A</span> los activos y <span class="math">P</span> el patrimonio. En palabras: las ventas y los activos se cancelan en cadena y queda utilidad sobre patrimonio. Cada factor se puede partir otra vez (el margen es ingresos menos cada costo), y eso es un árbol.</p></div><figure class="fig fig-esquema" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 380" style="min-width:900px" role="img" aria-label="El árbol de DuPont con cifras de Alimentos Ejemplo. Arriba, retorno sobre el patrimonio 16,0 por ciento, que es retorno sobre los activos por apalancamiento. El retorno sobre los activos, 10,0 por ciento, es margen neto 8,0 por ciento por rotación de activos 1,25 veces. El apalancamiento es 1,6 veces: activos 80 millones entre patrimonio 50 millones. Los supuestos de balance son solo de este capítulo.">
+  <defs><marker id="g42-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g42-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g42-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g42-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="g42-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g42-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g42-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+  <rect x="260" y="20" width="250" height="62" rx="10" class="c-apl" />
+  <text x="385.0" y="40.0" text-anchor="middle" class="t t-b" >Retorno sobre el patrimonio</text>
+  <text x="385.0" y="57.0" text-anchor="middle" class="t t-b" >(ROE)</text>
+  <text x="385.0" y="71.0" text-anchor="middle" class="t t-s" >16,0 %  =  8,0 ÷ 50,0</text>
+  <rect x="110" y="150" width="230" height="62" rx="10" class="c-tra" />
+  <text x="225.0" y="170.0" text-anchor="middle" class="t t-b" >Retorno sobre los activos</text>
+  <text x="225.0" y="187.0" text-anchor="middle" class="t t-b" >(ROA)</text>
+  <text x="225.0" y="201.0" text-anchor="middle" class="t t-s" >10,0 %</text>
+  <rect x="430" y="150" width="230" height="62" rx="10" class="caja" />
+  <text x="545.0" y="171.5" text-anchor="middle" class="t t-b" >Apalancamiento</text>
+  <text x="545.0" y="185.5" text-anchor="middle" class="t t-s" >1,6 veces = activos 80,0 ÷</text>
+  <text x="545.0" y="199.5" text-anchor="middle" class="t t-s" >patrimonio 50,0</text>
+  <rect x="20" y="282" width="210" height="62" rx="10" class="caja" />
+  <text x="125.0" y="303.5" text-anchor="middle" class="t t-b" >Margen neto</text>
+  <text x="125.0" y="317.5" text-anchor="middle" class="t t-s" >8,0 % = utilidad 8,0 ÷ ventas</text>
+  <text x="125.0" y="331.5" text-anchor="middle" class="t t-s" >100,0</text>
+  <rect x="250" y="282" width="210" height="62" rx="10" class="caja" />
+  <text x="355.0" y="303.5" text-anchor="middle" class="t t-b" >Rotación de activos</text>
+  <text x="355.0" y="317.5" text-anchor="middle" class="t t-s" >1,25 veces = ventas 100,0 ÷</text>
+  <text x="355.0" y="331.5" text-anchor="middle" class="t t-s" >activos 80,0</text>
+  <line x1="330" y1="82" x2="240" y2="150" class="ln" style="stroke-width:2" marker-end="url(#g42-muted)" />
+  <line x1="440" y1="82" x2="520" y2="150" class="ln" style="stroke-width:2" marker-end="url(#g42-muted)" />
+  <text x="384" y="122" text-anchor="middle" class="t t-b" style="font-size:22px">×</text>
+  <line x1="190" y1="212" x2="130" y2="282" class="ln" style="stroke-width:2" marker-end="url(#g42-muted)" />
+  <line x1="260" y1="212" x2="330" y2="282" class="ln" style="stroke-width:2" marker-end="url(#g42-muted)" />
+  <text x="228" y="256" text-anchor="middle" class="t t-b" style="font-size:22px">×</text>
+  <rect x="700" y="20" width="250" height="96" rx="10" class="caja" />
+  <text x="825.0" y="51.5" text-anchor="middle" class="t t-b" >Cómo se lee</text>
+  <text x="825.0" y="65.5" text-anchor="middle" class="t t-s" >Cada nodo es el producto de sus dos</text>
+  <text x="825.0" y="79.5" text-anchor="middle" class="t t-s" >hijos: una mejora de 10 % en</text>
+  <text x="825.0" y="93.5" text-anchor="middle" class="t t-s" >cualquiera sube el ROE un 10 %.</text>
+  <rect x="700" y="130" width="250" height="96" rx="10" class="caja" />
+  <text x="825.0" y="161.5" text-anchor="middle" class="t t-b" >Lo que pasa en el medio</text>
+  <text x="825.0" y="175.5" text-anchor="middle" class="t t-s" >Si sube el apalancamiento, el ROE sube</text>
+  <text x="825.0" y="189.5" text-anchor="middle" class="t t-s" >y el ROA no se mueve: el negocio no</text>
+  <text x="825.0" y="203.5" text-anchor="middle" class="t t-s" >mejoró, hay más deuda.</text>
+  <rect x="700" y="240" width="250" height="104" rx="10" class="c-red" />
+  <text x="825.0" y="268.5" text-anchor="middle" class="t t-b" >Supuestos de este capítulo</text>
+  <text x="825.0" y="282.5" text-anchor="middle" class="t t-s" >Utilidad neta 8,0 M, activos 80,0 M y</text>
+  <text x="825.0" y="296.5" text-anchor="middle" class="t t-s" >patrimonio 50,0 M. El curso no modela</text>
+  <text x="825.0" y="310.5" text-anchor="middle" class="t t-s" >balance; el EBITDA de 20,0 M no es</text>
+  <text x="825.0" y="324.5" text-anchor="middle" class="t t-s" >utilidad neta.</text>
+</svg></div><figcaption><b>El árbol de DuPont con las cifras de Alimentos Ejemplo.</b> Arriba, el retorno sobre el patrimonio, 16,0 %. Debajo, dos ramas unidas por «×»: el retorno sobre los activos (10,0 %) y el apalancamiento (1,6 veces). El retorno sobre los activos se parte en margen neto (8,0 %) y rotación de activos (1,25 veces). A la derecha, la lectura de cada factor: el margen es lo que se gana por venta; la rotación, qué tan rápido trabaja el capital; el apalancamiento, cuánta deuda hay detrás. Los supuestos de balance son solo de este capítulo.</figcaption></figure><div class="prose"><p>Dos lecciones de este primer árbol sirven para todo el curso. La primera: es un árbol <b>multiplicativo</b>, y por eso una mejora de 10 % en cualquier factor sube el ROE exactamente 10 %. La segunda: el apalancamiento sube el ROE <b>sin que el negocio mejore</b> (el ROA no cambia), a cambio de más riesgo. Pruébalo.</p></div><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El árbol de DuPont</h3></div><p class="hint">Mueve el margen neto, la rotación de activos y el apalancamiento de Alimentos Ejemplo y mira cómo cambia el retorno sobre el patrimonio. Compara tres caminos para subirlo de 16,0 % a 17,6 %: ganar más por venta, vender más con el mismo capital o endeudarse más, y fíjate en cuál de ellos deja el ROA sin tocar.</p><style>
+[id="04-lab-1"] .v4l1-svg{width:100%;max-width:640px;height:auto;display:block;margin:0 auto}
+[id="04-lab-1"] .v4l1-caja{fill:var(--card);stroke:var(--line);stroke-width:1.4}
+[id="04-lab-1"] .v4l1-caja.cambio{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+[id="04-lab-1"] .v4l1-t{fill:var(--ink);font:600 13px var(--f-display)}
+[id="04-lab-1"] .v4l1-v{fill:var(--accent);font:700 17px var(--f-mono)}
+[id="04-lab-1"] .v4l1-m{fill:var(--muted);font:500 11px var(--f-display)}
+[id="04-lab-1"] .v4l1-ln{stroke:var(--muted);stroke-width:1.6;fill:none}
+[id="04-lab-1"] .v4l1-x{fill:var(--ink);font:700 20px var(--f-display)}
+[id="04-lab-1"] .v4l1-barra{fill:var(--accent)}
+[id="04-lab-1"] .v4l1-base{fill:var(--line)}
+</style>
+<div class="btns" role="group" aria-label="Caminos para subir el ROE">
+  <button type="button" data-k="base" aria-pressed="true">Base de Alimentos Ejemplo</button>
+  <button type="button" data-k="margen" aria-pressed="false">Ganar más por venta</button>
+  <button type="button" data-k="rot" aria-pressed="false">Vender más con el mismo capital</button>
+  <button type="button" data-k="apal" aria-pressed="false">Endeudarse más</button>
+</div>
+<div class="ctls">
+  <label class="ctl"><span>Margen neto</span><output id="v4l1-om"></output><input type="range" id="v4l1-m" min="2" max="15" step="0.1" value="8"></label>
+  <label class="ctl"><span>Rotación de activos (veces)</span><output id="v4l1-or"></output><input type="range" id="v4l1-r" min="0.5" max="3" step="0.025" value="1.25"></label>
+  <label class="ctl"><span>Apalancamiento (veces)</span><output id="v4l1-oa"></output><input type="range" id="v4l1-a" min="1" max="4" step="0.02" value="1.6"></label>
+</div>
+<svg class="v4l1-svg" id="v4l1-svg" viewBox="0 0 640 300" role="img" aria-label="Árbol de DuPont: ROE es ROA por apalancamiento; ROA es margen neto por rotación"></svg>
+<div class="readout texto" aria-live="polite" id="v4l1-out"></div>
+<p class="hint">Base: utilidad neta 8,0 M, ventas 100,0 M, activos 80,0 M y patrimonio 50,0 M (supuestos solo de este capítulo). Un recuadro azul marca lo que cambió respecto de la base; la barra inferior compara el ROE con el de la base (16,0 %).</p></div><div class="prose"><p><i>Esta sección tiene código; si no programas, lee el primer párrafo de la práctica y salta al laboratorio.</i> El proyecto <code>evi-ejemplo</code> no trae balance, así que la práctica de este capítulo es un programa pequeño, <code>cap04/dupont_eva.py</code>, que repite estas cuentas con aritmética decimal exacta.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Las cuentas de DuPont y del EVA, con decimales exactos</h3></div><p>Vas a correr un programa corto que calcula el árbol de DuPont de arriba y el valor económico agregado que verás dos secciones más abajo. Necesitas <code>evi-ejemplo</code> ya descargado (el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a> lo explica). Desde la carpeta del proyecto:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python -m cap04.dupont_eva</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m cap04.dupont_eva</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira el ROE: debe dar 16,00 %. Comprueba con calculadora que 8,0 ÷ 50,0 da lo mismo que 8,0 % × 1,25 × 1,6.</span></li><li><span>Mira la tabla «cada factor sube 10 %»: los tres dan el mismo ROE. ¿Cuánto cambió el ROA en cada caso?</span></li><li><span>Abre <code>cap04/dupont_eva.py</code> y cambia la línea <code>APALANCAMIENTO = ACTIVOS / PATRIMONIO</code> por <code>APALANCAMIENTO = D("2.0")</code> (sin tocar el margen ni la rotación). Corre de nuevo el mismo comando, con <code>python3</code> en macOS y Linux.</span></li><li><span>Cuando termines, vuelve a dejar la línea original: <code>APALANCAMIENTO = ACTIVOS / PATRIMONIO</code>.</span></li></ol><p><b>Qué observar:</b> el ROE sube a 20,00 % y el ROA se queda en 10,00 %. El negocio no mejoró: la empresa pide más prestado, y el mismo retorno se reparte entre un patrimonio más chico (con apalancamiento 2,0, el patrimonio sería de US$40,0 millones). Por eso la línea de «control» sigue dando 16,00 %: todavía usa un patrimonio de 50,0 que ya no corresponde. Un ROE alto solo se puede leer junto al ROA y al apalancamiento.</p></div></section>
+<section><h2>Rappaport y los siete inductores del valor para el accionista</h2><div class="prose"><p>DuPont mide cuánto rinde el capital <b>este año</b>. Pero el valor de una empresa no es lo que ganó, sino lo que se espera que gane. El profesor <b>Alfred Rappaport</b> publicó en 1986 <i>Creating Shareholder Value</i> (<i>Creación de valor para el accionista</i>), que llevó la idea a la gestión: el valor de una empresa para sus accionistas es el valor de los flujos de caja que generará en el futuro, <b>traídos a hoy</b> con una tasa de descuento. Piensa en una huerta: no vale por los frutos de este año sino por todos los que dará, cada uno recortado porque tardará en llegar.</p><p>De ese cálculo, Rappaport extrae <b>siete inductores de valor</b> (<i>value drivers</i>), las siete palancas que un gerente puede mover:</p><div class="tbl"><table><thead><tr><th>#</th><th>Inductor</th><th>Qué es</th><th>En Alimentos Ejemplo</th></tr></thead><tbody><tr><td>1</td><td>Crecimiento de las ventas</td><td>cuánto crece el ingreso por año</td><td>unidades × precio neto</td></tr><tr><td>2</td><td>Margen de utilidad operativa</td><td>cuánto queda de cada venta antes de impuestos</td><td>el margen EBITDA, 20 % (con salvedades)</td></tr><tr><td>3</td><td>Tasa de impuestos</td><td>qué parte se lleva el fisco</td><td><b>no está en el árbol de EBITDA</b></td></tr><tr><td>4</td><td>Inversión en capital de trabajo</td><td>dinero atado en inventarios y cuentas por cobrar</td><td>rama de «lo que el EBITDA no ve» (capítulo 2)</td></tr><tr><td>5</td><td>Inversión en capital fijo</td><td>plantas, equipos, bodegas</td><td>idem</td></tr><tr><td>6</td><td>Costo del capital</td><td>lo que exigen quienes financian</td><td><b>no está en el árbol de EBITDA</b></td></tr><tr><td>7</td><td>Duración del crecimiento de valor</td><td>cuántos años dura la ventaja</td><td><b>no está en el árbol de EBITDA</b></td></tr></tbody></table></div><p>Tres de las siete palancas no están en el árbol de EBITDA de Alimentos Ejemplo, y eso no es un defecto: el EBITDA mira la operación de un año; el valor del accionista mira años de flujos, impuestos y capital. El mensaje de Rappaport es que <b>cada decisión se evalúa por sus efectos en esas siete palancas</b>, no por la utilidad contable. El árbol de este curso es la mitad operativa de esa idea, y las ramas de caja, capital de trabajo y retorno sobre el capital son su puente con el resto. (La valoración de empresas, el descuento de flujos y el costo del capital están en el curso <a href="https://aaramirez.github.io/finanzas/temario.html" target="_blank" rel="noopener">«Finanzas»</a>.)</p></div><figure class="fig fig-esquema" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 980 440" style="min-width:940px" role="img" aria-label="Los siete inductores de valor de Rappaport. A la izquierda: crecimiento de las ventas, margen de utilidad operativa, tasa de impuestos, inversión en capital de trabajo e inversión en capital fijo, que forman el flujo de caja operativo. En el centro, el flujo se descuenta con el costo del capital durante la duración del crecimiento de valor para dar el valor para el accionista. Crecimiento de ventas y margen operativo están en el árbol de EBITDA de Alimentos Ejemplo; los otros son ramas aparte.">
+  <defs><marker id="g43-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g43-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g43-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g43-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="g43-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g43-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g43-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+  <rect x="20" y="20" width="270" height="58" rx="10" class="c-apl" />
+  <text x="155.0" y="46.5" text-anchor="middle" class="t t-b" >1 Crecimiento de las ventas</text>
+  <text x="155.0" y="60.5" text-anchor="middle" class="t t-s" >unidades × precio neto</text>
+  <line x1="290" y1="49" x2="380" y2="190" class="ln" style="stroke-width:1.6" marker-end="url(#g43-muted)" />
+  <rect x="20" y="90" width="270" height="58" rx="10" class="c-apl" />
+  <text x="155.0" y="116.5" text-anchor="middle" class="t t-b" >2 Margen de utilidad operativa</text>
+  <text x="155.0" y="130.5" text-anchor="middle" class="t t-s" >margen EBITDA, 20 %</text>
+  <line x1="290" y1="119" x2="380" y2="190" class="ln" style="stroke-width:1.6" marker-end="url(#g43-muted)" />
+  <rect x="20" y="160" width="270" height="58" rx="10" class="caja" />
+  <text x="155.0" y="186.5" text-anchor="middle" class="t t-b" >3 Tasa de impuestos</text>
+  <text x="155.0" y="200.5" text-anchor="middle" class="t t-s" >rama aparte</text>
+  <line x1="290" y1="189" x2="380" y2="190" class="ln" style="stroke-width:1.6" marker-end="url(#g43-muted)" />
+  <rect x="20" y="230" width="270" height="58" rx="10" class="caja" />
+  <text x="155.0" y="256.5" text-anchor="middle" class="t t-b" >4 Inversión en capital de trabajo</text>
+  <text x="155.0" y="270.5" text-anchor="middle" class="t t-s" >rama «lo que el EBITDA no ve»</text>
+  <line x1="290" y1="259" x2="380" y2="190" class="ln" style="stroke-width:1.6" marker-end="url(#g43-muted)" />
+  <rect x="20" y="300" width="270" height="58" rx="10" class="caja" />
+  <text x="155.0" y="326.5" text-anchor="middle" class="t t-b" >5 Inversión en capital fijo</text>
+  <text x="155.0" y="340.5" text-anchor="middle" class="t t-s" >rama «lo que el EBITDA no ve»</text>
+  <line x1="290" y1="329" x2="380" y2="190" class="ln" style="stroke-width:1.6" marker-end="url(#g43-muted)" />
+  <rect x="380" y="150" width="220" height="80" rx="10" class="c-tra" />
+  <text x="490.0" y="180.5" text-anchor="middle" class="t t-b" >Flujo de caja operativo</text>
+  <text x="490.0" y="194.5" text-anchor="middle" class="t t-s" >lo que genera la operación cada</text>
+  <text x="490.0" y="208.5" text-anchor="middle" class="t t-s" >año</text>
+  <rect x="380" y="300" width="220" height="58" rx="10" class="caja" />
+  <text x="490.0" y="326.5" text-anchor="middle" class="t t-b" >6 Costo del capital</text>
+  <text x="490.0" y="340.5" text-anchor="middle" class="t t-s" >rama aparte (finanzas)</text>
+  <rect x="380" y="372" width="220" height="58" rx="10" class="caja" />
+  <text x="490.0" y="398.5" text-anchor="middle" class="t t-b" >7 Duración del crecimiento</text>
+  <text x="490.0" y="412.5" text-anchor="middle" class="t t-s" >cuántos años dura la ventaja</text>
+  <line x1="600" y1="329" x2="740" y2="240" class="ln" style="stroke-width:1.6" marker-end="url(#g43-muted)" />
+  <line x1="600" y1="401" x2="770" y2="240" class="ln" style="stroke-width:1.6" marker-end="url(#g43-muted)" />
+  <rect x="690" y="140" width="260" height="100" rx="10" class="c-apl" />
+  <text x="820.0" y="180.5" text-anchor="middle" class="t t-b" >Valor para el accionista</text>
+  <text x="820.0" y="194.5" text-anchor="middle" class="t t-s" >flujos futuros traídos a hoy con el</text>
+  <text x="820.0" y="208.5" text-anchor="middle" class="t t-s" >costo del capital</text>
+  <line x1="600" y1="190" x2="688" y2="190" class="ln" style="stroke-width:2" marker-end="url(#g43-apl)" />
+  <rect x="770" y="300" width="200" height="90" rx="10" class="caja" />
+  <text x="870" y="324" text-anchor="middle" class="t t-b" >Cómo leer los colores</text>
+  <rect x="784" y="338" width="14" height="14" rx="3" class="c-apl" />
+  <text x="806" y="350" text-anchor="start" class="t t-s" >en el árbol de EBITDA</text>
+  <rect x="784" y="360" width="14" height="14" rx="3" class="caja" />
+  <text x="806" y="372" text-anchor="start" class="t t-s" >rama aparte</text>
+</svg></div><figcaption><b>Los siete inductores del valor para el accionista.</b> A la izquierda, cuatro de los inductores forman el flujo de caja operativo: crecimiento de las ventas, margen de utilidad operativa, tasa de impuestos y las inversiones (capital de trabajo y capital fijo). En el centro, ese flujo, descontado con el costo del capital y durante la duración del crecimiento de valor, da el valor para el accionista. Las casillas dicen cuáles aparecen en el árbol de EBITDA de Alimentos Ejemplo (ventas, margen) y cuáles son ramas aparte (inversiones, impuestos, costo del capital, duración).</figcaption></figure></section>
+<section><h2>EVA y la gestión basada en valor</h2><div class="prose"><p>Rappaport mira el valor futuro; otra pregunta es más cercana: ¿la empresa ganó este año <b>más de lo que cuesta el dinero que usó</b>? Una empresa puede tener utilidad contable y destruir valor, porque el capital que usa tiene un costo que la contabilidad no resta. El <b>valor económico agregado</b> (<i>Economic Value Added</i>, EVA) responde con una resta:</p><div class="math-display">\text{EVA} = \text{NOPAT} - \text{WACC} \times \text{capital invertido}</div><p>El <b>NOPAT</b> (<i>Net Operating Profit After Taxes</i>) es la utilidad operativa después de impuestos, y el <b>WACC</b> (<i>Weighted Average Cost of Capital</i>, costo promedio ponderado del capital) es lo que, en promedio, cuesta financiarse con deuda y con patrimonio. Con supuestos de este capítulo, Alimentos Ejemplo tiene un NOPAT de US$10,0 millones y un capital invertido de US$80,0 millones. Su retorno sobre el capital invertido (<b>ROIC</b>, <i>Return on Invested Capital</i>) es 10,0 ÷ 80,0 = <b>12,5 %</b>. Si el WACC es 9,0 %, el capital «cobra» 80,0 × 9,0 % = US$7,2 millones, y el EVA es 10,0 − 7,2 = <b>US$2,8 millones</b>. De otra forma: <span class="math">\text{EVA} = (\text{ROIC} - \text{WACC}) \times \text{capital} = (12{,}5\,\% - 9{,}0\,\%) \times 80{,}0 = 2{,}8</span>.</p></div><figure class="fig fig-comparacion" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 360" style="min-width:900px" role="img" aria-label="Del NOPAT al EVA con cifras de Alimentos Ejemplo. Una barra de 10,0 millones de dólares de NOPAT se parte en 7,2 millones que el capital cobra (80,0 millones por un costo del capital de 9,0 por ciento) y 2,8 millones de EVA. Debajo, en tasas: retorno sobre el capital invertido de 12,5 por ciento, costo del capital de 9,0 por ciento y diferencia de 3,5 puntos porcentuales que, por 80,0 millones de capital, dan 2,8 millones. Con un costo del capital mayor que el retorno, el EVA sería negativo.">
+  <defs><marker id="g44-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g44-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g44-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g44-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="g44-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g44-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g44-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+  <text x="30" y="36" text-anchor="start" class="t t-b" >En dólares (millones)</text>
+  <rect x="30" y="50" width="640" height="46" rx="6" class="caja" />
+  <text x="350" y="78" text-anchor="middle" class="t t-b" >NOPAT 10,0</text>
+  <rect x="30" y="116" width="460" height="46" rx="6" class="c-red" />
+  <text x="260.4" y="144" text-anchor="middle" class="t t-s t-b" >El capital cobra 7,2  (80,0 × 9,0 %)</text>
+  <rect x="490" y="116" width="179" height="46" rx="6" class="c-tra" />
+  <text x="580.4" y="144" text-anchor="middle" class="t t-b" >EVA 2,8</text>
+  <text x="30" y="190" text-anchor="start" class="t t-b" >En tasas (puntos porcentuales sobre el capital invertido)</text>
+  <rect x="30" y="204" width="600" height="38" rx="6" class="c-apl" />
+  <text x="330.0" y="228" text-anchor="middle" class="t t-b" >ROIC 12,5 %</text>
+  <rect x="30" y="250" width="432" height="38" rx="6" class="c-red" />
+  <text x="246.0" y="274" text-anchor="middle" class="t t-b" >WACC 9,0 %</text>
+  <rect x="462" y="250" width="168" height="38" rx="6" class="c-tra" />
+  <text x="546.0" y="274" text-anchor="middle" class="t t-b" >3,5 pp</text>
+  <rect x="660" y="196" width="280" height="100" rx="10" class="caja" />
+  <text x="800.0" y="236.5" text-anchor="middle" class="t t-b" >Lectura</text>
+  <text x="800.0" y="250.5" text-anchor="middle" class="t t-s" >3,5 puntos de margen sobre 80,0 millones de</text>
+  <text x="800.0" y="264.5" text-anchor="middle" class="t t-s" >capital = 2,8 millones de EVA.</text>
+  <rect x="30" y="310" width="910" height="38" rx="8" class="c-red" />
+  <text x="485" y="334" text-anchor="middle" class="t t-s t-b" >Si el WACC sube a 13,0 %, el capital cobra 10,4 y el EVA es −0,4: hay utilidad, pero se destruye valor.</text>
+</svg></div><figcaption><b>Del NOPAT al EVA con las cifras de Alimentos Ejemplo.</b> Una barra de US$10,0 millones (el NOPAT) se parte en dos tramos: US$7,2 millones que el capital «cobra» (80,0 millones por un WACC de 9,0 %) y US$2,8 millones de EVA. Debajo, la misma historia en tasas: ROIC de 12,5 %, costo del capital de 9,0 % y un margen de 3,5 puntos porcentuales que, por el capital, da los 2,8 millones. Si el ROIC cayera por debajo del 9,0 %, el EVA sería negativo aunque la utilidad siguiera siendo positiva.</figcaption></figure><div class="prose"><p>La consultora <b>Stern Stewart &amp; Co.</b> (hoy Stern Value Management), fundada en noviembre de 1982, desarrolló y popularizó esta medida; su propia historia corporativa la ubica en 1983 y cita, entre los primeros sistemas de gestión basada en valor, el de Coca-Cola en 1988. Desde entonces, EVA es el nombre de una medida y de una <b>marca registrada</b>, así que otras empresas hablan de «beneficio económico» o «utilidad residual» (<i>residual income</i>) para lo mismo.</p><p>La <b>gestión basada en valor</b> (<i>Value-Based Management</i>, VBM) es la práctica de gestionar la empresa con esta lógica: toda decisión debe aumentar el valor, y el valor nace de dos cosas, <b>el retorno del capital y el crecimiento</b>. La referencia más conocida es <i>Valuation: Measuring and Managing the Value of Companies</i> (<i>Valoración: medir y gestionar el valor de las empresas</i>), de Tim Koller, Marc Goedhart y David Wessels, de la consultora McKinsey: la octava edición es de 2025. Para el árbol, la lección es doble. Primero, EVA es un <b>mini árbol</b> de tres hojas (NOPAT, capital y costo del capital) que no se detiene en el EBITDA, porque mira también el capital. Segundo, sus fortalezas y sus debilidades son las de todo árbol: depende de supuestos (la estimación del WACC, los ajustes contables para llegar al NOPAT) que hay que declarar.</p></div></section>
+<section><h2>La consultoría: árboles de problemas, KPI ligados al estado de resultados y transformaciones operativas</h2><div class="prose"><p>Las consultoras llevaron los árboles a la práctica con dos herramientas distintas que conviene no confundir:</p><ul><li>Un <b>árbol de problemas</b> o <b>de hipótesis</b> (<i>issue tree</i>) parte una pregunta («¿por qué cayó el margen?») en ramas que no se pisan y que cubren todo (<b>MECE</b>, <i>Mutually Exclusive, Collectively Exhaustive</i>: el capítulo <a href="https://aaramirez.github.io/arboles-de-valor/03-descomponer-sin-trampas.html" target="_blank" rel="noopener">3</a> lo desarrolla). Sirve para <b>pensar</b>: cada rama es una explicación posible que se confirma o se descarta con datos. No suma ni multiplica.</li><li>Un <b>árbol de inductores</b> (<i>driver tree</i>) parte un <b>resultado</b> en fórmulas. Sirve para <b>calcular</b>: cada rama tiene una cifra y la suma de las ramas es el total.</li></ul></div><figure class="fig fig-comparacion" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 980 400" style="min-width:940px" role="img" aria-label="Árbol de problemas contra árbol de inductores. A la izquierda, la pregunta por qué el margen EBITDA de Alimentos Ejemplo bajó de 21 a 20 por ciento, partida en cuatro hipótesis: precio, volumen, costo de materiales y gastos operativos, cada una con su prueba y sin fórmulas. A la derecha, el EBITDA de 20,0 millones partido en ingresos 100,0, costo de ventas 60,0 y gastos 20,0 con la fórmula ingresos menos COGS menos OPEX.">
+  <defs><marker id="g45-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g45-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g45-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g45-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="g45-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g45-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g45-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+  <text x="220" y="24" text-anchor="middle" class="t t-b" >Árbol de problemas: sirve para pensar</text>
+  <rect x="100" y="40" width="240" height="62" rx="10" class="c-tra" />
+  <text x="220.0" y="60.0" text-anchor="middle" class="t t-b" >¿Por qué bajó el margen</text>
+  <text x="220.0" y="77.0" text-anchor="middle" class="t t-b" >EBITDA?</text>
+  <text x="220.0" y="91.0" text-anchor="middle" class="t t-s" >de 21 % a 20 % (hipotético)</text>
+  <rect x="60" y="140" width="320" height="52" rx="10" class="caja" />
+  <text x="220.0" y="163.5" text-anchor="middle" class="t t-b" >¿Bajó el precio?</text>
+  <text x="220.0" y="177.5" text-anchor="middle" class="t t-s" >comparar el precio neto trimestral</text>
+  <line x1="44" y1="166" x2="60" y2="166" class="ln" style="stroke-width:1.4" />
+  <rect x="60" y="202" width="320" height="52" rx="10" class="caja" />
+  <text x="220.0" y="225.5" text-anchor="middle" class="t t-b" >¿Bajó el volumen?</text>
+  <text x="220.0" y="239.5" text-anchor="middle" class="t t-s" >unidades por trimestre</text>
+  <line x1="44" y1="228" x2="60" y2="228" class="ln" style="stroke-width:1.4" />
+  <rect x="60" y="264" width="320" height="52" rx="10" class="caja" />
+  <text x="220.0" y="287.5" text-anchor="middle" class="t t-b" >¿Subió el material?</text>
+  <text x="220.0" y="301.5" text-anchor="middle" class="t t-s" >costo por unidad de compras</text>
+  <line x1="44" y1="290" x2="60" y2="290" class="ln" style="stroke-width:1.4" />
+  <rect x="60" y="326" width="320" height="52" rx="10" class="caja" />
+  <text x="220.0" y="349.5" text-anchor="middle" class="t t-b" >¿Subieron los gastos?</text>
+  <text x="220.0" y="363.5" text-anchor="middle" class="t t-s" >OPEX por partida</text>
+  <line x1="44" y1="352" x2="60" y2="352" class="ln" style="stroke-width:1.4" />
+  <line x1="100" y1="71" x2="44" y2="71" class="ln" style="stroke-width:1.4" />
+  <line x1="44" y1="71" x2="44" y2="352" class="ln" style="stroke-width:1.4" />
+  <text x="220" y="394" text-anchor="middle" class="t t-s t-m" >Cada rama es una explicación que se confirma o se descarta.</text>
+  <line x1="480" y1="20" x2="480" y2="380" class="ln" style="stroke-width:1.2;stroke-dasharray:5 4" />
+  <text x="730" y="24" text-anchor="middle" class="t t-b" >Árbol de inductores: sirve para calcular</text>
+  <rect x="620" y="40" width="220" height="62" rx="10" class="c-apl" />
+  <text x="730.0" y="68.5" text-anchor="middle" class="t t-b" >EBITDA</text>
+  <text x="730.0" y="82.5" text-anchor="middle" class="t t-s" >20,0 M = ingresos − COGS − OPEX</text>
+  <rect x="520" y="190" width="130" height="62" rx="10" class="caja" />
+  <text x="585.0" y="218.5" text-anchor="middle" class="t t-b" >Ingresos</text>
+  <text x="585.0" y="232.5" text-anchor="middle" class="t t-s" >100,0 M</text>
+  <line x1="730" y1="102" x2="585" y2="190" class="ln" style="stroke-width:1.6" marker-end="url(#g45-muted)" />
+  <rect x="670" y="190" width="130" height="62" rx="10" class="caja" />
+  <text x="735.0" y="218.5" text-anchor="middle" class="t t-b" >COGS</text>
+  <text x="735.0" y="232.5" text-anchor="middle" class="t t-s" >60,0 M</text>
+  <line x1="730" y1="102" x2="735" y2="190" class="ln" style="stroke-width:1.6" marker-end="url(#g45-muted)" />
+  <rect x="820" y="190" width="130" height="62" rx="10" class="caja" />
+  <text x="885.0" y="218.5" text-anchor="middle" class="t t-b" >OPEX</text>
+  <text x="885.0" y="232.5" text-anchor="middle" class="t t-s" >20,0 M</text>
+  <line x1="730" y1="102" x2="885" y2="190" class="ln" style="stroke-width:1.6" marker-end="url(#g45-muted)" />
+  <text x="730" y="160" text-anchor="middle" class="t t-s t-m" >suma y resta exactas</text>
+  <rect x="520" y="280" width="430" height="62" rx="10" class="caja" />
+  <text x="735.0" y="301.5" text-anchor="middle" class="t t-b" >Cada rama tiene una cifra</text>
+  <text x="735.0" y="315.5" text-anchor="middle" class="t t-s" >y la suma de las ramas da el total: se puede medir cuánto vale cada</text>
+  <text x="735.0" y="329.5" text-anchor="middle" class="t t-s" >meta.</text>
+</svg></div><figcaption><b>Árbol de problemas contra árbol de inductores.</b> A la izquierda, la pregunta «¿por qué el margen EBITDA de Alimentos Ejemplo bajó de 21 % a 20 % (cifras hipotéticas)?» partida en cuatro hipótesis (precio, volumen, costo de materiales, gastos operativos), cada una con su prueba («comparar el precio neto de cada trimestre»): ninguna rama tiene fórmula. A la derecha, el EBITDA partido en ingresos, costo de ventas y gastos con las cifras de la base: 100,0, 60,0 y 20,0 millones, unidas por «ingresos − COGS − OPEX». El primero se usa para encontrar la causa y el segundo, para medir cuánto vale.</figcaption></figure><div class="prose"><p>Sobre el uso de árboles para elegir indicadores, un artículo de McKinsey, «Selecting P&amp;L-linked KPIs for industrial transformations» (<i>Seleccionar KPI ligados al estado de resultados en transformaciones industriales</i>), propone ligar los KPI (<i>Key Performance Indicators</i>, indicadores clave de desempeño) operativos con el estado de resultados mediante árboles de inductores. Es el mismo orden de ideas que sigue este curso: primero el resultado, después el indicador. Una <b>transformación operativa</b> (<i>operational transformation</i>) es un programa de mejora de costos y desempeño con metas y dueños, y por eso necesita un árbol que diga cuánto vale cada meta.</p></div></section>
+<section><h2>El software de planificación: los árboles de valor de SAP Analytics Cloud y la planificación por inductores</h2><div class="prose"><p>En paralelo, el software de planificación incorporó los árboles. <b>SAP Analytics Cloud</b> es la plataforma de analítica y planificación de SAP, y permite planificar con <b>árboles de inductores de valor</b> (<i>value driver trees</i>) que conectan nodos con fórmulas. Es un buen recordatorio de que la <b>documentación de producto cambia con las versiones</b>: lo que hoy dice una página puede no valer mañana.</p><p>Esto es <b>planificación por inductores</b> (<i>driver-based planning</i>): en lugar de presupuestar cada línea de gasto con un número, se presupuestan los inductores (clientes, precio, costo por unidad) y las líneas se calculan. Es lo que Valeria hace en su hoja de cálculo, con una diferencia: en la herramienta, el modelo de cuentas, las versiones y los permisos ya están resueltos. La comparación entre herramientas está en el capítulo <a href="https://aaramirez.github.io/arboles-de-valor/16-herramientas-del-mercado.html" target="_blank" rel="noopener">16</a>. Aquí importa verla como una <b>fuente</b>: cuando SAP, Anaplan u otra marca describe su árbol, está documentando un producto, no estableciendo cómo debe hacerse el método.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Compara un árbol de la consultoría con uno de un producto de planificación</h3></div><p>Vas a leer dos fuentes públicas y a ponerlas lado a lado. No necesitas registro. Abre en dos pestañas, la de la consultoría y la del producto:</p><ul><li>el artículo de McKinsey «Selecting P&amp;L-linked KPIs for industrial transformations» (inglés): búscalo por su título en el sitio de McKinsey;</li><li>la ayuda de SAP Analytics Cloud, <a href="https://help.sap.com/docs/SAP_ANALYTICS_CLOUD/00f68c2e08b941f081002fd3691d86a7/f6189755175940f3a4e007c3d6b83ee5.html" target="_blank" rel="noopener">«Set Up Value Driver Trees for Planning»</a> (inglés).</li></ul><ol class="steps"><li><span>En el artículo, busca qué resultado financiero está en la cima del árbol y en qué grupos se abre.</span></li><li><span>En la ayuda de SAP, anota qué tipos de nodo existen y cómo se crean.</span></li><li><span>Arma una tabla de dos columnas («McKinsey» y «SAP») con: ¿qué hay en la cima?, ¿cómo se relacionan los nodos?, ¿se puede simular?, ¿quién es el dueño del árbol?</span></li><li><span>Marca con un círculo lo que ya conoces de este curso (el resultado financiero en la cima, las fórmulas entre nodos, la simulación).</span></li></ol><p><b>Qué observar:</b> la consultoría propone el <b>método</b> (qué indicadores elegir y por qué) y el producto de software el <b>mecanismo</b> (cómo se construye y se calcula). Compara si los dos unen cada nodo al resultado financiero por una relación explícita. Ninguno dice cuánto pesa cada rama para evaluar a una persona, y esa pregunta es de los capítulos <a href="https://aaramirez.github.io/arboles-de-valor/08-cuatro-pesos.html" target="_blank" rel="noopener">8</a> y <a href="https://aaramirez.github.io/arboles-de-valor/09-el-score.html" target="_blank" rel="noopener">9</a>. Si el contenido de la página cambió desde que se escribió este capítulo, anótalo: es parte de leer fuentes.</p></div></section>
+<section><h2>Libros, artículos, documentación de producto y blogs: qué vale cada tipo de fuente y qué le falta</h2><div class="prose"><p>Las fuentes de arriba son de cuatro tipos, y cada uno vale distinto:</p><div class="tbl"><table><thead><tr><th>Tipo</th><th>Ejemplo en este capítulo</th><th>Qué vale</th><th>Qué le falta</th></tr></thead><tbody><tr><td><b>Libro</b></td><td><i>Creating Shareholder Value</i>; <i>Valuation</i></td><td>profundidad, argumento completo, ejemplos</td><td>se desactualiza; rara vez trae código o datos abiertos</td></tr><tr><td><b>Artículo</b> (revista, consultora)</td><td>Hagley; McKinsey sobre KPI</td><td>fecha y autores claros; síntesis breve</td><td>muestras pequeñas o propias; el incentivo de vender servicios</td></tr><tr><td><b>Documentación de producto</b></td><td>ayuda de SAP Analytics Cloud</td><td>dice con precisión qué hace <i>ese</i> producto hoy</td><td>calla el porqué; cambia con cada versión; es la voz del proveedor</td></tr><tr><td><b>Blog o foro</b></td><td>tutoriales de un árbol en una hoja de cálculo</td><td>rápido, con ejemplos concretos</td><td>sin revisión; sin fecha ni autor identificable a veces</td></tr></tbody></table></div><p>Para leer cualquiera con ojo crítico, hazle cinco preguntas: <b>¿quién lo escribe y qué gana con ello?</b>, <b>¿de cuándo es y de qué versión?</b>, <b>¿qué dato o experimento sostiene la afirmación?</b>, <b>¿cita su fuente y puedo abrirla?</b> y <b>¿qué dice que NO hace?</b> La regla que sigue este curso es sencilla: cada fecha, nombre y obra se verifica en una fuente que se pueda abrir, y lo que no se pudo confirmar, no se escribe. Por eso este capítulo dice «hacia 1914» para la fórmula y da aparte 1919 para la sala de gráficos, cada una con su archivo.</p></div><div class="ml"><b>En la práctica</b><p>Hoy estas ideas viven en tres sitios. En la <b>contabilidad de gestión</b>, la fórmula de DuPont y el EVA son tablas de ratios que el equipo de FP&amp;A (<i>Financial Planning &amp; Analysis</i>, planificación y análisis financiero) calcula cada trimestre. En la <b>consultoría</b>, los árboles de problemas y de inductores son el primer papel de casi todo proyecto de mejora de resultados. En el <b>software de planificación</b> (SAP Analytics Cloud, Anaplan, Oracle EPM, <i>Enterprise Performance Management</i>, gestión del desempeño empresarial, y otros del mercado, que el capítulo 16 compara), el árbol es una pantalla donde se cambia un inductor y se mira el resultado. Son ejemplos públicos del mercado, no una recomendación.</p></div></section>
+<section><h2>Lo que dicen todas las fuentes y lo que ninguna resuelve: pesos, causalidad y doble conteo</h2><div class="prose"><p>Lo que todas las fuentes comparten es la <b>estructura</b>: un resultado arriba, inductores abajo, relaciones explícitas, y la promesa de que mover uno cambia el otro. Lo que ninguna resuelve del todo son tres problemas, y los tres tienen capítulo propio:</p><ol class="steps"><li><span><b>Los pesos.</b> DuPont multiplica; Rappaport descuenta; el cuadro de mando suma con pesos acordados. Pero ¿cuánto «pesa» Compras en la empresa? Alimentos Ejemplo ya tiene tres números que no se pueden intercambiar: materiales son <b>45 %</b> del costo de ventas (27 de 60 millones, participación contable), el volumen de ventas tiene un peso de <b>6 %</b> en el índice de desempeño (peso estratégico acordado) y subir el precio un 1 % vale <b>US$1.000.000</b> de EBITDA (sensibilidad). El capítulo <a href="https://aaramirez.github.io/arboles-de-valor/08-cuatro-pesos.html" target="_blank" rel="noopener">8</a> los separa.</span></li><li><span><b>La causalidad.</b> La fórmula de DuPont es una <b>identidad</b>: es cierta por definición, como «ingresos − costos = utilidad». Pero la relación entre «capacitación» y «rotación del personal» es una <b>hipótesis</b>; si se calcula con ella como si fuera una identidad, el árbol miente con apariencia de exactitud. El capítulo <a href="https://aaramirez.github.io/arboles-de-valor/12-calibrar-con-datos.html" target="_blank" rel="noopener">12</a> trata cómo se estima una relación.</span></li><li><span><b>El doble conteo.</b> Si Compras y Producción reclaman el mismo ahorro de harinas, la suma de beneficios supera lo que el EBITDA realmente mejoró. Ninguna de las fuentes de este capítulo define una <b>clave</b> que evite esto; el capítulo <a href="https://aaramirez.github.io/arboles-de-valor/21-oportunidades-e-iniciativas.html" target="_blank" rel="noopener">21</a> la propone.</span></li></ol></div><figure class="fig fig-comparacion" id="04-diagrama-6"><div class="lienzo"><svg viewBox="0 0 980 320" style="min-width:940px" role="img" aria-label="Tres preguntas abiertas con el ejemplo de Alimentos Ejemplo. Pesos: 45 por ciento del costo de ventas es materiales, 6 por ciento es el peso estratégico del volumen y 1.000.000 de dólares es el efecto de subir el precio 1 por ciento; tres números para tres preguntas, capítulo 8. Causalidad: la identidad ingresos menos COGS menos OPEX es el EBITDA, pero más capacitación, menos rotación es una hipótesis, capítulo 12. Doble conteo: Compras y Producción reclaman el mismo ahorro de materiales, capítulo 21.">
+  <defs><marker id="g46-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g46-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g46-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="g46-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="g46-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="g46-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="g46-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker></defs>
+  <rect x="20" y="20" width="300" height="280" rx="12" class="caja" />
+  <rect x="20" y="20" width="300" height="48" rx="12" class="c-apl" />
+  <text x="170" y="50" text-anchor="middle" class="t t-b" >Los pesos</text>
+  <text x="170" y="100" text-anchor="middle" class="t t-s" >45 % del costo de ventas</text>
+  <text x="170" y="120" text-anchor="middle" class="t t-s" >6 % del índice de desempeño</text>
+  <text x="170" y="140" text-anchor="middle" class="t t-s" >US$1.000.000 por +1 % de precio</text>
+  <rect x="34" y="190" width="272" height="52" rx="8" class="caja" />
+  <text x="170" y="212" text-anchor="middle" class="t t-s t-b" >Tres números, tres preguntas</text>
+  <text x="170" y="226" text-anchor="middle" class="t t-s t-b" >distintas.</text>
+  <text x="170" y="276" text-anchor="middle" class="t t-s t-m" >Se resuelve en el capítulo 8</text>
+  <rect x="336" y="20" width="300" height="280" rx="12" class="caja" />
+  <rect x="336" y="20" width="300" height="48" rx="12" class="c-tra" />
+  <text x="486" y="50" text-anchor="middle" class="t t-b" >La causalidad</text>
+  <text x="486" y="100" text-anchor="middle" class="t t-s" >Identidad: ingresos − COGS − OPEX = EBITDA</text>
+  <text x="486" y="120" text-anchor="middle" class="t t-s" >Hipótesis: más capacitación, menos rotación</text>
+  <rect x="350" y="190" width="272" height="52" rx="8" class="caja" />
+  <text x="486" y="212" text-anchor="middle" class="t t-s t-b" >Una identidad se calcula; una</text>
+  <text x="486" y="226" text-anchor="middle" class="t t-s t-b" >hipótesis se rotula.</text>
+  <text x="486" y="276" text-anchor="middle" class="t t-s t-m" >Se resuelve en el capítulo 12</text>
+  <rect x="652" y="20" width="300" height="280" rx="12" class="caja" />
+  <rect x="652" y="20" width="300" height="48" rx="12" class="c-red" />
+  <text x="802" y="50" text-anchor="middle" class="t t-b" >El doble conteo</text>
+  <text x="802" y="100" text-anchor="middle" class="t t-s" >Compras: ahorro de materiales 1,35 M</text>
+  <text x="802" y="120" text-anchor="middle" class="t t-s" >Producción: el mismo ahorro 0,90 M</text>
+  <text x="802" y="140" text-anchor="middle" class="t t-s" >Suma de reclamos 2,25 M</text>
+  <rect x="666" y="190" width="272" height="52" rx="8" class="caja" />
+  <text x="802" y="212" text-anchor="middle" class="t t-s t-b" >Un solo ahorro, dos dueños: la suma</text>
+  <text x="802" y="226" text-anchor="middle" class="t t-s t-b" >miente.</text>
+  <text x="802" y="276" text-anchor="middle" class="t t-s t-m" >Se resuelve en el capítulo 21</text>
+</svg></div><figcaption><b>Tres preguntas abiertas con el ejemplo de Alimentos Ejemplo.</b> Tres columnas. Pesos: 45 % del costo de ventas (participación contable), 6 % del índice (peso estratégico) y US$1.000.000 por +1 % de precio (sensibilidad), tres números para tres preguntas. Causalidad: una identidad («ingresos − COGS − OPEX = EBITDA») frente a una hipótesis («más capacitación, menos rotación»). Doble conteo: dos áreas que reclaman el mismo ahorro de materiales y una suma que supera el resultado real. Debajo de cada una, el capítulo del curso que la resuelve.</figcaption></figure><div class="prose"><p>Hay además una cuarta advertencia, tan antigua como los tableros. El economista británico <b>Charles Goodhart</b> escribió en 1975, en un trabajo sobre la política monetaria del Reino Unido, que las regularidades estadísticas dejan de valer cuando se las usa para controlar. La frase popular, «cuando una medida se convierte en objetivo, deja de ser una buena medida», es de Marilyn Strathern, que en 1997 resumió así la idea, y se conoce como la <b>ley de Goodhart</b> (<i>Goodhart's law</i>). Es el tema del capítulo <a href="https://aaramirez.github.io/arboles-de-valor/07-metodologias-para-construir.html" target="_blank" rel="noopener">7</a>.</p></div><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Línea de tiempo de las fuentes</h3></div><p class="hint">Mueve el año y mira qué marcos existían y qué pregunta había aprendido a contestar la gestión en ese momento. Filtra por familia (finanzas, estrategia, procesos y costos, medición) y toca un punto para leer qué respondió y qué dejó abierto.</p><style>
+[id="04-lab-2"] .v4l2-svg{width:100%;max-width:640px;height:auto;display:block;margin:0 auto}
+[id="04-lab-2"] .v4l2-fam{display:flex;flex-wrap:wrap;gap:6px}
+[id="04-lab-2"] .v4l2-eje{stroke:var(--line);stroke-width:2}
+[id="04-lab-2"] .v4l2-cur{stroke:var(--accent);stroke-width:2}
+[id="04-lab-2"] .v4l2-pt{cursor:pointer;stroke-width:2}
+[id="04-lab-2"] .v4l2-pt:focus{outline:none;stroke:var(--ink);stroke-width:3}
+[id="04-lab-2"] .v4l2-pt.off{opacity:.18}
+[id="04-lab-2"] .v4l2-pt.sel{stroke:var(--ink);stroke-width:3}
+[id="04-lab-2"] .v4l2-t{fill:var(--muted);font:600 11px var(--f-display)}
+[id="04-lab-2"] .v4l2-l{fill:var(--ink);font:600 11px var(--f-display)}
+[id="04-lab-2"] .v4l2-card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);display:grid;gap:4px;font:500 .9rem var(--f-body)}
+[id="04-lab-2"] .v4l2-card b{font-family:var(--f-display)}
+[id="04-lab-2"] .v4l2-open{color:var(--warm);font-weight:600}
+</style>
+<div class="v4l2-fam btns" role="group" aria-label="Familias">
+  <button type="button" data-f="fin" aria-pressed="true">Finanzas</button>
+  <button type="button" data-f="est" aria-pressed="true">Estrategia</button>
+  <button type="button" data-f="proc" aria-pressed="true">Procesos y costos</button>
+  <button type="button" data-f="med" aria-pressed="true">Medición</button>
+</div>
+<div class="ctls"><label class="ctl"><span>Año</span><output id="v4l2-oy"></output><input type="range" id="v4l2-y" min="1910" max="2026" step="1" value="1992"></label></div>
+<svg class="v4l2-svg" id="v4l2-svg" viewBox="0 0 640 230" role="img" aria-label="Línea de tiempo de 1914 a 2004 con las fuentes del árbol de valor; cada punto se puede tocar"></svg>
+<div class="v4l2-card" id="v4l2-card" aria-live="polite"></div>
+<div class="readout texto" aria-live="polite" id="v4l2-out"></div>
+<p class="hint">Cada punto es un hito con su fuente abierta en «Para saber más». Toca un punto, o muévete con Tab y Enter. Los años son los de la primera publicación citada, salvo que el punto diga otra cosa.</p></div><div class="prose"><p>Con esa historia, la respuesta de Valeria a Sebastián es corta: el árbol de valor no es una moda, es la fórmula de DuPont llevada hasta la operación, y las limitaciones que tiene están documentadas desde hace décadas. Lo nuevo es el <b>cálculo</b> (hoy se puede simular en segundos y con datos de varios sistemas), no la idea.</p><p>La idea clave: <b>El árbol de valor no es una moda: es la fórmula de DuPont llevada hasta la operación, y sus límites están documentados hace décadas.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué el ROE de Alimentos Ejemplo sube de 16,0 % a 20,0 % si la empresa pide más prestado sin mejorar el negocio?</summary><p>Porque el ROE es el ROA por el apalancamiento (activos ÷ patrimonio). Con el mismo ROA de 10,0 %, un apalancamiento de 2,0 en lugar de 1,6 da 20,0 %. El negocio rinde lo mismo y el riesgo es mayor.</p></details><details><summary>¿Cuántos de los siete inductores de Rappaport aparecen en el árbol de EBITDA y cuáles no?</summary><p>Aparecen el crecimiento de las ventas y el margen operativo. Quedan fuera los impuestos, el costo del capital y la duración del crecimiento; las inversiones en capital de trabajo y fijo van como rama aparte.</p></details><details><summary>Alimentos Ejemplo tiene un NOPAT de US$10,0 millones, capital de US$80,0 millones y un WACC de 9,0 %. ¿Cuál es el EVA y qué pasa si el WACC sube a 13,0 %?</summary><p>EVA = 10,0 − 80,0 × 9,0 % = US$2,8 millones. Con 13,0 %, el capital cobra US$10,4 millones y el EVA es −US$0,4 millones: hay utilidad, pero destruye valor.</p></details><details><summary>¿En qué se diferencia un árbol de problemas de un árbol de inductores?</summary><p>El de problemas parte una pregunta en hipótesis para pensar y probar; el de inductores parte un resultado en fórmulas para calcular. El primero no suma, el segundo sí.</p></details><details><summary>La documentación de un producto dice que su árbol «simula el EBITDA». ¿Qué debes preguntar antes de citarla como autoridad del método?</summary><p>De qué versión es, qué dice que no hace, quién la escribe y qué gana con ello. Es la voz del proveedor y describe el producto, no el método.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo se estima el <b>costo del patrimonio</b> (<i>cost of equity</i>) con el modelo CAPM (<i>Capital Asset Pricing Model</i>) y por qué el WACC depende de él?<small>Pista: busca «CAPM cost of equity WACC».</small></li><li>¿Qué es el <b>valor terminal</b> (<i>terminal value</i>) de una valoración por flujos descontados y qué tiene que ver con la «duración del crecimiento de valor» de Rappaport?<small>Pista: busca «terminal value DCF».</small></li><li>¿Qué agregan el <b>análisis DuPont de cinco factores</b> (la carga tributaria y la carga de intereses) frente al de tres?<small>Pista: busca «five-step DuPont analysis».</small></li><li>¿Qué es el <b>apalancamiento operativo</b> (<i>operating leverage</i>) y cómo se relaciona con los costos fijos?<small>Pista: busca «operating leverage fixed costs».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.hagley.org/librarynews/father-roi-donaldson-brown" target="_blank" rel="noopener">Hagley: «The Father of ROI: Donaldson Brown» (inglés) <small>lectura</small></a><a class="vid" href="https://www.hagley.org/librarynews/dupont-companys-chart-room" target="_blank" rel="noopener">Hagley: «The DuPont Company's Chart Room» (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/DuPont_analysis" target="_blank" rel="noopener">Wikipedia: Análisis DuPont (inglés) <small>referencia</small></a><a class="vid" href="https://sternvaluemanagement.com/about-us/our-history" target="_blank" rel="noopener">Stern Value Management: historia del EVA (inglés) <small>lectura</small></a><a class="vid" href="https://campusstore.miamioh.edu/creating-shareholder-value-guide-managers/bk/9780684844107" target="_blank" rel="noopener">Rappaport, <i>Creating Shareholder Value</i> (edición revisada, inglés) <small>libro</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Value_chain" target="_blank" rel="noopener">Wikipedia: cadena de valor de Porter, 1985 (inglés) <small>referencia</small></a><a class="vid" href="https://hbr.org/1988/09/measure-costs-right-make-the-right-decisions" target="_blank" rel="noopener">Cooper y Kaplan, «Measure Costs Right», <i>Harvard Business Review</i>, 1988 (inglés) <small>artículo</small></a><a class="vid" href="https://hbr.org/1992/01/the-balanced-scorecard-measures-that-drive-performance-2" target="_blank" rel="noopener">Kaplan y Norton, «The Balanced Scorecard», <i>Harvard Business Review</i>, 1992 (inglés) <small>artículo</small></a><a class="vid" href="https://hbr.org/2000/09/having-trouble-with-your-strategy-then-map-it" target="_blank" rel="noopener">Kaplan y Norton, «Having Trouble with Your Strategy? Then Map It», <i>Harvard Business Review</i>, 2000 (inglés) <small>artículo</small></a><a class="vid" href="https://hbr.org/2004/11/time-driven-activity-based-costing" target="_blank" rel="noopener">Kaplan y Anderson, «Time-Driven Activity-Based Costing», <i>Harvard Business Review</i>, 2004 (inglés) <small>artículo</small></a><a class="vid" href="https://en.wikipedia.org/wiki/OKR" target="_blank" rel="noopener">Wikipedia: OKR, con Grove en Intel y Doerr en Google (inglés) <small>referencia</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Goodhart%27s_law" target="_blank" rel="noopener">Goodhart y Strathern: la ley de Goodhart (inglés) <small>referencia</small></a><a class="vid" href="https://help.sap.com/docs/SAP_ANALYTICS_CLOUD/00f68c2e08b941f081002fd3691d86a7/f6189755175940f3a4e007c3d6b83ee5.html" target="_blank" rel="noopener">SAP Analytics Cloud: Set Up Value Driver Trees for Planning (inglés) <small>referencia</small></a><a class="vid" href="https://aaramirez.github.io/finanzas/temario.html" target="_blank" rel="noopener">«Finanzas», curso de la biblioteca (en preparación) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="04-lab-1"]');
+  const q=s=>R.querySelector(s), qa=s=>Array.from(R.querySelectorAll(s));
+  const B={m:8,r:1.25,a:1.6};
+  const c=(n,d)=>n.toFixed(d).replace('.',',');
+  const NS='http://www.w3.org/2000/svg';
+  function caja(x,y,w,h,tit,val,sub,cambio){
+    return '<rect class="v4l1-caja'+(cambio?' cambio':'')+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10"/>'+
+      '<text class="v4l1-t" x="'+(x+w/2)+'" y="'+(y+20)+'" text-anchor="middle">'+tit+'</text>'+
+      '<text class="v4l1-v" x="'+(x+w/2)+'" y="'+(y+42)+'" text-anchor="middle">'+val+'</text>'+
+      '<text class="v4l1-m" x="'+(x+w/2)+'" y="'+(y+57)+'" text-anchor="middle">'+sub+'</text>';
+  }
+  function leer(){return {m:+q('#v4l1-m').value,r:+q('#v4l1-r').value,a:+q('#v4l1-a').value}}
+  function pintar(){
+    const v=leer();
+    const roa=v.m*v.r, roe=roa*v.a, roe0=B.m*B.r*B.a, roa0=B.m*B.r;
+    q('#v4l1-om').textContent=c(v.m,1)+' %'; q('#v4l1-or').textContent=c(v.r,2); q('#v4l1-oa').textContent=c(v.a,2);
+    const dm=Math.abs(v.m-B.m)>1e-9, dr=Math.abs(v.r-B.r)>1e-9, da=Math.abs(v.a-B.a)>1e-9;
+    const roaCambio=Math.abs(roa-roa0)>1e-9, roeCambio=Math.abs(roe-roe0)>1e-9;
+    let s='';
+    s+=caja(215,8,210,62,'ROE',c(roe,1)+' %','ROA × apalancamiento',roeCambio);
+    s+='<path class="v4l1-ln" d="M270 70 L170 112 M370 70 L470 112"/><text class="v4l1-x" x="320" y="104" text-anchor="middle">×</text>';
+    s+=caja(65,112,210,62,'ROA',c(roa,1)+' %','margen × rotación',roaCambio);
+    s+=caja(365,112,210,62,'Apalancamiento',c(v.a,2)+' veces','activos ÷ patrimonio',da);
+    s+='<path class="v4l1-ln" d="M120 174 L80 214 M220 174 L260 214"/><text class="v4l1-x" x="170" y="206" text-anchor="middle">×</text>';
+    s+=caja(10,214,190,62,'Margen neto',c(v.m,1)+' %','utilidad ÷ ventas',dm);
+    s+=caja(220,214,190,62,'Rotación de activos',c(v.r,2)+' veces','ventas ÷ activos',dr);
+    // barra de comparación con la base
+    s+='<rect class="v4l1-base" x="430" y="236" width="'+(Math.min(roe0,40)*5).toFixed(1)+'" height="10" rx="3"/>';
+    s+='<rect class="v4l1-barra" x="430" y="252" width="'+(Math.min(roe,40)*5).toFixed(1)+'" height="10" rx="3"/>';
+    s+='<text class="v4l1-m" x="430" y="228">ROE base '+c(roe0,1)+' %</text><text class="v4l1-m" x="430" y="276">ROE ahora '+c(roe,1)+' %</text>';
+    q('#v4l1-svg').innerHTML=s;
+    let m='ROE <b class="big">'+c(roe,1)+' %</b> = ROA '+c(roa,1)+' % × apalancamiento '+c(v.a,2)+'. ';
+    const d=roe-roe0;
+    if(!roeCambio) m+='Es la base de Alimentos Ejemplo: 8,0 % × 1,25 × 1,6 = 16,0 %.';
+    else{
+      m+='Cambio frente a la base: '+(d>=0?'+':'')+c(d,1)+' pp. ';
+      if(da&&!roaCambio) m+='<span class="warn">El ROA no se movió: el ROE cambió solo por la deuda. El negocio no mejoró y el riesgo sí cambió.</span> ';
+      else if(roaCambio) m+='El ROA pasó de '+c(roa0,1)+' % a '+c(roa,1)+' %: el negocio rinde '+(roa>roa0?'más':'menos')+'. ';
+      const pat=100/v.a;
+      if(v.a>=3) m+='<span class="warn">Con apalancamiento '+c(v.a,2)+' el patrimonio es solo '+c(pat,0)+' % de los activos: una pérdida pequeña lo agota.</span>';
+    }
+    q('#v4l1-out').innerHTML='<span>'+m+'</span>';
+    qa('.btns button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  }
+  const PRESET={base:[8,1.25,1.6],margen:[8.8,1.25,1.6],rot:[8,1.375,1.6],apal:[8,1.25,1.76]};
+  qa('.btns button').forEach(b=>b.addEventListener('click',()=>{
+    const p=PRESET[b.dataset.k];
+    q('#v4l1-m').value=p[0];q('#v4l1-r').value=p[1];q('#v4l1-a').value=p[2];
+    pintar(); b.setAttribute('aria-pressed','true');
+  }));
+  ['#v4l1-m','#v4l1-r','#v4l1-a'].forEach(i=>q(i).addEventListener('input',pintar));
+  pintar(); qa('.btns button')[0].setAttribute('aria-pressed','true');
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="04-lab-2"]');
+  const q=s=>R.querySelector(s), qa=s=>Array.from(R.querySelectorAll(s));
+  const FAM={fin:{n:'Finanzas',c:'--accent',y:50},est:{n:'Estrategia',c:'--good',y:98},proc:{n:'Procesos y costos',c:'--warm',y:146},med:{n:'Medición',c:'--muted',y:194}};
+  const E=[
+   {y:1914,f:'fin',n:'La fórmula de DuPont (Donaldson Brown)',q:'¿Cuánto rinde el capital y de qué depende?',d:'El retorno sobre la inversión se parte en dos palancas que se multiplican: margen y rotación. La sala de gráficos de 1919 lo mostraba por negocio.'},
+   {y:1975,f:'med',n:'Goodhart: regularidades que dejan de valer',q:'¿Qué pasa con una medida cuando se la usa para controlar?',d:'Goodhart escribió sobre política monetaria que las regularidades estadísticas fallan bajo presión de control. La frase «cuando una medida se convierte en objetivo…» es de Strathern, 1997.'},
+   {y:1983,f:'fin',n:'EVA (Stern Stewart)',q:'¿Ganó la empresa más de lo que cuesta el capital que usó?',d:'NOPAT menos el costo del capital. Stern Stewart, fundada en 1982, ubica su desarrollo en 1983.'},
+   {y:1983,f:'est',n:'High Output Management (Grove): origen de los OKR (objetivos y resultados clave)',q:'¿Cómo se alinean objetivos ambiciosos con resultados medibles?',d:'Andy Grove documentó el método en Intel; John Doerr, que lo aprendió allí, lo llevó a Google en 1999.'},
+   {y:1985,f:'proc',n:'La cadena de valor (Porter)',q:'¿En qué actividades de la empresa se crea o se pierde valor?',d:'Actividades primarias y de apoyo con un margen al final. Sirve para ubicar dónde cae cada indicador.'},
+   {y:1986,f:'fin',n:'Creating Shareholder Value (Rappaport)',q:'¿Qué decisiones crean valor para el accionista?',d:'Siete inductores de valor: ventas, margen, impuestos, dos inversiones, costo del capital y duración del crecimiento.'},
+   {y:1988,f:'proc',n:'Costeo basado en actividades (ABC; Cooper y Kaplan)',q:'¿Cuánto cuesta realmente cada producto, cliente o proceso?',d:'Reparte los costos indirectos por las actividades que los causan y no por el volumen.'},
+   {y:1992,f:'est',n:'Balanced Scorecard (Kaplan y Norton)',q:'¿Cómo medir la estrategia más allá de lo financiero?',d:'Cuatro perspectivas: financiera, clientes, procesos internos y aprendizaje.'},
+   {y:1997,f:'med',n:'Strathern formula la «ley de Goodhart»',q:'¿Cómo se resume el riesgo de medir mal?',d:'«Cuando una medida se convierte en objetivo, deja de ser una buena medida».'},
+   {y:1999,f:'est',n:'Los OKR llegan a Google (Doerr)',q:'¿Cómo se despliega la ambición por equipos?',d:'Objetivos ambiciosos con resultados clave medibles, que Doerr llevó de Intel a Google.'},
+   {y:2000,f:'est',n:'Mapas estratégicos (Kaplan y Norton)',q:'¿Cómo se dibujan las relaciones de causa y efecto de la estrategia?',d:'Artículo de Harvard Business Review de 2000. Muestran relaciones, pero no las calculan.'},
+   {y:2004,f:'proc',n:'Costeo por tiempo (TDABC; Kaplan y Anderson)',q:'¿Cómo costear sin entrevistar a toda la empresa?',d:'Costeo por tiempo: costo por unidad de tiempo de capacidad por el tiempo de cada actividad.'}
+  ];
+  const activas={fin:true,est:true,proc:true,med:true};
+  let sel=null;
+  const X=y=>30+(y-1910)/(2030-1910)*580;
+  const col=f=>'var('+FAM[f].c+')';
+  function pintar(){
+    const yr=+q('#v4l2-y').value;
+    q('#v4l2-oy').textContent=yr;
+    let s='';
+    Object.keys(FAM).forEach(f=>{
+      s+='<text class="v4l2-t" x="2" y="'+(FAM[f].y-8)+'">'+FAM[f].n+'</text><line class="v4l2-eje" x1="30" x2="610" y1="'+FAM[f].y+'" y2="'+FAM[f].y+'"/>';
+    });
+    s+='<line class="v4l2-cur" x1="'+X(yr)+'" x2="'+X(yr)+'" y1="20" y2="214"/>';
+    E.forEach((e,i)=>{
+      const on=activas[e.f], pasado=e.y<=yr;
+      const dx=(i%2?4:-4);
+      s+='<circle tabindex="0" role="button" aria-label="'+e.y+': '+e.n+'" class="v4l2-pt'+(on&&pasado?'':' off')+(sel===i?' sel':'')+'" data-i="'+i+'" cx="'+(X(e.y)+(e.y===1983&&e.f==='est'?6:0))+'" cy="'+FAM[e.f].y+'" r="7" style="fill:'+col(e.f)+';stroke:var(--card)"/>';
+    });
+    [1920,1950,1980,2010].forEach(a=>{s+='<text class="v4l2-t" x="'+X(a)+'" y="224" text-anchor="middle">'+a+'</text>'});
+    q('#v4l2-svg').innerHTML=s;
+    qa('.v4l2-pt').forEach(p=>{
+      const go=()=>{sel=+p.dataset.i;tarjeta();pintar()};
+      p.addEventListener('click',go);
+      p.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}});
+    });
+    const hechas=E.filter(e=>e.y<=yr&&activas[e.f]);
+    const pregs=hechas.length;
+    let m='En <b class="big">'+yr+'</b> la gestión ya sabía contestar <b>'+pregs+'</b> de las '+E.filter(e=>activas[e.f]).length+' preguntas de la lista. ';
+    if(yr<1986) m+='Todavía no existían ni el valor para el accionista, ni el cuadro de mando, ni los OKR de Google.';
+    else if(yr<1999) m+='Ya hay árboles de retorno, de valor y de costos, pero casi nada para repartir la estrategia por equipos.';
+    else if(yr<2004) m+='Existen los marcos de estrategia y de costos, y los mapas estratégicos.';
+    else m+='Todos los marcos de la lista conviven.';
+    m+=' <span class="v4l2-open">Sigue abierto en todos los años: cuánto pesa cada rama, cuándo una relación es causa y cómo no contar dos veces.</span>';
+    q('#v4l2-out').innerHTML='<span>'+m+'</span>';
+  }
+  function tarjeta(){
+    const c=q('#v4l2-card');
+    if(sel===null){c.innerHTML='<span>Toca un punto de la línea para ver qué pregunta respondió esa fuente.</span>';return}
+    const e=E[sel];
+    c.innerHTML='<b>'+e.y+' · '+e.n+'</b><span><i>Pregunta:</i> '+e.q+'</span><span>'+e.d+'</span>';
+  }
+  qa('.v4l2-fam button').forEach(b=>b.addEventListener('click',()=>{
+    activas[b.dataset.f]=!activas[b.dataset.f];
+    b.setAttribute('aria-pressed',activas[b.dataset.f]?'true':'false');
+    pintar();
+  }));
+  q('#v4l2-y').addEventListener('input',pintar);
+  new MutationObserver(pintar).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
+  tarjeta();pintar();
+})();
+</script>
+</body>
+</html>

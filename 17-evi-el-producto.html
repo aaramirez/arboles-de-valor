@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EVI: el producto · Árboles de valor: del indicador al EBITDA · Árboles de valor: del indicador al EBITDA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El árbol de inductores de valor (VDT, Value Driver Tree): cómo se conecta cada indicador de cada área con los ingresos, los costos y el EBITDA, qué fuentes y marcos lo sostienen (DuPont, gestión basada en valor, Balanced Scorecard, OKR, EPM, APQC, costeo ABC), las metodologías para construirlo, la matemática de pesos, sensibilidad y atribución, cómo repartir entre las áreas indicadores compartidos como el churn, las herramientas del mercado y una plataforma completa, EVI, con su modelo de datos, su motor de cálculo y sus agentes de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="evi-el-producto">
+<header class="topbar"><a class="brand" href="index.html">Árboles de <b>valor</b>: del indicador al EBITDA</a><span class="eyebrow">Curso visual e interactivo · Empresas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 17 DE 23</span><h1>EVI: la especificación de una plataforma de inteligencia de valor</h1><p class="lede">Valeria Saavedra, directora financiera de Alimentos Ejemplo, tiene sobre la mesa una especificación de producto de varias decenas de páginas. Este capítulo enseña a leerla: qué problema resuelve EVI, para quién, con qué módulos, qué cuenta y qué no cuenta cada tipo de relación, qué se promete en la primera versión y cómo se comprueba cada promesa.</p><p class="descargas"><a href="17-evi-el-producto.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Valeria Saavedra, directora financiera de Alimentos Ejemplo, quiere responder una pregunta que su comité le repite cada trimestre: «si Sebastián Prieto, el gerente de compras, baja el costo del material, ¿cuánto sube el EBITDA?». Hasta ahora la respuesta salía de una hoja de cálculo con cuatro pestañas y una persona que sabía cuál era la buena. Para dejar de depender de esa persona, la empresa estudia <b>EVI</b> (<i>Enterprise Value Intelligence</i>, «inteligencia de valor empresarial»), una plataforma de referencia cuya especificación leeremos en estos cuatro capítulos (17 a 20). Este es el primero: el producto visto desde afuera. El <a href="https://aaramirez.github.io/arboles-de-valor/18-modelo-de-datos.html" target="_blank" rel="noopener">capítulo 18</a> abre el modelo de datos, el <a href="https://aaramirez.github.io/arboles-de-valor/19-motor-de-calculo.html" target="_blank" rel="noopener">19</a> el motor y el <a href="https://aaramirez.github.io/arboles-de-valor/20-arquitectura-y-pruebas.html" target="_blank" rel="noopener">20</a> la arquitectura y las pruebas.</p><p><i>Un aviso de honestidad: EVI v0.1 es una especificación, no un producto instalado. Lo que sí puedes correr es <code>evi-ejemplo</code>, el motor pequeño en Python del curso (su instalación está en el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a>). Cada vez que el capítulo diga «EVI pide», habla de la especificación; cada vez que muestre una salida de terminal, viene de <code>evi-ejemplo</code>.</i></p></div></section>
+<section><h2>El problema que resuelve EVI y los principios: modelo antes que IA, trazabilidad antes que automatización</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en la cocina de un restaurante con una receta escrita. Cualquier cocinero puede leerla, cambiar la cantidad de sal en un cuaderno de pruebas y ver cuánto cambia el costo del plato, sin tocar la receta original. Si un cocinero «de memoria» añade ingredientes por su cuenta, el plato sale distinto cada día y nadie sabe por qué. EVI es la receta escrita de la empresa: los indicadores son los ingredientes, las fórmulas son los pasos y los escenarios son los cuadernos de pruebas.</p></div><div class="prose"><p>Los tableros tradicionales muestran cifras; no dicen <b>de qué depende</b> cada una ni <b>cuánto vale</b> moverla. La especificación define el problema así: una empresa tiene muchos indicadores (en la demostración, 200) repartidos en áreas y procesos, y nadie ve en una sola pantalla cómo un cambio en uno llega hasta el EBITDA. EVI propone un <b>modelo explícito</b> donde cada indicador es un nodo, cada fórmula es un dato visible y cada resultado se puede reproducir. El modelo se guarda como un archivo <b>JSON</b> (<i>JavaScript Object Notation</i>, un formato de texto para guardar datos) y cada cálculo queda en una <b>instantánea de cálculo</b> (<i>snapshot</i>): la fotografía de las cifras junto con las entradas que las produjeron y un <b>hash</b>, una huella digital de esas entradas (si cambia una sola, la huella cambia).</p><p>Dos principios ordenan toda la especificación:</p><ul><li><b>Modelo antes que IA.</b> Primero un modelo explícito y un motor determinista; la inteligencia artificial, si llega, lee el resultado y propone, pero no calcula ni cambia fórmulas. En la versión 0.1 los agentes aparecen como capacidades futuras marcadas «no conectadas».</li><li><b>Trazabilidad antes que automatización.</b> Cada cifra debe poder explicarse: con qué revisión del modelo, con qué entradas y con qué evidencia se calculó. Una persona aprueba; nada se ejecuta solo. Es la misma idea que en un libro contable: lo importante no es solo que el total cuadre, sino que se pueda rastrear cada asiento.</li></ul></div><figure class="fig fig-esquema" id="17-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:960px" role="img" aria-label="El orden de EVI: modelo antes que IA, trazabilidad antes que automatización. De izquierda a derecha: datos y supuestos, modelo explícito, motor determinista, instantánea reproducible y las nueve pantallas. Debajo, los agentes de IA, que son futuros y no están conectados: leen la instantánea y proponen, pero no calculan ni cambian fórmulas; una persona aprueba.">
+  <defs><marker id="g171-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g171-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="g171-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <rect x="15.0" y="110.0" width="162.0" height="84.0" rx="10" class="c-red"/>
+  <text x="96.0" y="140.5" text-anchor="middle" class="t t-b">Datos y supuestos</text>
+  <text x="96.0" y="156.5" text-anchor="middle" class="t t-s">con su fuente</text>
+  <text x="96.0" y="172.5" text-anchor="middle" class="t t-s">y su calidad</text>
+  <rect x="207.0" y="110.0" width="162.0" height="84.0" rx="10" class="c-tra"/>
+  <text x="288.0" y="140.5" text-anchor="middle" class="t t-b">Modelo explícito</text>
+  <text x="288.0" y="156.5" text-anchor="middle" class="t t-s">nodos, fórmulas y</text>
+  <text x="288.0" y="172.5" text-anchor="middle" class="t t-s">relaciones tipadas</text>
+  <rect x="399.0" y="110.0" width="162.0" height="84.0" rx="10" class="c-enl"/>
+  <text x="480.0" y="140.5" text-anchor="middle" class="t t-b">Motor determinista</text>
+  <text x="480.0" y="156.5" text-anchor="middle" class="t t-s">mismo modelo, mismas</text>
+  <text x="480.0" y="172.5" text-anchor="middle" class="t t-s">entradas, mismo número</text>
+  <rect x="591.0" y="110.0" width="162.0" height="84.0" rx="10" class="c-enl"/>
+  <text x="672.0" y="140.5" text-anchor="middle" class="t t-b">Instantánea</text>
+  <text x="672.0" y="156.5" text-anchor="middle" class="t t-s">valores, errores, avisos</text>
+  <text x="672.0" y="172.5" text-anchor="middle" class="t t-s">y un hash de entradas</text>
+  <rect x="783.0" y="110.0" width="162.0" height="84.0" rx="10" class="caja"/>
+  <text x="864.0" y="140.5" text-anchor="middle" class="t t-b">Nueve pantallas</text>
+  <text x="864.0" y="156.5" text-anchor="middle" class="t t-s">todas leen la misma</text>
+  <text x="864.0" y="172.5" text-anchor="middle" class="t t-s">instantánea</text>
+  <line x1="179.0" y1="152.0" x2="204.0" y2="152.0" class="ln" style="stroke-width:2" marker-end="url(#g171-muted)"/>
+  <line x1="371.0" y1="152.0" x2="396.0" y2="152.0" class="ln" style="stroke-width:2" marker-end="url(#g171-muted)"/>
+  <line x1="563.0" y1="152.0" x2="588.0" y2="152.0" class="ln" style="stroke-width:2" marker-end="url(#g171-muted)"/>
+  <line x1="755.0" y1="152.0" x2="780.0" y2="152.0" class="ln" style="stroke-width:2" marker-end="url(#g171-muted)"/>
+  <path d="M15 90 V80 H369 V90" class="ln" style="stroke:var(--c-tra);stroke-width:2"/>
+  <text x="192.0" y="66.0" text-anchor="middle" class="t t-b k-tra">Modelo antes que IA</text>
+  <text x="192.0" y="50.0" text-anchor="middle" class="t t-s t-m">primero se acuerda qué se calcula y cómo</text>
+  <path d="M591 90 V80 H945 V90" class="ln" style="stroke:var(--c-enl);stroke-width:2"/>
+  <text x="768.0" y="66.0" text-anchor="middle" class="t t-b k-enl">Trazabilidad antes que automatización</text>
+  <text x="768.0" y="50.0" text-anchor="middle" class="t t-s t-m">cada cifra dice de dónde salió y con qué reglas</text>
+  <rect x="330.0" y="270.0" width="366.0" height="96.0" rx="10" class="c-apl" stroke-dasharray="5 4"/>
+  <text x="513.0" y="298.5" text-anchor="middle" class="t t-b">Agentes de IA (futuros, no conectados)</text>
+  <text x="513.0" y="314.5" text-anchor="middle" class="t t-s">leen la instantánea y proponen</text>
+  <text x="513.0" y="330.5" text-anchor="middle" class="t t-s">no calculan: el motor calcula</text>
+  <text x="513.0" y="346.5" text-anchor="middle" class="t t-s">no cambian fórmulas ni pesos</text>
+  <line x1="672.0" y1="196.0" x2="640.0" y2="268.0" class="ln ln-d" style="stroke-width:1.8;stroke:var(--c-apl)" marker-end="url(#g171-apl)"/>
+  <text x="668.0" y="238.0" text-anchor="end" class="t t-s t-m">leen</text>
+  <rect x="735.0" y="285.0" width="210.0" height="66.0" rx="10" class="c-fis"/>
+  <text x="840.0" y="306.5" text-anchor="middle" class="t t-b">Aprobación humana</text>
+  <text x="840.0" y="322.5" text-anchor="middle" class="t t-s">solo una persona publica</text>
+  <text x="840.0" y="338.5" text-anchor="middle" class="t t-s">fórmulas y pesos</text>
+  <line x1="698.0" y1="318.0" x2="733.0" y2="318.0" class="ln ln-d" style="stroke-width:1.8;stroke:var(--c-fis)" marker-end="url(#g171-fis)"/>
+  <text x="716.0" y="308.0" text-anchor="middle" class="t t-xs t-m">proponen</text>
+</svg></div><figcaption><b>El orden de EVI.</b> De izquierda a derecha: datos y supuestos, modelo explícito, motor determinista, instantánea reproducible y las nueve pantallas. Debajo, los agentes de IA, futuros y no conectados: leen la instantánea y proponen, pero no calculan ni cambian fórmulas; una persona aprueba.</figcaption></figure><div class="prose"><p>Esta idea ya la viste desde el lado de los datos en el <a href="https://aaramirez.github.io/arboles-de-valor/15-datos-y-capa-semantica.html" target="_blank" rel="noopener">capítulo 15</a>: una definición única de cada métrica. EVI la lleva más lejos, porque la definición incluye la fórmula, el responsable y la historia de cambios.</p></div></section>
+<section><h2>Usuarios y recorrido principal: del EBITDA al costo de materiales, a una iniciativa y a la evidencia</h2><div class="prose"><p>La especificación nombra siete roles conceptuales: director general (CEO, <i>chief executive officer</i>), director financiero (CFO, <i>chief financial officer</i>), director funcional, gerente de proceso, analista, administrador del modelo y, a futuro, un agente de IA. La tabla toma <b>cuatro de los siete</b> y los mira con las caras de Alimentos Ejemplo:</p><div class="tbl"><table><thead><tr><th>Perfil</th><th>Quién es en la empresa</th><th>Qué quiere de EVI</th></tr></thead><tbody><tr><td>Dirección financiera</td><td>Valeria Saavedra</td><td>Ver que el EBITDA de la pantalla es el del motor y qué lo mueve</td></tr><tr><td>Dueño de un área</td><td>Sebastián Prieto, gerente de compras</td><td>Saber cuánto vale su indicador para el resultado de toda la empresa</td></tr><tr><td>Analista de valor</td><td>Quien construye y mantiene el modelo</td><td>Editar fórmulas en borrador, validarlas y publicar una revisión</td></tr><tr><td>Administrador del modelo</td><td>Quien custodia las fuentes y las versiones</td><td>Mantener la integridad: validar, versionar y exportar con evidencia</td></tr></tbody></table></div><p>Un detalle de seguridad: en P0 el selector de rol (la especificación lo llama «selector de perspectiva») es <b>navegación y no autorización</b>. Cambiar de rol solo cambia lo que se ve primero; no impide a nadie hacer nada, porque la versión 0.1 no tiene seguridad real. La identidad y los permisos por entidad son de P2.</p><p>El corazón de la especificación es un <b>recorrido principal</b> de once pasos, que sirve a la vez de guion de demostración y de prueba de aceptación. Va de lo general a lo concreto y de vuelta a la acción: abrir el resumen, elegir el EBITDA, expandir COGS, abrir Compras, ver el costo de material, leer su fórmula y su dueño, variar el costo de 13,50 a 12,15 dólares, comparar, crear una oportunidad, registrar una iniciativa y exportar la evidencia.</p></div><figure class="fig fig-flujo" id="17-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 360" style="min-width:960px" role="img" aria-label="El recorrido principal de EVI en once pasos. Fila de arriba, mirar: abrir el resumen, elegir el EBITDA, expandir COGS, abrir Compras, ver el costo de materiales y leer su fórmula y su dueño. Fila de abajo, simular y actuar: variar el costo de 13,50 a 12,15, comparar la base con el escenario, crear una oportunidad, registrar una iniciativa y exportar la evidencia.">
+  <defs><marker id="g172-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <text x="17.0" y="34.0" text-anchor="start" class="t t-b">Mirar: del resultado al indicador</text>
+  <text x="17.0" y="194.0" text-anchor="start" class="t t-b">Simular y actuar: del indicador a la evidencia</text>
+  <line x1="155.0" y1="112.0" x2="172.0" y2="112.0" class="ln" style="stroke-width:1.8" marker-end="url(#g172-muted)"/>
+  <line x1="313.0" y1="112.0" x2="330.0" y2="112.0" class="ln" style="stroke-width:1.8" marker-end="url(#g172-muted)"/>
+  <line x1="471.0" y1="112.0" x2="488.0" y2="112.0" class="ln" style="stroke-width:1.8" marker-end="url(#g172-muted)"/>
+  <line x1="629.0" y1="112.0" x2="646.0" y2="112.0" class="ln" style="stroke-width:1.8" marker-end="url(#g172-muted)"/>
+  <line x1="787.0" y1="112.0" x2="804.0" y2="112.0" class="ln" style="stroke-width:1.8" marker-end="url(#g172-muted)"/>
+  <line x1="875.0" y1="156.0" x2="717.0" y2="227.0" class="ln" style="stroke-width:1.8" marker-end="url(#g172-muted)"/>
+  <line x1="647.0" y1="272.0" x2="630.0" y2="272.0" class="ln" style="stroke-width:1.8" marker-end="url(#g172-muted)"/>
+  <line x1="489.0" y1="272.0" x2="472.0" y2="272.0" class="ln" style="stroke-width:1.8" marker-end="url(#g172-muted)"/>
+  <line x1="331.0" y1="272.0" x2="314.0" y2="272.0" class="ln" style="stroke-width:1.8" marker-end="url(#g172-muted)"/>
+  <line x1="173.0" y1="272.0" x2="156.0" y2="272.0" class="ln" style="stroke-width:1.8" marker-end="url(#g172-muted)"/>
+  <rect x="17.0" y="70.0" width="136.0" height="84.0" rx="10" class="c-red"/>
+  <text x="85.0" y="100.5" text-anchor="middle" class="t t-b">Abrir Overview</text>
+  <text x="85.0" y="116.5" text-anchor="middle" class="t t-s">/overview</text>
+  <text x="85.0" y="132.5" text-anchor="middle" class="t t-s">resumen ejecutivo</text>
+  <circle cx="29.0" cy="68.0" r="11" class="caja"/>
+  <text x="29.0" y="72.5" text-anchor="middle" class="t t-b">1</text>
+  <rect x="175.0" y="70.0" width="136.0" height="84.0" rx="10" class="c-red"/>
+  <text x="243.0" y="100.5" text-anchor="middle" class="t t-b">Elegir EBITDA</text>
+  <text x="243.0" y="116.5" text-anchor="middle" class="t t-s">/value-tree</text>
+  <text x="243.0" y="132.5" text-anchor="middle" class="t t-s">resultado L0</text>
+  <circle cx="187.0" cy="68.0" r="11" class="caja"/>
+  <text x="187.0" y="72.5" text-anchor="middle" class="t t-b">2</text>
+  <rect x="333.0" y="70.0" width="136.0" height="84.0" rx="10" class="c-red"/>
+  <text x="401.0" y="100.5" text-anchor="middle" class="t t-b">Expandir COGS</text>
+  <text x="401.0" y="116.5" text-anchor="middle" class="t t-s">/value-tree</text>
+  <text x="401.0" y="132.5" text-anchor="middle" class="t t-s">ramas de costos</text>
+  <circle cx="345.0" cy="68.0" r="11" class="caja"/>
+  <text x="345.0" y="72.5" text-anchor="middle" class="t t-b">3</text>
+  <rect x="491.0" y="70.0" width="136.0" height="84.0" rx="10" class="c-red"/>
+  <text x="559.0" y="100.5" text-anchor="middle" class="t t-b">Abrir Compras</text>
+  <text x="559.0" y="116.5" text-anchor="middle" class="t t-s">/organization</text>
+  <text x="559.0" y="132.5" text-anchor="middle" class="t t-s">área responsable</text>
+  <circle cx="503.0" cy="68.0" r="11" class="caja"/>
+  <text x="503.0" y="72.5" text-anchor="middle" class="t t-b">4</text>
+  <rect x="649.0" y="70.0" width="136.0" height="84.0" rx="10" class="c-red"/>
+  <text x="717.0" y="100.5" text-anchor="middle" class="t t-b">Ver el material</text>
+  <text x="717.0" y="116.5" text-anchor="middle" class="t t-s">/kpis</text>
+  <text x="717.0" y="132.5" text-anchor="middle" class="t t-s">costo unitario 13,50</text>
+  <circle cx="661.0" cy="68.0" r="11" class="caja"/>
+  <text x="661.0" y="72.5" text-anchor="middle" class="t t-b">5</text>
+  <rect x="807.0" y="70.0" width="136.0" height="84.0" rx="10" class="c-red"/>
+  <text x="875.0" y="100.5" text-anchor="middle" class="t t-b">Fórmula y dueño</text>
+  <text x="875.0" y="116.5" text-anchor="middle" class="t t-s">ficha lateral</text>
+  <text x="875.0" y="132.5" text-anchor="middle" class="t t-s">cómo se calcula</text>
+  <circle cx="819.0" cy="68.0" r="11" class="caja"/>
+  <text x="819.0" y="72.5" text-anchor="middle" class="t t-b">6</text>
+  <rect x="649.0" y="230.0" width="136.0" height="84.0" rx="10" class="c-enl"/>
+  <text x="717.0" y="260.5" text-anchor="middle" class="t t-b">Variar el costo</text>
+  <text x="717.0" y="276.5" text-anchor="middle" class="t t-s">/scenarios</text>
+  <text x="717.0" y="292.5" text-anchor="middle" class="t t-s">13,50 a 12,15</text>
+  <circle cx="661.0" cy="228.0" r="11" class="caja"/>
+  <text x="661.0" y="232.5" text-anchor="middle" class="t t-b">7</text>
+  <rect x="491.0" y="230.0" width="136.0" height="84.0" rx="10" class="c-enl"/>
+  <text x="559.0" y="260.5" text-anchor="middle" class="t t-b">Comparar</text>
+  <text x="559.0" y="276.5" text-anchor="middle" class="t t-s">/scenarios</text>
+  <text x="559.0" y="292.5" text-anchor="middle" class="t t-s">EBITDA 20 a 22,7 M</text>
+  <circle cx="503.0" cy="228.0" r="11" class="caja"/>
+  <text x="503.0" y="232.5" text-anchor="middle" class="t t-b">8</text>
+  <rect x="333.0" y="230.0" width="136.0" height="84.0" rx="10" class="c-apl"/>
+  <text x="401.0" y="260.5" text-anchor="middle" class="t t-b">Oportunidad</text>
+  <text x="401.0" y="276.5" text-anchor="middle" class="t t-s">/opportunities</text>
+  <text x="401.0" y="292.5" text-anchor="middle" class="t t-s">registrar el impacto</text>
+  <circle cx="345.0" cy="228.0" r="11" class="caja"/>
+  <text x="345.0" y="232.5" text-anchor="middle" class="t t-b">9</text>
+  <rect x="175.0" y="230.0" width="136.0" height="84.0" rx="10" class="c-apl"/>
+  <text x="243.0" y="260.5" text-anchor="middle" class="t t-b">Iniciativa</text>
+  <text x="243.0" y="276.5" text-anchor="middle" class="t t-s">/opportunities</text>
+  <text x="243.0" y="292.5" text-anchor="middle" class="t t-s">costo y evidencia</text>
+  <circle cx="187.0" cy="228.0" r="11" class="caja"/>
+  <text x="187.0" y="232.5" text-anchor="middle" class="t t-b">10</text>
+  <rect x="17.0" y="230.0" width="136.0" height="84.0" rx="10" class="c-fis"/>
+  <text x="85.0" y="260.5" text-anchor="middle" class="t t-b">Exportar</text>
+  <text x="85.0" y="276.5" text-anchor="middle" class="t t-s">/governance</text>
+  <text x="85.0" y="292.5" text-anchor="middle" class="t t-s">paquete JSON</text>
+  <circle cx="29.0" cy="228.0" r="11" class="caja"/>
+  <text x="29.0" y="232.5" text-anchor="middle" class="t t-b">11</text>
+  <text x="17.0" y="345.0" text-anchor="start" class="t t-s t-m">Todo el recorrido usa una sola instantánea de cálculo: las pantallas no calculan por su cuenta.</text>
+</svg></div><figcaption><b>El recorrido principal en once pasos.</b> La fila de arriba mira, del resultado al indicador; la de abajo simula y actúa, del indicador a la evidencia. Todo usa una sola instantánea de cálculo: las pantallas no calculan por su cuenta.</figcaption></figure><div class="prose"><p>Ese recorrido es el mejor resumen del producto. Pruébalo con una maqueta navegable de las nueve pantallas, que usa las fórmulas reales del modelo de <code>evi-ejemplo</code>:</p></div><div class="lab" id="17-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Recorrido por EVI</h3></div><p class="hint">Navega las nueve pantallas de EVI como una maqueta y sigue el recorrido principal con «Siguiente paso». En cada pantalla, el mensaje dice qué pregunta responde ese módulo. Cambia el costo del material y mira cómo se mueven el COGS y el EBITDA, y crea una oportunidad desde el escenario.</p><style>
+[id="17-lab-1"] .v17l1-top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 10px;font:600 .74rem var(--f-display);color:var(--muted)}
+[id="17-lab-1"] .v17l1-top b{color:var(--ink)}
+[id="17-lab-1"] .v17l1-top .demo{background:var(--warm);color:var(--card);border-radius:4px;padding:1px 6px;letter-spacing:.1em}
+[id="17-lab-1"] .v17l1-nav{display:flex;flex-wrap:wrap;gap:6px}
+[id="17-lab-1"] .v17l1-nav button{display:grid;gap:0;text-align:left;padding:6px 10px}
+[id="17-lab-1"] .v17l1-nav button small{font:500 .66rem var(--f-mono);opacity:.75}
+[id="17-lab-1"] .v17l1-nav button[aria-pressed="true"] small{opacity:1}
+[id="17-lab-1"] .v17l1-sc{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px;display:grid;gap:10px;min-height:250px}
+[id="17-lab-1"] .v17l1-sc h4{margin:0;font:700 .95rem var(--f-display)}
+[id="17-lab-1"] .v17l1-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+[id="17-lab-1"] .v17l1-tile{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--paper)}
+[id="17-lab-1"] .v17l1-tile small{display:block;font:700 .62rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="17-lab-1"] .v17l1-tile b{font:700 1rem var(--f-mono);color:var(--ink)}
+[id="17-lab-1"] .v17l1-tile.sube b{color:var(--good)}
+[id="17-lab-1"] .v17l1-bar{display:flex;height:26px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+[id="17-lab-1"] .v17l1-bar i{display:block;height:100%;font:700 .68rem/26px var(--f-display);color:var(--ink);text-align:center;overflow:hidden;white-space:nowrap}
+[id="17-lab-1"] .v17l1-2c{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px}
+@media (max-width:640px){[id="17-lab-1"] .v17l1-2c{grid-template-columns:minmax(0,1fr)}}
+[id="17-lab-1"] .v17l1-ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+[id="17-lab-1"] .v17l1-ul button{width:100%;display:flex;justify-content:space-between;gap:8px;text-align:left;font:600 .8rem var(--f-display)}
+[id="17-lab-1"] .v17l1-ul button span:last-child{font-family:var(--f-mono)}
+[id="17-lab-1"] .v17l1-ul button[aria-pressed="true"]{background:var(--accent);color:var(--card)}
+[id="17-lab-1"] .v17l1-fi{border:1.5px solid var(--accent);border-radius:8px;background:var(--accent-soft);padding:8px 10px;font:500 .8rem var(--f-display);display:grid;gap:3px}
+[id="17-lab-1"] .v17l1-fi b{font:700 .62rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+[id="17-lab-1"] .v17l1-tb{border-collapse:collapse;width:100%;font:500 .78rem var(--f-display)}
+[id="17-lab-1"] .v17l1-tb th,[id="17-lab-1"] .v17l1-tb td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left}
+[id="17-lab-1"] .v17l1-tb th{font:700 .62rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+[id="17-lab-1"] .v17l1-tb td.n{text-align:right;font-family:var(--f-mono)}
+[id="17-lab-1"] .v17l1-tb th.n{text-align:right}
+[id="17-lab-1"] .v17l1-tb tr.hi td{background:var(--accent-soft);font-weight:700}
+[id="17-lab-1"] .v17l1-pre{margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font:500 .72rem/1.5 var(--f-mono);overflow-x:auto;white-space:pre}
+[id="17-lab-1"] .v17l1-nq{color:var(--warm);font-weight:700}
+[id="17-lab-1"] .v17l1-g{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+</style>
+<div class="v17l1-top"><span><b>Alimentos Ejemplo S.A.</b></span><span>Periodo: base anual</span><span>Revisión: <b>rev-demo-001</b></span><span id="v17l1-esc"></span><span class="demo">DEMO</span></div>
+<div class="v17l1-nav" id="v17l1-nav" role="group" aria-label="Las nueve pantallas de EVI"></div>
+<div class="v17l1-sc" id="v17l1-sc" aria-live="off"></div>
+<div class="btns" role="group" aria-label="Recorrido guiado">
+  <button type="button" id="v17l1-sig">Siguiente paso del recorrido</button>
+  <button type="button" id="v17l1-rei">Reiniciar</button>
+</div>
+<div class="readout texto" aria-live="polite"><span id="v17l1-out"></span></div>
+<p class="hint">Es una maqueta de las nueve pantallas de EVI, pero no calcula con cifras escritas a mano: el EBITDA, el COGS y el hash salen de evaluar las fórmulas del modelo real de <code>evi-ejemplo</code> con decimales exactos, igual que la especificación exige. Puedes navegar libremente o dejarte llevar por el recorrido de once pasos.</p></div></section>
+<section><h2>Los nueve módulos: resumen ejecutivo, árbol y grafo, organización, procesos, KPI, escenarios, oportunidades, inteligencia y gobierno</h2><div class="prose"><p>Piensa en el producto como una oficina de nueve ventanillas que atienden a un mismo archivo. Cada una responde una pregunta distinta, pero todas consultan la <b>misma instantánea de cálculo</b>, de modo que dos ventanillas nunca dan cifras distintas.</p><div class="tbl"><table><thead><tr><th>Módulo</th><th>Ruta</th><th>La pregunta que responde</th></tr></thead><tbody><tr><td>Resumen ejecutivo</td><td><code>/overview</code></td><td>¿Cómo va la empresa y dónde están las brechas?</td></tr><tr><td>Árbol y grafo</td><td><code>/value-tree</code></td><td>¿De qué se compone el EBITDA y cómo se calcula cada parte?</td></tr><tr><td>Organización</td><td><code>/organization</code></td><td>¿Qué área responde de qué y cuánto pesa?</td></tr><tr><td>Procesos</td><td><code>/processes</code></td><td>¿En qué proceso se produce cada indicador?</td></tr><tr><td>KPI</td><td><code>/kpis</code></td><td>¿Cuál es el indicador, su fórmula y su dueño?</td></tr><tr><td>Escenarios</td><td><code>/scenarios</code></td><td>¿Qué pasa si cambio un inductor?</td></tr><tr><td>Oportunidades</td><td><code>/opportunities</code></td><td>¿Qué mejora vale la pena y cómo la sigo?</td></tr><tr><td>Inteligencia</td><td><code>/intelligence</code></td><td>¿Qué está fuera de objetivo y cuánto vale?</td></tr><tr><td>Gobierno</td><td><code>/governance</code></td><td>¿Con qué versión y evidencia se calculó esto?</td></tr></tbody></table></div></div><figure class="fig fig-mapa" id="17-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:960px" role="img" aria-label="Los nueve módulos de EVI agrupados por función. Mirar, en azul: Resumen ejecutivo, Árbol y grafo, Organización, Procesos y KPI. Simular, en verde: Escenarios. Actuar, en rosa: Oportunidades e iniciativas. Inteligencia, en morado: diagnóstico por reglas y capacidades futuras. Gobierno, en naranja: datos, versiones y validación. Debajo de todos, un solo motor y una sola instantánea de cálculo.">
+  <defs></defs>
+  <rect x="20.0" y="20.0" width="290.0" height="84.0" rx="10" class="c-red"/>
+  <text x="165.0" y="50.5" text-anchor="middle" class="t t-b">1 · Resumen ejecutivo</text>
+  <text x="165.0" y="66.5" text-anchor="middle" class="t t-s">/overview</text>
+  <text x="165.0" y="82.5" text-anchor="middle" class="t t-s">EBITDA, márgenes, brechas</text>
+  <rect x="340.0" y="20.0" width="290.0" height="84.0" rx="10" class="c-red"/>
+  <text x="485.0" y="50.5" text-anchor="middle" class="t t-b">2 · Árbol y grafo</text>
+  <text x="485.0" y="66.5" text-anchor="middle" class="t t-s">/value-tree</text>
+  <text x="485.0" y="82.5" text-anchor="middle" class="t t-s">fórmulas, zoom y ficha</text>
+  <rect x="660.0" y="20.0" width="290.0" height="84.0" rx="10" class="c-red"/>
+  <text x="805.0" y="50.5" text-anchor="middle" class="t t-b">3 · Organización</text>
+  <text x="805.0" y="66.5" text-anchor="middle" class="t t-s">/organization</text>
+  <text x="805.0" y="82.5" text-anchor="middle" class="t t-s">20 áreas, pesos y score</text>
+  <rect x="20.0" y="132.0" width="290.0" height="84.0" rx="10" class="c-red"/>
+  <text x="165.0" y="162.5" text-anchor="middle" class="t t-b">4 · Procesos</text>
+  <text x="165.0" y="178.5" text-anchor="middle" class="t t-s">/processes</text>
+  <text x="165.0" y="194.5" text-anchor="middle" class="t t-s">60 procesos y sus KPI</text>
+  <rect x="340.0" y="132.0" width="290.0" height="84.0" rx="10" class="c-red"/>
+  <text x="485.0" y="162.5" text-anchor="middle" class="t t-b">5 · KPI</text>
+  <text x="485.0" y="178.5" text-anchor="middle" class="t t-s">/kpis</text>
+  <text x="485.0" y="194.5" text-anchor="middle" class="t t-s">catálogo de 200 indicadores</text>
+  <rect x="660.0" y="132.0" width="290.0" height="84.0" rx="10" class="c-enl"/>
+  <text x="805.0" y="162.5" text-anchor="middle" class="t t-b">6 · Escenarios</text>
+  <text x="805.0" y="178.5" text-anchor="middle" class="t t-s">/scenarios</text>
+  <text x="805.0" y="194.5" text-anchor="middle" class="t t-s">simular, puente, sensibilidad</text>
+  <rect x="20.0" y="244.0" width="290.0" height="84.0" rx="10" class="c-apl"/>
+  <text x="165.0" y="274.5" text-anchor="middle" class="t t-b">7 · Oportunidades</text>
+  <text x="165.0" y="290.5" text-anchor="middle" class="t t-s">/opportunities</text>
+  <text x="165.0" y="306.5" text-anchor="middle" class="t t-s">iniciativas y beneficios</text>
+  <rect x="340.0" y="244.0" width="290.0" height="84.0" rx="10" class="c-tra"/>
+  <text x="485.0" y="274.5" text-anchor="middle" class="t t-b">8 · Inteligencia</text>
+  <text x="485.0" y="290.5" text-anchor="middle" class="t t-s">/intelligence</text>
+  <text x="485.0" y="306.5" text-anchor="middle" class="t t-s">diagnóstico por reglas</text>
+  <rect x="660.0" y="244.0" width="290.0" height="84.0" rx="10" class="c-fis"/>
+  <text x="805.0" y="274.5" text-anchor="middle" class="t t-b">9 · Gobierno</text>
+  <text x="805.0" y="290.5" text-anchor="middle" class="t t-s">/governance</text>
+  <text x="805.0" y="306.5" text-anchor="middle" class="t t-s">versiones, JSON y validación</text>
+  <rect x="20.0" y="356.0" width="920.0" height="44.0" rx="10" class="c-enl"/>
+  <text x="480.0" y="382.5" text-anchor="middle" class="t t-b">Un solo motor y una sola instantánea de cálculo</text>
+  <line x1="165.0" y1="342.0" x2="165.0" y2="354.0" class="ln" style="stroke-width:1.6;stroke:var(--c-enl)"/>
+  <line x1="485.0" y1="342.0" x2="485.0" y2="354.0" class="ln" style="stroke-width:1.6;stroke:var(--c-enl)"/>
+  <line x1="805.0" y1="342.0" x2="805.0" y2="354.0" class="ln" style="stroke-width:1.6;stroke:var(--c-enl)"/>
+  <rect x="20" y="424" width="14" height="14" rx="3" class="c-red"/>
+  <text x="40.0" y="436.0" text-anchor="start" class="t t-s">Mirar</text>
+  <rect x="160" y="424" width="14" height="14" rx="3" class="c-enl"/>
+  <text x="180.0" y="436.0" text-anchor="start" class="t t-s">Simular</text>
+  <rect x="300" y="424" width="14" height="14" rx="3" class="c-apl"/>
+  <text x="320.0" y="436.0" text-anchor="start" class="t t-s">Actuar</text>
+  <rect x="440" y="424" width="14" height="14" rx="3" class="c-tra"/>
+  <text x="460.0" y="436.0" text-anchor="start" class="t t-s">Inteligencia</text>
+  <rect x="580" y="424" width="14" height="14" rx="3" class="c-fis"/>
+  <text x="600.0" y="436.0" text-anchor="start" class="t t-s">Gobierno</text>
+</svg></div><figcaption><b>Los nueve módulos agrupados por función.</b> Mirar (azul): resumen, árbol, organización, procesos y KPI. Simular (verde): escenarios. Actuar (rosa): oportunidades e iniciativas. Inteligencia (morado): diagnóstico por reglas. Gobierno (naranja): versiones y validación. Debajo de todos, un solo motor y una sola instantánea.</figcaption></figure><div class="prose"><p>La inteligencia de la versión 0.1 merece un matiz. No es IA generativa: es <b>diagnóstico por reglas</b>. La regla de la especificación es <b>KPI bajo objetivo + inductor cuantificado + mejora factible</b>, esta última definida por una persona; cuando se cumplen las tres, se lista como oportunidad. Qué significa «bajo objetivo» lo decide cada implementación: en <code>evi-ejemplo</code> es un score menor que 45, una regla de ese proyecto y no de la especificación. La especificación insiste en que una brecha por sí sola no demuestra impacto financiero: si no hay ruta de fórmula hasta el EBITDA, el módulo no inventa una cifra.</p></div></section>
+<section><h2>Cinco perspectivas conectadas: financiera, organizacional, de procesos, de KPI y de mejora</h2><div class="prose"><p>Alimentos Ejemplo se puede mirar de cinco maneras, y la mayoría de las empresas guarda cada una en un archivo distinto: el estado de resultados, el organigrama, el mapa de procesos, el catálogo de indicadores, con su <b>scorecard</b> (<i>tablero de puntuación</i>: los indicadores de cada área con su peso) y la cartera de proyectos. El problema es que los archivos se contradicen. EVI las conecta con un truco simple: <b>las cinco perspectivas comparten nodos</b>.</p></div><figure class="fig fig-esquema" id="17-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 450" style="min-width:960px" role="img" aria-label="Las cinco perspectivas conectadas de EVI alrededor del nodo canónico, que tiene un ID y un valor. Árbol financiero: fórmulas y cuentas. Árbol organizacional: unidades y roles responsables. Árbol de procesos: macroprocesos, procesos y actividades. Grafo de KPI: métricas, objetivos y scorecards. Grafo de mejora y automatización: oportunidades, iniciativas, beneficios y evidencias.">
+  <defs><marker id="g174-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <rect x="340.0" y="175.0" width="280.0" height="92.0" rx="10" class="c-enl"/>
+  <text x="480.0" y="209.5" text-anchor="middle" class="t t-b">Nodo canónico</text>
+  <text x="480.0" y="225.5" text-anchor="middle" class="t t-s">un ID, un valor, una unidad</text>
+  <text x="480.0" y="241.5" text-anchor="middle" class="t t-s">KPI.PROCUREMENT.MATERIAL_UNIT_COST</text>
+  <rect x="20.0" y="20.0" width="270.0" height="84.0" rx="10" class="c-red"/>
+  <text x="155.0" y="50.5" text-anchor="middle" class="t t-b">Árbol financiero</text>
+  <text x="155.0" y="66.5" text-anchor="middle" class="t t-s">resultados, cuentas, drivers</text>
+  <text x="155.0" y="82.5" text-anchor="middle" class="t t-s">FORMULA_INPUT, ACCOUNT_COMPONENT</text>
+  <rect x="670.0" y="20.0" width="270.0" height="84.0" rx="10" class="c-tra"/>
+  <text x="805.0" y="50.5" text-anchor="middle" class="t t-b">Árbol organizacional</text>
+  <text x="805.0" y="66.5" text-anchor="middle" class="t t-s">empresa, unidad, área, rol</text>
+  <text x="805.0" y="82.5" text-anchor="middle" class="t t-s">OWNED_BY</text>
+  <rect x="20.0" y="320.0" width="270.0" height="84.0" rx="10" class="c-fis"/>
+  <text x="155.0" y="350.5" text-anchor="middle" class="t t-b">Árbol de procesos</text>
+  <text x="155.0" y="366.5" text-anchor="middle" class="t t-s">macroproceso, proceso, actividad</text>
+  <text x="155.0" y="382.5" text-anchor="middle" class="t t-s">MEASURED_BY, EXECUTED_BY</text>
+  <rect x="670.0" y="320.0" width="270.0" height="84.0" rx="10" class="c-apl"/>
+  <text x="805.0" y="350.5" text-anchor="middle" class="t t-b">Grafo de KPI</text>
+  <text x="805.0" y="366.5" text-anchor="middle" class="t t-s">métricas, objetivos, scorecards</text>
+  <text x="805.0" y="382.5" text-anchor="middle" class="t t-s">SCORECARD_MEMBER, SUPPORTS</text>
+  <rect x="345.0" y="350.0" width="270.0" height="84.0" rx="10" class="c-enl"/>
+  <text x="480.0" y="380.5" text-anchor="middle" class="t t-b">Mejora y automatización</text>
+  <text x="480.0" y="396.5" text-anchor="middle" class="t t-s">oportunidad, iniciativa, beneficio</text>
+  <text x="480.0" y="412.5" text-anchor="middle" class="t t-s">IMPROVES, EVIDENCED_BY</text>
+  <line x1="345.0" y1="175.0" x2="270.0" y2="104.0" class="ln" style="stroke-width:1.8" marker-end="url(#g174-muted)" marker-start="url(#g174-muted)"/>
+  <line x1="615.0" y1="175.0" x2="690.0" y2="104.0" class="ln" style="stroke-width:1.8" marker-end="url(#g174-muted)" marker-start="url(#g174-muted)"/>
+  <line x1="345.0" y1="267.0" x2="270.0" y2="336.0" class="ln" style="stroke-width:1.8" marker-end="url(#g174-muted)" marker-start="url(#g174-muted)"/>
+  <line x1="615.0" y1="267.0" x2="690.0" y2="336.0" class="ln" style="stroke-width:1.8" marker-end="url(#g174-muted)" marker-start="url(#g174-muted)"/>
+  <line x1="480.0" y1="269.0" x2="480.0" y2="348.0" class="ln" style="stroke-width:1.8" marker-end="url(#g174-muted)" marker-start="url(#g174-muted)"/>
+  <text x="480.0" y="150.0" text-anchor="middle" class="t t-s t-m">la misma cifra en cinco vistas, sin copias</text>
+  <text x="500.0" y="312.0" text-anchor="start" class="t t-s t-m">una sola fila por indicador</text>
+</svg></div><figcaption><b>Cinco perspectivas, un solo nodo canónico.</b> Árbol financiero (fórmulas y cuentas), árbol organizacional (unidades y roles), mapa de procesos, catálogo de KPI y cartera de mejora, todos apuntando al mismo nodo con un ID y un valor.</figcaption></figure><div class="prose"><p>El costo de material por unidad es, a la vez, una entrada de la fórmula de Materiales (perspectiva financiera), un indicador del que responde Compras (organizacional), un resultado del proceso de abastecimiento (procesos), una fila del catálogo con su fórmula y peso (KPI) y el objetivo de una iniciativa de renegociación (mejora). Es <b>un</b> nodo, con <b>un</b> valor; cinco vistas lo miran. En el <a href="https://aaramirez.github.io/arboles-de-valor/18-modelo-de-datos.html" target="_blank" rel="noopener">capítulo 18</a> verás cómo se guarda así.</p></div></section>
+<section><h2>Los tipos de relación: entrada de fórmula, inductor estimado, miembro de scorecard, restricción y los descriptivos</h2><div class="prose"><p><i>Esta sección tiene código; si no programas, lee el primer párrafo y salta al laboratorio.</i></p><p>Si todo se conecta con todo, el mapa se vuelve una telaraña. La especificación lo evita con una regla: <b>cada relación tiene un tipo, y el tipo decide qué hace</b>. Piensa en las conexiones de un edificio: unas llevan electricidad (la luz se apaga si las cortas), otras son carteles que indican dónde queda cada oficina (si las quitas, la luz sigue encendida).</p></div><figure class="fig fig-comparacion" id="17-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 520" style="min-width:960px" role="img" aria-label="Qué hace cada tipo de relación de EVI. FORMULA_INPUT y ACCOUNT_COMPONENT calculan el EBITDA. ESTIMATED_DRIVER calcula solo si está activada y validada; en la demostración es una hipótesis. SCORECARD_MEMBER entra solo al score. CONSTRAINS valida los escenarios. OWNED_BY, MEASURED_BY, EXECUTED_BY, SUPPORTS, CORRELATED_WITH, IMPROVES y EVIDENCED_BY solo describen.">
+  <defs></defs>
+  <text x="470.0" y="40.0" text-anchor="middle" class="t t-b">Calcula el EBITDA</text>
+  <text x="590.0" y="40.0" text-anchor="middle" class="t t-b">Entra al score</text>
+  <text x="710.0" y="40.0" text-anchor="middle" class="t t-b">Valida escenarios</text>
+  <text x="850.0" y="40.0" text-anchor="middle" class="t t-b">Solo describe</text>
+  <rect x="15" y="62" width="930" height="42" rx="8" class="caja"/>
+  <rect x="15" y="62" width="8" height="42" rx="3" class="c-enl"/>
+  <text x="34.0" y="80.0" text-anchor="start" class="t t-b t-mono t-s">FORMULA_INPUT</text>
+  <text x="34.0" y="96.0" text-anchor="start" class="t t-s t-m">entrada de una fórmula</text>
+  <circle cx="470.0" cy="83.0" r="10" class="c-enl"/>
+  <rect x="15" y="110" width="930" height="42" rx="8" class="caja"/>
+  <rect x="15" y="110" width="8" height="42" rx="3" class="c-enl"/>
+  <text x="34.0" y="128.0" text-anchor="start" class="t t-b t-mono t-s">ACCOUNT_COMPONENT</text>
+  <text x="34.0" y="144.0" text-anchor="start" class="t t-s t-m">partida que suma a su cuenta</text>
+  <circle cx="470.0" cy="131.0" r="10" class="c-enl"/>
+  <rect x="15" y="158" width="930" height="42" rx="8" class="caja"/>
+  <rect x="15" y="158" width="8" height="42" rx="3" class="c-fis"/>
+  <text x="34.0" y="176.0" text-anchor="start" class="t t-b t-mono t-s">ESTIMATED_DRIVER</text>
+  <text x="34.0" y="192.0" text-anchor="start" class="t t-s t-m">hipótesis con función y evidencia</text>
+  <circle cx="470.0" cy="179.0" r="10" class="c-fis"/>
+  <text x="498.0" y="183.0" text-anchor="start" class="t t-xs t-m">solo si está activada</text>
+  <rect x="15" y="206" width="930" height="42" rx="8" class="caja"/>
+  <rect x="15" y="206" width="8" height="42" rx="3" class="c-tra"/>
+  <text x="34.0" y="224.0" text-anchor="start" class="t t-b t-mono t-s">SCORECARD_MEMBER</text>
+  <text x="34.0" y="240.0" text-anchor="start" class="t t-s t-m">indicador ponderado de un grupo</text>
+  <circle cx="590.0" cy="227.0" r="10" class="c-enl"/>
+  <rect x="15" y="254" width="930" height="42" rx="8" class="caja"/>
+  <rect x="15" y="254" width="8" height="42" rx="3" class="c-apl"/>
+  <text x="34.0" y="272.0" text-anchor="start" class="t t-b t-mono t-s">CONSTRAINS</text>
+  <text x="34.0" y="288.0" text-anchor="start" class="t t-s t-m">umbral o condición de control</text>
+  <circle cx="710.0" cy="275.0" r="10" class="c-enl"/>
+  <rect x="15" y="302" width="930" height="42" rx="8" class="caja"/>
+  <rect x="15" y="302" width="8" height="42" rx="3" class="c-red"/>
+  <text x="34.0" y="320.0" text-anchor="start" class="t t-b t-mono t-s">OWNED_BY</text>
+  <text x="34.0" y="336.0" text-anchor="start" class="t t-s t-m">quién responde del indicador</text>
+  <circle cx="850.0" cy="323.0" r="10" class="d-inet"/>
+  <rect x="15" y="350" width="930" height="42" rx="8" class="caja"/>
+  <rect x="15" y="350" width="8" height="42" rx="3" class="c-red"/>
+  <text x="34.0" y="368.0" text-anchor="start" class="t t-b t-mono t-s">MEASURED_BY / EXECUTED_BY</text>
+  <text x="34.0" y="384.0" text-anchor="start" class="t t-s t-m">proceso medido o ejecutado</text>
+  <circle cx="850.0" cy="371.0" r="10" class="d-inet"/>
+  <rect x="15" y="398" width="930" height="42" rx="8" class="caja"/>
+  <rect x="15" y="398" width="8" height="42" rx="3" class="c-red"/>
+  <text x="34.0" y="416.0" text-anchor="start" class="t t-b t-mono t-s">SUPPORTS / CORRELATED_WITH</text>
+  <text x="34.0" y="432.0" text-anchor="start" class="t t-s t-m">dependencia o correlación</text>
+  <circle cx="850.0" cy="419.0" r="10" class="d-inet"/>
+  <rect x="15" y="446" width="930" height="42" rx="8" class="caja"/>
+  <rect x="15" y="446" width="8" height="42" rx="3" class="c-red"/>
+  <text x="34.0" y="464.0" text-anchor="start" class="t t-b t-mono t-s">IMPROVES / EVIDENCED_BY</text>
+  <text x="34.0" y="480.0" text-anchor="start" class="t t-s t-m">iniciativa, beneficio, evidencia</text>
+  <circle cx="850.0" cy="467.0" r="10" class="d-inet"/>
+  <circle cx="34.0" cy="505.0" r="7" class="c-enl"/>
+  <text x="48.0" y="509.0" text-anchor="start" class="t t-s">sí</text>
+  <circle cx="100.0" cy="505.0" r="7" class="c-fis"/>
+  <text x="114.0" y="509.0" text-anchor="start" class="t t-s">condicional</text>
+  <circle cx="210.0" cy="505.0" r="7" class="d-inet"/>
+  <text x="224.0" y="509.0" text-anchor="start" class="t t-s">no calcula nada: ni el EBITDA ni el score</text>
+</svg></div><figcaption><b>Qué hace cada tipo de relación.</b> Una matriz con cuatro efectos posibles: calcular el EBITDA, entrar al score, validar escenarios o solo describir. <code>FORMULA_INPUT</code> y <code>ACCOUNT_COMPONENT</code> calculan; <code>ESTIMATED_DRIVER</code> solo si está activada y validada; <code>SCORECARD_MEMBER</code> entra al score; <code>CONSTRAINS</code> valida; el resto describe.</figcaption></figure><div class="prose"><div class="tbl"><table><thead><tr><th>Tipo</th><th>Qué significa</th><th>¿Calcula el EBITDA?</th></tr></thead><tbody><tr><td><code>FORMULA_INPUT</code></td><td>Un nodo es entrada de la fórmula de otro</td><td>Sí</td></tr><tr><td><code>ACCOUNT_COMPONENT</code></td><td>Una partida suma a su cuenta (OPEX es suma de siete partidas)</td><td>Sí</td></tr><tr><td><code>ESTIMATED_DRIVER</code></td><td>Una hipótesis estimada con función y evidencia (más <b>OTIF</b>, <i>On Time In Full</i>, entregas a tiempo y completas; menos <b>churn</b>, la fracción de clientes que se van)</td><td>Solo si está activada y validada</td></tr><tr><td><code>SCORECARD_MEMBER</code></td><td>Un indicador pesa dentro de un grupo de score</td><td>No: solo el score</td></tr><tr><td><code>CONSTRAINS</code></td><td>Un umbral que un escenario no puede cruzar</td><td>No: valida</td></tr><tr><td><code>OWNED_BY</code>, <code>MEASURED_BY</code>, <code>EXECUTED_BY</code>, <code>SUPPORTS</code>, <code>CORRELATED_WITH</code>, <code>IMPROVES</code>, <code>EVIDENCED_BY</code></td><td>Quién responde, qué proceso mide, qué apoya, qué se correlaciona, qué mejora y con qué evidencia</td><td>No: solo describen</td></tr></tbody></table></div><p>Por qué importa se ve con una pregunta de Valeria: «si el OTIF sube de 91 % a 96 %, ¿cuánto baja el churn y cuánto sube el EBITDA?». En el modelo, el OTIF es un nodo <b>observado</b>: se mide, no se escoge, así que ni siquiera se puede poner en un escenario (<code>python -m evi escenario --set KPI.LOGISTICS.OTIF=0.96</code> termina con el error <code>INVALID_OVERRIDE</code>). Y la relación entre OTIF y churn es una hipótesis: el motor no tiene todavía una función validada que las una, así que <b>no calcula</b>. Cuando el diagnóstico o la ficha del nodo tienen que decir cuánto vale esa mejora para el EBITDA, escriben «No cuantificado», no cero. Esta separación entre lo que calcula y lo que solo orienta retoma la distinción entre árbol con fórmulas y árbol por dimensiones del <a href="https://aaramirez.github.io/arboles-de-valor/16-herramientas-del-mercado.html" target="_blank" rel="noopener">capítulo 16</a>. Compruébalo con el selector:</p></div><div class="lab" id="17-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Calcula o describe?</h3></div><p class="hint">Elige un tipo de relación y mira en cuáles de cuatro cosas participa: el cálculo del EBITDA, el score, la validación de escenarios o solo la descripción. Después pulsa el experimento para ver el antes y el después del EBITDA al mover el nodo de origen.</p><style>
+[id="17-lab-2"] .v17l2-m{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:4px;font:600 .74rem var(--f-display);align-items:stretch}
+[id="17-lab-2"] .v17l2-m>div{padding:6px 8px;border-radius:6px;background:var(--paper);border:1px solid var(--line);color:var(--muted);text-align:center;display:flex;align-items:center;justify-content:center}
+[id="17-lab-2"] .v17l2-m .h{background:none;border:none;font:700 .62rem var(--f-display);letter-spacing:.08em;text-transform:uppercase}
+[id="17-lab-2"] .v17l2-m .t{justify-content:flex-start;text-align:left;font-family:var(--f-mono);color:var(--ink);cursor:pointer}
+[id="17-lab-2"] .v17l2-m .t[aria-pressed="true"]{background:var(--accent);color:var(--card);border-color:var(--accent)}
+[id="17-lab-2"] .v17l2-m .si{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+[id="17-lab-2"] .v17l2-m .cond{background:var(--warm-soft);border-color:var(--warm);color:var(--warm)}
+[id="17-lab-2"] .v17l2-w{overflow-x:auto}
+[id="17-lab-2"] .v17l2-w .v17l2-m{min-width:560px}
+[id="17-lab-2"] .v17l2-x{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+[id="17-lab-2"] .v17l2-c{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:8px 10px}
+[id="17-lab-2"] .v17l2-c b{display:block;font:700 .62rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+[id="17-lab-2"] .v17l2-c span{font:700 .92rem var(--f-mono);color:var(--ink)}
+[id="17-lab-2"] .v17l2-c.cambia{border-color:var(--accent);background:var(--accent-soft)}
+[id="17-lab-2"] .v17l2-c.mal{border-color:var(--warm);background:var(--warm-soft)}
+</style>
+<div class="v17l2-w"><div class="v17l2-m" id="v17l2-m" role="group" aria-label="Qué hace cada tipo de relación"></div></div>
+<div class="btns"><button type="button" id="v17l2-exp">Hacer el experimento</button><button type="button" id="v17l2-rei">Volver a la base</button></div>
+<div class="v17l2-x" id="v17l2-x"></div>
+<div class="readout texto" aria-live="polite"><span id="v17l2-out"></span></div>
+<p class="hint">El experimento mueve el nodo de origen de la relación elegida y recalcula el modelo real de Alimentos Ejemplo con decimales exactos. «Sí» significa que la relación está en el cálculo; «cond.» que solo cuenta si se activa y valida. Los tipos descriptivos no mueven nada, y eso también es una respuesta.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Cuenta las relaciones del modelo por tipo</h3></div><p>Vas a contar las 72 relaciones del modelo de Alimentos Ejemplo y a comprobar cuáles calculan. Necesitas el proyecto <code>evi-ejemplo</code> descargado y preparado como en el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a>. Corre el comando desde la carpeta <code>evi-ejemplo</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m cap17.tipos_de_relacion</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m cap17.tipos_de_relacion</code><button type="button" class="copiar">Copiar</button></div></div></div><p>La salida es esta:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">72 relaciones en rev-demo-001</span>
+<span class="ln"></span>
+<span class="ln">Tipo                 Cuántas  ¿Calcula?  Qué es</span>
+<span class="ln">FORMULA_INPUT             47  sí (DAG)   entrada de una fórmula</span>
+<span class="ln">ACCOUNT_COMPONENT         12  sí (DAG)   partida que suma a su cuenta</span>
+<span class="ln">OWNED_BY                   8  no         quién responde del indicador</span>
+<span class="ln">ESTIMATED_DRIVER           2  no         hipótesis (no calcula)</span>
+<span class="ln">CORRELATED_WITH            1  no         correlación (no es causa)</span>
+<span class="ln">SUPPORTS                   1  no         vínculo descriptivo</span>
+<span class="ln">CONSTRAINS                 1  no         control del escenario</span>
+<span class="ln"></span>
+<span class="ln">Aristas que salen de las fórmulas: 47</span>
+<span class="ln">Relaciones FORMULA_INPUT declaradas: 47</span>
+<span class="ln">¿Son las mismas? sí</span>
+<span class="ln">R.068 KPI.LOGISTICS.OTIF → KPI.SERVICE.CHURN [hypothesis] entra al cálculo: no</span>
+<span class="ln">R.069 KPI.SERVICE.CHURN → KPI.SALES.ACTIVE_CUSTOMERS [hypothesis] entra al cálculo: no</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>Mira la tabla: cuántas relaciones hay de cada tipo y cuáles marca como parte del <b>DAG</b> de cálculo (<i>directed acyclic graph</i>, «grafo dirigido sin ciclos»: las flechas por las que viaja el cálculo, que nunca vuelven a su punto de partida).</span></li><li><span>Mira las dos cifras de cierre: cuántas flechas de cálculo hay y cuántas relaciones <code>FORMULA_INPUT</code> se declararon, y la respuesta a «¿son las mismas?». Por qué esa pregunta tiene sentido lo explica el <a href="https://aaramirez.github.io/arboles-de-valor/19-motor-de-calculo.html" target="_blank" rel="noopener">capítulo 19</a>.</span></li><li><span>Mira las dos líneas finales sobre las hipótesis <code>ESTIMATED_DRIVER</code>.</span></li></ol><p><b>Qué observar:</b> que solo <code>FORMULA_INPUT</code> y <code>ACCOUNT_COMPONENT</code> entran al cálculo (47 y 12), que las dos cifras de cierre coinciden (47 y 47), y que las dos hipótesis de churn no entran al cálculo.</p></div></section>
+<section><h2>Alcance P0, P1 y P2, y lo que el prototipo dice claramente que no hace</h2><div class="prose"><p>Una buena especificación se reconoce porque <b>dice no</b>. EVI ordena su alcance en tres niveles de prioridad: <b>P0</b>, lo imprescindible para aceptar la versión 0.1; <b>P1</b>, ampliaciones posteriores; y <b>P2</b>, lo que haría falta para producción en una empresa real. Ojo con una sutileza de lectura: la especificación <b>solo separa P1 de P2 en pocos casos</b>. Son P1 la atribución de Shapley, el <code>if</code> y las funciones estadísticas en las fórmulas, e invalidar solo los descendientes de un cambio; son P2 la identidad, los permisos por entidad y el inicio de sesión único con control de acceso por roles. Casi todo lo demás aparece como «P1/P2», sin decidir cuál de los dos, y la figura lo agrupa en una caja aparte.</p></div><figure class="fig fig-comparacion" id="17-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 540" style="min-width:960px" role="img" aria-label="El alcance de EVI por prioridad. P0, imprescindible para aceptar la versión 0.1: árbol y grafo, motor con casos T-FIN, escenarios, catálogo de 200 KPI, oportunidades, diagnóstico por reglas e importación y exportación. P1, ampliación posterior: atribución de Shapley, if y funciones estadísticas en las fórmulas, invalidar solo los descendientes afectados y análisis de incertidumbre. P2, producción empresarial: identidad y permisos, acceso por roles, separación de funciones, cifrado y copias, autorización en el servidor y auditoría protegida. Una caja aparte reúne lo que la especificación deja como P1 o P2 sin distinguir: Monte Carlo, optimización, calibración, alertas, colaboración, process mining, integración con fuentes, backend y agentes. Abajo, lo que v0.1 no presenta como activo.">
+  <defs></defs>
+  <rect x="20.0" y="20.0" width="280.0" height="52.0" rx="10" class="c-enl"/>
+  <text x="160.0" y="42.5" text-anchor="middle" class="t t-b">P0 · imprescindible</text>
+  <text x="160.0" y="58.5" text-anchor="middle" class="t t-s">para aceptar la v0.1</text>
+  <rect x="20" y="80" width="280" height="226" rx="10" class="caja"/>
+  <text x="36.0" y="108.0" text-anchor="start" class="t t-s">· Árbol, grafo y ficha del nodo</text>
+  <text x="36.0" y="136.0" text-anchor="start" class="t t-s">· Motor y reconciliación T-FIN</text>
+  <text x="36.0" y="164.0" text-anchor="start" class="t t-s">· Escenarios y sensibilidad</text>
+  <text x="36.0" y="192.0" text-anchor="start" class="t t-s">· 200 KPI, 60 procesos, 36 meses</text>
+  <text x="36.0" y="220.0" text-anchor="start" class="t t-s">· Oportunidades y beneficios</text>
+  <text x="36.0" y="248.0" text-anchor="start" class="t t-s">· Diagnóstico por reglas, sin IA</text>
+  <text x="36.0" y="276.0" text-anchor="start" class="t t-s">· Importar y exportar JSON</text>
+  <rect x="340.0" y="20.0" width="280.0" height="52.0" rx="10" class="c-fis"/>
+  <text x="480.0" y="42.5" text-anchor="middle" class="t t-b">P1 · ampliación</text>
+  <text x="480.0" y="58.5" text-anchor="middle" class="t t-s">después de validar v0.1</text>
+  <rect x="340" y="80" width="280" height="226" rx="10" class="caja"/>
+  <text x="356.0" y="108.0" text-anchor="start" class="t t-s">· Atribución de Shapley</text>
+  <text x="356.0" y="136.0" text-anchor="start" class="t t-s">· if y funciones estadísticas</text>
+  <text x="356.0" y="164.0" text-anchor="start" class="t t-s">· Invalidar solo los descendientes</text>
+  <text x="356.0" y="192.0" text-anchor="start" class="t t-s">· Análisis de incertidumbre</text>
+  <rect x="660.0" y="20.0" width="280.0" height="52.0" rx="10" class="c-tra"/>
+  <text x="800.0" y="42.5" text-anchor="middle" class="t t-b">P2 · producción</text>
+  <text x="800.0" y="58.5" text-anchor="middle" class="t t-s">empresa real</text>
+  <rect x="660" y="80" width="280" height="226" rx="10" class="caja"/>
+  <text x="676.0" y="108.0" text-anchor="start" class="t t-s">· Identidad y permisos por entidad</text>
+  <text x="676.0" y="136.0" text-anchor="start" class="t t-s">· Acceso por roles y inicio único</text>
+  <text x="676.0" y="164.0" text-anchor="start" class="t t-s">· Separación de funciones</text>
+  <text x="676.0" y="192.0" text-anchor="start" class="t t-s">· Cifrado, copias y observabilidad</text>
+  <text x="676.0" y="220.0" text-anchor="start" class="t t-s">· Autorización en el servidor</text>
+  <text x="676.0" y="248.0" text-anchor="start" class="t t-s">· Auditoría protegida</text>
+  <rect x="20.0" y="322.0" width="920.0" height="98.0" rx="10" class="c-red"/>
+  <text x="480.0" y="348.5" text-anchor="middle" class="t t-b">P1 o P2 · la especificación no distingue cuál de los dos</text>
+  <text x="480.0" y="372.5" text-anchor="middle" class="t t-s">Monte Carlo, optimización y calibración · alertas y reportes · layouts avanzados y colaboración</text>
+  <text x="480.0" y="392.5" text-anchor="middle" class="t t-s">process mining · integración con fuentes y backend · modelos de lenguaje, agentes y herramientas</text>
+  <rect x="20.0" y="436.0" width="920.0" height="82.0" rx="10" class="c-apl" stroke-dasharray="5 4"/>
+  <text x="480.0" y="465.5" text-anchor="middle" class="t t-b">Lo que v0.1 no presenta como activo</text>
+  <text x="480.0" y="481.5" text-anchor="middle" class="t t-s">contabilidad oficial · consolidación multiempresa · predicción estadística real · causalidad inferida automáticamente</text>
+  <text x="480.0" y="497.5" text-anchor="middle" class="t t-s">IA generativa conectada · ejecución autónoma · conectores a ERP · autenticación empresarial · despliegue de producción</text>
+</svg></div><figcaption><b>El alcance por prioridad.</b> P0: árbol y ficha, motor con casos T-FIN, escenarios, catálogo de 200 KPI, oportunidades, diagnóstico por reglas, importar y exportar JSON. P1: Shapley, <code>if</code> y funciones estadísticas, invalidar solo descendientes, análisis de incertidumbre. P2: identidad, permisos, acceso por roles, separación de funciones, cifrado, autorización en el servidor, auditoría protegida. En una caja aparte, lo que la especificación deja como «P1 o P2» sin distinguir (Monte Carlo, calibración, alertas, colaboración, integración con fuentes, backend, agentes). Abajo, lo que la versión 0.1 no presenta como activo.</figcaption></figure><div class="prose"><p>Lo valioso es la lista de lo que el prototipo <b>no hace</b>: no es contabilidad oficial, no consolida varias empresas, no predice con estadística real, no infiere causalidad sola, no tiene IA generativa conectada, no ejecuta de forma autónoma, no se conecta a un ERP ni tiene autenticación empresarial. Declararlo evita lo peor que le puede pasar a una demostración: que alguien tome un dato ficticio por real o una hipótesis por un resultado.</p><p>Un detalle ilustra cómo se lee esta tabla: la especificación coloca la atribución de Shapley en P1, pero <code>evi-ejemplo</code> ya la implementa como ejercicio extra (la verás en el <a href="https://aaramirez.github.io/arboles-de-valor/11-escenarios-y-atribucion.html" target="_blank" rel="noopener">capítulo 11</a>). Que el código vaya más lejos que el P0 no contradice la especificación; solo conviene no confundir lo que se promete con lo que, por gusto, ya existe.</p></div></section>
+<section><h2>Requisitos funcionales con criterio verificable y la experiencia de usuario: la ficha lateral y «No cuantificado»</h2><div class="prose"><p>Un requisito como «el sistema debe mostrar bien el EBITDA» no se puede comprobar. La especificación los escribe con un <b>criterio verificable</b>: una frase que otra persona puede comprobar con un sí o un no. Son 24 requisitos funcionales (FR-01 a FR-24) y once no funcionales (NFR-01 a NFR-11), y los mejores se leen así:</p><div class="tbl"><table><thead><tr><th>Requisito</th><th>Criterio verificable</th></tr></thead><tbody><tr><td>FR-01, dashboard corporativo</td><td>Ingresos, COGS, OPEX, EBITDA y márgenes <b>iguales</b> a los de la instantánea del motor</td></tr><tr><td>FR-04, ficha de KPI</td><td>Fórmula legible, unidad, valor, dueño, proceso, histórico, objetivos y fuente</td></tr><tr><td>FR-11, comparación</td><td>Base contra escenario, variación absoluta y relativa, y margen</td></tr><tr><td>FR-16, control del doble conteo</td><td>Un beneficio queda ligado a una línea financiera, un periodo y una clave económica</td></tr><tr><td>FR-20, restricciones</td><td>Rechazar un escenario que viole un límite duro; advertir si es blando</td></tr><tr><td>NFR-03, reproducibilidad</td><td>Mismo modelo, mismas entradas, misma versión y horizonte: mismos valores y mismo hash</td></tr></tbody></table></div></div><div class="ml"><b>En la práctica</b><p>Esta forma de escribir es la que se usa en la práctica: el requisito dice qué se observa y una prueba lo verifica. Para su estilo, busca «Given-When-Then» o «criterios de aceptación», que traducen un requisito a un guion de tres frases: dado un estado, cuando ocurre algo, entonces se ve esto.</p></div><div class="prose"><p>En experiencia de usuario, la especificación define cuatro regiones: una barra superior (empresa, periodo, revisión, escenario y la insignia <b>DEMO</b>), una navegación lateral, un área central y un panel derecho. En ese panel vive la <b>ficha lateral</b>: al elegir cualquier nodo aparece su nombre, ID, fórmula, tipo, unidad, valor base y de escenario, objetivo, responsable, datos, padres e hijos, hipótesis y la acción «Crear escenario». La ficha es donde la trazabilidad se vuelve visible.</p><p>Y una regla de honestidad que se ve en la interfaz: cuando una cifra no se puede calcular porque falta un dato o una función validada, la pantalla muestra <b>«No cuantificado»</b>, nunca 0. Un cero parece un dato; es una afirmación («esto vale cero»). <code>evi-ejemplo</code> la respeta. Corre este comando desde la carpeta <code>evi-ejemplo</code>:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m evi resumen</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m evi resumen</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Entre las últimas líneas de la salida está esta, la de un indicador sin dato:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">KPI.IT.SERVICE_AVAILABILITY  Disponibilidad de servicios críticos        ratio   No cuantificado</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH (<i>fiber to the home</i>, fibra hasta el hogar) de la región armó un tablero de gestión con 120 indicadores y descubrió, en la primera revisión trimestral, que el área comercial y la financiera llamaban igual a dos cifras distintas de ingreso por cliente. Cada vista guardaba su propia copia. Rehacerlo con un nodo por indicador y la fórmula a la vista tomó menos tiempo que discutir cuál de las dos era la buena.</p></div><div class="prose"><p>La idea clave: <b>Una buena especificación dice qué hace el producto, qué no hace todavía y cómo se comprueba cada requisito.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué significa «modelo antes que IA» en EVI?</summary><p>Que primero hay un modelo explícito y un motor determinista, y que la IA, si llega, lee el resultado y propone, pero no calcula ni cambia fórmulas.</p></details><details><summary>¿Por qué todas las pantallas usan la misma instantánea de cálculo?</summary><p>Para que dos pantallas nunca muestren cifras distintas del mismo indicador: ninguna calcula por su cuenta.</p></details><details><summary>¿Se puede poner el OTIF en un escenario de <code>evi-ejemplo</code>?</summary><p>No: el OTIF es un nodo observado, no una entrada editable, y <code>escenario --set KPI.LOGISTICS.OTIF=0.96</code> termina con <code>INVALID_OVERRIDE</code>. Su efecto sobre el EBITDA se muestra como «No cuantificado» en el diagnóstico y en la ficha, porque la relación entre OTIF y churn es un <code>ESTIMATED_DRIVER</code> en estado de hipótesis: no calcula.</p></details><details><summary>¿Qué tipos de relación calculan el EBITDA siempre?</summary><p><code>FORMULA_INPUT</code> y <code>ACCOUNT_COMPONENT</code>; el resto valida, entra al score, calcula condicionalmente o solo describe.</p></details><details><summary>¿Por qué «mostrar bien el EBITDA» no es un buen requisito y FR-01 sí?</summary><p>Porque FR-01 tiene un criterio verificable: las cifras deben ser iguales a las de la instantánea del motor; cualquiera puede comprobarlo con un sí o un no.</p></details><details><summary>¿Para qué sirve la lista de lo que el prototipo no hace?</summary><p>Para evitar que se tomen datos ficticios por reales o hipótesis por resultados, y para fijar qué falta si se quisiera usar en producción.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un <b>PRD</b> (<i>product requirements document</i>) y en qué se diferencia de una especificación técnica?<small>Pista: busca «PRD vs technical specification».</small></li><li>¿Qué significa la prioridad <b>MoSCoW</b> y qué relación tiene con P0, P1 y P2?<small>Pista: busca «MoSCoW prioritization».</small></li><li>¿Qué es una <b>matriz de trazabilidad de requisitos</b> (<i>requirements traceability matrix</i>) y qué une con qué?<small>Pista: busca «requirements traceability matrix».</small></li><li>¿Qué es una <b>rebanada vertical</b> (<i>vertical slice</i>) y por qué se usa para validar una especificación?<small>Pista: busca «vertical slice software».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://martinfowler.com/bliki/GivenWhenThen.html" target="_blank" rel="noopener">Given-When-Then, por Martin Fowler (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/MoSCoW_method" target="_blank" rel="noopener">MoSCoW, el método de priorización, en Wikipedia (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Requirements_traceability" target="_blank" rel="noopener">Trazabilidad de requisitos, en Wikipedia (inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+const Dec=(function(){
+  function mk(n,s){while(s>0&&n%10n===0n){n/=10n;s--;}return{n:n,s:s};}
+  function parse(t){t=String(t).trim();const m=/^(-?)(\d+)(?:\.(\d+))?$/.exec(t);if(!m)return null;const f=m[3]||'';return mk(BigInt(m[1]+m[2]+f),f.length);}
+  function al(a,b){const s=Math.max(a.s,b.s);return[a.n*10n**BigInt(s-a.s),b.n*10n**BigInt(s-b.s),s];}
+  function add(a,b){const r=al(a,b);return mk(r[0]+r[1],r[2]);}
+  function sub(a,b){const r=al(a,b);return mk(r[0]-r[1],r[2]);}
+  function mul(a,b){return mk(a.n*b.n,a.s+b.s);}
+  function div(a,b){const P=28;return mk(a.n*10n**BigInt(b.s+P)/(b.n*10n**BigInt(a.s)),P);}
+  function cmp(a,b){const r=al(a,b);return r[0]<r[1]?-1:r[0]>r[1]?1:0;}
+  function isZero(a){return a.n===0n;}
+  function neg(a){return mk(-a.n,a.s);}
+  function abs(a){return a.n<0n?neg(a):a;}
+  function str(a){const ng=a.n<0n;let d=(ng?-a.n:a.n).toString();if(a.s>0){d=d.padStart(a.s+1,'0');d=d.slice(0,-a.s)+'.'+d.slice(-a.s);}return(ng?'-':'')+d;}
+  function round(a,dec){if(a.s<=dec)return{n:a.n*10n**BigInt(dec-a.s),s:dec};const k=10n**BigInt(a.s-dec);let q=(a.n<0n?-a.n:a.n);let r=q%k;q=q/k;if(r*2n>=k)q+=1n;return{n:a.n<0n?-q:q,s:dec};}
+  function fmt(a,dec){if(dec===undefined)dec=2;const r=round(a,dec);const ng=r.n<0n;let d=(ng?-r.n:r.n).toString().padStart(dec+1,'0');let ent=dec?d.slice(0,-dec):d;const fr=dec?d.slice(-dec):'';ent=ent.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return(ng&&(ent!=='0'||/[1-9]/.test(fr))?'-':'')+ent+(dec?','+fr:'');}
+  function toNum(a){return Number(str(a));}
+  return{parse:parse,add:add,sub:sub,mul:mul,div:div,cmp:cmp,isZero:isZero,neg:neg,abs:abs,str:str,fmt:fmt,round:round,toNum:toNum,mk:mk};
+})();
+
+const EVI=(function(){
+  const OPS={add:[2,null],sub:[2,null],mul:[2,null],div:[2,2],neg:[1,1],abs:[1,1],min:[2,null],max:[2,null],sum:[1,null],clamp:[3,3]};
+  const BASES=['USD','unit','customer','order','FTE','count','hour','day','month','second','kg','t','kWh','m3','km','incident','contact','point'];
+  class Err extends Error{constructor(codigo,mensaje,donde){super(mensaje);this.codigo=codigo;this.mensaje=mensaje;this.donde=donde||'';}}
+  // unidades: objeto {base:exp}
+  function uParse(t){
+    if(typeof t!=='string'||!t.trim())throw new Err('SCHEMA_INVALID','unidad vacía o no es texto: '+JSON.stringify(t));
+    const partes=t.trim().split('/');const e={};
+    partes.forEach(function(p,i){p.split('*').forEach(function(tk){tk=tk.trim();if(tk===''||tk==='ratio'||tk==='1')return;
+      if(BASES.indexOf(tk)<0)throw new Err('SCHEMA_INVALID','unidad desconocida: «'+tk+'» en «'+t+'»');
+      e[tk]=(e[tk]||0)+(i===0?1:-1);});});
+    return uNorm(e);
+  }
+  function uNorm(e){const r={};Object.keys(e).sort().forEach(function(k){if(e[k]!==0)r[k]=e[k];});return r;}
+  function uComb(a,b,s){const e=Object.assign({},a);Object.keys(b).forEach(function(k){e[k]=(e[k]||0)+s*b[k];});return uNorm(e);}
+  function uEq(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+  function uStr(u){const ks=Object.keys(u);const arr=ks.filter(function(k){return u[k]>0;}).map(function(k){return u[k]===1?k:k+'^'+u[k];});
+    const aba=ks.filter(function(k){return u[k]<0;}).map(function(k){return u[k]===-1?k:k+'^'+(-u[k]);});
+    if(!arr.length&&!aba.length)return 'ratio';let t=arr.length?arr.join('*'):'1';if(aba.length)t+='/'+aba.join('/');return t;}
+  // forma
+  function validar(ast){const er=[];let n=0;
+    (function rec(a,prof){n++;if(n>200){if(n===201)er.push(new Err('SCHEMA_INVALID','la fórmula pasa de 200 nodos'));return;}
+      if(prof>12){er.push(new Err('SCHEMA_INVALID','la fórmula pasa de 12 niveles'));return;}
+      if(a===null||typeof a!=='object'||Array.isArray(a)){er.push(new Err('SCHEMA_INVALID','se esperaba un objeto, llegó '+JSON.stringify(a)));return;}
+      const ks=Object.keys(a);
+      if('const' in a){const x=ks.filter(function(k){return k!=='const'&&k!=='unit';});
+        if(x.length){er.push(new Err('SCHEMA_INVALID','claves no permitidas en la constante: '+x.join(', ')));return;}
+        if(typeof a.const!=='string'||!Dec.parse(a.const)){er.push(new Err('SCHEMA_INVALID','la constante debe ser un decimal escrito como texto: '+JSON.stringify(a.const)));return;}
+        if('unit' in a){try{uParse(a.unit);}catch(e){er.push(e);}}
+      }else if('ref' in a){if(ks.length!==1||typeof a.ref!=='string')er.push(new Err('SCHEMA_INVALID','referencia mal formada: '+ks.join(', ')));}
+      else if('op' in a){
+        if(ks.length!==2||!('args' in a)){er.push(new Err('SCHEMA_INVALID','la operación solo lleva «op» y «args»: '+ks.join(', ')));return;}
+        if(!Object.prototype.hasOwnProperty.call(OPS,a.op)){er.push(new Err('SCHEMA_INVALID','operador no permitido: '+JSON.stringify(a.op)));return;}
+        if(!Array.isArray(a.args)){er.push(new Err('SCHEMA_INVALID','«args» de '+a.op+' debe ser una lista'));return;}
+        const mm=OPS[a.op];if(a.args.length<mm[0]||(mm[1]!==null&&a.args.length>mm[1])){er.push(new Err('SCHEMA_INVALID',a.op+' recibe '+mm[0]+(mm[1]===mm[0]?'':' o más')+' argumento(s), llegaron '+a.args.length));return;}
+        a.args.forEach(function(x){rec(x,prof+1);});
+      }else er.push(new Err('SCHEMA_INVALID','clave no permitida en la fórmula: '+ks.join(', ')));
+    })(ast,1);return er;}
+  function refs(ast){const v=[];(function r(a){if('ref' in a){if(v.indexOf(a.ref)<0)v.push(a.ref);}else if('op' in a)a.args.forEach(r);})(ast);return v;}
+  function textoDe(ast,et){et=et||{};const SIM={add:' + ',sub:' − ',mul:' × ',div:' ÷ '},PRI={add:1,sub:1,mul:2,div:2},FN={min:'mín',max:'máx',sum:'suma',abs:'abs',clamp:'limitar'};
+    function t(a){if('const' in a){const d=Dec.parse(a.const);return[Dec.str(d),3];}
+      if('ref' in a)return[et[a.ref]||a.ref,3];
+      const h=a.args.map(t);
+      if(SIM[a.op]){const p=PRI[a.op];return[h.map(function(x,i){const n=x[1]<p||(i>0&&(a.op==='sub'||a.op==='div')&&x[1]===p);return n?'('+x[0]+')':x[0];}).join(SIM[a.op]),p];}
+      if(a.op==='neg')return[h[0][1]===3?'−'+h[0][0]:'−('+h[0][0]+')',3];
+      return[FN[a.op]+'('+h.map(function(x){return x[0];}).join(', ')+')',3];}
+    return t(ast)[0];}
+  function unidadDe(ast,u,et){
+    if('const' in ast)return uParse(ast.unit||'ratio');
+    if('ref' in ast)return u[ast.ref];
+    const us=ast.args.map(function(a){return unidadDe(a,u,et);});
+    if(ast.op==='mul'||ast.op==='div'){let r=us[0];us.slice(1).forEach(function(x){r=uComb(r,x,ast.op==='mul'?1:-1);});return r;}
+    let r=us[0];us.slice(1).forEach(function(x){if(!uEq(r,x))throw new Err('UNIT_MISMATCH','no se pueden combinar '+uStr(r)+' con '+uStr(x),textoDe(ast,et));});return r;}
+  function evaluar(ast,v,donde){
+    if('const' in ast)return Dec.parse(ast.const);
+    if('ref' in ast){if(!(ast.ref in v)||v[ast.ref]===null)throw new Err('MISSING_REFERENCE','no hay valor para '+ast.ref,donde);return v[ast.ref];}
+    const a=ast.args.map(function(x){return evaluar(x,v,donde);});
+    switch(ast.op){
+      case 'add':case 'sum':return a.slice(1).reduce(Dec.add,a[0]);
+      case 'sub':return Dec.sub(a[0],a.slice(1).reduce(Dec.add,Dec.parse('0')));
+      case 'mul':return a.slice(1).reduce(Dec.mul,a[0]);
+      case 'div':if(Dec.isZero(a[1]))throw new Err('DIV_ZERO','división por cero: no hay resultado (ni infinito ni cero)',donde);return Dec.div(a[0],a[1]);
+      case 'neg':return Dec.neg(a[0]);
+      case 'abs':return Dec.abs(a[0]);
+      case 'min':return a.reduce(function(x,y){return Dec.cmp(y,x)<0?y:x;});
+      case 'max':return a.reduce(function(x,y){return Dec.cmp(y,x)>0?y:x;});
+      case 'clamp':{const lo=a[1],hi=a[2];const m=Dec.cmp(a[0],hi)<0?a[0]:hi;return Dec.cmp(lo,m)>0?lo:m;}
+    }
+    throw new Err('SCHEMA_INVALID','operador no permitido: '+ast.op,donde);}
+  // Kahn: deps {nodo:[...]}; devuelve {orden, pasos, ciclo}
+  function kahn(deps){
+    const faltan={},usado={};Object.keys(deps).forEach(function(n){const s=Array.from(new Set(deps[n]));faltan[n]=s.length;s.forEach(function(e){(usado[e]=usado[e]||[]).push(n);});});
+    let listos=Object.keys(deps).filter(function(n){return faltan[n]===0;}).sort();const orden=[],pasos=[];
+    while(listos.length){const n=listos.shift();orden.push(n);const lib=[];(usado[n]||[]).slice().sort().forEach(function(d){faltan[d]--;if(faltan[d]===0)lib.push(d);});
+      pasos.push({paso:orden.length,nodo:n,libera:lib,cola:listos.concat(lib).sort(),faltan:Object.assign({},faltan)});listos=listos.concat(lib).sort();}
+    let ciclo=null;
+    if(orden.length<Object.keys(deps).length){const sob=new Set(Object.keys(deps).filter(function(n){return faltan[n]>0;}));ciclo=buscarCiclo(deps,sob);}
+    return{orden:orden,pasos:pasos,ciclo:ciclo,atascados:Object.keys(deps).filter(function(n){return faltan[n]>0;}).sort()};}
+  function buscarCiclo(deps,cand){const est={},pila=[];
+    function vis(n){est[n]=1;pila.push(n);const ds=deps[n]||[];for(let i=0;i<ds.length;i++){const v=ds[i];if(!cand.has(v))continue;
+      if(est[v]===1)return pila.slice(pila.indexOf(v)).concat([v]);
+      if(!(v in est)){const r=vis(v);if(r)return r;}}pila.pop();est[n]=2;return null;}
+    const ord=Array.from(cand).sort();for(let i=0;i<ord.length;i++){if(!(ord[i] in est)){const r=vis(ord[i]);if(r)return r;}}return[];}
+  return{Err:Err,uParse:uParse,uComb:uComb,uEq:uEq,uStr:uStr,validar:validar,refs:refs,textoDe:textoDe,unidadDe:unidadDe,evaluar:evaluar,kahn:kahn,OPS:OPS};
+})();
+
+const SHA=(function(){
+  const K=new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+  function rotr(x,n){return(x>>>n)|(x<<(32-n));}
+  function hex(texto){
+    const b=new TextEncoder().encode(texto);const l=b.length;const n=((l+9+63)>>6)<<6;const m=new Uint8Array(n);m.set(b);m[l]=0x80;
+    const dv=new DataView(m.buffer);dv.setUint32(n-4,(l*8)>>>0);dv.setUint32(n-8,Math.floor(l*8/4294967296));
+    let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;const w=new Uint32Array(64);
+    for(let o=0;o<n;o+=64){for(let i=0;i<16;i++)w[i]=dv.getUint32(o+i*4);
+      for(let i=16;i<64;i++){const s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3),s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;}
+      let a=h0,bb=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+      for(let i=0;i<64;i++){const S1=rotr(e,6)^rotr(e,11)^rotr(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+w[i])>>>0,S0=rotr(a,2)^rotr(a,13)^rotr(a,22),mj=(a&bb)^(a&c)^(bb&c),t2=(S0+mj)>>>0;
+        h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=bb;bb=a;a=(t1+t2)>>>0;}
+      h0=(h0+a)>>>0;h1=(h1+bb)>>>0;h2=(h2+c)>>>0;h3=(h3+d)>>>0;h4=(h4+e)>>>0;h5=(h5+f)>>>0;h6=(h6+g)>>>0;h7=(h7+h)>>>0;}
+    return[h0,h1,h2,h3,h4,h5,h6,h7].map(function(x){return x.toString(16).padStart(8,'0');}).join('');}
+  return{hex:hex};
+})();
+
+const MODELO={"rev":"rev-demo-001","nodos":{"KPI.SALES.ACTIVE_CUSTOMERS":{"k":"i","l":"Clientes activos","u":"customer","b":"200000"},"KPI.SALES.PURCHASE_FREQUENCY":{"k":"i","l":"Frecuencia de compra","u":"order/customer","b":"5"},"KPI.SALES.UNITS_PER_ORDER":{"k":"i","l":"Unidades por pedido","u":"unit/order","b":"2"},"KPI.PRICING.NET_PRICE":{"k":"i","l":"Precio neto","u":"USD/unit","b":"50"},"KPI.PROCUREMENT.MATERIAL_UNIT_COST":{"k":"i","l":"Costo de material por unidad","u":"USD/unit","b":"13.50"},"KPI.PRODUCTION.VARIABLE_UNIT_COST":{"k":"i","l":"Costo variable de producción","u":"USD/unit","b":"9.00"},"FIN.PRODUCTION_FIXED":{"k":"i","l":"Fijo de producción","u":"USD","b":"6000000"},"KPI.LOGISTICS.VARIABLE_UNIT_COST":{"k":"i","l":"Costo variable logístico","u":"USD/unit","b":"3.00"},"FIN.LOGISTICS_FIXED":{"k":"i","l":"Fijo logístico","u":"USD","b":"3000000"},"FIN.COMMERCIAL":{"k":"i","l":"Comercial","u":"USD","b":"6000000"},"FIN.ADMIN_PAYROLL":{"k":"i","l":"Nómina administrativa","u":"USD","b":"3000000"},"KPI.HR.COVERED_EMPLOYEES":{"k":"i","l":"Empleados cubiertos","u":"FTE","b":"1000"},"KPI.HR.TURNOVER":{"k":"i","l":"Rotación","u":"ratio","b":"0.20"},"KPI.HR.REPLACEMENT_COST":{"k":"i","l":"Costo incremental de reemplazo","u":"USD/FTE","b":"10000"},"FIN.IT":{"k":"i","l":"Tecnología","u":"USD","b":"3000000"},"FIN.FACILITIES":{"k":"i","l":"Instalaciones","u":"USD","b":"2000000"},"FIN.RND":{"k":"i","l":"I+D","u":"USD","b":"1600000"},"FIN.LEGAL_FINANCE":{"k":"i","l":"Legal y finanzas","u":"USD","b":"1400000"},"FIN.OTHER_OPEX":{"k":"i","l":"Otros gastos operativos","u":"USD","b":"1000000"},"KPI.LOGISTICS.OTIF":{"k":"o","l":"OTIF (noviembre 2026)","u":"ratio","b":"0.91"},"KPI.SERVICE.CHURN":{"k":"o","l":"Churn mensual de clientes (noviembre 2026)","u":"ratio","b":"0.02"},"KPI.IT.SERVICE_AVAILABILITY":{"k":"o","l":"Disponibilidad de servicios críticos","u":"ratio"},"KPI.SALES.ORDERS":{"k":"c","l":"Pedidos","u":"order","f":"F.SALES.ORDERS"},"KPI.SALES.VOLUME":{"k":"c","l":"Volumen vendido","u":"unit","f":"F.SALES.VOLUME"},"FIN.REVENUE":{"k":"c","l":"Ingresos","u":"USD","f":"F.REVENUE"},"FIN.MATERIALS":{"k":"c","l":"Materiales","u":"USD","f":"F.MATERIALS"},"FIN.PRODUCTION":{"k":"c","l":"Producción","u":"USD","f":"F.PRODUCTION"},"FIN.LOGISTICS":{"k":"c","l":"Logística directa","u":"USD","f":"F.LOGISTICS"},"FIN.COGS":{"k":"c","l":"COGS","u":"USD","f":"F.COGS"},"FIN.REPLACEMENT_EXPENSE":{"k":"c","l":"Gasto de reemplazo","u":"USD","f":"F.REPLACEMENT_EXPENSE"},"FIN.ADMIN_PERSONNEL":{"k":"c","l":"Personal administrativo","u":"USD","f":"F.ADMIN_PERSONNEL"},"FIN.OPEX":{"k":"c","l":"OPEX","u":"USD","f":"F.OPEX"},"FIN.EBITDA":{"k":"c","l":"EBITDA","u":"USD","f":"F.EBITDA"},"FIN.COGS_VARIABLE":{"k":"c","l":"COGS variable","u":"USD","f":"F.COGS_VARIABLE"},"FIN.COGS_FIXED":{"k":"c","l":"COGS fijo","u":"USD","f":"F.COGS_FIXED"},"FIN.GROSS_MARGIN":{"k":"c","l":"Margen bruto","u":"USD","f":"F.GROSS_MARGIN"},"KPI.FIN.EBITDA_MARGIN":{"k":"c","l":"Margen EBITDA","u":"ratio","f":"F.FIN.EBITDA_MARGIN"},"KPI.FIN.UNIT_CONTRIBUTION":{"k":"c","l":"Contribución unitaria","u":"USD/unit","f":"F.FIN.UNIT_CONTRIBUTION"}},"formulas":{"F.SALES.ORDERS":{"op":"mul","args":[{"ref":"KPI.SALES.ACTIVE_CUSTOMERS"},{"ref":"KPI.SALES.PURCHASE_FREQUENCY"}]},"F.SALES.VOLUME":{"op":"mul","args":[{"ref":"KPI.SALES.ACTIVE_CUSTOMERS"},{"ref":"KPI.SALES.PURCHASE_FREQUENCY"},{"ref":"KPI.SALES.UNITS_PER_ORDER"}]},"F.REVENUE":{"op":"mul","args":[{"ref":"KPI.SALES.VOLUME"},{"ref":"KPI.PRICING.NET_PRICE"}]},"F.MATERIALS":{"op":"mul","args":[{"ref":"KPI.SALES.VOLUME"},{"ref":"KPI.PROCUREMENT.MATERIAL_UNIT_COST"}]},"F.PRODUCTION":{"op":"add","args":[{"op":"mul","args":[{"ref":"KPI.SALES.VOLUME"},{"ref":"KPI.PRODUCTION.VARIABLE_UNIT_COST"}]},{"ref":"FIN.PRODUCTION_FIXED"}]},"F.LOGISTICS":{"op":"add","args":[{"op":"mul","args":[{"ref":"KPI.SALES.VOLUME"},{"ref":"KPI.LOGISTICS.VARIABLE_UNIT_COST"}]},{"ref":"FIN.LOGISTICS_FIXED"}]},"F.COGS":{"op":"add","args":[{"ref":"FIN.MATERIALS"},{"ref":"FIN.PRODUCTION"},{"ref":"FIN.LOGISTICS"}]},"F.REPLACEMENT_EXPENSE":{"op":"mul","args":[{"ref":"KPI.HR.COVERED_EMPLOYEES"},{"ref":"KPI.HR.TURNOVER"},{"ref":"KPI.HR.REPLACEMENT_COST"}]},"F.ADMIN_PERSONNEL":{"op":"add","args":[{"ref":"FIN.ADMIN_PAYROLL"},{"ref":"FIN.REPLACEMENT_EXPENSE"}]},"F.OPEX":{"op":"add","args":[{"ref":"FIN.COMMERCIAL"},{"ref":"FIN.ADMIN_PERSONNEL"},{"ref":"FIN.IT"},{"ref":"FIN.FACILITIES"},{"ref":"FIN.RND"},{"ref":"FIN.LEGAL_FINANCE"},{"ref":"FIN.OTHER_OPEX"}]},"F.EBITDA":{"op":"sub","args":[{"ref":"FIN.REVENUE"},{"ref":"FIN.COGS"},{"ref":"FIN.OPEX"}]},"F.COGS_VARIABLE":{"op":"mul","args":[{"ref":"KPI.SALES.VOLUME"},{"op":"add","args":[{"ref":"KPI.PROCUREMENT.MATERIAL_UNIT_COST"},{"ref":"KPI.PRODUCTION.VARIABLE_UNIT_COST"},{"ref":"KPI.LOGISTICS.VARIABLE_UNIT_COST"}]}]},"F.COGS_FIXED":{"op":"add","args":[{"ref":"FIN.PRODUCTION_FIXED"},{"ref":"FIN.LOGISTICS_FIXED"}]},"F.GROSS_MARGIN":{"op":"sub","args":[{"ref":"FIN.REVENUE"},{"ref":"FIN.COGS"}]},"F.FIN.EBITDA_MARGIN":{"op":"div","args":[{"ref":"FIN.EBITDA"},{"ref":"FIN.REVENUE"}]},"F.FIN.UNIT_CONTRIBUTION":{"op":"sub","args":[{"ref":"KPI.PRICING.NET_PRICE"},{"ref":"KPI.PROCUREMENT.MATERIAL_UNIT_COST"},{"ref":"KPI.PRODUCTION.VARIABLE_UNIT_COST"},{"ref":"KPI.LOGISTICS.VARIABLE_UNIT_COST"}]}}};
+
+function hashEntradas(entradas){
+  // igual que motor.hash_de_entradas: JSON canónico con claves ordenadas y sin espacios
+  const ks=Object.keys(entradas).sort();
+  const inp='{'+ks.map(function(k){return JSON.stringify(k)+':'+JSON.stringify(Dec.str(entradas[k]));}).join(',')+'}';
+  const txt='{"engine":"evi-ejemplo 0.1.0","horizon":"annual","inputs":'+inp+',"revisionId":"'+MODELO.rev+'"}';
+  return SHA.hex(txt);
+}
+
+  const R=document.querySelector('[id="17-lab-1"]');
+  const q=function(s){return R.querySelector(s);};
+  const ID_MAT='KPI.PROCUREMENT.MATERIAL_UNIT_COST';
+  const deps={};Object.keys(MODELO.nodos).forEach(function(k){const n=MODELO.nodos[k];deps[k]=n.k==='c'?EVI.refs(MODELO.formulas[n.f]):[];});
+  const ORDEN=EVI.kahn(deps).orden;
+  function calcular(ent){const v={};ORDEN.forEach(function(k){const n=MODELO.nodos[k];v[k]=n.k==='c'?EVI.evaluar(MODELO.formulas[n.f],v,k):(ent[k]||null);});return v;}
+  const BASE={};Object.keys(MODELO.nodos).forEach(function(k){const n=MODELO.nodos[k];if(n.k!=='c'&&n.b!==undefined)BASE[k]=Dec.parse(n.b);});
+  const V0=calcular(BASE);
+  const f0=function(d){return Dec.fmt(d,0);};
+  const M=function(d){return Dec.fmt(Dec.div(d,Dec.parse('1000000')),1)+' M';};
+  const PANT=[
+    ['overview','Resumen ejecutivo','/overview','¿Cómo va la empresa y qué brechas hay?'],
+    ['tree','Árbol y grafo','/value-tree','¿De qué se compone el EBITDA y cómo se calcula cada parte?'],
+    ['org','Organización','/organization','¿Qué área responde por qué y cuánto pesa?'],
+    ['proc','Procesos','/processes','¿En qué proceso se produce el indicador?'],
+    ['kpi','KPI','/kpis','¿Cuál es el indicador, su fórmula y su dueño?'],
+    ['esc','Escenarios','/scenarios','¿Qué pasa con el EBITDA si cambio un inductor?'],
+    ['opp','Oportunidades','/opportunities','¿Qué mejora vale la pena y cómo la registro?'],
+    ['ia','Inteligencia','/intelligence','¿Qué indicadores están fuera de objetivo y cuánto valen?'],
+    ['gov','Gobierno','/governance','¿Con qué versión, entradas y evidencia se calculó esto?']
+  ];
+  const S={pant:'overview',cogs:false,sel:'FIN.EBITDA',area:false,costo:1350,opps:[],inis:[],exp:false,paso:0};
+  function ent(){const e=Object.assign({},BASE);e[ID_MAT]=Dec.div(Dec.parse(String(S.costo)),Dec.parse('100'));return e;}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function ficha(id){
+    const n=MODELO.nodos[id];const et={};Object.keys(MODELO.nodos).forEach(function(k){et[k]=MODELO.nodos[k].l;});
+    const V=calcular(ent());
+    const dueno={'KPI.PROCUREMENT.MATERIAL_UNIT_COST':'Gerencia de compras','FIN.EBITDA':'Dirección financiera'}[id]||'—';
+    return '<div class="v17l1-fi"><b>Ficha del nodo</b><span><strong>'+esc(n.l)+'</strong> · <code>'+id+'</code></span><span>Tipo: '+(n.k==='c'?'calculado':n.k==='o'?'observado':'entrada')+' · unidad '+n.u+'</span><span>Valor: '+(V[id]===null?'<span class="v17l1-nq">No cuantificado</span>':f0(V[id])+(n.u==='ratio'?'':'')+' '+n.u)+'</span>'+(n.k==='c'?'<span>Fórmula: '+esc(EVI.textoDe(MODELO.formulas[n.f],et))+'</span>':'')+'<span>Responsable: '+dueno+'</span></div>';}
+  function vista(){
+    const V=calcular(ent());const dE=Dec.sub(V['FIN.EBITDA'],V0['FIN.EBITDA']);const cam=S.costo!==1350;
+    let h='';
+    if(S.pant==='overview'){
+      const ing=V['FIN.REVENUE'],cg=V['FIN.COGS'],ox=V['FIN.OPEX'],eb=V['FIN.EBITDA'];
+      const p=function(x){return Dec.fmt(Dec.mul(Dec.div(x,ing),Dec.parse('100')),1);};
+      const pw=function(x){return Dec.str(Dec.round(Dec.mul(Dec.div(x,ing),Dec.parse('100')),1));};
+      h='<h4>Resumen ejecutivo</h4><div class="v17l1-tiles">'
+        +'<div class="v17l1-tile"><small>Ingresos</small><b>'+M(ing)+'</b></div><div class="v17l1-tile"><small>COGS</small><b>'+M(cg)+'</b></div><div class="v17l1-tile"><small>OPEX</small><b>'+M(ox)+'</b></div>'
+        +'<div class="v17l1-tile'+(cam?' sube':'')+'"><small>EBITDA'+(cam?' (escenario)':'')+'</small><b>'+M(eb)+'</b></div></div>'
+        +'<div class="v17l1-bar" aria-label="Estructura de los ingresos: COGS, OPEX y EBITDA"><i style="width:'+pw(cg)+'%;background:var(--c-fis-s)">COGS '+p(cg)+' %</i><i style="width:'+pw(ox)+'%;background:var(--c-tra-s)">OPEX '+p(ox)+' %</i><i style="width:'+pw(eb)+'%;background:var(--good-soft)">EBITDA '+p(eb)+' %</i></div>'
+        +'<div>Reconcilia: '+f0(ing)+' − '+f0(cg)+' − '+f0(ox)+' = <b>'+f0(eb)+'</b> USD.</div>'
+        +'<div>Restricciones: RC.01 piso de precio ok · RC.02 margen ok · RC.03 disponibilidad <span class="v17l1-nq">desconocida</span> (no hay dato, no se aprueba por omisión).</div>';
+    }else if(S.pant==='tree'){
+      const fila=function(id,nivel,etq,ab){const n=MODELO.nodos[id];return '<li><button type="button" data-n="'+id+'" aria-pressed="'+(S.sel===id)+'" style="padding-left:'+(10+nivel*18)+'px"><span>'+(ab||'')+esc(etq)+'</span><span>'+(n.u==='USD'?M(V[id]):f0(V[id])+' '+n.u)+'</span></button></li>';};
+      h='<h4>Árbol de valor</h4><div class="v17l1-2c"><ul class="v17l1-ul">'+fila('FIN.EBITDA',0,'EBITDA')+fila('FIN.REVENUE',1,'Ingresos')+'<li><button type="button" data-n="FIN.COGS" data-t="1" aria-pressed="'+(S.sel==='FIN.COGS')+'" style="padding-left:28px"><span>'+(S.cogs?'▾ ':'▸ ')+'COGS</span><span>'+M(V['FIN.COGS'])+'</span></button></li>';
+      if(S.cogs)h+=fila('FIN.MATERIALS',2,'Materiales')+fila(ID_MAT,3,'Costo de material')+fila('FIN.PRODUCTION',2,'Producción')+fila('FIN.LOGISTICS',2,'Logística directa');
+      h+=fila('FIN.OPEX',1,'OPEX')+'</ul>'+ficha(S.sel)+'</div>';
+    }else if(S.pant==='org'){
+      const A=[['Ventas','15 %'],['Producción','10 %'],['Compras','10 %'],['Servicio al cliente','8 %'],['Marketing','7 %'],['Producto e innovación','7 %']];
+      h='<h4>Organización: 20 áreas, pesos que suman 100 %</h4><div class="v17l1-2c"><ul class="v17l1-ul">'+A.map(function(a){return '<li><button type="button" data-a="'+a[0]+'" aria-pressed="'+(S.area===a[0])+'"><span>'+a[0]+'</span><span>'+a[1]+'</span></button></li>';}).join('')+'<li style="font:500 .76rem var(--f-display);color:var(--muted)">… y 14 áreas más hasta completar 20.</li></ul>'
+        +(S.area==='Compras'?'<div class="v17l1-fi"><b>Compras · peso corporativo 10 %</b><span>Ahorro realizado: 40 %</span><span>Costo unitario de material: 30 %</span><span>Entrega de proveedor: 15 %</span><span>Defectos de proveedor: 15 %</span><span>Ruta financiera: COGS</span></div>':'<div class="v17l1-fi"><b>Elige un área</b><span>Cada área trae 4 indicadores estratégicos con peso interno (suman 100 %) y 6 diagnósticos sin peso. Prueba con Compras.</span></div>')+'</div>';
+    }else if(S.pant==='proc'){
+      h='<h4>Mapa de procesos: Compras</h4><ul class="v17l1-ul"><li><button type="button" aria-pressed="false"><span>Sourcing</span><span>proceso</span></button></li><li><button type="button" aria-pressed="false"><span>Negociación</span><span>proceso</span></button></li><li><button type="button" aria-pressed="false"><span>Compra</span><span>proceso</span></button></li></ul><div>Cada proceso tiene dueño, entradas y salidas descriptivas y los KPI que lo miden; el costo de material es el KPI que más se mueve aquí. Los vínculos del mapa de procesos <b>describen</b>: no calculan.</div>';
+    }else if(S.pant==='kpi'){
+      h='<h4>Catálogo de KPI: Compras</h4><div class="v17l1-2c"><table class="v17l1-tb"><thead><tr><th>Indicador</th><th class="n">Peso local</th><th class="n">Valor</th></tr></thead><tbody>'
+        +'<tr><td>Ahorro realizado</td><td class="n">40 %</td><td class="n">catálogo</td></tr>'
+        +'<tr class="'+(S.sel===ID_MAT?'hi':'')+'" style="cursor:pointer" data-k="1"><td><button type="button" data-n="'+ID_MAT+'" aria-pressed="'+(S.sel===ID_MAT)+'" style="font:inherit">Costo unitario de material</button></td><td class="n">30 %</td><td class="n">'+Dec.fmt(Dec.div(Dec.parse(String(S.costo)),Dec.parse('100')),2)+' USD/u</td></tr>'
+        +'<tr><td>Entrega de proveedor</td><td class="n">15 %</td><td class="n">catálogo</td></tr><tr><td>Defectos de proveedor</td><td class="n">15 %</td><td class="n">catálogo</td></tr></tbody></table>'+ficha(S.sel===ID_MAT?ID_MAT:ID_MAT)+'</div>';
+    }else if(S.pant==='esc'){
+      const fila=function(n,a,b,s){return '<tr><td>'+n+'</td><td class="n">'+a+'</td><td class="n">'+b+'</td></tr>';};
+      h='<h4>Escenario: costo de material por unidad</h4><label class="ctl"><span>Costo de material (USD/unidad)</span><output>'+Dec.fmt(Dec.div(Dec.parse(String(S.costo)),Dec.parse('100')),2)+'</output><input type="range" id="v17l1-r" min="1000" max="1500" step="5" value="'+S.costo+'" aria-label="Costo de material en centavos"></label>'
+        +'<table class="v17l1-tb"><thead><tr><th>Concepto</th><th class="n">Base</th><th class="n">Escenario</th></tr></thead><tbody>'
+        +fila('Costo de material (USD/u)','13,50',Dec.fmt(Dec.div(Dec.parse(String(S.costo)),Dec.parse('100')),2))
+        +fila('Materiales',f0(V0['FIN.MATERIALS']),f0(V['FIN.MATERIALS']))+fila('COGS',f0(V0['FIN.COGS']),f0(V['FIN.COGS']))
+        +'<tr class="hi"><td>EBITDA</td><td class="n">'+f0(V0['FIN.EBITDA'])+'</td><td class="n">'+f0(V['FIN.EBITDA'])+'</td></tr>'
+        +fila('Margen EBITDA',Dec.fmt(Dec.mul(V0['KPI.FIN.EBITDA_MARGIN'],Dec.parse('100')),2)+' %',Dec.fmt(Dec.mul(V['KPI.FIN.EBITDA_MARGIN'],Dec.parse('100')),2)+' %')+'</tbody></table>'
+        +'<div>Variación del EBITDA: <b>'+(Dec.cmp(dE,Dec.parse('0'))>0?'+':'')+f0(dE)+' USD</b>. <button type="button" id="v17l1-base" style="margin-left:6px">Restablecer la base</button></div>';
+    }else if(S.pant==='opp'){
+      h='<h4>Oportunidades e iniciativas</h4><div class="v17l1-g"><button type="button" id="v17l1-co"'+(cam?'':' disabled')+'>Crear oportunidad desde el escenario</button></div>'
+        +(cam?'':'<div>Primero cambia el costo en «Escenarios»: una brecha sola no demuestra impacto.</div>')
+        +(S.opps.length?'<table class="v17l1-tb"><thead><tr><th>ID</th><th>Oportunidad</th><th class="n">Bruto (USD)</th><th>Estado</th></tr></thead><tbody>'+S.opps.map(function(o,i){return '<tr><td>OP-0'+(i+1)+'</td><td>'+esc(o.t)+'</td><td class="n">'+f0(o.d)+'</td><td>'+(S.inis[i]?'iniciativa planned':'draft <button type="button" data-i="'+i+'">Registrar iniciativa</button>')+'</td></tr>';}).join('')+'</tbody></table><div>Beneficio neto = bruto − costo de implementación que no esté ya en el escenario. Aquí no se resta nada: es el bruto del motor.</div>':'');
+    }else if(S.pant==='ia'){
+      h='<h4>Diagnóstico por reglas (sin IA)</h4><table class="v17l1-tb"><thead><tr><th>Indicador fuera de objetivo</th><th class="n">Brecha</th><th class="n">EBITDA (USD)</th></tr></thead><tbody>'
+        +'<tr><td>Costo de material</td><td class="n">13,50 → 12,15</td><td class="n">+2.700.000</td></tr><tr><td>Costo variable de producción</td><td class="n">9,00 → 8,60</td><td class="n">+800.000</td></tr><tr><td>Rotación de personal</td><td class="n">20 % → 15 %</td><td class="n">+500.000</td></tr>'
+        +'<tr><td>OTIF</td><td class="n">91 % → 97 %</td><td class="n v17l1-nq">No cuantificado</td></tr></tbody></table><div>Cada fila trae su regla (en <code>evi-ejemplo</code>, score &lt; 45; la especificación pide «KPI bajo objetivo + inductor cuantificado + mejora factible»), su ruta de cálculo y sus supuestos. Lo que no tiene ruta de fórmula al EBITDA se rotula «No cuantificado», nunca 0. Las 8 capacidades de IA futuras aparecen como <code>not_connected</code>.</div>';
+    }else{
+      const hs=hashEntradas(ent()).slice(0,12),h0=hashEntradas(BASE).slice(0,12);
+      h='<h4>Datos y gobierno</h4><div class="v17l1-g"><button type="button" id="v17l1-ex">Exportar evidencia</button></div>'
+        +(S.exp?'<pre class="v17l1-pre">'+esc(JSON.stringify({schemaVersion:'1.0.0',revisionId:'rev-demo-001',engineVersion:'evi-ejemplo 0.1.0',period:{horizon:'annual',cutoff:'2026-11-30'},scenario:cam?{overrides:[{nodeId:ID_MAT,mode:'absolute',value:Dec.str(Dec.div(Dec.parse(String(S.costo)),Dec.parse('100')))}],ebitda:Dec.str(V['FIN.EBITDA']),inputHash:hs}:null,baseHash:h0},null,2))+'</pre>':'<div>El paquete lleva versión, periodo, entradas, fórmulas y resultados; con las mismas entradas, el mismo hash.</div>')
+        +'<div>Importar: el archivo se valida en «staging» y, si hay un solo error, el modelo activo no cambia.</div>';
+    }
+    return h;
+  }
+  const PASOS=[
+    ['overview','El recorrido empieza en el resumen ejecutivo: EBITDA de 20,0 M sobre ingresos de 100,0 M.',function(){}],
+    ['tree','Se elige el EBITDA, el resultado de nivel L0, en el árbol de valor.',function(){S.sel='FIN.EBITDA';}],
+    ['tree','Se expande COGS: materiales, producción y logística directa.',function(){S.cogs=true;S.sel='FIN.COGS';}],
+    ['org','Se abre el área responsable del costo de materiales: Compras, con 10 % del score corporativo.',function(){S.area='Compras';}],
+    ['kpi','Se inspecciona el indicador: costo unitario de material, 13,50 USD por unidad.',function(){S.sel=ID_MAT;}],
+    ['tree','La ficha lateral dice su fórmula, su unidad y quién responde de él.',function(){S.cogs=true;S.sel='FIN.MATERIALS';}],
+    ['esc','Se varía el costo de 13,50 a 12,15 USD: es un escenario, el modelo no se toca.',function(){S.costo=1215;}],
+    ['esc','Se compara la base con el escenario: COGS de 60,0 a 57,3 M y EBITDA de 20,0 a 22,7 M.',function(){}],
+    ['opp','Se crea una oportunidad desde el escenario, con su impacto bruto de 2.700.000 USD.',function(){if(!S.opps.length)S.opps.push({t:'Costo de material −10 %',d:Dec.sub(calcular(ent())['FIN.EBITDA'],V0['FIN.EBITDA'])});}],
+    ['opp','Se registra una iniciativa para ejecutarla; el beneficio se validará con evidencia.',function(){if(!S.inis.length)S.inis.push(1);}],
+    ['gov','Se exporta la evidencia: versión, entradas, fórmulas, resultados y el hash. Fin del recorrido; «Reiniciar» vuelve a la base.',function(){S.exp=true;}]
+  ];
+  function leer(){
+    const p=PANT.filter(function(x){return x[0]===S.pant;})[0];
+    let msg='<b>'+p[1]+'</b> ('+p[2]+'): '+p[3]+' ';
+    if(S.paso>0)msg='<b>Paso '+S.paso+' de 11.</b> '+PASOS[S.paso-1][1]+' <span style="opacity:.8">Pantalla: '+p[1]+'.</span>';
+    else msg+='Pulsa «Siguiente paso» para recorrer el camino de la especificación, de EBITDA a la evidencia.';
+    q('#v17l1-out').innerHTML=msg;
+    q('#v17l1-esc').innerHTML='Escenario: <b>'+(S.costo===1350?'Base':'costo de material '+Dec.fmt(Dec.div(Dec.parse(String(S.costo)),Dec.parse('100')),2))+'</b>';
+    q('#v17l1-sig').disabled=S.paso>=11;
+  }
+  function pintar(){
+    const nav=q('#v17l1-nav');
+    nav.innerHTML=PANT.map(function(p,i){return '<button type="button" data-p="'+p[0]+'" aria-pressed="'+(S.pant===p[0])+'">'+(i+1)+' · '+p[1]+'<small>'+p[2]+'</small></button>';}).join('');
+    Array.prototype.forEach.call(nav.querySelectorAll('button'),function(b){b.addEventListener('click',function(){S.pant=b.getAttribute('data-p');S.paso=0;pintar();});});
+    const sc=q('#v17l1-sc');sc.innerHTML=vista();
+    Array.prototype.forEach.call(sc.querySelectorAll('[data-n]'),function(b){b.addEventListener('click',function(){const id=b.getAttribute('data-n');S.sel=id;if(b.getAttribute('data-t'))S.cogs=!S.cogs;S.paso=0;pintar();});});
+    Array.prototype.forEach.call(sc.querySelectorAll('[data-a]'),function(b){b.addEventListener('click',function(){S.area=b.getAttribute('data-a');S.paso=0;pintar();});});
+    const r=sc.querySelector('#v17l1-r');if(r)r.addEventListener('input',function(){S.costo=parseInt(this.value,10);S.paso=0;pintar();const nr=q('#v17l1-r');if(nr)nr.focus();});
+    const bb=sc.querySelector('#v17l1-base');if(bb)bb.addEventListener('click',function(){S.costo=1350;S.paso=0;pintar();});
+    const co=sc.querySelector('#v17l1-co');if(co)co.addEventListener('click',function(){const V=calcular(ent());S.opps.push({t:'Costo de material '+Dec.fmt(Dec.div(Dec.parse(String(S.costo)),Dec.parse('100')),2)+' USD/u',d:Dec.sub(V['FIN.EBITDA'],V0['FIN.EBITDA'])});S.paso=0;pintar();});
+    Array.prototype.forEach.call(sc.querySelectorAll('[data-i]'),function(b){b.addEventListener('click',function(){S.inis[parseInt(b.getAttribute('data-i'),10)]=1;S.paso=0;pintar();});});
+    const ex=sc.querySelector('#v17l1-ex');if(ex)ex.addEventListener('click',function(){S.exp=true;S.paso=0;pintar();});
+    leer();
+  }
+  q('#v17l1-sig').addEventListener('click',function(){if(S.paso>=11)return;const p=PASOS[S.paso];S.paso++;S.pant=p[0];p[2]();pintar();});
+  q('#v17l1-rei').addEventListener('click',function(){S.pant='overview';S.cogs=false;S.sel='FIN.EBITDA';S.area=false;S.costo=1350;S.opps=[];S.inis=[];S.exp=false;S.paso=0;pintar();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+const Dec=(function(){
+  function mk(n,s){while(s>0&&n%10n===0n){n/=10n;s--;}return{n:n,s:s};}
+  function parse(t){t=String(t).trim();const m=/^(-?)(\d+)(?:\.(\d+))?$/.exec(t);if(!m)return null;const f=m[3]||'';return mk(BigInt(m[1]+m[2]+f),f.length);}
+  function al(a,b){const s=Math.max(a.s,b.s);return[a.n*10n**BigInt(s-a.s),b.n*10n**BigInt(s-b.s),s];}
+  function add(a,b){const r=al(a,b);return mk(r[0]+r[1],r[2]);}
+  function sub(a,b){const r=al(a,b);return mk(r[0]-r[1],r[2]);}
+  function mul(a,b){return mk(a.n*b.n,a.s+b.s);}
+  function div(a,b){const P=28;return mk(a.n*10n**BigInt(b.s+P)/(b.n*10n**BigInt(a.s)),P);}
+  function cmp(a,b){const r=al(a,b);return r[0]<r[1]?-1:r[0]>r[1]?1:0;}
+  function isZero(a){return a.n===0n;}
+  function neg(a){return mk(-a.n,a.s);}
+  function abs(a){return a.n<0n?neg(a):a;}
+  function str(a){const ng=a.n<0n;let d=(ng?-a.n:a.n).toString();if(a.s>0){d=d.padStart(a.s+1,'0');d=d.slice(0,-a.s)+'.'+d.slice(-a.s);}return(ng?'-':'')+d;}
+  function round(a,dec){if(a.s<=dec)return{n:a.n*10n**BigInt(dec-a.s),s:dec};const k=10n**BigInt(a.s-dec);let q=(a.n<0n?-a.n:a.n);let r=q%k;q=q/k;if(r*2n>=k)q+=1n;return{n:a.n<0n?-q:q,s:dec};}
+  function fmt(a,dec){if(dec===undefined)dec=2;const r=round(a,dec);const ng=r.n<0n;let d=(ng?-r.n:r.n).toString().padStart(dec+1,'0');let ent=dec?d.slice(0,-dec):d;const fr=dec?d.slice(-dec):'';ent=ent.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return(ng&&(ent!=='0'||/[1-9]/.test(fr))?'-':'')+ent+(dec?','+fr:'');}
+  function toNum(a){return Number(str(a));}
+  return{parse:parse,add:add,sub:sub,mul:mul,div:div,cmp:cmp,isZero:isZero,neg:neg,abs:abs,str:str,fmt:fmt,round:round,toNum:toNum,mk:mk};
+})();
+
+const EVI=(function(){
+  const OPS={add:[2,null],sub:[2,null],mul:[2,null],div:[2,2],neg:[1,1],abs:[1,1],min:[2,null],max:[2,null],sum:[1,null],clamp:[3,3]};
+  const BASES=['USD','unit','customer','order','FTE','count','hour','day','month','second','kg','t','kWh','m3','km','incident','contact','point'];
+  class Err extends Error{constructor(codigo,mensaje,donde){super(mensaje);this.codigo=codigo;this.mensaje=mensaje;this.donde=donde||'';}}
+  // unidades: objeto {base:exp}
+  function uParse(t){
+    if(typeof t!=='string'||!t.trim())throw new Err('SCHEMA_INVALID','unidad vacía o no es texto: '+JSON.stringify(t));
+    const partes=t.trim().split('/');const e={};
+    partes.forEach(function(p,i){p.split('*').forEach(function(tk){tk=tk.trim();if(tk===''||tk==='ratio'||tk==='1')return;
+      if(BASES.indexOf(tk)<0)throw new Err('SCHEMA_INVALID','unidad desconocida: «'+tk+'» en «'+t+'»');
+      e[tk]=(e[tk]||0)+(i===0?1:-1);});});
+    return uNorm(e);
+  }
+  function uNorm(e){const r={};Object.keys(e).sort().forEach(function(k){if(e[k]!==0)r[k]=e[k];});return r;}
+  function uComb(a,b,s){const e=Object.assign({},a);Object.keys(b).forEach(function(k){e[k]=(e[k]||0)+s*b[k];});return uNorm(e);}
+  function uEq(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+  function uStr(u){const ks=Object.keys(u);const arr=ks.filter(function(k){return u[k]>0;}).map(function(k){return u[k]===1?k:k+'^'+u[k];});
+    const aba=ks.filter(function(k){return u[k]<0;}).map(function(k){return u[k]===-1?k:k+'^'+(-u[k]);});
+    if(!arr.length&&!aba.length)return 'ratio';let t=arr.length?arr.join('*'):'1';if(aba.length)t+='/'+aba.join('/');return t;}
+  // forma
+  function validar(ast){const er=[];let n=0;
+    (function rec(a,prof){n++;if(n>200){if(n===201)er.push(new Err('SCHEMA_INVALID','la fórmula pasa de 200 nodos'));return;}
+      if(prof>12){er.push(new Err('SCHEMA_INVALID','la fórmula pasa de 12 niveles'));return;}
+      if(a===null||typeof a!=='object'||Array.isArray(a)){er.push(new Err('SCHEMA_INVALID','se esperaba un objeto, llegó '+JSON.stringify(a)));return;}
+      const ks=Object.keys(a);
+      if('const' in a){const x=ks.filter(function(k){return k!=='const'&&k!=='unit';});
+        if(x.length){er.push(new Err('SCHEMA_INVALID','claves no permitidas en la constante: '+x.join(', ')));return;}
+        if(typeof a.const!=='string'||!Dec.parse(a.const)){er.push(new Err('SCHEMA_INVALID','la constante debe ser un decimal escrito como texto: '+JSON.stringify(a.const)));return;}
+        if('unit' in a){try{uParse(a.unit);}catch(e){er.push(e);}}
+      }else if('ref' in a){if(ks.length!==1||typeof a.ref!=='string')er.push(new Err('SCHEMA_INVALID','referencia mal formada: '+ks.join(', ')));}
+      else if('op' in a){
+        if(ks.length!==2||!('args' in a)){er.push(new Err('SCHEMA_INVALID','la operación solo lleva «op» y «args»: '+ks.join(', ')));return;}
+        if(!Object.prototype.hasOwnProperty.call(OPS,a.op)){er.push(new Err('SCHEMA_INVALID','operador no permitido: '+JSON.stringify(a.op)));return;}
+        if(!Array.isArray(a.args)){er.push(new Err('SCHEMA_INVALID','«args» de '+a.op+' debe ser una lista'));return;}
+        const mm=OPS[a.op];if(a.args.length<mm[0]||(mm[1]!==null&&a.args.length>mm[1])){er.push(new Err('SCHEMA_INVALID',a.op+' recibe '+mm[0]+(mm[1]===mm[0]?'':' o más')+' argumento(s), llegaron '+a.args.length));return;}
+        a.args.forEach(function(x){rec(x,prof+1);});
+      }else er.push(new Err('SCHEMA_INVALID','clave no permitida en la fórmula: '+ks.join(', ')));
+    })(ast,1);return er;}
+  function refs(ast){const v=[];(function r(a){if('ref' in a){if(v.indexOf(a.ref)<0)v.push(a.ref);}else if('op' in a)a.args.forEach(r);})(ast);return v;}
+  function textoDe(ast,et){et=et||{};const SIM={add:' + ',sub:' − ',mul:' × ',div:' ÷ '},PRI={add:1,sub:1,mul:2,div:2},FN={min:'mín',max:'máx',sum:'suma',abs:'abs',clamp:'limitar'};
+    function t(a){if('const' in a){const d=Dec.parse(a.const);return[Dec.str(d),3];}
+      if('ref' in a)return[et[a.ref]||a.ref,3];
+      const h=a.args.map(t);
+      if(SIM[a.op]){const p=PRI[a.op];return[h.map(function(x,i){const n=x[1]<p||(i>0&&(a.op==='sub'||a.op==='div')&&x[1]===p);return n?'('+x[0]+')':x[0];}).join(SIM[a.op]),p];}
+      if(a.op==='neg')return[h[0][1]===3?'−'+h[0][0]:'−('+h[0][0]+')',3];
+      return[FN[a.op]+'('+h.map(function(x){return x[0];}).join(', ')+')',3];}
+    return t(ast)[0];}
+  function unidadDe(ast,u,et){
+    if('const' in ast)return uParse(ast.unit||'ratio');
+    if('ref' in ast)return u[ast.ref];
+    const us=ast.args.map(function(a){return unidadDe(a,u,et);});
+    if(ast.op==='mul'||ast.op==='div'){let r=us[0];us.slice(1).forEach(function(x){r=uComb(r,x,ast.op==='mul'?1:-1);});return r;}
+    let r=us[0];us.slice(1).forEach(function(x){if(!uEq(r,x))throw new Err('UNIT_MISMATCH','no se pueden combinar '+uStr(r)+' con '+uStr(x),textoDe(ast,et));});return r;}
+  function evaluar(ast,v,donde){
+    if('const' in ast)return Dec.parse(ast.const);
+    if('ref' in ast){if(!(ast.ref in v)||v[ast.ref]===null)throw new Err('MISSING_REFERENCE','no hay valor para '+ast.ref,donde);return v[ast.ref];}
+    const a=ast.args.map(function(x){return evaluar(x,v,donde);});
+    switch(ast.op){
+      case 'add':case 'sum':return a.slice(1).reduce(Dec.add,a[0]);
+      case 'sub':return Dec.sub(a[0],a.slice(1).reduce(Dec.add,Dec.parse('0')));
+      case 'mul':return a.slice(1).reduce(Dec.mul,a[0]);
+      case 'div':if(Dec.isZero(a[1]))throw new Err('DIV_ZERO','división por cero: no hay resultado (ni infinito ni cero)',donde);return Dec.div(a[0],a[1]);
+      case 'neg':return Dec.neg(a[0]);
+      case 'abs':return Dec.abs(a[0]);
+      case 'min':return a.reduce(function(x,y){return Dec.cmp(y,x)<0?y:x;});
+      case 'max':return a.reduce(function(x,y){return Dec.cmp(y,x)>0?y:x;});
+      case 'clamp':{const lo=a[1],hi=a[2];const m=Dec.cmp(a[0],hi)<0?a[0]:hi;return Dec.cmp(lo,m)>0?lo:m;}
+    }
+    throw new Err('SCHEMA_INVALID','operador no permitido: '+ast.op,donde);}
+  // Kahn: deps {nodo:[...]}; devuelve {orden, pasos, ciclo}
+  function kahn(deps){
+    const faltan={},usado={};Object.keys(deps).forEach(function(n){const s=Array.from(new Set(deps[n]));faltan[n]=s.length;s.forEach(function(e){(usado[e]=usado[e]||[]).push(n);});});
+    let listos=Object.keys(deps).filter(function(n){return faltan[n]===0;}).sort();const orden=[],pasos=[];
+    while(listos.length){const n=listos.shift();orden.push(n);const lib=[];(usado[n]||[]).slice().sort().forEach(function(d){faltan[d]--;if(faltan[d]===0)lib.push(d);});
+      pasos.push({paso:orden.length,nodo:n,libera:lib,cola:listos.concat(lib).sort(),faltan:Object.assign({},faltan)});listos=listos.concat(lib).sort();}
+    let ciclo=null;
+    if(orden.length<Object.keys(deps).length){const sob=new Set(Object.keys(deps).filter(function(n){return faltan[n]>0;}));ciclo=buscarCiclo(deps,sob);}
+    return{orden:orden,pasos:pasos,ciclo:ciclo,atascados:Object.keys(deps).filter(function(n){return faltan[n]>0;}).sort()};}
+  function buscarCiclo(deps,cand){const est={},pila=[];
+    function vis(n){est[n]=1;pila.push(n);const ds=deps[n]||[];for(let i=0;i<ds.length;i++){const v=ds[i];if(!cand.has(v))continue;
+      if(est[v]===1)return pila.slice(pila.indexOf(v)).concat([v]);
+      if(!(v in est)){const r=vis(v);if(r)return r;}}pila.pop();est[n]=2;return null;}
+    const ord=Array.from(cand).sort();for(let i=0;i<ord.length;i++){if(!(ord[i] in est)){const r=vis(ord[i]);if(r)return r;}}return[];}
+  return{Err:Err,uParse:uParse,uComb:uComb,uEq:uEq,uStr:uStr,validar:validar,refs:refs,textoDe:textoDe,unidadDe:unidadDe,evaluar:evaluar,kahn:kahn,OPS:OPS};
+})();
+
+const SHA=(function(){
+  const K=new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+  function rotr(x,n){return(x>>>n)|(x<<(32-n));}
+  function hex(texto){
+    const b=new TextEncoder().encode(texto);const l=b.length;const n=((l+9+63)>>6)<<6;const m=new Uint8Array(n);m.set(b);m[l]=0x80;
+    const dv=new DataView(m.buffer);dv.setUint32(n-4,(l*8)>>>0);dv.setUint32(n-8,Math.floor(l*8/4294967296));
+    let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;const w=new Uint32Array(64);
+    for(let o=0;o<n;o+=64){for(let i=0;i<16;i++)w[i]=dv.getUint32(o+i*4);
+      for(let i=16;i<64;i++){const s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3),s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;}
+      let a=h0,bb=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+      for(let i=0;i<64;i++){const S1=rotr(e,6)^rotr(e,11)^rotr(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+w[i])>>>0,S0=rotr(a,2)^rotr(a,13)^rotr(a,22),mj=(a&bb)^(a&c)^(bb&c),t2=(S0+mj)>>>0;
+        h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=bb;bb=a;a=(t1+t2)>>>0;}
+      h0=(h0+a)>>>0;h1=(h1+bb)>>>0;h2=(h2+c)>>>0;h3=(h3+d)>>>0;h4=(h4+e)>>>0;h5=(h5+f)>>>0;h6=(h6+g)>>>0;h7=(h7+h)>>>0;}
+    return[h0,h1,h2,h3,h4,h5,h6,h7].map(function(x){return x.toString(16).padStart(8,'0');}).join('');}
+  return{hex:hex};
+})();
+
+const MODELO={"rev":"rev-demo-001","nodos":{"KPI.SALES.ACTIVE_CUSTOMERS":{"k":"i","l":"Clientes activos","u":"customer","b":"200000"},"KPI.SALES.PURCHASE_FREQUENCY":{"k":"i","l":"Frecuencia de compra","u":"order/customer","b":"5"},"KPI.SALES.UNITS_PER_ORDER":{"k":"i","l":"Unidades por pedido","u":"unit/order","b":"2"},"KPI.PRICING.NET_PRICE":{"k":"i","l":"Precio neto","u":"USD/unit","b":"50"},"KPI.PROCUREMENT.MATERIAL_UNIT_COST":{"k":"i","l":"Costo de material por unidad","u":"USD/unit","b":"13.50"},"KPI.PRODUCTION.VARIABLE_UNIT_COST":{"k":"i","l":"Costo variable de producción","u":"USD/unit","b":"9.00"},"FIN.PRODUCTION_FIXED":{"k":"i","l":"Fijo de producción","u":"USD","b":"6000000"},"KPI.LOGISTICS.VARIABLE_UNIT_COST":{"k":"i","l":"Costo variable logístico","u":"USD/unit","b":"3.00"},"FIN.LOGISTICS_FIXED":{"k":"i","l":"Fijo logístico","u":"USD","b":"3000000"},"FIN.COMMERCIAL":{"k":"i","l":"Comercial","u":"USD","b":"6000000"},"FIN.ADMIN_PAYROLL":{"k":"i","l":"Nómina administrativa","u":"USD","b":"3000000"},"KPI.HR.COVERED_EMPLOYEES":{"k":"i","l":"Empleados cubiertos","u":"FTE","b":"1000"},"KPI.HR.TURNOVER":{"k":"i","l":"Rotación","u":"ratio","b":"0.20"},"KPI.HR.REPLACEMENT_COST":{"k":"i","l":"Costo incremental de reemplazo","u":"USD/FTE","b":"10000"},"FIN.IT":{"k":"i","l":"Tecnología","u":"USD","b":"3000000"},"FIN.FACILITIES":{"k":"i","l":"Instalaciones","u":"USD","b":"2000000"},"FIN.RND":{"k":"i","l":"I+D","u":"USD","b":"1600000"},"FIN.LEGAL_FINANCE":{"k":"i","l":"Legal y finanzas","u":"USD","b":"1400000"},"FIN.OTHER_OPEX":{"k":"i","l":"Otros gastos operativos","u":"USD","b":"1000000"},"KPI.LOGISTICS.OTIF":{"k":"o","l":"OTIF (noviembre 2026)","u":"ratio","b":"0.91"},"KPI.SERVICE.CHURN":{"k":"o","l":"Churn mensual de clientes (noviembre 2026)","u":"ratio","b":"0.02"},"KPI.IT.SERVICE_AVAILABILITY":{"k":"o","l":"Disponibilidad de servicios críticos","u":"ratio"},"KPI.SALES.ORDERS":{"k":"c","l":"Pedidos","u":"order","f":"F.SALES.ORDERS"},"KPI.SALES.VOLUME":{"k":"c","l":"Volumen vendido","u":"unit","f":"F.SALES.VOLUME"},"FIN.REVENUE":{"k":"c","l":"Ingresos","u":"USD","f":"F.REVENUE"},"FIN.MATERIALS":{"k":"c","l":"Materiales","u":"USD","f":"F.MATERIALS"},"FIN.PRODUCTION":{"k":"c","l":"Producción","u":"USD","f":"F.PRODUCTION"},"FIN.LOGISTICS":{"k":"c","l":"Logística directa","u":"USD","f":"F.LOGISTICS"},"FIN.COGS":{"k":"c","l":"COGS","u":"USD","f":"F.COGS"},"FIN.REPLACEMENT_EXPENSE":{"k":"c","l":"Gasto de reemplazo","u":"USD","f":"F.REPLACEMENT_EXPENSE"},"FIN.ADMIN_PERSONNEL":{"k":"c","l":"Personal administrativo","u":"USD","f":"F.ADMIN_PERSONNEL"},"FIN.OPEX":{"k":"c","l":"OPEX","u":"USD","f":"F.OPEX"},"FIN.EBITDA":{"k":"c","l":"EBITDA","u":"USD","f":"F.EBITDA"},"FIN.COGS_VARIABLE":{"k":"c","l":"COGS variable","u":"USD","f":"F.COGS_VARIABLE"},"FIN.COGS_FIXED":{"k":"c","l":"COGS fijo","u":"USD","f":"F.COGS_FIXED"},"FIN.GROSS_MARGIN":{"k":"c","l":"Margen bruto","u":"USD","f":"F.GROSS_MARGIN"},"KPI.FIN.EBITDA_MARGIN":{"k":"c","l":"Margen EBITDA","u":"ratio","f":"F.FIN.EBITDA_MARGIN"},"KPI.FIN.UNIT_CONTRIBUTION":{"k":"c","l":"Contribución unitaria","u":"USD/unit","f":"F.FIN.UNIT_CONTRIBUTION"}},"formulas":{"F.SALES.ORDERS":{"op":"mul","args":[{"ref":"KPI.SALES.ACTIVE_CUSTOMERS"},{"ref":"KPI.SALES.PURCHASE_FREQUENCY"}]},"F.SALES.VOLUME":{"op":"mul","args":[{"ref":"KPI.SALES.ACTIVE_CUSTOMERS"},{"ref":"KPI.SALES.PURCHASE_FREQUENCY"},{"ref":"KPI.SALES.UNITS_PER_ORDER"}]},"F.REVENUE":{"op":"mul","args":[{"ref":"KPI.SALES.VOLUME"},{"ref":"KPI.PRICING.NET_PRICE"}]},"F.MATERIALS":{"op":"mul","args":[{"ref":"KPI.SALES.VOLUME"},{"ref":"KPI.PROCUREMENT.MATERIAL_UNIT_COST"}]},"F.PRODUCTION":{"op":"add","args":[{"op":"mul","args":[{"ref":"KPI.SALES.VOLUME"},{"ref":"KPI.PRODUCTION.VARIABLE_UNIT_COST"}]},{"ref":"FIN.PRODUCTION_FIXED"}]},"F.LOGISTICS":{"op":"add","args":[{"op":"mul","args":[{"ref":"KPI.SALES.VOLUME"},{"ref":"KPI.LOGISTICS.VARIABLE_UNIT_COST"}]},{"ref":"FIN.LOGISTICS_FIXED"}]},"F.COGS":{"op":"add","args":[{"ref":"FIN.MATERIALS"},{"ref":"FIN.PRODUCTION"},{"ref":"FIN.LOGISTICS"}]},"F.REPLACEMENT_EXPENSE":{"op":"mul","args":[{"ref":"KPI.HR.COVERED_EMPLOYEES"},{"ref":"KPI.HR.TURNOVER"},{"ref":"KPI.HR.REPLACEMENT_COST"}]},"F.ADMIN_PERSONNEL":{"op":"add","args":[{"ref":"FIN.ADMIN_PAYROLL"},{"ref":"FIN.REPLACEMENT_EXPENSE"}]},"F.OPEX":{"op":"add","args":[{"ref":"FIN.COMMERCIAL"},{"ref":"FIN.ADMIN_PERSONNEL"},{"ref":"FIN.IT"},{"ref":"FIN.FACILITIES"},{"ref":"FIN.RND"},{"ref":"FIN.LEGAL_FINANCE"},{"ref":"FIN.OTHER_OPEX"}]},"F.EBITDA":{"op":"sub","args":[{"ref":"FIN.REVENUE"},{"ref":"FIN.COGS"},{"ref":"FIN.OPEX"}]},"F.COGS_VARIABLE":{"op":"mul","args":[{"ref":"KPI.SALES.VOLUME"},{"op":"add","args":[{"ref":"KPI.PROCUREMENT.MATERIAL_UNIT_COST"},{"ref":"KPI.PRODUCTION.VARIABLE_UNIT_COST"},{"ref":"KPI.LOGISTICS.VARIABLE_UNIT_COST"}]}]},"F.COGS_FIXED":{"op":"add","args":[{"ref":"FIN.PRODUCTION_FIXED"},{"ref":"FIN.LOGISTICS_FIXED"}]},"F.GROSS_MARGIN":{"op":"sub","args":[{"ref":"FIN.REVENUE"},{"ref":"FIN.COGS"}]},"F.FIN.EBITDA_MARGIN":{"op":"div","args":[{"ref":"FIN.EBITDA"},{"ref":"FIN.REVENUE"}]},"F.FIN.UNIT_CONTRIBUTION":{"op":"sub","args":[{"ref":"KPI.PRICING.NET_PRICE"},{"ref":"KPI.PROCUREMENT.MATERIAL_UNIT_COST"},{"ref":"KPI.PRODUCTION.VARIABLE_UNIT_COST"},{"ref":"KPI.LOGISTICS.VARIABLE_UNIT_COST"}]}}};
+
+  const R=document.querySelector('[id="17-lab-2"]');
+  const q=function(s){return R.querySelector(s);};
+  const deps={};Object.keys(MODELO.nodos).forEach(function(k){const n=MODELO.nodos[k];deps[k]=n.k==='c'?EVI.refs(MODELO.formulas[n.f]):[];});
+  const ORDEN=EVI.kahn(deps).orden;
+  function calcular(ent){const v={};ORDEN.forEach(function(k){const n=MODELO.nodos[k];v[k]=n.k==='c'?EVI.evaluar(MODELO.formulas[n.f],v,k):(ent[k]||null);});return v;}
+  const BASE={};Object.keys(MODELO.nodos).forEach(function(k){const n=MODELO.nodos[k];if(n.k!=='c'&&n.b!==undefined)BASE[k]=Dec.parse(n.b);});
+  const V0=calcular(BASE);
+  const f0=function(d){return Dec.fmt(d,0);};
+  const P=function(s){return Dec.parse(s);};
+  // tipo: [cálculo, score, valida, describe, texto, experimento]
+  const T=[
+    ['FORMULA_INPUT','si','no','no','no','Un nodo es entrada de la fórmula de otro.','Costo de material +10 % (de 13,50 a 14,85)',function(){const e=Object.assign({},BASE);e['KPI.PROCUREMENT.MATERIAL_UNIT_COST']=P('14.85');return{v:calcular(e)};}],
+    ['ACCOUNT_COMPONENT','si','no','no','no','Una partida suma a su cuenta.','Partida Comercial del OPEX +10 %',function(){const e=Object.assign({},BASE);const id='FIN.COMMERCIAL';e[id]=Dec.mul(BASE[id],P('1.1'));return{v:calcular(e),id:id};}],
+    ['ESTIMATED_DRIVER','cond','no','no','no','Hipótesis con función y evidencia: calcula solo si está activada y validada. Aquí es una hipótesis, así que no calcula.','OTIF de 91 % a 96 %',function(){return{v:V0,sinFuncion:true};}],
+    ['SCORECARD_MEMBER','no','si','no','no','Un indicador pesa dentro de un grupo de score.','Peso de Volumen de 40 % a 30 %',function(){return{v:V0};}],
+    ['CONSTRAINS','no','no','si','no','Un umbral que un escenario no puede cruzar.','Precio neto de 50 a 30 (piso RC.01: 40)',function(){return{rechazo:true};}],
+    ['OWNED_BY','no','no','no','si','Quién responde del indicador.','Cambiar de dueño a Compras',function(){return{v:V0};}],
+    ['MEASURED_BY / EXECUTED_BY','no','no','no','si','Qué proceso mide o ejecuta.','Mover el indicador a otro proceso',function(){return{v:V0};}],
+    ['SUPPORTS / CORRELATED_WITH','no','no','no','si','Una dependencia o una correlación, sin función.','Precio neto +1 %: el churn no se mueve',function(){const e=Object.assign({},BASE);e['KPI.PRICING.NET_PRICE']=Dec.mul(BASE['KPI.PRICING.NET_PRICE'],P('1.01'));return{v:calcular(e),precio:true};}],
+    ['IMPROVES / EVIDENCED_BY','no','no','no','si','Qué iniciativa mejora un beneficio y con qué evidencia.','Registrar una evidencia nueva',function(){return{v:V0};}]
+  ];
+  const COL=['Calcula el EBITDA','Entra al score','Valida escenarios','Solo describe'];
+  let sel=0;
+  function pintar(){
+    let h='<div class="h"></div>'+COL.map(function(c){return'<div class="h">'+c+'</div>';}).join('');
+    T.forEach(function(t,i){
+      h+='<div class="t" role="button" tabindex="0" data-i="'+i+'" aria-pressed="'+(i===sel)+'">'+t[0]+'</div>';
+      for(let c=1;c<=4;c++){const v=t[c];h+='<div class="'+(v==='si'?'si':v==='cond'?'cond':'')+'">'+(v==='si'?'Sí':v==='cond'?'cond.':'—')+'</div>';}
+    });
+    q('#v17l2-m').innerHTML=h;
+    Array.prototype.forEach.call(q('#v17l2-m').querySelectorAll('.t'),function(el){
+      const f=function(){sel=parseInt(el.getAttribute('data-i'),10);pintar();vaciar();};
+      el.addEventListener('click',f);el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}});});
+    q('#v17l2-m').querySelector('.t[aria-pressed="true"]');
+  }
+  function celda(n,v,cl){return'<div class="v17l2-c'+(cl?' '+cl:'')+'"><b>'+n+'</b><span>'+v+'</span></div>';}
+  function vaciar(){
+    const t=T[sel];q('#v17l2-x').innerHTML='';
+    const dest=[];if(t[1]==='si')dest.push('el cálculo del EBITDA');else if(t[1]==='cond')dest.push('el cálculo, solo si se activa y valida');if(t[2]==='si')dest.push('el score');if(t[3]==='si')dest.push('la validación de escenarios');if(t[4]==='si')dest.push('la descripción: no calcula nada');
+    q('#v17l2-out').innerHTML='<b>'+t[0]+'</b>: '+t[5]+' Participa en: '+dest.join(', ')+'. Pulsa «Hacer el experimento» para ver '+t[6].toLowerCase()+'.';
+  }
+  function experimento(){
+    const t=T[sel],r=t[7]();let h,msg;
+    if(r.rechazo){
+      h=celda('Escenario','rechazado','mal')+celda('Código','CONSTRAINT_VIOLATION','mal')+celda('Restricción','RC.01: precio ≥ 40 (dura)','mal')+celda('EBITDA','sin cambio: '+f0(V0['FIN.EBITDA']),'');
+      msg='<b>Rechazado.</b> Con precio neto en 30 la restricción dura RC.01 (≥ 40) se viola: el motor devuelve <code>CONSTRAINT_VIOLATION</code> y el escenario no se acepta. La relación CONSTRAINS no calcula: valida.';
+    }else{
+      const e0=V0['FIN.EBITDA'],e1=r.v['FIN.EBITDA'],d=Dec.sub(e1,e0);
+      h=celda('EBITDA base',f0(e0),'')+celda('EBITDA con el cambio',f0(e1),Dec.isZero(d)?'':'cambia')+celda('Variación',(Dec.cmp(d,P('0'))>0?'+':'')+f0(d)+' USD',Dec.isZero(d)?'':'cambia')+celda('Churn',r.sinFuncion?'No cuantificado':Dec.fmt(Dec.mul(r.v['KPI.SERVICE.CHURN'],P('100')),1)+' %','');
+      if(Dec.isZero(d))msg='<b>El EBITDA no se movió ('+f0(e1)+').</b> '+t[0]+' '+(t[3]==='si'?'cambia el score, no el resultado financiero: ':t[4]==='si'?'solo describe: ':'')+'el motor no la usa en ninguna fórmula'+(r.sinFuncion?'; el churn queda «No cuantificado», porque no hay una función validada que lo calcule a partir del OTIF':'')+'.';
+      else msg='<b>El EBITDA cambió '+(Dec.cmp(d,P('0'))>0?'+':'')+f0(d)+' USD</b> (de '+f0(e0)+' a '+f0(e1)+'), porque '+t[0]+' sí está en una fórmula del cálculo.'+(r.precio?' Aquí el precio actúa por su fórmula de ingresos; el churn, que se correlaciona con el precio, no se mueve.':'');
+    }
+    q('#v17l2-x').innerHTML=h;q('#v17l2-out').innerHTML=msg;
+  }
+  q('#v17l2-exp').addEventListener('click',experimento);
+  q('#v17l2-rei').addEventListener('click',function(){sel=0;pintar();vaciar();});
+  pintar();vaciar();
+})();
+</script>
+</body>
+</html>

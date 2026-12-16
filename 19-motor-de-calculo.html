@@ -1,0 +1,1313 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El motor de cálculo · Árboles de valor: del indicador al EBITDA · Árboles de valor: del indicador al EBITDA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El árbol de inductores de valor (VDT, Value Driver Tree): cómo se conecta cada indicador de cada área con los ingresos, los costos y el EBITDA, qué fuentes y marcos lo sostienen (DuPont, gestión basada en valor, Balanced Scorecard, OKR, EPM, APQC, costeo ABC), las metodologías para construirlo, la matemática de pesos, sensibilidad y atribución, cómo repartir entre las áreas indicadores compartidos como el churn, las herramientas del mercado y una plataforma completa, EVI, con su modelo de datos, su motor de cálculo y sus agentes de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="motor-de-calculo">
+<header class="topbar"><a class="brand" href="index.html">Árboles de <b>valor</b>: del indicador al EBITDA</a><span class="eyebrow">Curso visual e interactivo · Empresas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 19 DE 23</span><h1>El motor de cálculo: un lenguaje de fórmulas seguro, el DAG y el decimal</h1><p class="lede">Cuando Sebastián Prieto baja el costo del material de 13,50 a 12,15 dólares, Valeria Saavedra espera una cifra que cuadre al centavo y que mañana, con los mismos datos, sea idéntica. Este capítulo abre el motor de EVI: fórmulas que son datos y no código, un orden de cálculo sin círculos, dinero en decimal y una fotografía del resultado que se puede reproducir y comprobar.</p><p class="descargas"><a href="19-motor-de-calculo.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>En Alimentos Ejemplo, Sebastián Prieto, gerente de compras, negocia el costo del material: de 13,50 a 12,15 dólares por unidad. Valeria Saavedra, directora financiera, pregunta cuánto sube el EBITDA. La respuesta tiene que ser una sola, exacta y repetible. El <a href="https://aaramirez.github.io/arboles-de-valor/17-evi-el-producto.html" target="_blank" rel="noopener">capítulo 17</a> mostró el producto y el <a href="https://aaramirez.github.io/arboles-de-valor/18-modelo-de-datos.html" target="_blank" rel="noopener">capítulo 18</a> el modelo de datos; ahora toca el motor de EVI (<i>Enterprise Value Intelligence</i>) que los calcula. Este capítulo es el dueño de tres ideas que el resto del curso solo cita: el <b>DSL</b> (<i>domain-specific language</i>, lenguaje específico de dominio) de fórmulas, el <b>DAG</b> (<i>directed acyclic graph</i>, grafo dirigido acíclico) de cálculo y el <b>decimal</b>.</p><p><i>Esta sección tiene código; si no programas, lee el primer párrafo y salta al laboratorio.</i> Los fragmentos son de <code>evi-ejemplo</code> (<code>evi/formulas.py</code>, <code>grafo.py</code>, <code>motor.py</code>, <code>unidades.py</code> y <code>escenarios.py</code>), recortados y sin cambios de lógica.</p></div></section>
+<section><h2>Por qué nunca <code>eval</code>: la fórmula como AST (<i>Abstract Syntax Tree</i>, árbol de sintaxis abstracta) con operadores permitidos</h2><div class="analogia"><b>Imagínalo así</b><p>Una fórmula de EVI es una receta escrita en una ficha, no un cocinero que improvisa. La receta dice «mezclar volumen con precio» y el motor es un cocinero que solo sabe diez verbos. Si alguien escribe en la ficha «abrir la caja fuerte», el cocinero no la abre: la ficha se rechaza porque ese verbo no existe. Ese vocabulario cerrado y propio de un oficio es el lenguaje de fórmulas que EVI define.</p></div><div class="prose"><p>La tentación de un programador es guardar la fórmula como texto, por ejemplo <code>"volumen * precio"</code>, y ejecutarla con la función <code>eval</code> del lenguaje. Es cómodo y es un agujero de seguridad: <code>eval</code> ejecuta <b>cualquier</b> código, y el modelo es un archivo que otra persona puede editar o importar. Un texto como <code>__import__("os").system(...)</code> dejaría de ser una fórmula para ser una orden al computador. Esta familia de fallos se llama <b>inyección de código</b> (<i>code injection</i>). La defensa es un vocabulario cerrado como el de la analogía: el DSL de EVI.</p><p>La salida es guardar la fórmula como un <b>árbol de sintaxis abstracta</b> (AST): un dato en <b>JSON</b> (<i>JavaScript Object Notation</i>, un formato de texto para guardar datos) con solo tres formas posibles.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># evi/formulas.py: las tres formas permitidas y los diez operadores</span>
+<span class="ln">{"const": "50", "unit": "USD/unit"}      # una constante, escrita como texto</span>
+<span class="ln">{"ref": "KPI.PRICING.NET_PRICE"}         # el valor de otro nodo</span>
+<span class="ln">{"op": "mul", "args": [ ..., ... ]}      # una operación sobre otras fórmulas</span>
+<span class="ln"></span>
+<span class="ln">OPERADORES = {</span>
+<span class="ln">    "add": (2, None), "sub": (2, None), "mul": (2, None), "div": (2, 2),</span>
+<span class="ln">    "neg": (1, 1), "abs": (1, 1), "min": (2, None), "max": (2, None),</span>
+<span class="ln">    "sum": (1, None), "clamp": (3, 3),</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Cada operador declara cuántos argumentos acepta (el máximo <code>None</code> significa «los que quieras»). Evaluar una fórmula es <b>recorrer el árbol</b>, y nada más: no hay forma de que un dato se convierta en una instrucción.</p></div><figure class="fig fig-esquema" id="19-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:960px" role="img" aria-label="De la fórmula al árbol de sintaxis. A la izquierda, dos fórmulas de Alimentos Ejemplo dibujadas como árboles: Ingresos es una multiplicación de Volumen y Precio neto, y Producción es una suma de una multiplicación y un fijo. A la derecha, las tres únicas formas permitidas: constante con unidad, referencia a un nodo y operación con argumentos, y los diez operadores. Abajo, una fórmula con un operador no permitido se rechaza con SCHEMA_INVALID.">
+  <defs><marker id="g191-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <text x="15.0" y="28.0" text-anchor="start" class="t t-b">Ingresos = Volumen × Precio neto</text>
+  <rect x="100.0" y="44.0" width="110.0" height="34.0" rx="10" class="c-enl"/>
+  <text x="155.0" y="65.5" text-anchor="middle" class="t t-b t-mono">mul</text>
+  <rect x="20.0" y="130.0" width="140.0" height="34.0" rx="10" class="c-red"/>
+  <text x="90.0" y="151.5" text-anchor="middle" class="t t-s t-mono">ref VOLUME</text>
+  <rect x="190.0" y="130.0" width="150.0" height="34.0" rx="10" class="c-red"/>
+  <text x="265.0" y="151.5" text-anchor="middle" class="t t-s t-mono">ref NET_PRICE</text>
+  <line x1="135.0" y1="80.0" x2="90.0" y2="128.0" class="ln" style="stroke-width:1.8" marker-end="url(#g191-muted)"/>
+  <line x1="175.0" y1="80.0" x2="250.0" y2="128.0" class="ln" style="stroke-width:1.8" marker-end="url(#g191-muted)"/>
+  <text x="15.0" y="218.0" text-anchor="start" class="t t-b">Producción = Volumen × Variable + Fijo</text>
+  <rect x="250.0" y="234.0" width="110.0" height="34.0" rx="10" class="c-enl"/>
+  <text x="305.0" y="255.5" text-anchor="middle" class="t t-b t-mono">add</text>
+  <rect x="120.0" y="320.0" width="110.0" height="34.0" rx="10" class="c-enl"/>
+  <text x="175.0" y="341.5" text-anchor="middle" class="t t-b t-mono">mul</text>
+  <rect x="300.0" y="320.0" width="200.0" height="34.0" rx="10" class="c-red"/>
+  <text x="400.0" y="341.5" text-anchor="middle" class="t t-s t-mono">ref PRODUCTION_FIXED</text>
+  <rect x="20.0" y="404.0" width="130.0" height="34.0" rx="10" class="c-red"/>
+  <text x="85.0" y="425.5" text-anchor="middle" class="t t-s t-mono">ref VOLUME</text>
+  <rect x="170.0" y="404.0" width="190.0" height="34.0" rx="10" class="c-red"/>
+  <text x="265.0" y="425.5" text-anchor="middle" class="t t-s t-mono">ref VARIABLE_UNIT_COST</text>
+  <line x1="290.0" y1="270.0" x2="190.0" y2="318.0" class="ln" style="stroke-width:1.8" marker-end="url(#g191-muted)"/>
+  <line x1="330.0" y1="270.0" x2="380.0" y2="318.0" class="ln" style="stroke-width:1.8" marker-end="url(#g191-muted)"/>
+  <line x1="150.0" y1="356.0" x2="85.0" y2="402.0" class="ln" style="stroke-width:1.8" marker-end="url(#g191-muted)"/>
+  <line x1="200.0" y1="356.0" x2="255.0" y2="402.0" class="ln" style="stroke-width:1.8" marker-end="url(#g191-muted)"/>
+  <rect x="540.0" y="20.0" width="405.0" height="244.0" rx="10" class="c-tra"/>
+  <text x="742.0" y="46.0" text-anchor="middle" class="t t-b">Tres formas, nada más</text>
+  <rect x="556" y="62" width="373" height="46" rx="8" class="caja"/>
+  <text x="568.0" y="81.0" text-anchor="start" class="t t-s t-mono">{"const": "50", "unit": "USD/unit"}</text>
+  <text x="568.0" y="98.0" text-anchor="start" class="t t-xs t-m" style="letter-spacing:0">una constante: decimal escrito como texto</text>
+  <rect x="556" y="120" width="373" height="46" rx="8" class="caja"/>
+  <text x="568.0" y="139.0" text-anchor="start" class="t t-s t-mono">{"ref": "KPI.PRICING.NET_PRICE"}</text>
+  <text x="568.0" y="156.0" text-anchor="start" class="t t-xs t-m" style="letter-spacing:0">el valor de otro nodo</text>
+  <rect x="556" y="178" width="373" height="46" rx="8" class="caja"/>
+  <text x="568.0" y="197.0" text-anchor="start" class="t t-s t-mono">{"op": "mul", "args": [ … ]}</text>
+  <text x="568.0" y="214.0" text-anchor="start" class="t t-xs t-m" style="letter-spacing:0">una operación sobre otras fórmulas</text>
+  <text x="556.0" y="248.0" text-anchor="start" class="t t-s t-mono k-tra">add  sub  mul  div  neg  abs  min  max  sum  clamp</text>
+  <rect x="540.0" y="290.0" width="405.0" height="118.0" rx="10" class="c-apl" stroke-dasharray="5 4"/>
+  <text x="742.5" y="329.5" text-anchor="middle" class="t t-b">Todo lo demás se rechaza</text>
+  <text x="742.5" y="345.5" text-anchor="middle" class="t t-s t-mono">{"op": "__import__", "args": [ … ]}</text>
+  <text x="742.5" y="361.5" text-anchor="middle" class="t t-s t-mono">{"eval": "print(1)"}</text>
+  <text x="742.5" y="377.5" text-anchor="middle" class="t t-s t-mono">→ SCHEMA_INVALID: nunca se ejecuta, se lee como dato</text>
+</svg></div><figcaption><b>De la fórmula al árbol.</b> Ingresos es una multiplicación de Volumen y Precio neto; Producción es una suma de un producto y un costo fijo. A la derecha, las tres formas permitidas (constante, referencia, operación) y los diez operadores.</figcaption></figure><div class="prose"><p>El validador comprueba la <b>forma</b> antes de mirar unidades o valores, y pone límites: 12 niveles de profundidad y 200 nodos por fórmula, para que una fórmula gigante no agote el computador.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def _validar(nodo, profundidad, errores, contador):</span>
+<span class="ln">    ...</span>
+<span class="ln">    if "const" in nodo:   _validar_constante(...)</span>
+<span class="ln">    elif "ref" in nodo:   ...</span>
+<span class="ln">    elif "op" in nodo:    _validar_operacion(...)</span>
+<span class="ln">    else:</span>
+<span class="ln">        errores.append(ErrorEVI("SCHEMA_INVALID",</span>
+<span class="ln">            f"clave no permitida en la fórmula: {sorted(claves)}"))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Y las constantes se escriben como <b>texto</b> (<code>"13.50"</code>, no <code>13.5</code>): ya verás por qué en la sección del decimal. Con un nombre de operador raro, el resultado es un rechazo, no una ejecución:</p></div><div class="lab" id="19-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Evaluador de fórmulas</h3></div><p class="hint">Arma una fórmula con un operador y dos o tres argumentos (nodos del modelo, constantes o una sub-fórmula). Mira su árbol en JSON, su lectura, su unidad y su valor exacto. Después provoca los errores: elige el operador <code>__import__</code>, suma dólares con unidades, o divide entre cero.</p><style>
+[id="19-lab-1"] .v19l1-b{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;align-items:start}
+[id="19-lab-1"] .v19l1-b label{display:grid;gap:4px;font:600 .8rem var(--f-display);color:var(--muted)}
+[id="19-lab-1"] .v19l1-sub{border:1.5px dashed var(--line);border-radius:8px;padding:8px;display:grid;gap:6px;background:var(--paper)}
+[id="19-lab-1"] .v19l1-sub label{font-weight:500}
+[id="19-lab-1"] .v19l1-pre{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:500 .76rem/1.5 var(--f-mono);overflow-x:auto;white-space:pre;color:var(--ink);max-height:260px}
+[id="19-lab-1"] .v19l1-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+[id="19-lab-1"] .v19l1-c{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:8px 10px;min-width:0}
+[id="19-lab-1"] .v19l1-c b{display:block;font:700 .66rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+[id="19-lab-1"] .v19l1-c span{font:600 .9rem var(--f-mono);color:var(--ink);word-break:break-word}
+[id="19-lab-1"] .v19l1-c.mal{border-color:var(--warm);background:var(--warm-soft)}
+[id="19-lab-1"] .v19l1-c.mal span{color:var(--warm)}
+[id="19-lab-1"] .v19l1-c.bien{border-color:var(--good);background:var(--good-soft)}
+[id="19-lab-1"] .v19l1-c.bien span{color:var(--good)}
+</style>
+<div class="btns" id="v19l1-pre" role="group" aria-label="Fórmulas de ejemplo"></div>
+<div class="v19l1-b" id="v19l1-b"></div>
+<div class="v19l1-res">
+  <div class="v19l1-c" id="v19l1-cu"><b>Unidad</b><span></span></div>
+  <div class="v19l1-c" id="v19l1-cv"><b>Valor (decimal exacto)</b><span></span></div>
+  <div class="v19l1-c" id="v19l1-cf"><b>El mismo cálculo con float</b><span></span></div>
+  <div class="v19l1-c" id="v19l1-ce"><b>Estado</b><span></span></div>
+</div>
+<pre class="v19l1-pre" id="v19l1-ast" aria-label="Árbol de sintaxis de la fórmula, en JSON"></pre>
+<div class="readout texto" aria-live="polite"><span id="v19l1-out"></span></div>
+<p class="hint">El orden de comprobación es el del motor: primero la <b>forma</b> del árbol (<code>validar_ast</code>), después las <b>unidades</b> (<code>unidad_de</code>) y al final el <b>valor</b> (<code>evaluar</code>). Nada de esto ejecuta código: la fórmula es un dato que se recorre. Los valores son los de la base de Alimentos Ejemplo; «Volumen», «Ingresos», «COGS», «OPEX» y «EBITDA» son nodos calculados.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Intenta colar código en una fórmula</h3></div><p>Vas a ver cómo el motor rechaza una fórmula disfrazada de código y cómo detecta unidades que no cuadran y una división por cero. Necesitas el proyecto <code>evi-ejemplo</code> preparado como en el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a>. Corre el comando desde la carpeta <code>evi-ejemplo</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m cap19.formulas_a_prueba</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m cap19.formulas_a_prueba</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira el resultado de las dos fórmulas disfrazadas (<code>__import__</code> y <code>eval</code>).</span></li><li><span>Mira qué pasa al sumar USD con unidades.</span></li><li><span>Mira las dos últimas: una división entre cero y una división entre unidades que sale bien.</span></li></ol><p><b>Qué observar:</b> que las fórmulas disfrazadas terminan en <code>SCHEMA_INVALID</code> sin ejecutar nada, que la suma de unidades distintas da <code>UNIT_MISMATCH</code> sin calcular, y que dividir entre cero da <code>DIV_ZERO</code> pero la unidad (USD/unit) sí se conoce.</p></div></section>
+<section><h2>Unidades y dimensiones: no sumar dólares con kilos ni una tasa mensual con un importe anual</h2><div class="prose"><p>Una cifra sin unidad es una trampa. Sumar 100.000.000 de dólares con 2.000.000 de unidades no tiene sentido, aunque las dos sean números. En física se resuelve con <b>análisis dimensional</b>; EVI lo hace igual: cada nodo y cada constante tienen unidad, y el motor la <b>calcula</b> para cada fórmula.</p><p>Una unidad es un conjunto de unidades base con exponentes. <code>USD/unit</code> es dólares a la uno y unidades a la menos uno. Multiplicar <b>suma</b> los exponentes y dividir los <b>resta</b>, y lo que queda en cero se cancela:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># evi/unidades.py</span>
+<span class="ln">@dataclass(frozen=True)</span>
+<span class="ln">class Unidad:</span>
+<span class="ln">    factores: tuple = ()          # ((base, exponente), ...) sin ceros</span>
+<span class="ln"></span>
+<span class="ln">def _combinar(a, b, signo):       # signo = 1 multiplica, -1 divide</span>
+<span class="ln">    exponentes = dict(a.factores)</span>
+<span class="ln">    for base, exp in b.factores:</span>
+<span class="ln">        exponentes[base] = exponentes.get(base, 0) + signo * exp</span>
+<span class="ln">    return Unidad(tuple(sorted((b, e) for b, e in exponentes.items() if e != 0)))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La regla de oro: <b>multiplicar y dividir combinan unidades; sumar y restar las exigen iguales.</b></p></div><figure class="fig fig-esquema" id="19-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 440" style="min-width:960px" role="img" aria-label="El álgebra de unidades. Primera fila: clientes por pedidos por cliente por unidades por pedido da unidades, porque clientes se cancela con clientes y pedidos se cancela con pedidos. Segunda fila: unidades por dólares por unidad da dólares. Tercera fila: sumar dólares con unidades no es posible y el motor responde UNIT_MISMATCH. Cuarta fila: dividir dólares entre unidades da dólares por unidad.">
+  <defs></defs>
+  <rect x="20" y="20" width="130" height="64" rx="10" class="c-red"/>
+  <text x="85.0" y="57.0" text-anchor="middle" class="t t-b t-mono t-s">customer</text>
+  <text x="165.0" y="58.0" text-anchor="middle" class="t t-b">×</text>
+  <rect x="185" y="20" width="130" height="64" rx="10" class="c-tra"/>
+  <text x="250.0" y="46.0" text-anchor="middle" class="t t-b t-mono t-s">order</text>
+  <line x1="199" y1="52" x2="301" y2="52" class="ln" style="stroke-width:1.4"/>
+  <text x="250.0" y="70.0" text-anchor="middle" class="t t-b t-mono t-s">customer</text>
+  <text x="330.0" y="58.0" text-anchor="middle" class="t t-b">×</text>
+  <rect x="350" y="20" width="130" height="64" rx="10" class="c-enl"/>
+  <text x="415.0" y="46.0" text-anchor="middle" class="t t-b t-mono t-s">unit</text>
+  <line x1="364" y1="52" x2="466" y2="52" class="ln" style="stroke-width:1.4"/>
+  <text x="415.0" y="70.0" text-anchor="middle" class="t t-b t-mono t-s">order</text>
+  <text x="495.0" y="58.0" text-anchor="middle" class="t t-b">=</text>
+  <rect x="515" y="20" width="130" height="64" rx="10" class="c-enl"/>
+  <text x="580.0" y="57.0" text-anchor="middle" class="t t-b t-mono t-s">unit</text>
+  <path d="M85 86 C85 120 250 120 250 86" class="ln" style="stroke:var(--c-apl);stroke-width:1.6;stroke-dasharray:4 3"/>
+  <path d="M250 86 C250 120 415 120 415 86" class="ln" style="stroke:var(--c-apl);stroke-width:1.6;stroke-dasharray:4 3"/>
+  <text x="168.0" y="132.0" text-anchor="middle" class="t t-xs k-apl">customer se cancela</text>
+  <text x="333.0" y="132.0" text-anchor="middle" class="t t-xs k-apl">order se cancela</text>
+  <text x="680.0" y="48.0" text-anchor="start" class="t t-s">Clientes × pedidos por cliente × unidades por pedido</text>
+  <text x="680.0" y="66.0" text-anchor="start" class="t t-s t-b">= unidades vendidas</text>
+  <rect x="20" y="170" width="130" height="64" rx="10" class="c-enl"/>
+  <text x="85.0" y="207.0" text-anchor="middle" class="t t-b t-mono t-s">unit</text>
+  <text x="165.0" y="208.0" text-anchor="middle" class="t t-b">×</text>
+  <rect x="185" y="170" width="130" height="64" rx="10" class="c-fis"/>
+  <text x="250.0" y="196.0" text-anchor="middle" class="t t-b t-mono t-s">USD</text>
+  <line x1="199" y1="202" x2="301" y2="202" class="ln" style="stroke-width:1.4"/>
+  <text x="250.0" y="220.0" text-anchor="middle" class="t t-b t-mono t-s">unit</text>
+  <text x="330.0" y="208.0" text-anchor="middle" class="t t-b">=</text>
+  <rect x="350" y="170" width="130" height="64" rx="10" class="c-fis"/>
+  <text x="415.0" y="207.0" text-anchor="middle" class="t t-b t-mono t-s">USD</text>
+  <text x="500.0" y="198.0" text-anchor="start" class="t t-s">Volumen × Precio neto</text>
+  <text x="500.0" y="216.0" text-anchor="start" class="t t-s t-b">= ingresos en dólares</text>
+  <rect x="20" y="270" width="130" height="64" rx="10" class="c-fis"/>
+  <text x="85.0" y="307.0" text-anchor="middle" class="t t-b t-mono t-s">USD</text>
+  <text x="165.0" y="308.0" text-anchor="middle" class="t t-b">+</text>
+  <rect x="185" y="270" width="130" height="64" rx="10" class="c-enl"/>
+  <text x="250.0" y="307.0" text-anchor="middle" class="t t-b t-mono t-s">unit</text>
+  <text x="330.0" y="308.0" text-anchor="middle" class="t t-b">→</text>
+  <rect x="350.0" y="270.0" width="330.0" height="64.0" rx="10" class="c-apl" stroke-dasharray="5 4"/>
+  <text x="515.0" y="298.5" text-anchor="middle" class="t t-b">UNIT_MISMATCH</text>
+  <text x="515.0" y="314.5" text-anchor="middle" class="t t-s">no se pueden combinar USD con unit</text>
+  <text x="700.0" y="308.0" text-anchor="start" class="t t-s">no se suman dólares con unidades</text>
+  <rect x="20" y="360" width="130" height="64" rx="10" class="c-fis"/>
+  <text x="85.0" y="397.0" text-anchor="middle" class="t t-b t-mono t-s">USD</text>
+  <text x="165.0" y="398.0" text-anchor="middle" class="t t-b">÷</text>
+  <rect x="185" y="360" width="130" height="64" rx="10" class="c-enl"/>
+  <text x="250.0" y="397.0" text-anchor="middle" class="t t-b t-mono t-s">unit</text>
+  <text x="330.0" y="398.0" text-anchor="middle" class="t t-b">=</text>
+  <rect x="350" y="360" width="130" height="64" rx="10" class="c-fis"/>
+  <text x="415.0" y="386.0" text-anchor="middle" class="t t-b t-mono t-s">USD</text>
+  <line x1="364" y1="392" x2="466" y2="392" class="ln" style="stroke-width:1.4"/>
+  <text x="415.0" y="410.0" text-anchor="middle" class="t t-b t-mono t-s">unit</text>
+  <text x="500.0" y="388.0" text-anchor="start" class="t t-s">Dividir sí se puede: da un precio unitario</text>
+  <text x="500.0" y="406.0" text-anchor="start" class="t t-s t-b">Sumar y restar exigen la misma unidad</text>
+</svg></div><figcaption><b>El álgebra de unidades.</b> Clientes × pedidos por cliente × unidades por pedido da unidades: clientes se cancela con clientes y pedidos con pedidos. Sumar USD con unidades es un error de unidad; dividir USD entre USD por unidad da unidades.</figcaption></figure><div class="prose"><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def unidad_de(ast, unidades_de_nodos):</span>
+<span class="ln">    ...</span>
+<span class="ln">    if op in ("mul", "div"):</span>
+<span class="ln">        resultado = unidades[0]</span>
+<span class="ln">        for u in unidades[1:]:</span>
+<span class="ln">            resultado = resultado * u if op == "mul" else resultado / u</span>
+<span class="ln">        return resultado</span>
+<span class="ln">    resultado = unidades[0]</span>
+<span class="ln">    for u in unidades[1:]:</span>
+<span class="ln">        exigir_iguales(resultado, u, texto_de(ast))   # UNIT_MISMATCH si no</span>
+<span class="ln">    return resultado</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La comprobación ocurre al <b>validar el modelo</b>, antes de calcular. Un error de unidades se encuentra una vez, en el escritorio del analista, no el día del cierre. Es el mismo principio de los tipos estáticos en los lenguajes de programación (ver el curso <a href="https://aaramirez.github.io/typescript/" target="_blank" rel="noopener">«TypeScript»</a>), aplicado a la contabilidad. Y evita el error clásico del capítulo <a href="https://aaramirez.github.io/arboles-de-valor/03-descomponer-sin-trampas.html" target="_blank" rel="noopener">«Descomponer sin trampas»</a>: mezclar una tasa mensual con un importe anual.</p></div></section>
+<section><h2>El DAG y el orden topológico de Kahn; detectar un ciclo</h2><div class="prose"><p>Las fórmulas se necesitan unas a otras: el EBITDA necesita Ingresos, COGS y OPEX; Ingresos necesita Volumen y Precio; Volumen necesita clientes, frecuencia y unidades por pedido. Esas dependencias forman un grafo dirigido, y para calcular hay una condición: <b>no puede haber círculos</b>. Si A necesita a B y B necesita a A, ninguno puede calcularse primero. Un grafo dirigido sin ciclos es un <b>DAG</b>.</p><p>Lo notable es de dónde salen las aristas: <b>no se dibujan a mano, salen de las fórmulas</b>. Cada <code>{"ref": ...}</code> dentro de una fórmula es una flecha. Por eso el grafo de cálculo y las fórmulas nunca pueden contradecirse.</p></div><figure class="fig fig-mapa" id="19-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:960px" role="img" aria-label="El grafo de cálculo de Alimentos Ejemplo para ingresos y COGS, de izquierda a derecha. Diez entradas, el volumen vendido que sale de tres de ellas, cuatro partidas intermedias, COGS y EBITDA. Las flechas van de cada entrada de una fórmula hacia el resultado. En naranja, el camino de propagación de un cambio en el costo de material: materiales, COGS y EBITDA. El grafo no tiene ciclos, por eso existe un orden de cálculo.">
+  <defs><marker id="g193-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g193-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+  <text x="115.0" y="24.0" text-anchor="middle" class="t t-s t-b t-m">Entradas (se editan)</text>
+  <text x="545.0" y="24.0" text-anchor="middle" class="t t-s t-b t-m">Calculados (cada uno, por su fórmula)</text>
+  <path d="M210.0 58.0 C240.0 58.0 240.0 188.0 270.0 188.0" class="ln" style="stroke-width:1.3" marker-end="url(#g193-muted)"/>
+  <path d="M210.0 98.0 C240.0 98.0 240.0 188.0 270.0 188.0" class="ln" style="stroke-width:1.3" marker-end="url(#g193-muted)"/>
+  <path d="M210.0 138.0 C240.0 138.0 240.0 188.0 270.0 188.0" class="ln" style="stroke-width:1.3" marker-end="url(#g193-muted)"/>
+  <path d="M420.0 188.0 C445.0 188.0 445.0 60.0 470.0 60.0" class="ln" style="stroke-width:1.3" marker-end="url(#g193-muted)"/>
+  <path d="M210.0 178.0 C340.0 178.0 340.0 60.0 470.0 60.0" class="ln" style="stroke-width:1.3" marker-end="url(#g193-muted)"/>
+  <path d="M420.0 188.0 C445.0 188.0 445.0 168.0 470.0 168.0" class="ln" style="stroke-width:1.3" marker-end="url(#g193-muted)"/>
+  <path d="M210.0 218.0 H488.0 Q500.0 218.0 500.0 206.0 V187.0" class="ln" style="stroke-width:2.6;stroke:var(--warm)" marker-end="url(#g193-warm)"/>
+  <path d="M420.0 188.0 C445.0 188.0 445.0 276.0 470.0 276.0" class="ln" style="stroke-width:1.3" marker-end="url(#g193-muted)"/>
+  <path d="M210.0 258.0 C340.0 258.0 340.0 276.0 470.0 276.0" class="ln" style="stroke-width:1.3" marker-end="url(#g193-muted)"/>
+  <path d="M210.0 298.0 C340.0 298.0 340.0 276.0 470.0 276.0" class="ln" style="stroke-width:1.3" marker-end="url(#g193-muted)"/>
+  <path d="M420.0 188.0 C445.0 188.0 445.0 384.0 470.0 384.0" class="ln" style="stroke-width:1.3" marker-end="url(#g193-muted)"/>
+  <path d="M210.0 338.0 C340.0 338.0 340.0 384.0 470.0 384.0" class="ln" style="stroke-width:1.3" marker-end="url(#g193-muted)"/>
+  <path d="M210.0 378.0 C340.0 378.0 340.0 384.0 470.0 384.0" class="ln" style="stroke-width:1.3" marker-end="url(#g193-muted)"/>
+  <path d="M620.0 168.0 C642.5 168.0 642.5 226.0 665.0 226.0" class="ln" style="stroke-width:2.6;stroke:var(--warm)" marker-end="url(#g193-warm)"/>
+  <path d="M620.0 276.0 C642.5 276.0 642.5 226.0 665.0 226.0" class="ln" style="stroke-width:1.3" marker-end="url(#g193-muted)"/>
+  <path d="M620.0 384.0 C642.5 384.0 642.5 226.0 665.0 226.0" class="ln" style="stroke-width:1.3" marker-end="url(#g193-muted)"/>
+  <path d="M620.0 60.0 C717.5 60.0 717.5 60.0 815.0 60.0" class="ln" style="stroke-width:1.3" marker-end="url(#g193-muted)"/>
+  <path d="M795.0 226.0 C805.0 226.0 805.0 60.0 815.0 60.0" class="ln" style="stroke-width:2.6;stroke:var(--warm)" marker-end="url(#g193-warm)"/>
+  <path d="M815.0 348.0 C815.0 348.0 815.0 60.0 815.0 60.0" class="ln" style="stroke-width:1.3" marker-end="url(#g193-muted)"/>
+  <rect x="20.0" y="42.0" width="190.0" height="32.0" rx="8" class="c-red"/>
+  <text x="115.0" y="62.5" text-anchor="middle" class="t t-s t-b">Clientes activos</text>
+  <rect x="20.0" y="82.0" width="190.0" height="32.0" rx="8" class="c-red"/>
+  <text x="115.0" y="102.5" text-anchor="middle" class="t t-s t-b">Frecuencia de compra</text>
+  <rect x="20.0" y="122.0" width="190.0" height="32.0" rx="8" class="c-red"/>
+  <text x="115.0" y="142.5" text-anchor="middle" class="t t-s t-b">Unidades por pedido</text>
+  <rect x="20.0" y="162.0" width="190.0" height="32.0" rx="8" class="c-red"/>
+  <text x="115.0" y="182.5" text-anchor="middle" class="t t-s t-b">Precio neto</text>
+  <rect x="20.0" y="202.0" width="190.0" height="32.0" rx="8" class="c-fis"/>
+  <text x="115.0" y="222.5" text-anchor="middle" class="t t-s t-b">Costo de material</text>
+  <rect x="20.0" y="242.0" width="190.0" height="32.0" rx="8" class="c-red"/>
+  <text x="115.0" y="262.5" text-anchor="middle" class="t t-s t-b">Variable producción</text>
+  <rect x="20.0" y="282.0" width="190.0" height="32.0" rx="8" class="c-red"/>
+  <text x="115.0" y="302.5" text-anchor="middle" class="t t-s t-b">Fijo de producción</text>
+  <rect x="20.0" y="322.0" width="190.0" height="32.0" rx="8" class="c-red"/>
+  <text x="115.0" y="342.5" text-anchor="middle" class="t t-s t-b">Variable logística</text>
+  <rect x="20.0" y="362.0" width="190.0" height="32.0" rx="8" class="c-red"/>
+  <text x="115.0" y="382.5" text-anchor="middle" class="t t-s t-b">Fijo logístico</text>
+  <rect x="270.0" y="170.0" width="150.0" height="36.0" rx="8" class="c-enl"/>
+  <text x="345.0" y="192.5" text-anchor="middle" class="t t-s t-b">Volumen vendido</text>
+  <rect x="470.0" y="42.0" width="150.0" height="36.0" rx="8" class="c-enl"/>
+  <text x="545.0" y="64.5" text-anchor="middle" class="t t-s t-b">Ingresos</text>
+  <rect x="470.0" y="150.0" width="150.0" height="36.0" rx="8" class="c-fis"/>
+  <text x="545.0" y="172.5" text-anchor="middle" class="t t-s t-b">Materiales</text>
+  <rect x="470.0" y="258.0" width="150.0" height="36.0" rx="8" class="c-enl"/>
+  <text x="545.0" y="280.5" text-anchor="middle" class="t t-s t-b">Producción</text>
+  <rect x="470.0" y="366.0" width="150.0" height="36.0" rx="8" class="c-enl"/>
+  <text x="545.0" y="388.5" text-anchor="middle" class="t t-s t-b">Logística directa</text>
+  <rect x="665.0" y="208.0" width="130.0" height="36.0" rx="8" class="c-fis"/>
+  <text x="730.0" y="230.5" text-anchor="middle" class="t t-s t-b">COGS</text>
+  <rect x="815.0" y="42.0" width="130.0" height="36.0" rx="8" class="c-fis"/>
+  <text x="880.0" y="64.5" text-anchor="middle" class="t t-s t-b">EBITDA</text>
+  <rect x="665.0" y="330.0" width="150.0" height="36.0" rx="8" class="c-red"/>
+  <text x="740.0" y="352.5" text-anchor="middle" class="t t-s t-b">OPEX (siete partidas)</text>
+  <text x="15.0" y="462.0" text-anchor="start" class="t t-s t-m">Simplificación: las siete partidas del OPEX se pliegan en un nodo; el modelo completo tiene 38 nodos.</text>
+</svg></div><figcaption><b>El DAG de ingresos y COGS de Alimentos Ejemplo.</b> Diez entradas a la izquierda, el volumen vendido que sale de tres de ellas, cuatro partidas intermedias, COGS y EBITDA a la derecha. El camino del costo de material está en naranja. (Las siete partidas de OPEX se pliegan en un solo nodo.)</figcaption></figure><div class="prose"><p>El orden de cálculo es un <b>orden topológico</b> (<i>topological sort</i>: una fila en la que cada nodo aparece después de todo lo que necesita), y se obtiene con el <b>algoritmo de Kahn</b>, un método de 1962. Piensa en armar una pizza: no puedes hornear antes de poner la salsa. El algoritmo cuenta, por cada nodo, cuántas dependencias le <b>faltan</b>; los que no esperan a nadie están listos. Saca uno, lo anota, y les resta una espera a los que lo usaban; quienes llegan a cero pasan a la cola.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># evi/grafo.py (recortado)</span>
+<span class="ln">def orden_topologico(deps, con_pasos=False):</span>
+<span class="ln">    faltan = {n: len(set(d)) for n, d in deps.items()}</span>
+<span class="ln">    ...</span>
+<span class="ln">    listos = sorted(n for n, c in faltan.items() if c == 0)</span>
+<span class="ln">    orden = []</span>
+<span class="ln">    while listos:</span>
+<span class="ln">        nodo = listos.pop(0)                   # el de menor ID: determinista</span>
+<span class="ln">        orden.append(nodo)</span>
+<span class="ln">        liberados = []</span>
+<span class="ln">        for dependiente in sorted(usado_por[nodo]):</span>
+<span class="ln">            faltan[dependiente] -= 1</span>
+<span class="ln">            if faltan[dependiente] == 0:</span>
+<span class="ln">                liberados.append(dependiente)</span>
+<span class="ln">        listos = sorted(listos + liberados)</span>
+<span class="ln">    if len(orden) &lt; len(deps):                 # sobraron nodos: hay un ciclo</span>
+<span class="ln">        ruta = _buscar_ciclo(deps, ...)</span>
+<span class="ln">        raise ErrorEVI("CYCLE", "ciclo de cálculo: " + " → ".join(ruta), ruta=ruta)</span>
+<span class="ln">    return orden, pasos</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Dos detalles de diseño. Primero, la cola se ordena por ID: con el mismo modelo, el orden es <b>siempre el mismo</b>, que es lo que permite reproducir el <b>hash</b> (la huella digital de las entradas, que verás al final del capítulo). Segundo, si la cola se vacía y quedan nodos, esos nodos esperan unos a otros: hay un ciclo, y el motor busca su ruta con una pasada en profundidad para decirte exactamente cuál es.</p></div><figure class="fig fig-flujo" id="19-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:960px" role="img" aria-label="El orden topológico de Kahn paso a paso. A la izquierda, un grafo reducido de cinco nodos: precio, clientes y frecuencia alimentan volumen e ingresos. A la derecha, una tabla con cada paso: sale de la cola un nodo sin pendientes, se anota en el orden y libera a los que lo esperaban. Los cinco pasos dan el orden precio, clientes, frecuencia, volumen e ingresos. Abajo, un ciclo de dos nodos: la cola empieza vacía, no sale nadie y el motor responde CYCLE con la ruta.">
+  <defs><marker id="g194-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="g194-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <text x="15.0" y="22.0" text-anchor="start" class="t t-b">Grafo reducido</text>
+  <line x1="141.0" y1="129.0" x2="187.0" y2="151.0" class="ln" style="stroke-width:1.8" marker-end="url(#g194-muted)"/>
+  <line x1="141.0" y1="185.0" x2="187.0" y2="163.0" class="ln" style="stroke-width:1.8" marker-end="url(#g194-muted)"/>
+  <line x1="242.5" y1="139.0" x2="242.5" y2="73.0" class="ln" style="stroke-width:1.8" marker-end="url(#g194-muted)"/>
+  <line x1="141.0" y1="53.0" x2="187.0" y2="53.0" class="ln" style="stroke-width:1.8" marker-end="url(#g194-muted)"/>
+  <rect x="15.0" y="36.0" width="125.0" height="34.0" rx="8" class="c-red"/>
+  <text x="77.5" y="57.5" text-anchor="middle" class="t t-s t-b">Precio neto</text>
+  <rect x="15.0" y="112.0" width="125.0" height="34.0" rx="8" class="c-red"/>
+  <text x="77.5" y="133.5" text-anchor="middle" class="t t-s t-b">Clientes activos</text>
+  <rect x="15.0" y="168.0" width="125.0" height="34.0" rx="8" class="c-red"/>
+  <text x="77.5" y="189.5" text-anchor="middle" class="t t-s t-b">Frecuencia</text>
+  <rect x="190.0" y="140.0" width="105.0" height="34.0" rx="8" class="c-enl"/>
+  <text x="242.5" y="161.5" text-anchor="middle" class="t t-s t-b">Volumen</text>
+  <rect x="190.0" y="36.0" width="105.0" height="34.0" rx="8" class="c-enl"/>
+  <text x="242.5" y="57.5" text-anchor="middle" class="t t-s t-b">Ingresos</text>
+  <text x="330.0" y="22.0" text-anchor="start" class="t t-s">Cola inicial (nodos que no esperan a nadie): Precio neto, Clientes activos, Frecuencia</text>
+  <rect x="326" y="34" width="619" height="30" rx="6" class="caja"/>
+  <text x="336.0" y="54.0" text-anchor="start" class="t t-s t-b">Paso</text>
+  <text x="386.0" y="54.0" text-anchor="start" class="t t-s t-b">Sale</text>
+  <text x="516.0" y="54.0" text-anchor="start" class="t t-s t-b">Libera</text>
+  <text x="646.0" y="54.0" text-anchor="start" class="t t-s t-b">Cola después</text>
+  <rect x="326" y="70" width="619" height="30" rx="6" class="caja" style="fill-opacity:.5"/>
+  <text x="336.0" y="90.0" text-anchor="start" class="t t-s t-b">1</text>
+  <text x="386.0" y="90.0" text-anchor="start" class="t t-s">Precio neto</text>
+  <text x="516.0" y="90.0" text-anchor="start" class="t t-s">—</text>
+  <text x="646.0" y="90.0" text-anchor="start" class="t t-s">Clientes activos, Frecuencia</text>
+  <rect x="326" y="104" width="619" height="30" rx="6" class="caja" style="fill-opacity:.5"/>
+  <text x="336.0" y="124.0" text-anchor="start" class="t t-s t-b">2</text>
+  <text x="386.0" y="124.0" text-anchor="start" class="t t-s">Clientes activos</text>
+  <text x="516.0" y="124.0" text-anchor="start" class="t t-s">—</text>
+  <text x="646.0" y="124.0" text-anchor="start" class="t t-s">Frecuencia</text>
+  <rect x="326" y="138" width="619" height="30" rx="6" class="caja" style="fill-opacity:.5"/>
+  <text x="336.0" y="158.0" text-anchor="start" class="t t-s t-b">3</text>
+  <text x="386.0" y="158.0" text-anchor="start" class="t t-s">Frecuencia</text>
+  <text x="516.0" y="158.0" text-anchor="start" class="t t-s">Volumen</text>
+  <text x="646.0" y="158.0" text-anchor="start" class="t t-s">Volumen</text>
+  <rect x="326" y="172" width="619" height="30" rx="6" class="caja" style="fill-opacity:.5"/>
+  <text x="336.0" y="192.0" text-anchor="start" class="t t-s t-b">4</text>
+  <text x="386.0" y="192.0" text-anchor="start" class="t t-s">Volumen</text>
+  <text x="516.0" y="192.0" text-anchor="start" class="t t-s">Ingresos</text>
+  <text x="646.0" y="192.0" text-anchor="start" class="t t-s">Ingresos</text>
+  <rect x="326" y="206" width="619" height="30" rx="6" class="c-enl" style="fill-opacity:.5"/>
+  <text x="336.0" y="226.0" text-anchor="start" class="t t-s t-b">5</text>
+  <text x="386.0" y="226.0" text-anchor="start" class="t t-s">Ingresos</text>
+  <text x="516.0" y="226.0" text-anchor="start" class="t t-s">—</text>
+  <text x="646.0" y="226.0" text-anchor="start" class="t t-s">vacía</text>
+  <text x="330.0" y="262.0" text-anchor="start" class="t t-s t-b">Orden de cálculo: Precio neto, Clientes activos, Frecuencia, Volumen, Ingresos</text>
+  <line x1="15" y1="290" x2="945" y2="290" class="vida"/>
+  <text x="15.0" y="318.0" text-anchor="start" class="t t-b">Un ciclo: X.A y X.B se esperan entre sí</text>
+  <rect x="15.0" y="340.0" width="110.0" height="34.0" rx="8" class="c-apl"/>
+  <text x="70.0" y="361.5" text-anchor="middle" class="t t-s t-b t-mono">X.A</text>
+  <rect x="190.0" y="340.0" width="110.0" height="34.0" rx="8" class="c-apl"/>
+  <text x="245.0" y="361.5" text-anchor="middle" class="t t-s t-b t-mono">X.B</text>
+  <line x1="127.0" y1="351.0" x2="188.0" y2="351.0" class="ln" style="stroke-width:1.8;stroke:var(--c-apl)" marker-end="url(#g194-apl)"/>
+  <line x1="188.0" y1="366.0" x2="127.0" y2="366.0" class="ln" style="stroke-width:1.8;stroke:var(--c-apl)" marker-end="url(#g194-apl)"/>
+  <text x="330.0" y="352.0" text-anchor="start" class="t t-s">Cola inicial: vacía. Nadie está listo, no sale ningún nodo.</text>
+  <text x="330.0" y="372.0" text-anchor="start" class="t t-s">Quedan 2 nodos sin ordenar: el motor busca la ruta con una pasada en profundidad.</text>
+  <rect x="15.0" y="400.0" width="930.0" height="50.0" rx="10" class="c-apl" stroke-dasharray="5 4"/>
+  <text x="480.0" y="429.5" text-anchor="middle" class="t t-b t-mono">CYCLE · ciclo de cálculo: X.A → X.B → X.A</text>
+</svg></div><figcaption><b>Kahn paso a paso.</b> A la izquierda, un grafo reducido de cinco nodos; a la derecha, la tabla de cada paso con la cola, el nodo que sale y los que libera. Abajo, el mismo método sobre un ciclo (X.A y X.B): la cola se vacía con nodos sin ordenar.</figcaption></figure><div class="lab" id="19-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Orden topológico</h3></div><p class="hint">Recorre el grafo de ingresos y COGS con Kahn, paso a paso o en automático. Mira la cola y qué nodos libera cada paso. Después agrega una dependencia que cierra un ciclo (clientes pasa a depender de ingresos) y mira dónde se atasca el algoritmo. Prueba también el vínculo descriptivo, que no entra al DAG.</p><style>
+[id="19-lab-2"] .v19l2-w{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+[id="19-lab-2"] .v19l2-svg{display:block;width:100%;min-width:620px;height:auto;font-family:var(--f-display)}
+[id="19-lab-2"] .v19l2-caja{fill:var(--card);stroke:var(--line);stroke-width:1.4}
+[id="19-lab-2"] .v19l2-q .v19l2-caja{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.4}
+[id="19-lab-2"] .v19l2-d .v19l2-caja{fill:var(--good-soft);stroke:var(--good);stroke-width:1.6}
+[id="19-lab-2"] .v19l2-c .v19l2-caja{fill:var(--warm-soft);stroke:var(--warm);stroke-width:2.2}
+[id="19-lab-2"] .v19l2-s .v19l2-caja{stroke-width:3.4}
+[id="19-lab-2"] .v19l2-t1{fill:var(--ink);font-size:11px;font-weight:700}
+[id="19-lab-2"] .v19l2-t2{fill:var(--muted);font-size:10px}
+[id="19-lab-2"] .v19l2-e{fill:none;stroke:var(--line);stroke-width:1.4}
+[id="19-lab-2"] .v19l2-e.u{stroke:var(--good);stroke-width:2}
+[id="19-lab-2"] .v19l2-e.p{stroke:var(--muted);stroke-dasharray:2 4;stroke-width:2}
+[id="19-lab-2"] .v19l2-e.c{stroke:var(--warm);stroke-width:3;stroke-dasharray:7 4}
+[id="19-lab-2"] .v19l2-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+[id="19-lab-2"] .v19l2-cj{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:8px 10px;font:500 .8rem var(--f-display);color:var(--muted)}
+[id="19-lab-2"] .v19l2-cj b{display:block;font:700 .68rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+[id="19-lab-2"] .v19l2-cj span{color:var(--ink);font-family:var(--f-mono);font-size:.76rem;line-height:1.5}
+</style>
+<div class="opciones">
+  <label>Agregar una dependencia
+    <select id="v19l2-sel" aria-label="Dependencia que se agrega al modelo">
+      <option value="0">Ninguna: el modelo tal como es</option>
+      <option value="1">Clientes activos pasa a depender de Ingresos (cierra un ciclo)</option>
+      <option value="2">Vínculo descriptivo: el churn apoya a clientes (no entra al DAG)</option>
+    </select>
+  </label>
+</div>
+<div class="btns">
+  <button type="button" id="v19l2-paso">Paso</button>
+  <button type="button" id="v19l2-ini" aria-pressed="false">Iniciar</button>
+  <button type="button" id="v19l2-rei">Reiniciar</button>
+</div>
+<div class="v19l2-w"><svg class="v19l2-svg" id="v19l2-svg" viewBox="0 0 780 450" role="img" aria-label="Grafo de cálculo de Alimentos Ejemplo con diez entradas, siete nodos calculados y el estado del algoritmo de Kahn en cada nodo: esperando, listo en la cola o ya ordenado."></svg></div>
+<div class="legend" aria-hidden="true">
+  <span><i style="background:var(--accent)"></i>listo en la cola</span>
+  <span><i style="background:var(--good)"></i>ya ordenado</span>
+  <span><i style="background:var(--warm)"></i>atascado en un ciclo</span>
+  <span><i style="background:var(--line)"></i>espera a alguien</span>
+</div>
+<div class="v19l2-col">
+  <div class="v19l2-cj"><b>Cola de listos</b><span id="v19l2-cola"></span></div>
+  <div class="v19l2-cj"><b>Orden hasta ahora</b><span id="v19l2-ord"></span></div>
+</div>
+<div class="readout texto" aria-live="polite"><span id="v19l2-out"></span></div>
+<p class="hint">Es el subgrafo de ingresos y COGS del modelo real (las siete partidas de OPEX se pliegan en una entrada); el modelo completo, con sus 38 nodos, se recorre con <code>python -m evi orden --pasos</code>. La cola se ordena por ID para que el resultado sea siempre el mismo. El número bajo cada nombre es cuántas dependencias le faltan.</p></div><div class="prose"><p>El modelo trae una prueba de esta distinción. Una relación descriptiva (el <b>churn</b>, la fracción de clientes que se van, <i>apoya</i> al <b>OTIF</b>, <i>On Time In Full</i>, las entregas a tiempo y completas: la <code>R.071</code>) cierra un círculo con una hipótesis (<code>R.068</code>: el OTIF <i>podría</i> bajar el churn), y eso es legal: solo el <b>subgrafo de cálculo</b> debe ser un DAG. El grafo descriptivo puede tener los ciclos que la realidad tenga.</p><p>Con <code>python -m evi orden --pasos</code> ves el orden de los 38 nodos: sale primero <code>FIN.ADMIN_PAYROLL</code>, el EBITDA sale casi al final (paso 35 de 38) y el volumen (paso 28) libera de golpe a Materiales, Producción, Logística, Costo variable e Ingresos. Con <code>python -m evi orden --modelo modelos/roto.json</code> el motor responde <code>CYCLE: ciclo de cálculo: X.A → X.B → X.A</code> y termina con código 1.</p></div></section>
+<section><h2>Ajustes absolutos, relativos y en puntos porcentuales; un ajuste por entrada</h2><div class="prose"><p>Un <b>escenario</b> cambia entradas, no resultados. No puedes «poner el EBITDA en 25 millones»: puedes cambiar el precio, los clientes o los costos y ver adónde llega. Los ajustes (en el código, <i>overrides</i>) tienen tres modos:</p><div class="tbl"><table><thead><tr><th>Modo</th><th>Qué hace</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>absolute</code></td><td>Reemplaza el valor</td><td>Costo de material = 12,15</td></tr><tr><td><code>relative</code></td><td>Cambio proporcional: nuevo = base × (1 + valor)</td><td>Precio +1 % se escribe <code>0.01</code></td></tr><tr><td><code>percentagePoints</code></td><td>Suma puntos a una razón</td><td>Rotación −5 pp (puntos porcentuales) se guarda <code>-0.05</code>: de 20 % a 15 %</td></tr></tbody></table></div><p>La diferencia entre un 5 % relativo y 5 puntos porcentuales es la que más se confunde: bajar la rotación de 20 % «un 5 %» da 19 %; bajarla «5 puntos» da 15 %. Los puntos solo valen para razones (nada tiene sentido en «−5 pp» de dólares).</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># evi/escenarios.py (recortado)</span>
+<span class="ln">if nodo.tipo != "input" or nodo.editabilidad != "scenario":</span>
+<span class="ln">    raise ErrorEVI("INVALID_OVERRIDE", f"{o.nodo} no es una entrada editable: "</span>
+<span class="ln">                   "un nodo calculado se cambia por sus entradas", o.nodo)</span>
+<span class="ln">if o.nodo in vistos:</span>
+<span class="ln">    raise ErrorEVI("INVALID_OVERRIDE", f"{o.nodo} tiene más de un override ...", o.nodo)</span>
+<span class="ln">...</span>
+<span class="ln">if o.modo == ABSOLUTO:   nuevo = o.valor</span>
+<span class="ln">elif o.modo == RELATIVO: nuevo = base * (1 + o.valor)</span>
+<span class="ln">else:                    nuevo = base + o.valor      # puntos porcentuales</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Hay tres reglas de higiene: solo se cambian <b>entradas editables</b>; <b>un solo ajuste por entrada</b> (dos ajustes al mismo nodo serían ambiguos); y el resultado no puede ser negativo, ni una razón salirse de 0 a 1. Y la regla más importante: <b>la base nunca se modifica</b>; el motor aplica los ajustes sobre una copia.</p><p>Todo esto ocurre dentro de un <b>pipeline</b> (<i>tubería de procesamiento</i>: una cadena de pasos en la que cada uno recibe lo que dejó el anterior). La especificación lo describe en diez pasos; la figura muestra siete, uno por caja, con el número del paso de la especificación debajo de cada una.</p></div><figure class="fig fig-flujo" id="19-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 480" style="min-width:960px" role="img" aria-label="El pipeline de evaluación del motor: siete de los diez pasos de la especificación. Fila de arriba: cargar la revisión y la base, validar esquema, referencias y unidades, derivar las aristas de las fórmulas y ordenarlas, y validar los ajustes. Fila de abajo, de derecha a izquierda: aplicar los ajustes sobre una copia y propagar en orden topológico, evaluar restricciones duras, blandas y desconocidas, y devolver la instantánea. La base no se modifica y solo se guarda si alguien lo pide.">
+  <defs><marker id="g195-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <rect x="15.0" y="50.0" width="210.0" height="96.0" rx="10" class="c-tra"/>
+  <text x="120.0" y="86.5" text-anchor="middle" class="t t-b">Cargar</text>
+  <text x="120.0" y="102.5" text-anchor="middle" class="t t-s">revisión inmutable y</text>
+  <text x="120.0" y="118.5" text-anchor="middle" class="t t-s">valores de la base</text>
+  <circle cx="29.0" cy="48.0" r="12" class="caja"/>
+  <text x="29.0" y="52.5" text-anchor="middle" class="t t-b">1</text>
+  <rect x="255.0" y="50.0" width="210.0" height="96.0" rx="10" class="c-tra"/>
+  <text x="360.0" y="86.5" text-anchor="middle" class="t t-b">Validar el modelo</text>
+  <text x="360.0" y="102.5" text-anchor="middle" class="t t-s">esquema, IDs, referencias</text>
+  <text x="360.0" y="118.5" text-anchor="middle" class="t t-s">y unidades</text>
+  <circle cx="269.0" cy="48.0" r="12" class="caja"/>
+  <text x="269.0" y="52.5" text-anchor="middle" class="t t-b">2</text>
+  <rect x="495.0" y="50.0" width="210.0" height="96.0" rx="10" class="c-enl"/>
+  <text x="600.0" y="86.5" text-anchor="middle" class="t t-b">Ordenar</text>
+  <text x="600.0" y="102.5" text-anchor="middle" class="t t-s">aristas desde las fórmulas</text>
+  <text x="600.0" y="118.5" text-anchor="middle" class="t t-s">y orden de Kahn</text>
+  <circle cx="509.0" cy="48.0" r="12" class="caja"/>
+  <text x="509.0" y="52.5" text-anchor="middle" class="t t-b">3</text>
+  <rect x="735.0" y="50.0" width="210.0" height="96.0" rx="10" class="c-enl"/>
+  <text x="840.0" y="86.5" text-anchor="middle" class="t t-b">Validar ajustes</text>
+  <text x="840.0" y="102.5" text-anchor="middle" class="t t-s">solo entradas editables;</text>
+  <text x="840.0" y="118.5" text-anchor="middle" class="t t-s">uno por entrada</text>
+  <circle cx="749.0" cy="48.0" r="12" class="caja"/>
+  <text x="749.0" y="52.5" text-anchor="middle" class="t t-b">4</text>
+  <rect x="495.0" y="240.0" width="210.0" height="96.0" rx="10" class="c-enl"/>
+  <text x="600.0" y="276.5" text-anchor="middle" class="t t-b">Aplicar y propagar</text>
+  <text x="600.0" y="292.5" text-anchor="middle" class="t t-s">sobre una copia, en</text>
+  <text x="600.0" y="308.5" text-anchor="middle" class="t t-s">orden topológico</text>
+  <circle cx="509.0" cy="238.0" r="12" class="caja"/>
+  <text x="509.0" y="242.5" text-anchor="middle" class="t t-b">5</text>
+  <rect x="255.0" y="240.0" width="210.0" height="96.0" rx="10" class="c-fis"/>
+  <text x="360.0" y="276.5" text-anchor="middle" class="t t-b">Restricciones</text>
+  <text x="360.0" y="292.5" text-anchor="middle" class="t t-s">duras, blandas y</text>
+  <text x="360.0" y="308.5" text-anchor="middle" class="t t-s">desconocidas</text>
+  <circle cx="269.0" cy="238.0" r="12" class="caja"/>
+  <text x="269.0" y="242.5" text-anchor="middle" class="t t-b">6</text>
+  <rect x="15.0" y="240.0" width="210.0" height="96.0" rx="10" class="c-red"/>
+  <text x="120.0" y="276.5" text-anchor="middle" class="t t-b">Instantánea</text>
+  <text x="120.0" y="292.5" text-anchor="middle" class="t t-s">valores, errores, avisos</text>
+  <text x="120.0" y="308.5" text-anchor="middle" class="t t-s">y hash de entradas</text>
+  <circle cx="29.0" cy="238.0" r="12" class="caja"/>
+  <text x="29.0" y="242.5" text-anchor="middle" class="t t-b">7</text>
+  <text x="120.0" y="164.0" text-anchor="middle" class="t t-xs t-m">paso 1</text>
+  <text x="360.0" y="164.0" text-anchor="middle" class="t t-xs t-m">paso 2</text>
+  <text x="600.0" y="164.0" text-anchor="middle" class="t t-xs t-m">pasos 3 y 4</text>
+  <text x="840.0" y="164.0" text-anchor="middle" class="t t-xs t-m">paso 5</text>
+  <text x="600.0" y="354.0" text-anchor="middle" class="t t-xs t-m">paso 6</text>
+  <text x="360.0" y="354.0" text-anchor="middle" class="t t-xs t-m">paso 7</text>
+  <text x="120.0" y="354.0" text-anchor="middle" class="t t-xs t-m">paso 9</text>
+  <line x1="227.0" y1="98.0" x2="252.0" y2="98.0" class="ln" style="stroke-width:2" marker-end="url(#g195-muted)"/>
+  <line x1="467.0" y1="98.0" x2="492.0" y2="98.0" class="ln" style="stroke-width:2" marker-end="url(#g195-muted)"/>
+  <line x1="707.0" y1="98.0" x2="732.0" y2="98.0" class="ln" style="stroke-width:2" marker-end="url(#g195-muted)"/>
+  <line x1="840.0" y1="148.0" x2="600.0" y2="237.0" class="ln" style="stroke-width:2" marker-end="url(#g195-muted)"/>
+  <line x1="493.0" y1="288.0" x2="468.0" y2="288.0" class="ln" style="stroke-width:2" marker-end="url(#g195-muted)"/>
+  <line x1="253.0" y1="288.0" x2="228.0" y2="288.0" class="ln" style="stroke-width:2" marker-end="url(#g195-muted)"/>
+  <rect x="735.0" y="240.0" width="210.0" height="96.0" rx="10" class="caja" stroke-dasharray="5 4"/>
+  <text x="840.0" y="276.5" text-anchor="middle" class="t t-b">Base (baseline)</text>
+  <text x="840.0" y="292.5" text-anchor="middle" class="t t-s">nunca se modifica:</text>
+  <text x="840.0" y="308.5" text-anchor="middle" class="t t-s">se copia y se simula</text>
+  <line x1="733.0" y1="288.0" x2="707.0" y2="288.0" class="ln ln-d" style="stroke-width:1.8" marker-end="url(#g195-muted)"/>
+  <text x="720.0" y="278.0" text-anchor="middle" class="t t-xs t-m">copia</text>
+  <text x="15.0" y="388.0" text-anchor="start" class="t t-s t-m">Siete de los diez pasos de la especificación: el número gris bajo cada caja dice cuál (los pasos 3 y 4 van juntos).</text>
+  <text x="15.0" y="408.0" text-anchor="start" class="t t-s t-m">Quedan fuera el paso 8 (márgenes, score y puente, que salen del mismo recorrido) y el 10 (persistir solo al guardar o al activar una revisión válida).</text>
+  <text x="15.0" y="432.0" text-anchor="start" class="t t-s t-m">Si un nodo no se puede calcular (falta un dato, división por cero) queda sin valor y sus dependientes también: nunca se inventa un cero.</text>
+</svg></div><figcaption><b>El pipeline de evaluación: siete de los diez pasos de la especificación.</b> Cargar la revisión y la base, validar, derivar las aristas y ordenarlas, validar los ajustes, aplicarlos sobre una copia y evaluar en orden, revisar restricciones y construir la instantánea con su hash. Quedan fuera el paso 8 (márgenes, score y puente, que salen del mismo recorrido) y el 10 (persistir). La base queda aparte, intacta.</figcaption></figure></section>
+<section><h2>Dinero en decimal, no en coma flotante, y dividir por cero sin inventar ceros</h2><div class="prose"><p>Los computadores guardan los números con decimales como <b>coma flotante</b> (<i>float</i>), en binario. Y en binario, 0,1 no cabe exacto, como 1/3 no cabe exacto en decimal. El resultado es el famoso. Si escribes <code>print(0.1 + 0.2)</code> en Python, la salida es:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">0.30000000000000004</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Para dibujar un gráfico, ese error invisible no importa. Para dinero sí: cuando un contador compara el EBITDA del sistema con el del libro, la comparación pregunta «¿son iguales?», y 25.580.599,999999993 <b>no es</b> 25.580.600. El motor usa <code>Decimal</code>, la aritmética decimal de Python, con 28 dígitos significativos:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># evi/formulas.py</span>
+<span class="ln">from decimal import Decimal, localcontext</span>
+<span class="ln">PRECISION = 28</span>
+<span class="ln"></span>
+<span class="ln">def evaluar(ast, valores, donde=None):</span>
+<span class="ln">    with localcontext() as ctx:</span>
+<span class="ln">        ctx.prec = PRECISION</span>
+<span class="ln">        return _evaluar(ast, valores, donde)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Por eso las constantes viajan como texto (<code>"13.50"</code>): un <code>13.5</code> en JSON ya pasó por un número binario. Con el caso T-FIN-07 de la especificación (precio +2 %, clientes +3 %, tres costos −2 % y OPEX −5 %), la diferencia se ve a simple vista. Esta es la salida de <code>python -m cap19.float_contra_decimal</code>, recortada (la práctica de más abajo la corre completa):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">EBITDA de T-FIN-07 (el valor esperado es 25,580,600):</span>
+<span class="ln">  con Decimal (el motor) = 25580600.000000</span>
+<span class="ln">  con float              = 25580599.999999993</span>
+<span class="ln">  ¿float == 25580600?    = False</span>
+<span class="ln">  ¿Decimal == 25580600?  = True</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Con <code>float</code> el resultado queda a menos de una centésima de millonésima de dólar del valor correcto, una diferencia invisible; pero una comparación de igualdad no perdona, y la reconciliación contable es exactamente eso.</p></div><div class="ml"><b>En la práctica</b><p>En programas de contabilidad y facturación es costumbre guardar el dinero como un <b>entero de centavos</b> o como decimal. En JavaScript, que no trae decimal exacto en el lenguaje, se usan bibliotecas como <code>decimal.js</code>; la especificación de EVI pide exactamente eso para su motor en TypeScript.</p></div><div class="prose"><p>Hay una segunda mitad: <b>dividir por cero</b>. Un <code>float</code> devuelve infinito o «no es un número», y esos valores se propagan en silencio por todo el árbol. Peor aún sería «arreglarlo» devolviendo cero: un margen de cero parece un dato. El motor hace lo único honesto: error y nada más.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">if op == "div":</span>
+<span class="ln">    if a[1] == 0:</span>
+<span class="ln">        raise ErrorEVI("DIV_ZERO",</span>
+<span class="ln">            "división por cero: no hay resultado (ni infinito ni cero)", donde)</span>
+<span class="ln">    return a[0] / a[1]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Un nodo que no se puede calcular queda sin valor y <b>todos sus dependientes también</b>: nunca se inventa un cero. Falta un dato crítico: <code>MISSING_CRITICAL_INPUT</code>. Es la misma política de «No cuantificado» del <a href="https://aaramirez.github.io/arboles-de-valor/17-evi-el-producto.html" target="_blank" rel="noopener">capítulo 17</a>.</p></div></section>
+<section><h2>Restricciones duras y blandas, y las que se marcan como desconocidas</h2><div class="prose"><p>Una <b>restricción</b> es un límite que un escenario no debería cruzar: un piso de precio, un margen mínimo, una disponibilidad de servicio. Las hay de dos clases: <b>duras</b> (<i>hard</i>), que <b>rechazan</b> el escenario, y <b>blandas</b> (<i>soft</i>), que solo <b>avisan</b>. En el modelo hay tres:</p><div class="tbl"><table><thead><tr><th>ID</th><th>Restricción</th><th>Clase</th><th>Qué pasa</th></tr></thead><tbody><tr><td>RC.01</td><td>Precio neto ≥ 40 USD</td><td>Dura</td><td>Un escenario con precio 30 se rechaza con <code>CONSTRAINT_VIOLATION</code></td></tr><tr><td>RC.02</td><td>Margen EBITDA ≥ 15 %</td><td>Blanda</td><td>Si baja de 15 %, aviso; el escenario se acepta</td></tr><tr><td>RC.03</td><td>Disponibilidad de TI (tecnología de la información) ≥ 99 %</td><td>Dura</td><td><b>Desconocida</b>: no hay dato</td></tr></tbody></table></div><p>El tercer estado es el más interesante. Si la disponibilidad de TI no tiene dato, el motor no puede decir que la restricción se cumple ni que se viola. Ni «aprobada por omisión» (peligroso: un control sin datos aprobaría todo) ni «rechazada»: queda <b>desconocida</b> y se muestra como aviso.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">valor = valores.get(r.nodo)</span>
+<span class="ln">if valor is None:</span>
+<span class="ln">    resultados.append(ResultadoRestriccion(r, "desconocida"))</span>
+<span class="ln">    avisos.append(f"restricción {r.id} ({r.severidad}) desconocida: no hay dato de {r.nodo}")</span>
+<span class="ln">elif _comparar(r.operador, valor, r.umbral):</span>
+<span class="ln">    resultados.append(ResultadoRestriccion(r, "ok", valor))</span>
+<span class="ln">else:</span>
+<span class="ln">    ...  # dura: error CONSTRAINT_VIOLATION; blanda: aviso</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Esta lógica de tres estados (sí, no, no sé) es una de las decisiones más sanas de la especificación. Se ve en el escenario del primer hito, que acaba con el aviso «restricción RC.03 (hard) desconocida».</p></div></section>
+<section><h2>La instantánea de cálculo: valores, errores, avisos y un hash de las entradas</h2><div class="prose"><p>El resultado de calcular no es un número suelto, sino una <b>instantánea</b> (<i>snapshot</i>) que lleva todo lo necesario para explicarlo y reproducirlo: la revisión, los valores de los 38 nodos, las entradas, los ajustes, los errores, los avisos, el estado de las restricciones y un <b>hash</b> de las entradas.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># evi/motor.py</span>
+<span class="ln">def hash_de_entradas(modelo, entradas, horizonte="annual"):</span>
+<span class="ln">    return hash_canonico({</span>
+<span class="ln">        "revisionId": modelo.revision,</span>
+<span class="ln">        "engine": VERSION_MOTOR,</span>
+<span class="ln">        "horizon": horizonte,</span>
+<span class="ln">        "inputs": {k: canonico(v) for k, v in sorted(entradas.items())},</span>
+<span class="ln">    })</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Recuerda que el hash convierte cualquier texto en una cadena corta de forma que cambiar un solo carácter la cambia por completo; aquí se calcula con <b>SHA-256</b> (<i>Secure Hash Algorithm</i>, algoritmo de huella segura, de 256 bits). EVI arma un JSON <b>canónico</b> (claves ordenadas, sin espacios, decimales normalizados para que <code>13.50</code> y <code>13.5</code> sean lo mismo) y le saca la huella. Las huellas de Alimentos Ejemplo, con sus 12 primeros caracteres: <b><code>70121531a04a</code></b> para la base y <b><code>af61ee3ee567</code></b> para el escenario del costo de material en 12,15.</p></div><figure class="fig fig-esquema" id="19-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 450" style="min-width:960px" role="img" aria-label="La instantánea de cálculo y su hash. A la izquierda, los campos de la instantánea: revisión, valores, entradas, ajustes, errores, avisos, restricciones y hash. A la derecha, cómo se obtiene el hash: se arma un texto canónico con revisión, versión del motor, horizonte y entradas ordenadas, se pasa por sha256 y se muestran 12 caracteres. La base da 70121531a04a y el escenario con el costo de material en 12,15 da af61ee3ee567.">
+  <defs><marker id="g196-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <rect x="15.0" y="24.0" width="270.0" height="330.0" rx="10" class="c-red"/>
+  <text x="150.0" y="121.5" text-anchor="middle" class="t t-b">Instantánea (Snapshot)</text>
+  <text x="150.0" y="137.5" text-anchor="middle" class="t t-s">revisión: rev-demo-001</text>
+  <text x="150.0" y="153.5" text-anchor="middle" class="t t-s">valores: 38 nodos</text>
+  <text x="150.0" y="169.5" text-anchor="middle" class="t t-s">entradas: 19</text>
+  <text x="150.0" y="185.5" text-anchor="middle" class="t t-s">ajustes (overrides)</text>
+  <text x="150.0" y="201.5" text-anchor="middle" class="t t-s">errores tipados</text>
+  <text x="150.0" y="217.5" text-anchor="middle" class="t t-s">avisos de restricciones</text>
+  <text x="150.0" y="233.5" text-anchor="middle" class="t t-s">restricciones: ok, violada o</text>
+  <text x="150.0" y="249.5" text-anchor="middle" class="t t-s">desconocida</text>
+  <text x="150.0" y="265.5" text-anchor="middle" class="t t-s">hash de las entradas</text>
+  <text x="320.0" y="58.0" text-anchor="start" class="t t-b">Base</text>
+  <rect x="320.0" y="70.0" width="140.0" height="78.0" rx="10" class="c-tra"/>
+  <text x="390.0" y="89.5" text-anchor="middle" class="t t-b">Texto canónico</text>
+  <text x="390.0" y="105.5" text-anchor="middle" class="t t-s">revisión, motor,</text>
+  <text x="390.0" y="121.5" text-anchor="middle" class="t t-s">horizonte y</text>
+  <text x="390.0" y="137.5" text-anchor="middle" class="t t-s">material 13,5…</text>
+  <line x1="462.0" y1="109.0" x2="498.0" y2="109.0" class="ln" style="stroke-width:2" marker-end="url(#g196-muted)"/>
+  <rect x="500.0" y="70.0" width="120.0" height="78.0" rx="10" class="caja"/>
+  <text x="560.0" y="97.5" text-anchor="middle" class="t t-b">JSON compacto</text>
+  <text x="560.0" y="113.5" text-anchor="middle" class="t t-s">claves ordenadas,</text>
+  <text x="560.0" y="129.5" text-anchor="middle" class="t t-s">sin espacios</text>
+  <line x1="622.0" y1="109.0" x2="658.0" y2="109.0" class="ln" style="stroke-width:2" marker-end="url(#g196-muted)"/>
+  <rect x="660.0" y="70.0" width="80.0" height="78.0" rx="10" class="c-enl"/>
+  <text x="700.0" y="105.5" text-anchor="middle" class="t t-b">sha256</text>
+  <text x="700.0" y="121.5" text-anchor="middle" class="t t-s">64 hex</text>
+  <line x1="742.0" y1="109.0" x2="778.0" y2="109.0" class="ln" style="stroke-width:2" marker-end="url(#g196-muted)"/>
+  <rect x="780.0" y="70.0" width="165.0" height="78.0" rx="10" class="c-fis"/>
+  <text x="862.5" y="105.5" text-anchor="middle" class="t t-b t-mono">70121531a04a</text>
+  <text x="862.5" y="121.5" text-anchor="middle" class="t t-s">12 primeros</text>
+  <text x="320.0" y="218.0" text-anchor="start" class="t t-b">Escenario: material 12,15</text>
+  <rect x="320.0" y="230.0" width="140.0" height="78.0" rx="10" class="c-tra"/>
+  <text x="390.0" y="249.5" text-anchor="middle" class="t t-b">Texto canónico</text>
+  <text x="390.0" y="265.5" text-anchor="middle" class="t t-s">revisión, motor,</text>
+  <text x="390.0" y="281.5" text-anchor="middle" class="t t-s">horizonte y</text>
+  <text x="390.0" y="297.5" text-anchor="middle" class="t t-s">material 12,15…</text>
+  <line x1="462.0" y1="269.0" x2="498.0" y2="269.0" class="ln" style="stroke-width:2" marker-end="url(#g196-muted)"/>
+  <rect x="500.0" y="230.0" width="120.0" height="78.0" rx="10" class="caja"/>
+  <text x="560.0" y="257.5" text-anchor="middle" class="t t-b">JSON compacto</text>
+  <text x="560.0" y="273.5" text-anchor="middle" class="t t-s">claves ordenadas,</text>
+  <text x="560.0" y="289.5" text-anchor="middle" class="t t-s">sin espacios</text>
+  <line x1="622.0" y1="269.0" x2="658.0" y2="269.0" class="ln" style="stroke-width:2" marker-end="url(#g196-muted)"/>
+  <rect x="660.0" y="230.0" width="80.0" height="78.0" rx="10" class="c-enl"/>
+  <text x="700.0" y="265.5" text-anchor="middle" class="t t-b">sha256</text>
+  <text x="700.0" y="281.5" text-anchor="middle" class="t t-s">64 hex</text>
+  <line x1="742.0" y1="269.0" x2="778.0" y2="269.0" class="ln" style="stroke-width:2" marker-end="url(#g196-muted)"/>
+  <rect x="780.0" y="230.0" width="165.0" height="78.0" rx="10" class="c-fis"/>
+  <text x="862.5" y="265.5" text-anchor="middle" class="t t-b t-mono">af61ee3ee567</text>
+  <text x="862.5" y="281.5" text-anchor="middle" class="t t-s">12 primeros</text>
+  <text x="320.0" y="346.0" text-anchor="start" class="t t-s t-m">13.50 y 13.5 son el mismo número: el hash usa la forma canónica (13.5).</text>
+  <text x="320.0" y="372.0" text-anchor="start" class="t t-s t-m">Mismas entradas, misma revisión y misma versión del motor dan el mismo hash.</text>
+  <text x="15.0" y="420.0" text-anchor="start" class="t t-s t-m">Cambiar una sola entrada cambia el hash; volver a la base lo devuelve a 70121531a04a.</text>
+</svg></div><figcaption><b>La instantánea y su hash.</b> A la izquierda, los campos de la instantánea; a la derecha, cómo se obtiene el hash: revisión, versión del motor, horizonte y las 21 entradas, escritas como JSON canónico, pasan por SHA-256. Base <code>70121531a04a</code>; escenario <code>af61ee3ee567</code>.</figcaption></figure><div class="prose"><p>Las 21 entradas del hash son las 19 entradas del modelo más el OTIF y el churn, que son observados. La consecuencia es lo que pide el requisito de reproducibilidad de la especificación (NFR-03): <b>mismo modelo, mismas entradas, misma versión del motor y mismo horizonte, mismo hash</b>. Si alguien cuestiona una cifra seis meses después, se reconstruye la instantánea y se compara la huella. Un motor así es una <b>función pura</b> (<i>pure function</i>): las mismas entradas dan siempre las mismas salidas, sin depender del reloj, del azar ni de otra pantalla.</p><p>Y llegamos al primer hito de la especificación, el que une todo el capítulo:</p></div><div class="lab" id="19-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El primer hito</h3></div><p class="hint">Baja el costo del material de 13,50 a 12,15 dólares (con el botón o el deslizador) y mira el COGS caer de 60 a 57,3 millones, el EBITDA subir de 20 a 22,7 millones y el camino exacto de propagación. Fíjate en el hash de las entradas, que cambia solo cuando cambia una entrada, y en que la base queda intacta.</p><style>
+/* Aspecto común del árbol de Alimentos Ejemplo: el mismo del laboratorio 1 del capítulo 1 (aristas en codo, cajas con nombre, valor y unidad). */
+[id="19-lab-3"] .v19l3-lienzo{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px}
+[id="19-lab-3"] .v19l3-lienzo svg{display:block;margin:0 auto;width:100%;height:auto;font-family:var(--f-display)}
+[id="19-lab-3"] .v19l3-box{fill:var(--card);stroke:var(--line);stroke-width:1.3}
+[id="19-lab-3"] .v19l3-g{cursor:pointer}
+[id="19-lab-3"] .v19l3-g:focus{outline:none}
+[id="19-lab-3"] .v19l3-g:focus-visible .v19l3-box{stroke:var(--accent);stroke-width:3}
+[id="19-lab-3"] .v19l3-g.hip .v19l3-box{stroke-dasharray:5 3}
+[id="19-lab-3"] .v19l3-g.chg .v19l3-box{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+[id="19-lab-3"] .v19l3-g.sel .v19l3-box{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3.4}
+[id="19-lab-3"] .v19l3-n{fill:var(--ink);font-size:11px}
+[id="19-lab-3"] .v19l3-v{fill:var(--ink);font:700 13px var(--f-mono)}
+[id="19-lab-3"] .v19l3-u{fill:var(--muted);font-size:10px}
+[id="19-lab-3"] .v19l3-g.chg .v19l3-v,[id="19-lab-3"] .v19l3-g.sel .v19l3-v{fill:var(--accent)}
+[id="19-lab-3"] .v19l3-e{fill:none;stroke:var(--muted);stroke-width:1.5}
+[id="19-lab-3"] .v19l3-e.est{stroke-dasharray:7 4}
+[id="19-lab-3"] .v19l3-e.desc{stroke-dasharray:1.5 4;stroke-linecap:round;stroke-width:2}
+[id="19-lab-3"] .v19l3-e.on{stroke:var(--accent);stroke-width:3}
+[id="19-lab-3"] .v19l3-t{cursor:pointer}
+[id="19-lab-3"] .v19l3-t:focus{outline:none}
+[id="19-lab-3"] .v19l3-t circle{fill:var(--paper);stroke:var(--muted);stroke-width:1.2}
+[id="19-lab-3"] .v19l3-t text{fill:var(--ink);font:700 13px var(--f-mono)}
+[id="19-lab-3"] .v19l3-t:focus-visible circle,[id="19-lab-3"] .v19l3-t:hover circle{stroke:var(--accent);stroke-width:2.4}
+[id="19-lab-3"] .v19l3-ley{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 .78rem var(--f-display);color:var(--muted);align-items:center}
+[id="19-lab-3"] .v19l3-ley svg{vertical-align:middle;margin-right:5px}
+</style>
+<div class="ctls">
+  <label class="ctl"><span>Costo de material por unidad (USD)</span><output id="v19l3-o" aria-live="off"></output>
+    <input type="range" id="v19l3-r" min="1000" max="1500" step="5" value="1350" aria-label="Costo de material por unidad en centavos"></label>
+</div>
+<div class="btns">
+  <button type="button" id="v19l3-hito">Primer hito: bajar a 12,15</button>
+  <button type="button" id="v19l3-sube">Subir a 14,85</button>
+  <button type="button" id="v19l3-base">Volver a la base (13,50)</button>
+</div>
+<div class="v19l3-lienzo"><svg id="v19l3-svg" role="img" aria-label="Árbol de valor de Alimentos Ejemplo: el EBITDA arriba y, debajo, ingresos, costo de ventas (COGS) y gastos operativos (OPEX) con sus inductores. El cambio en el costo de material y su camino hasta el EBITDA se resaltan. Pulsa una caja para elegirla y el signo más o menos para abrir o cerrar una rama."></svg></div>
+<div class="v19l3-ley" aria-hidden="true">
+  <span><svg width="34" height="8"><path d="M1 4H33" class="v19l3-e"/></svg>fórmula (se calcula)</span>
+  <span><svg width="34" height="8"><path d="M1 4H33" class="v19l3-e est"/></svg>estimada (hipótesis, no calcula)</span>
+  <span><svg width="34" height="8"><path d="M1 4H33" class="v19l3-e desc"/></svg>descriptiva (solo informa)</span>
+  <span><svg width="34" height="8"><path d="M1 4H33" class="v19l3-e on"/></svg>camino que cambia</span>
+</div>
+<div class="readout texto" aria-live="polite"><span id="v19l3-out"></span></div>
+<p class="hint">Cada caja es un nodo del modelo real de <code>evi-ejemplo</code>: los valores salen de evaluar sus fórmulas con decimales exactos, en el orden de Kahn, y el hash es el mismo que imprime <code>python -m evi escenario</code>. Haz clic (o Enter) en una caja para ver su ficha; el signo + o − bajo una caja abre o cierra su rama. El segundo «Volumen vendido» es el mismo nodo que cuelga de ingresos, repetido en esta vista de árbol; los gastos operativos (OPEX) son la suma de siete partidas, que se abren con el +.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Reproduce el primer hito en el motor real</h3></div><p>Vas a correr el mismo cálculo del laboratorio en <code>evi-ejemplo</code> y a comprobar que la base no cambia. Corre los comandos desde la carpeta <code>evi-ejemplo</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m evi escenario --set KPI.PROCUREMENT.MATERIAL_UNIT_COST=12.15</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m evi escenario</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m evi escenario --set KPI.PROCUREMENT.MATERIAL_UNIT_COST=12.15</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m evi escenario</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Con el primero, mira el EBITDA base y el del escenario, y el delta.</span></li><li><span>Mira la tabla del camino de propagación y cuántos nodos cambian.</span></li><li><span>Mira los dos hashes, el de la base y el del escenario.</span></li><li><span>Con el segundo (sin ajustes), mira el delta y los hashes.</span></li></ol><p><b>Qué observar:</b> que el EBITDA pasa de 20.000.000 a 22.700.000 (delta +2.700.000), que cambian exactamente cuatro nodos (el costo, Materiales, COGS y EBITDA), que los hashes son <code>70121531a04a</code> y <code>af61ee3ee567</code>, y que sin ajustes el delta es cero y el hash es el mismo: la base quedó intacta.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Corre los casos dorados T-FIN</h3></div><p>Vas a correr las pruebas automáticas de <code>evi-ejemplo</code>, que incluyen los ocho casos dorados de la especificación, y a comparar <code>float</code> con <code>Decimal</code> en el caso T-FIN-07. Corre los comandos desde la carpeta <code>evi-ejemplo</code>, con <code>pytest</code> instalado.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m pytest -q</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m pytest -v -k "casos_dorados"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m cap19.float_contra_decimal</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m pytest -q</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m pytest -v -k "casos_dorados"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m cap19.float_contra_decimal</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Con el primero, mira que termina con <code>98 passed</code>.</span></li><li><span>Con el segundo, mira que selecciona 8 de las 98 pruebas (la última línea dice <code>8 passed, 90 deselected</code>) y que los casos T-FIN-01 a T-FIN-08 se listan uno por uno.</span></li><li><span>Abre <code>tests/test_financiero.py</code> y busca la prueba que compara <code>float</code> con <code>Decimal</code> (<code>test_con_float_la_reconciliacion_de_t_fin_07...</code>).</span></li><li><span>Con el tercer comando, mira el EBITDA de T-FIN-07 con <code>Decimal</code> y con <code>float</code>, y las dos comparaciones con <code>25580600</code>.</span></li></ol><p><b>Qué observar:</b> que los ocho casos pasan con error cero, y que el caso que fallaría con números en coma flotante es el T-FIN-07 (el de los cuatro ajustes a la vez), porque su EBITDA esperado de 25.580.600 no se obtiene exacto con <code>float</code>: la salida da <code>25580599.999999993</code> y la igualdad es falsa, mientras que con <code>Decimal</code> la diferencia es cero.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH (<i>fiber to the home</i>, fibra hasta el hogar) de la región reconciliaba mensualmente el resultado de su modelo con el libro contable. Durante meses aparecían diferencias de unos pocos centavos que obligaban a una revisión manual de horas. La causa era el uso de números en coma flotante en la hoja que acumulaba las partidas. Pasar el cálculo a aritmética decimal con redondeo explícito eliminó las diferencias, y la reconciliación dejó de ser un acto de fe.</p></div><div class="prose"><p>La idea clave: <b>Un motor de valor es una función pura: mismo modelo, mismas entradas y misma versión dan los mismos números, al centavo.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué una fórmula de EVI es un árbol JSON y no un texto que se ejecuta con <code>eval</code>?</summary><p>Porque <code>eval</code> ejecuta cualquier código y el modelo es un archivo editable; un árbol con solo tres formas y diez operadores no puede ser nada más que una fórmula.</p></details><details><summary>¿Qué error da sumar dólares con unidades y cuándo se detecta?</summary><p><code>UNIT_MISMATCH</code>, al validar el modelo, antes de calcular.</p></details><details><summary>Clientes × pedidos por cliente × unidades por pedido, ¿qué unidad da?</summary><p>Unidades: clientes se cancela con clientes y pedidos con pedidos.</p></details><details><summary>Si dos fórmulas se necesitan mutuamente, ¿qué hace Kahn y qué error produce?</summary><p>La cola se vacía con nodos sin ordenar; el motor busca la ruta y lanza <code>CYCLE</code>.</p></details><details><summary>Bajar la rotación de 20 % en 5 puntos porcentuales, ¿a cuánto la deja?</summary><p>A 15 %: se guarda como −0,05 y se suma.</p></details><details><summary>¿Por qué <code>0.1 + 0.2</code> importa en un motor de dinero?</summary><p>Porque con coma flotante el EBITDA puede dar 25.580.599,999999993 y una reconciliación que pregunta «¿son iguales?» fallaría; con decimal da exactamente 25.580.600.</p></details><details><summary>¿Qué significa que una restricción esté «desconocida»?</summary><p>Que no hay dato para evaluarla: no se aprueba por omisión ni se rechaza, queda como aviso.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>El estándar <b>IEEE 754</b> reparte los 64 bits de un <code>float</code> entre signo, exponente y mantisa. ¿Cómo queda repartido y qué números enteros deja de poder representar con exactitud?<small>Pista: busca «IEEE 754 double precision format».</small></li><li>Una <b>colisión de hash</b> es cuando dos entradas distintas dan la misma huella. ¿Por qué es prácticamente imposible con SHA-256 y qué pasaría con la reproducibilidad si ocurriera?<small>Pista: busca «hash collision resistance».</small></li><li>¿Conviene guardar el dinero como <b>centavos enteros</b> o como <b>decimal</b>? ¿Qué ventajas y qué problemas trae cada uno con impuestos, divisas y precios de menos de un centavo?<small>Pista: busca «money as integer cents vs decimal».</small></li><li>Los compiladores e intérpretes también usan un <b>árbol de sintaxis abstracta</b> (AST). ¿Para qué lo usan y en qué se parece al árbol de las fórmulas de EVI?<small>Pista: busca «abstract syntax tree compiler».</small></li><li>Si tuvieras que ordenar tareas con dependencias sin escribir Kahn tú mismo, ¿qué ofrece la biblioteca estándar de Python y qué hace cuando encuentra un ciclo?<small>Pista: busca «Python standard library topological sort».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.python.org/3/library/decimal.html" target="_blank" rel="noopener">Python: el módulo decimal (inglés) <small>referencia</small></a><a class="vid" href="https://docs.python.org/3/library/graphlib.html" target="_blank" rel="noopener">Python: graphlib, orden topológico (inglés) <small>referencia</small></a><a class="vid" href="https://docs.python.org/3/tutorial/floatingpoint.html" target="_blank" rel="noopener">Python: aritmética de punto flotante, problemas y límites (inglés) <small>lectura</small></a><a class="vid" href="https://owasp.org/www-community/attacks/Code_Injection" target="_blank" rel="noopener">OWASP (proyecto abierto de seguridad de aplicaciones): inyección de código (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Topological_sorting" target="_blank" rel="noopener">Orden topológico, en Wikipedia (inglés) <small>lectura</small></a><a class="vid" href="https://github.com/MikeMcl/decimal.js" target="_blank" rel="noopener">decimal.js: documentación (inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+const Dec=(function(){
+  function mk(n,s){while(s>0&&n%10n===0n){n/=10n;s--;}return{n:n,s:s};}
+  function parse(t){t=String(t).trim();const m=/^(-?)(\d+)(?:\.(\d+))?$/.exec(t);if(!m)return null;const f=m[3]||'';return mk(BigInt(m[1]+m[2]+f),f.length);}
+  function al(a,b){const s=Math.max(a.s,b.s);return[a.n*10n**BigInt(s-a.s),b.n*10n**BigInt(s-b.s),s];}
+  function add(a,b){const r=al(a,b);return mk(r[0]+r[1],r[2]);}
+  function sub(a,b){const r=al(a,b);return mk(r[0]-r[1],r[2]);}
+  function mul(a,b){return mk(a.n*b.n,a.s+b.s);}
+  function div(a,b){const P=28;return mk(a.n*10n**BigInt(b.s+P)/(b.n*10n**BigInt(a.s)),P);}
+  function cmp(a,b){const r=al(a,b);return r[0]<r[1]?-1:r[0]>r[1]?1:0;}
+  function isZero(a){return a.n===0n;}
+  function neg(a){return mk(-a.n,a.s);}
+  function abs(a){return a.n<0n?neg(a):a;}
+  function str(a){const ng=a.n<0n;let d=(ng?-a.n:a.n).toString();if(a.s>0){d=d.padStart(a.s+1,'0');d=d.slice(0,-a.s)+'.'+d.slice(-a.s);}return(ng?'-':'')+d;}
+  function round(a,dec){if(a.s<=dec)return{n:a.n*10n**BigInt(dec-a.s),s:dec};const k=10n**BigInt(a.s-dec);let q=(a.n<0n?-a.n:a.n);let r=q%k;q=q/k;if(r*2n>=k)q+=1n;return{n:a.n<0n?-q:q,s:dec};}
+  function fmt(a,dec){if(dec===undefined)dec=2;const r=round(a,dec);const ng=r.n<0n;let d=(ng?-r.n:r.n).toString().padStart(dec+1,'0');let ent=dec?d.slice(0,-dec):d;const fr=dec?d.slice(-dec):'';ent=ent.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return(ng&&(ent!=='0'||/[1-9]/.test(fr))?'-':'')+ent+(dec?','+fr:'');}
+  function toNum(a){return Number(str(a));}
+  return{parse:parse,add:add,sub:sub,mul:mul,div:div,cmp:cmp,isZero:isZero,neg:neg,abs:abs,str:str,fmt:fmt,round:round,toNum:toNum,mk:mk};
+})();
+
+const EVI=(function(){
+  const OPS={add:[2,null],sub:[2,null],mul:[2,null],div:[2,2],neg:[1,1],abs:[1,1],min:[2,null],max:[2,null],sum:[1,null],clamp:[3,3]};
+  const BASES=['USD','unit','customer','order','FTE','count','hour','day','month','second','kg','t','kWh','m3','km','incident','contact','point'];
+  class Err extends Error{constructor(codigo,mensaje,donde){super(mensaje);this.codigo=codigo;this.mensaje=mensaje;this.donde=donde||'';}}
+  // unidades: objeto {base:exp}
+  function uParse(t){
+    if(typeof t!=='string'||!t.trim())throw new Err('SCHEMA_INVALID','unidad vacía o no es texto: '+JSON.stringify(t));
+    const partes=t.trim().split('/');const e={};
+    partes.forEach(function(p,i){p.split('*').forEach(function(tk){tk=tk.trim();if(tk===''||tk==='ratio'||tk==='1')return;
+      if(BASES.indexOf(tk)<0)throw new Err('SCHEMA_INVALID','unidad desconocida: «'+tk+'» en «'+t+'»');
+      e[tk]=(e[tk]||0)+(i===0?1:-1);});});
+    return uNorm(e);
+  }
+  function uNorm(e){const r={};Object.keys(e).sort().forEach(function(k){if(e[k]!==0)r[k]=e[k];});return r;}
+  function uComb(a,b,s){const e=Object.assign({},a);Object.keys(b).forEach(function(k){e[k]=(e[k]||0)+s*b[k];});return uNorm(e);}
+  function uEq(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+  function uStr(u){const ks=Object.keys(u);const arr=ks.filter(function(k){return u[k]>0;}).map(function(k){return u[k]===1?k:k+'^'+u[k];});
+    const aba=ks.filter(function(k){return u[k]<0;}).map(function(k){return u[k]===-1?k:k+'^'+(-u[k]);});
+    if(!arr.length&&!aba.length)return 'ratio';let t=arr.length?arr.join('*'):'1';if(aba.length)t+='/'+aba.join('/');return t;}
+  // forma
+  function validar(ast){const er=[];let n=0;
+    (function rec(a,prof){n++;if(n>200){if(n===201)er.push(new Err('SCHEMA_INVALID','la fórmula pasa de 200 nodos'));return;}
+      if(prof>12){er.push(new Err('SCHEMA_INVALID','la fórmula pasa de 12 niveles'));return;}
+      if(a===null||typeof a!=='object'||Array.isArray(a)){er.push(new Err('SCHEMA_INVALID','se esperaba un objeto, llegó '+JSON.stringify(a)));return;}
+      const ks=Object.keys(a);
+      if('const' in a){const x=ks.filter(function(k){return k!=='const'&&k!=='unit';});
+        if(x.length){er.push(new Err('SCHEMA_INVALID','claves no permitidas en la constante: '+x.join(', ')));return;}
+        if(typeof a.const!=='string'||!Dec.parse(a.const)){er.push(new Err('SCHEMA_INVALID','la constante debe ser un decimal escrito como texto: '+JSON.stringify(a.const)));return;}
+        if('unit' in a){try{uParse(a.unit);}catch(e){er.push(e);}}
+      }else if('ref' in a){if(ks.length!==1||typeof a.ref!=='string')er.push(new Err('SCHEMA_INVALID','referencia mal formada: '+ks.join(', ')));}
+      else if('op' in a){
+        if(ks.length!==2||!('args' in a)){er.push(new Err('SCHEMA_INVALID','la operación solo lleva «op» y «args»: '+ks.join(', ')));return;}
+        if(!Object.prototype.hasOwnProperty.call(OPS,a.op)){er.push(new Err('SCHEMA_INVALID','operador no permitido: '+JSON.stringify(a.op)));return;}
+        if(!Array.isArray(a.args)){er.push(new Err('SCHEMA_INVALID','«args» de '+a.op+' debe ser una lista'));return;}
+        const mm=OPS[a.op];if(a.args.length<mm[0]||(mm[1]!==null&&a.args.length>mm[1])){er.push(new Err('SCHEMA_INVALID',a.op+' recibe '+mm[0]+(mm[1]===mm[0]?'':' o más')+' argumento(s), llegaron '+a.args.length));return;}
+        a.args.forEach(function(x){rec(x,prof+1);});
+      }else er.push(new Err('SCHEMA_INVALID','clave no permitida en la fórmula: '+ks.join(', ')));
+    })(ast,1);return er;}
+  function refs(ast){const v=[];(function r(a){if('ref' in a){if(v.indexOf(a.ref)<0)v.push(a.ref);}else if('op' in a)a.args.forEach(r);})(ast);return v;}
+  function textoDe(ast,et){et=et||{};const SIM={add:' + ',sub:' − ',mul:' × ',div:' ÷ '},PRI={add:1,sub:1,mul:2,div:2},FN={min:'mín',max:'máx',sum:'suma',abs:'abs',clamp:'limitar'};
+    function t(a){if('const' in a){const d=Dec.parse(a.const);return[Dec.str(d),3];}
+      if('ref' in a)return[et[a.ref]||a.ref,3];
+      const h=a.args.map(t);
+      if(SIM[a.op]){const p=PRI[a.op];return[h.map(function(x,i){const n=x[1]<p||(i>0&&(a.op==='sub'||a.op==='div')&&x[1]===p);return n?'('+x[0]+')':x[0];}).join(SIM[a.op]),p];}
+      if(a.op==='neg')return[h[0][1]===3?'−'+h[0][0]:'−('+h[0][0]+')',3];
+      return[FN[a.op]+'('+h.map(function(x){return x[0];}).join(', ')+')',3];}
+    return t(ast)[0];}
+  function unidadDe(ast,u,et){
+    if('const' in ast)return uParse(ast.unit||'ratio');
+    if('ref' in ast)return u[ast.ref];
+    const us=ast.args.map(function(a){return unidadDe(a,u,et);});
+    if(ast.op==='mul'||ast.op==='div'){let r=us[0];us.slice(1).forEach(function(x){r=uComb(r,x,ast.op==='mul'?1:-1);});return r;}
+    let r=us[0];us.slice(1).forEach(function(x){if(!uEq(r,x))throw new Err('UNIT_MISMATCH','no se pueden combinar '+uStr(r)+' con '+uStr(x),textoDe(ast,et));});return r;}
+  function evaluar(ast,v,donde){
+    if('const' in ast)return Dec.parse(ast.const);
+    if('ref' in ast){if(!(ast.ref in v)||v[ast.ref]===null)throw new Err('MISSING_REFERENCE','no hay valor para '+ast.ref,donde);return v[ast.ref];}
+    const a=ast.args.map(function(x){return evaluar(x,v,donde);});
+    switch(ast.op){
+      case 'add':case 'sum':return a.slice(1).reduce(Dec.add,a[0]);
+      case 'sub':return Dec.sub(a[0],a.slice(1).reduce(Dec.add,Dec.parse('0')));
+      case 'mul':return a.slice(1).reduce(Dec.mul,a[0]);
+      case 'div':if(Dec.isZero(a[1]))throw new Err('DIV_ZERO','división por cero: no hay resultado (ni infinito ni cero)',donde);return Dec.div(a[0],a[1]);
+      case 'neg':return Dec.neg(a[0]);
+      case 'abs':return Dec.abs(a[0]);
+      case 'min':return a.reduce(function(x,y){return Dec.cmp(y,x)<0?y:x;});
+      case 'max':return a.reduce(function(x,y){return Dec.cmp(y,x)>0?y:x;});
+      case 'clamp':{const lo=a[1],hi=a[2];const m=Dec.cmp(a[0],hi)<0?a[0]:hi;return Dec.cmp(lo,m)>0?lo:m;}
+    }
+    throw new Err('SCHEMA_INVALID','operador no permitido: '+ast.op,donde);}
+  // Kahn: deps {nodo:[...]}; devuelve {orden, pasos, ciclo}
+  function kahn(deps){
+    const faltan={},usado={};Object.keys(deps).forEach(function(n){const s=Array.from(new Set(deps[n]));faltan[n]=s.length;s.forEach(function(e){(usado[e]=usado[e]||[]).push(n);});});
+    let listos=Object.keys(deps).filter(function(n){return faltan[n]===0;}).sort();const orden=[],pasos=[];
+    while(listos.length){const n=listos.shift();orden.push(n);const lib=[];(usado[n]||[]).slice().sort().forEach(function(d){faltan[d]--;if(faltan[d]===0)lib.push(d);});
+      pasos.push({paso:orden.length,nodo:n,libera:lib,cola:listos.concat(lib).sort(),faltan:Object.assign({},faltan)});listos=listos.concat(lib).sort();}
+    let ciclo=null;
+    if(orden.length<Object.keys(deps).length){const sob=new Set(Object.keys(deps).filter(function(n){return faltan[n]>0;}));ciclo=buscarCiclo(deps,sob);}
+    return{orden:orden,pasos:pasos,ciclo:ciclo,atascados:Object.keys(deps).filter(function(n){return faltan[n]>0;}).sort()};}
+  function buscarCiclo(deps,cand){const est={},pila=[];
+    function vis(n){est[n]=1;pila.push(n);const ds=deps[n]||[];for(let i=0;i<ds.length;i++){const v=ds[i];if(!cand.has(v))continue;
+      if(est[v]===1)return pila.slice(pila.indexOf(v)).concat([v]);
+      if(!(v in est)){const r=vis(v);if(r)return r;}}pila.pop();est[n]=2;return null;}
+    const ord=Array.from(cand).sort();for(let i=0;i<ord.length;i++){if(!(ord[i] in est)){const r=vis(ord[i]);if(r)return r;}}return[];}
+  return{Err:Err,uParse:uParse,uComb:uComb,uEq:uEq,uStr:uStr,validar:validar,refs:refs,textoDe:textoDe,unidadDe:unidadDe,evaluar:evaluar,kahn:kahn,OPS:OPS};
+})();
+
+  const R=document.querySelector('[id="19-lab-1"]');
+  const q=function(s){return R.querySelector(s);};
+  const N={
+    'KPI.SALES.ACTIVE_CUSTOMERS':['Clientes activos','customer','200000'],
+    'KPI.SALES.PURCHASE_FREQUENCY':['Frecuencia de compra','order/customer','5'],
+    'KPI.SALES.UNITS_PER_ORDER':['Unidades por pedido','unit/order','2'],
+    'KPI.PRICING.NET_PRICE':['Precio neto','USD/unit','50'],
+    'KPI.PROCUREMENT.MATERIAL_UNIT_COST':['Costo de material','USD/unit','13.50'],
+    'KPI.PRODUCTION.VARIABLE_UNIT_COST':['Costo variable de producción','USD/unit','9.00'],
+    'FIN.PRODUCTION_FIXED':['Fijo de producción','USD','6000000'],
+    'KPI.HR.COVERED_EMPLOYEES':['Empleados cubiertos','FTE','1000'],
+    'KPI.HR.TURNOVER':['Rotación','ratio','0.20'],
+    'KPI.HR.REPLACEMENT_COST':['Costo de reemplazo','USD/FTE','10000'],
+    'KPI.SALES.VOLUME':['Volumen vendido (calculado)','unit','2000000'],
+    'FIN.REVENUE':['Ingresos (calculado)','USD','100000000'],
+    'FIN.COGS':['COGS (calculado)','USD','60000000'],
+    'FIN.OPEX':['OPEX (calculado)','USD','20000000'],
+    'FIN.EBITDA':['EBITDA (calculado)','USD','20000000']
+  };
+  const VAL={},UNI={},ETQ={};
+  Object.keys(N).forEach(function(k){VAL[k]=Dec.parse(N[k][2]);UNI[k]=EVI.uParse(N[k][1]);ETQ[k]=N[k][0].replace(' (calculado)','');});
+  const CONST={'c0':['0 (sin unidad)',{const:'0'}],'c1':['1 (sin unidad)',{const:'1'}],'c2':['2 (sin unidad)',{const:'2'}],
+    'c01':['0,1 (sin unidad)',{const:'0.1'}],'c02':['0,2 (sin unidad)',{const:'0.2'}],'c5':['0,05 (razón)',{const:'0.05'}],
+    'cusd':['1.000.000 USD',{const:'1000000',unit:'USD'}],'cp':['50 USD/unit',{const:'50',unit:'USD/unit'}]};
+  const OPE=[['add','+ (add)'],['sub','− (sub)'],['mul','× (mul)'],['div','÷ (div)'],['min','mín (min)'],['max','máx (max)'],['__import__','__import__ (no permitido)']];
+  const ESTADO={op:'mul',tres:false,s:[{t:'ref:KPI.SALES.VOLUME'},{t:'ref:KPI.PRICING.NET_PRICE'},{t:'ref:KPI.PRICING.NET_PRICE'}]};
+  const PRE=[
+    ['Ingresos',{op:'mul',tres:false,s:[{t:'ref:KPI.SALES.VOLUME'},{t:'ref:KPI.PRICING.NET_PRICE'}]}],
+    ['Producción',{op:'add',tres:false,s:[{t:'sub',op:'mul',a:'ref:KPI.SALES.VOLUME',b:'ref:KPI.PRODUCTION.VARIABLE_UNIT_COST'},{t:'ref:FIN.PRODUCTION_FIXED'}]}],
+    ['Gasto de reemplazo',{op:'mul',tres:true,s:[{t:'ref:KPI.HR.COVERED_EMPLOYEES'},{t:'ref:KPI.HR.TURNOVER'},{t:'ref:KPI.HR.REPLACEMENT_COST'}]}],
+    ['Margen EBITDA',{op:'div',tres:false,s:[{t:'ref:FIN.EBITDA'},{t:'ref:FIN.REVENUE'}]}],
+    ['Sumar USD con unidades',{op:'add',tres:false,s:[{t:'ref:FIN.REVENUE'},{t:'ref:KPI.SALES.VOLUME'}]}],
+    ['Dividir entre cero',{op:'div',tres:false,s:[{t:'ref:FIN.REVENUE'},{t:'c0'}]}],
+    ['0,1 + 0,2',{op:'add',tres:false,s:[{t:'c01'},{t:'c02'}]}],
+    ['Código disfrazado',{op:'__import__',tres:false,s:[{t:'ref:FIN.REVENUE'},{t:'c1'}]}]
+  ];
+  let focoId=null;
+  function opciones(sel,conSub){
+    let h='<optgroup label="Entradas y nodos del modelo">';
+    Object.keys(N).forEach(function(k){h+='<option value="ref:'+k+'"'+(sel==='ref:'+k?' selected':'')+'>'+N[k][0]+' ['+N[k][1]+']</option>';});
+    h+='</optgroup><optgroup label="Constantes">';
+    Object.keys(CONST).forEach(function(k){h+='<option value="'+k+'"'+(sel===k?' selected':'')+'>'+CONST[k][0]+'</option>';});
+    h+='</optgroup>';
+    if(conSub)h+='<optgroup label="Anidar"><option value="sub"'+(sel==='sub'?' selected':'')+'>( una sub-fórmula )</option></optgroup>';
+    return h;}
+  function opSel(id,v){return '<select id="'+id+'" aria-label="Operador">'+OPE.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===v?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select>';}
+  function render(){
+    const n=ESTADO.tres?3:2;let h='<label>Operador'+opSel('v19l1-op',ESTADO.op)+'</label>';
+    for(let i=0;i<n;i++){const s=ESTADO.s[i];
+      h+='<label>Argumento '+(i+1)+'<select id="v19l1-s'+i+'" aria-label="Argumento '+(i+1)+'">'+opciones(s.t,true)+'</select>';
+      if(s.t==='sub'){h+='<span class="v19l1-sub"><label>Operador interno'+opSel('v19l1-so'+i,s.op)+'</label><label>Izquierda<select id="v19l1-sa'+i+'" aria-label="Izquierda de la sub-fórmula">'+opciones(s.a,false)+'</select></label><label>Derecha<select id="v19l1-sb'+i+'" aria-label="Derecha de la sub-fórmula">'+opciones(s.b,false)+'</select></label></span>';}
+      h+='</label>';}
+    h+='<label>Tercer argumento<span><input type="checkbox" id="v19l1-tres"'+(ESTADO.tres?' checked':'')+'> usar tres argumentos</span></label>';
+    q('#v19l1-b').innerHTML=h;
+    const f=focoId&&q('#'+focoId);if(f)f.focus();
+    enlazar();
+  }
+  function enlazar(){
+    q('#v19l1-op').addEventListener('change',function(){ESTADO.op=this.value;foco('v19l1-op');});
+    q('#v19l1-tres').addEventListener('change',function(){ESTADO.tres=this.checked;foco('v19l1-tres');});
+    for(let i=0;i<3;i++){
+      const a=q('#v19l1-s'+i);if(!a)continue;
+      a.addEventListener('change',function(){const v=this.value;if(v==='sub')ESTADO.s[i]={t:'sub',op:'add',a:'ref:FIN.REVENUE',b:'ref:FIN.COGS'};else ESTADO.s[i]={t:v};foco('v19l1-s'+i);});
+      const so=q('#v19l1-so'+i);if(so){so.addEventListener('change',function(){ESTADO.s[i].op=this.value;foco('v19l1-so'+i);});
+        q('#v19l1-sa'+i).addEventListener('change',function(){ESTADO.s[i].a=this.value;foco('v19l1-sa'+i);});
+        q('#v19l1-sb'+i).addEventListener('change',function(){ESTADO.s[i].b=this.value;foco('v19l1-sb'+i);});}
+    }
+  }
+  function foco(id){focoId=id;render();mostrar();}
+  function hoja(v){if(v.indexOf('ref:')===0)return{ref:v.slice(4)};return JSON.parse(JSON.stringify(CONST[v][1]));}
+  function construir(){
+    const n=ESTADO.tres?3:2;const args=[];
+    for(let i=0;i<n;i++){const s=ESTADO.s[i];
+      if(s.t==='sub')args.push({op:s.op,args:[hoja(s.a),hoja(s.b)]});else args.push(hoja(s.t));}
+    return{op:ESTADO.op,args:args};}
+  function pj(a,d){const p='  '.repeat(d);
+    if(a.op===undefined||!Array.isArray(a.args))return JSON.stringify(a);
+    return '{"op": '+JSON.stringify(a.op)+', "args": [\n'+a.args.map(function(x){return p+'  '+pj(x,d+1);}).join(',\n')+'\n'+p+']}';}
+  function flotante(a){
+    if('const' in a)return Number(a.const);
+    if('ref' in a)return Number(Dec.str(VAL[a.ref]));
+    const x=a.args.map(flotante);
+    switch(a.op){case 'add':return x.reduce(function(s,y){return s+y;});case 'sub':return x.slice(1).reduce(function(s,y){return s-y;},x[0]);
+      case 'mul':return x.reduce(function(s,y){return s*y;});case 'div':return x[0]/x[1];case 'min':return Math.min.apply(null,x);case 'max':return Math.max.apply(null,x);}
+    return NaN;}
+  function auto(d){return Dec.fmt(d,d.s===0?0:Math.min(d.s,6));}
+  function celda(id,txt,cls){const c=q(id);c.className='v19l1-c'+(cls?' '+cls:'');c.querySelector('span').textContent=txt;}
+  function mostrar(){
+    const ast=construir();q('#v19l1-ast').textContent=pj(ast,0);
+    const er=EVI.validar(ast);
+    let msg,u='—',v='—',fl='—',est='';
+    if(er.length){
+      est=er[0].codigo;msg='<b>'+er[0].codigo+':</b> '+er[0].mensaje+'. El validador rechaza la fórmula por su <b>forma</b>, antes de mirar unidades o valores; en ningún momento se ejecuta nada: «'+(ESTADO.op==='__import__'?'__import__':'eso')+'» es solo un texto que no está en la lista de diez operadores.';
+      celda('#v19l1-cu','—','');celda('#v19l1-cv','—','');celda('#v19l1-cf','—','');celda('#v19l1-ce',est,'mal');
+    }else{
+      let unidad=null;
+      try{unidad=EVI.unidadDe(ast,UNI,ETQ);}catch(e){
+        msg='<b>'+e.codigo+':</b> '+e.mensaje+' (en «'+e.donde+'»). Sumar o restar exige la misma unidad; el motor lo detecta <b>sin calcular nada</b>, al validar el modelo.';
+        celda('#v19l1-cu','no definida','mal');celda('#v19l1-cv','—','');celda('#v19l1-cf','—','');celda('#v19l1-ce',e.codigo,'mal');}
+      if(unidad!==null){
+        const txt=EVI.textoDe(ast,ETQ);
+        try{
+          const val=EVI.evaluar(ast,VAL,'fórmula');
+          const us=EVI.uStr(unidad);const fv=flotante(ast);const ds=Dec.str(val);
+          celda('#v19l1-cu',us,'');celda('#v19l1-cv',auto(val)+(us!=='ratio'?' '+us:''),'bien');
+          celda('#v19l1-cf',String(fv),String(fv)!==ds&&Math.abs(fv-Number(ds))>0?'mal':'');celda('#v19l1-ce','válida','bien');
+          msg='<b>Fórmula válida.</b> Se lee «'+txt+'»; su unidad es '+us+' y su valor, '+auto(val)+(us!=='ratio'?' '+us:'')+'. '+(String(fv)!==ds&&Math.abs(fv-Number(ds))>0?'Con <code>float</code> el mismo cálculo da '+fv+': la diferencia es diminuta, pero un reconciliador compara con igualdad y con binario no cuadra.':'Con <code>float</code> da el mismo número en este caso; el riesgo aparece al acumular muchas operaciones.');
+        }catch(e){
+          celda('#v19l1-cu',EVI.uStr(unidad),'');celda('#v19l1-cv','sin resultado','mal');celda('#v19l1-cf',String(flotante(ast)),'mal');celda('#v19l1-ce',e.codigo,'mal');
+          msg='<b>'+e.codigo+':</b> '+e.mensaje+'. La unidad sí sería '+EVI.uStr(unidad)+', pero el valor <b>no existe</b>: el motor no devuelve infinito, ni «no es un número», ni un cero inventado. El nodo queda sin valor y todo lo que depende de él, también ('+'<code>float</code> daría '+flotante(ast)+', que es justo lo que no se quiere).';
+        }
+      }
+    }
+    q('#v19l1-out').innerHTML=msg;
+  }
+  const pb=q('#v19l1-pre');
+  PRE.forEach(function(p){const b=document.createElement('button');b.type='button';b.textContent=p[0];
+    b.addEventListener('click',function(){const e=JSON.parse(JSON.stringify(p[1]));ESTADO.op=e.op;ESTADO.tres=e.tres;ESTADO.s=e.s;while(ESTADO.s.length<3)ESTADO.s.push({t:'ref:FIN.REVENUE'});focoId=null;render();mostrar();});pb.appendChild(b);});
+  render();mostrar();
+})();
+</script>
+<script>
+(function(){
+const EVI=(function(){
+  const OPS={add:[2,null],sub:[2,null],mul:[2,null],div:[2,2],neg:[1,1],abs:[1,1],min:[2,null],max:[2,null],sum:[1,null],clamp:[3,3]};
+  const BASES=['USD','unit','customer','order','FTE','count','hour','day','month','second','kg','t','kWh','m3','km','incident','contact','point'];
+  class Err extends Error{constructor(codigo,mensaje,donde){super(mensaje);this.codigo=codigo;this.mensaje=mensaje;this.donde=donde||'';}}
+  // unidades: objeto {base:exp}
+  function uParse(t){
+    if(typeof t!=='string'||!t.trim())throw new Err('SCHEMA_INVALID','unidad vacía o no es texto: '+JSON.stringify(t));
+    const partes=t.trim().split('/');const e={};
+    partes.forEach(function(p,i){p.split('*').forEach(function(tk){tk=tk.trim();if(tk===''||tk==='ratio'||tk==='1')return;
+      if(BASES.indexOf(tk)<0)throw new Err('SCHEMA_INVALID','unidad desconocida: «'+tk+'» en «'+t+'»');
+      e[tk]=(e[tk]||0)+(i===0?1:-1);});});
+    return uNorm(e);
+  }
+  function uNorm(e){const r={};Object.keys(e).sort().forEach(function(k){if(e[k]!==0)r[k]=e[k];});return r;}
+  function uComb(a,b,s){const e=Object.assign({},a);Object.keys(b).forEach(function(k){e[k]=(e[k]||0)+s*b[k];});return uNorm(e);}
+  function uEq(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+  function uStr(u){const ks=Object.keys(u);const arr=ks.filter(function(k){return u[k]>0;}).map(function(k){return u[k]===1?k:k+'^'+u[k];});
+    const aba=ks.filter(function(k){return u[k]<0;}).map(function(k){return u[k]===-1?k:k+'^'+(-u[k]);});
+    if(!arr.length&&!aba.length)return 'ratio';let t=arr.length?arr.join('*'):'1';if(aba.length)t+='/'+aba.join('/');return t;}
+  // forma
+  function validar(ast){const er=[];let n=0;
+    (function rec(a,prof){n++;if(n>200){if(n===201)er.push(new Err('SCHEMA_INVALID','la fórmula pasa de 200 nodos'));return;}
+      if(prof>12){er.push(new Err('SCHEMA_INVALID','la fórmula pasa de 12 niveles'));return;}
+      if(a===null||typeof a!=='object'||Array.isArray(a)){er.push(new Err('SCHEMA_INVALID','se esperaba un objeto, llegó '+JSON.stringify(a)));return;}
+      const ks=Object.keys(a);
+      if('const' in a){const x=ks.filter(function(k){return k!=='const'&&k!=='unit';});
+        if(x.length){er.push(new Err('SCHEMA_INVALID','claves no permitidas en la constante: '+x.join(', ')));return;}
+        if(typeof a.const!=='string'||!Dec.parse(a.const)){er.push(new Err('SCHEMA_INVALID','la constante debe ser un decimal escrito como texto: '+JSON.stringify(a.const)));return;}
+        if('unit' in a){try{uParse(a.unit);}catch(e){er.push(e);}}
+      }else if('ref' in a){if(ks.length!==1||typeof a.ref!=='string')er.push(new Err('SCHEMA_INVALID','referencia mal formada: '+ks.join(', ')));}
+      else if('op' in a){
+        if(ks.length!==2||!('args' in a)){er.push(new Err('SCHEMA_INVALID','la operación solo lleva «op» y «args»: '+ks.join(', ')));return;}
+        if(!Object.prototype.hasOwnProperty.call(OPS,a.op)){er.push(new Err('SCHEMA_INVALID','operador no permitido: '+JSON.stringify(a.op)));return;}
+        if(!Array.isArray(a.args)){er.push(new Err('SCHEMA_INVALID','«args» de '+a.op+' debe ser una lista'));return;}
+        const mm=OPS[a.op];if(a.args.length<mm[0]||(mm[1]!==null&&a.args.length>mm[1])){er.push(new Err('SCHEMA_INVALID',a.op+' recibe '+mm[0]+(mm[1]===mm[0]?'':' o más')+' argumento(s), llegaron '+a.args.length));return;}
+        a.args.forEach(function(x){rec(x,prof+1);});
+      }else er.push(new Err('SCHEMA_INVALID','clave no permitida en la fórmula: '+ks.join(', ')));
+    })(ast,1);return er;}
+  function refs(ast){const v=[];(function r(a){if('ref' in a){if(v.indexOf(a.ref)<0)v.push(a.ref);}else if('op' in a)a.args.forEach(r);})(ast);return v;}
+  function textoDe(ast,et){et=et||{};const SIM={add:' + ',sub:' − ',mul:' × ',div:' ÷ '},PRI={add:1,sub:1,mul:2,div:2},FN={min:'mín',max:'máx',sum:'suma',abs:'abs',clamp:'limitar'};
+    function t(a){if('const' in a){const d=Dec.parse(a.const);return[Dec.str(d),3];}
+      if('ref' in a)return[et[a.ref]||a.ref,3];
+      const h=a.args.map(t);
+      if(SIM[a.op]){const p=PRI[a.op];return[h.map(function(x,i){const n=x[1]<p||(i>0&&(a.op==='sub'||a.op==='div')&&x[1]===p);return n?'('+x[0]+')':x[0];}).join(SIM[a.op]),p];}
+      if(a.op==='neg')return[h[0][1]===3?'−'+h[0][0]:'−('+h[0][0]+')',3];
+      return[FN[a.op]+'('+h.map(function(x){return x[0];}).join(', ')+')',3];}
+    return t(ast)[0];}
+  function unidadDe(ast,u,et){
+    if('const' in ast)return uParse(ast.unit||'ratio');
+    if('ref' in ast)return u[ast.ref];
+    const us=ast.args.map(function(a){return unidadDe(a,u,et);});
+    if(ast.op==='mul'||ast.op==='div'){let r=us[0];us.slice(1).forEach(function(x){r=uComb(r,x,ast.op==='mul'?1:-1);});return r;}
+    let r=us[0];us.slice(1).forEach(function(x){if(!uEq(r,x))throw new Err('UNIT_MISMATCH','no se pueden combinar '+uStr(r)+' con '+uStr(x),textoDe(ast,et));});return r;}
+  function evaluar(ast,v,donde){
+    if('const' in ast)return Dec.parse(ast.const);
+    if('ref' in ast){if(!(ast.ref in v)||v[ast.ref]===null)throw new Err('MISSING_REFERENCE','no hay valor para '+ast.ref,donde);return v[ast.ref];}
+    const a=ast.args.map(function(x){return evaluar(x,v,donde);});
+    switch(ast.op){
+      case 'add':case 'sum':return a.slice(1).reduce(Dec.add,a[0]);
+      case 'sub':return Dec.sub(a[0],a.slice(1).reduce(Dec.add,Dec.parse('0')));
+      case 'mul':return a.slice(1).reduce(Dec.mul,a[0]);
+      case 'div':if(Dec.isZero(a[1]))throw new Err('DIV_ZERO','división por cero: no hay resultado (ni infinito ni cero)',donde);return Dec.div(a[0],a[1]);
+      case 'neg':return Dec.neg(a[0]);
+      case 'abs':return Dec.abs(a[0]);
+      case 'min':return a.reduce(function(x,y){return Dec.cmp(y,x)<0?y:x;});
+      case 'max':return a.reduce(function(x,y){return Dec.cmp(y,x)>0?y:x;});
+      case 'clamp':{const lo=a[1],hi=a[2];const m=Dec.cmp(a[0],hi)<0?a[0]:hi;return Dec.cmp(lo,m)>0?lo:m;}
+    }
+    throw new Err('SCHEMA_INVALID','operador no permitido: '+ast.op,donde);}
+  // Kahn: deps {nodo:[...]}; devuelve {orden, pasos, ciclo}
+  function kahn(deps){
+    const faltan={},usado={};Object.keys(deps).forEach(function(n){const s=Array.from(new Set(deps[n]));faltan[n]=s.length;s.forEach(function(e){(usado[e]=usado[e]||[]).push(n);});});
+    let listos=Object.keys(deps).filter(function(n){return faltan[n]===0;}).sort();const orden=[],pasos=[];
+    while(listos.length){const n=listos.shift();orden.push(n);const lib=[];(usado[n]||[]).slice().sort().forEach(function(d){faltan[d]--;if(faltan[d]===0)lib.push(d);});
+      pasos.push({paso:orden.length,nodo:n,libera:lib,cola:listos.concat(lib).sort(),faltan:Object.assign({},faltan)});listos=listos.concat(lib).sort();}
+    let ciclo=null;
+    if(orden.length<Object.keys(deps).length){const sob=new Set(Object.keys(deps).filter(function(n){return faltan[n]>0;}));ciclo=buscarCiclo(deps,sob);}
+    return{orden:orden,pasos:pasos,ciclo:ciclo,atascados:Object.keys(deps).filter(function(n){return faltan[n]>0;}).sort()};}
+  function buscarCiclo(deps,cand){const est={},pila=[];
+    function vis(n){est[n]=1;pila.push(n);const ds=deps[n]||[];for(let i=0;i<ds.length;i++){const v=ds[i];if(!cand.has(v))continue;
+      if(est[v]===1)return pila.slice(pila.indexOf(v)).concat([v]);
+      if(!(v in est)){const r=vis(v);if(r)return r;}}pila.pop();est[n]=2;return null;}
+    const ord=Array.from(cand).sort();for(let i=0;i<ord.length;i++){if(!(ord[i] in est)){const r=vis(ord[i]);if(r)return r;}}return[];}
+  return{Err:Err,uParse:uParse,uComb:uComb,uEq:uEq,uStr:uStr,validar:validar,refs:refs,textoDe:textoDe,unidadDe:unidadDe,evaluar:evaluar,kahn:kahn,OPS:OPS};
+})();
+
+const Dec=(function(){
+  function mk(n,s){while(s>0&&n%10n===0n){n/=10n;s--;}return{n:n,s:s};}
+  function parse(t){t=String(t).trim();const m=/^(-?)(\d+)(?:\.(\d+))?$/.exec(t);if(!m)return null;const f=m[3]||'';return mk(BigInt(m[1]+m[2]+f),f.length);}
+  function al(a,b){const s=Math.max(a.s,b.s);return[a.n*10n**BigInt(s-a.s),b.n*10n**BigInt(s-b.s),s];}
+  function add(a,b){const r=al(a,b);return mk(r[0]+r[1],r[2]);}
+  function sub(a,b){const r=al(a,b);return mk(r[0]-r[1],r[2]);}
+  function mul(a,b){return mk(a.n*b.n,a.s+b.s);}
+  function div(a,b){const P=28;return mk(a.n*10n**BigInt(b.s+P)/(b.n*10n**BigInt(a.s)),P);}
+  function cmp(a,b){const r=al(a,b);return r[0]<r[1]?-1:r[0]>r[1]?1:0;}
+  function isZero(a){return a.n===0n;}
+  function neg(a){return mk(-a.n,a.s);}
+  function abs(a){return a.n<0n?neg(a):a;}
+  function str(a){const ng=a.n<0n;let d=(ng?-a.n:a.n).toString();if(a.s>0){d=d.padStart(a.s+1,'0');d=d.slice(0,-a.s)+'.'+d.slice(-a.s);}return(ng?'-':'')+d;}
+  function round(a,dec){if(a.s<=dec)return{n:a.n*10n**BigInt(dec-a.s),s:dec};const k=10n**BigInt(a.s-dec);let q=(a.n<0n?-a.n:a.n);let r=q%k;q=q/k;if(r*2n>=k)q+=1n;return{n:a.n<0n?-q:q,s:dec};}
+  function fmt(a,dec){if(dec===undefined)dec=2;const r=round(a,dec);const ng=r.n<0n;let d=(ng?-r.n:r.n).toString().padStart(dec+1,'0');let ent=dec?d.slice(0,-dec):d;const fr=dec?d.slice(-dec):'';ent=ent.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return(ng&&(ent!=='0'||/[1-9]/.test(fr))?'-':'')+ent+(dec?','+fr:'');}
+  function toNum(a){return Number(str(a));}
+  return{parse:parse,add:add,sub:sub,mul:mul,div:div,cmp:cmp,isZero:isZero,neg:neg,abs:abs,str:str,fmt:fmt,round:round,toNum:toNum,mk:mk};
+})();
+
+  const R=document.querySelector('[id="19-lab-2"]');
+  const q=function(s){return R.querySelector(s);};
+  const NS={
+    'KPI.SALES.ACTIVE_CUSTOMERS':['Clientes activos',10,42,150],'KPI.SALES.PURCHASE_FREQUENCY':['Frecuencia',10,82,150],
+    'KPI.SALES.UNITS_PER_ORDER':['Unidades por pedido',10,122,150],'KPI.PRICING.NET_PRICE':['Precio neto',10,162,150],
+    'KPI.PROCUREMENT.MATERIAL_UNIT_COST':['Costo de material',10,202,150],'KPI.PRODUCTION.VARIABLE_UNIT_COST':['Variable producción',10,242,150],
+    'FIN.PRODUCTION_FIXED':['Fijo producción',10,282,150],'KPI.LOGISTICS.VARIABLE_UNIT_COST':['Variable logística',10,322,150],
+    'FIN.LOGISTICS_FIXED':['Fijo logística',10,362,150],'FIN.OPEX':['OPEX (7 partidas)',10,402,150],
+    'KPI.SALES.VOLUME':['Volumen vendido',215,172,125],
+    'FIN.REVENUE':['Ingresos',400,42,125],'FIN.MATERIALS':['Materiales',400,150,125],'FIN.PRODUCTION':['Producción',400,258,125],'FIN.LOGISTICS':['Logística directa',400,366,125],
+    'FIN.COGS':['COGS',575,208,90],'FIN.EBITDA':['EBITDA',690,42,80]
+  };
+  const CH=['Churn (descriptivo)',215,402,125];
+  const BASE={
+    'KPI.SALES.VOLUME':['KPI.SALES.ACTIVE_CUSTOMERS','KPI.SALES.PURCHASE_FREQUENCY','KPI.SALES.UNITS_PER_ORDER'],
+    'FIN.REVENUE':['KPI.SALES.VOLUME','KPI.PRICING.NET_PRICE'],
+    'FIN.MATERIALS':['KPI.SALES.VOLUME','KPI.PROCUREMENT.MATERIAL_UNIT_COST'],
+    'FIN.PRODUCTION':['KPI.SALES.VOLUME','KPI.PRODUCTION.VARIABLE_UNIT_COST','FIN.PRODUCTION_FIXED'],
+    'FIN.LOGISTICS':['KPI.SALES.VOLUME','KPI.LOGISTICS.VARIABLE_UNIT_COST','FIN.LOGISTICS_FIXED'],
+    'FIN.COGS':['FIN.MATERIALS','FIN.PRODUCTION','FIN.LOGISTICS'],
+    'FIN.EBITDA':['FIN.REVENUE','FIN.COGS','FIN.OPEX']
+  };
+  let deps,res,k,playing=false,last=0,opcion='0';
+  function armar(){
+    deps={};Object.keys(NS).forEach(function(n){deps[n]=(BASE[n]||[]).slice();});
+    if(opcion==='1')deps['KPI.SALES.ACTIVE_CUSTOMERS']=['FIN.REVENUE'];
+    res=EVI.kahn(deps);k=0;
+  }
+  function estado(){
+    // devuelve {hecho:Set, cola:[], falta:{}}
+    const hecho=new Set(res.orden.slice(0,k));
+    let cola,falta;
+    if(k===0){falta={};Object.keys(deps).forEach(function(n){falta[n]=new Set(deps[n]).size;});cola=Object.keys(deps).filter(function(n){return falta[n]===0;}).sort();}
+    else{const p=res.pasos[k-1];falta=p.faltan;cola=p.cola;}
+    return{hecho:hecho,cola:cola,falta:falta};
+  }
+  function corto(n){return NS[n]?NS[n][0]:n;}
+  function dibujar(){
+    const st=estado();const fin=k===res.orden.length;
+    const enRuta=new Set(res.ciclo||[]);
+    const enCiclo=new Set(fin&&res.ciclo?res.ciclo:[]);
+    const atasc=new Set(fin&&res.ciclo?res.atascados:[]);
+    let s='';
+    Object.keys(deps).forEach(function(n){deps[n].forEach(function(d){
+      const a=NS[d],b=NS[n];if(!a||!b)return;
+      const x1=a[1]+a[3],y1=a[2]+17,x2=b[1],y2=b[2]+17,mx=(x1+x2)/2;
+      const cic=fin&&res.ciclo&&enRuta.has(d)&&enRuta.has(n);
+      const usada=st.hecho.has(d);
+      s+='<path class="v19l2-e'+(cic?' c':usada?' u':'')+'" d="M'+x1+' '+y1+' C'+mx+' '+y1+' '+mx+' '+y2+' '+x2+' '+y2+'"/>';});});
+    if(opcion==='2'){const a=CH,b=NS['KPI.SALES.ACTIVE_CUSTOMERS'];
+      s+='<path class="v19l2-e p" d="M'+a[1]+' '+(a[2]+17)+' C'+(a[1]-60)+' '+(a[2]+17)+' '+(b[1]+b[3]+60)+' '+(b[2]+17)+' '+(b[1]+b[3])+' '+(b[2]+17)+'"/>';
+      s+='<g><rect class="v19l2-caja" x="'+a[1]+'" y="'+a[2]+'" width="'+a[3]+'" height="34" rx="8" stroke-dasharray="5 4"/><text class="v19l2-t1" x="'+(a[1]+a[3]/2)+'" y="'+(a[2]+15)+'" text-anchor="middle">'+a[0]+'</text><text class="v19l2-t2" x="'+(a[1]+a[3]/2)+'" y="'+(a[2]+28)+'" text-anchor="middle">SUPPORTS: no calcula</text></g>';}
+    const sale=k>0?res.orden[k-1]:null;
+    Object.keys(NS).forEach(function(n){
+      const a=NS[n];let c='';
+      if(st.hecho.has(n))c='v19l2-d';else if(enCiclo.has(n))c='v19l2-c';else if(st.cola.indexOf(n)>=0)c='v19l2-q';
+      if(n===sale)c+=' v19l2-s';
+      const sub=st.hecho.has(n)?'ordenado: n.º '+(res.orden.indexOf(n)+1):(enCiclo.has(n)?'en el ciclo':atasc.has(n)?'espera al ciclo':'espera: '+st.falta[n]);
+      s+='<g class="'+c+'"><rect class="v19l2-caja" x="'+a[1]+'" y="'+a[2]+'" width="'+a[3]+'" height="34" rx="8"/><text class="v19l2-t1" x="'+(a[1]+a[3]/2)+'" y="'+(a[2]+15)+'" text-anchor="middle">'+a[0]+'</text><text class="v19l2-t2" x="'+(a[1]+a[3]/2)+'" y="'+(a[2]+28)+'" text-anchor="middle">'+sub+'</text></g>';
+    });
+    q('#v19l2-svg').innerHTML=s;
+    q('#v19l2-cola').textContent=st.cola.length?st.cola.map(corto).join(', '):'(vacía)';
+    q('#v19l2-ord').textContent=k?res.orden.slice(0,k).map(corto).join(' → '):'(todavía nada)';
+    let msg;
+    const total=Object.keys(deps).length;
+    if(k===0){
+      msg='<b>Antes de empezar:</b> el algoritmo cuenta, para cada nodo, cuántas dependencias le faltan. Los que no esperan a nadie ('+st.cola.length+') están en la cola. '+(opcion==='1'?'Ojo: con la dependencia nueva, <b>Clientes activos ya espera a Ingresos</b> y Volumen espera a Clientes: no hay por dónde empezar la cadena.':opcion==='2'?'El vínculo descriptivo del churn se dibuja punteado y el algoritmo ni lo mira: solo cuentan las aristas que salen de las fórmulas.':'Pulsa «Paso» o «Iniciar».');
+    }else if(!fin){
+      const p=res.pasos[k-1];
+      msg='<b>Paso '+k+':</b> sale «'+corto(p.nodo)+'» de la cola y se anota en el orden. '+(p.libera.length?'Al salir, libera a '+p.libera.map(corto).join(', ')+' (ya no esperan a nadie y pasan a la cola).':'No libera a nadie todavía: a todos sus dependientes aún les faltan otras entradas.');
+    }else if(!res.ciclo){
+      msg='<b>Listo: '+k+' de '+total+' nodos ordenados.</b> Calcular en este orden garantiza que cada fórmula encuentra sus entradas ya calculadas. '+(opcion==='2'?'El vínculo descriptivo no cambió nada: puede cerrar un ciclo en el grafo descriptivo y el cálculo sigue siendo un DAG.':'');
+    }else{
+      msg='<b>CYCLE: la cola se vació con '+(total-k)+' nodos sin ordenar.</b> Quedaron atascados: '+res.atascados.map(corto).join(', ')+'. El motor busca la ruta con una pasada en profundidad: <b>'+res.ciclo.map(corto).join(' → ')+'</b>. Ninguna fórmula del ciclo puede calcularse primero; por eso el modelo se rechaza al validarlo, no al calcular.';
+    }
+    q('#v19l2-out').innerHTML=msg;
+    q('#v19l2-paso').disabled=fin;
+  }
+  function paso(){if(k<res.orden.length){k++;dibujar();}if(k>=res.orden.length)parar();}
+  function parar(){playing=false;const b=q('#v19l2-ini');b.setAttribute('aria-pressed','false');b.textContent='Iniciar';}
+  function tick(ts){if(!playing)return;if(ts-last>850){last=ts;paso();}if(playing)requestAnimationFrame(tick);}
+  q('#v19l2-paso').addEventListener('click',function(){parar();paso();});
+  q('#v19l2-ini').addEventListener('click',function(){
+    if(playing){parar();return;}
+    if(k>=res.orden.length){k=0;dibujar();}
+    playing=true;this.setAttribute('aria-pressed','true');this.textContent='Pausa';last=0;requestAnimationFrame(tick);});
+  q('#v19l2-rei').addEventListener('click',function(){parar();armar();dibujar();});
+  q('#v19l2-sel').addEventListener('change',function(){opcion=this.value;parar();armar();dibujar();});
+  armar();dibujar();
+})();
+</script>
+<script>
+(function(){
+const Dec=(function(){
+  function mk(n,s){while(s>0&&n%10n===0n){n/=10n;s--;}return{n:n,s:s};}
+  function parse(t){t=String(t).trim();const m=/^(-?)(\d+)(?:\.(\d+))?$/.exec(t);if(!m)return null;const f=m[3]||'';return mk(BigInt(m[1]+m[2]+f),f.length);}
+  function al(a,b){const s=Math.max(a.s,b.s);return[a.n*10n**BigInt(s-a.s),b.n*10n**BigInt(s-b.s),s];}
+  function add(a,b){const r=al(a,b);return mk(r[0]+r[1],r[2]);}
+  function sub(a,b){const r=al(a,b);return mk(r[0]-r[1],r[2]);}
+  function mul(a,b){return mk(a.n*b.n,a.s+b.s);}
+  function div(a,b){const P=28;return mk(a.n*10n**BigInt(b.s+P)/(b.n*10n**BigInt(a.s)),P);}
+  function cmp(a,b){const r=al(a,b);return r[0]<r[1]?-1:r[0]>r[1]?1:0;}
+  function isZero(a){return a.n===0n;}
+  function neg(a){return mk(-a.n,a.s);}
+  function abs(a){return a.n<0n?neg(a):a;}
+  function str(a){const ng=a.n<0n;let d=(ng?-a.n:a.n).toString();if(a.s>0){d=d.padStart(a.s+1,'0');d=d.slice(0,-a.s)+'.'+d.slice(-a.s);}return(ng?'-':'')+d;}
+  function round(a,dec){if(a.s<=dec)return{n:a.n*10n**BigInt(dec-a.s),s:dec};const k=10n**BigInt(a.s-dec);let q=(a.n<0n?-a.n:a.n);let r=q%k;q=q/k;if(r*2n>=k)q+=1n;return{n:a.n<0n?-q:q,s:dec};}
+  function fmt(a,dec){if(dec===undefined)dec=2;const r=round(a,dec);const ng=r.n<0n;let d=(ng?-r.n:r.n).toString().padStart(dec+1,'0');let ent=dec?d.slice(0,-dec):d;const fr=dec?d.slice(-dec):'';ent=ent.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return(ng&&(ent!=='0'||/[1-9]/.test(fr))?'-':'')+ent+(dec?','+fr:'');}
+  function toNum(a){return Number(str(a));}
+  return{parse:parse,add:add,sub:sub,mul:mul,div:div,cmp:cmp,isZero:isZero,neg:neg,abs:abs,str:str,fmt:fmt,round:round,toNum:toNum,mk:mk};
+})();
+
+const EVI=(function(){
+  const OPS={add:[2,null],sub:[2,null],mul:[2,null],div:[2,2],neg:[1,1],abs:[1,1],min:[2,null],max:[2,null],sum:[1,null],clamp:[3,3]};
+  const BASES=['USD','unit','customer','order','FTE','count','hour','day','month','second','kg','t','kWh','m3','km','incident','contact','point'];
+  class Err extends Error{constructor(codigo,mensaje,donde){super(mensaje);this.codigo=codigo;this.mensaje=mensaje;this.donde=donde||'';}}
+  // unidades: objeto {base:exp}
+  function uParse(t){
+    if(typeof t!=='string'||!t.trim())throw new Err('SCHEMA_INVALID','unidad vacía o no es texto: '+JSON.stringify(t));
+    const partes=t.trim().split('/');const e={};
+    partes.forEach(function(p,i){p.split('*').forEach(function(tk){tk=tk.trim();if(tk===''||tk==='ratio'||tk==='1')return;
+      if(BASES.indexOf(tk)<0)throw new Err('SCHEMA_INVALID','unidad desconocida: «'+tk+'» en «'+t+'»');
+      e[tk]=(e[tk]||0)+(i===0?1:-1);});});
+    return uNorm(e);
+  }
+  function uNorm(e){const r={};Object.keys(e).sort().forEach(function(k){if(e[k]!==0)r[k]=e[k];});return r;}
+  function uComb(a,b,s){const e=Object.assign({},a);Object.keys(b).forEach(function(k){e[k]=(e[k]||0)+s*b[k];});return uNorm(e);}
+  function uEq(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+  function uStr(u){const ks=Object.keys(u);const arr=ks.filter(function(k){return u[k]>0;}).map(function(k){return u[k]===1?k:k+'^'+u[k];});
+    const aba=ks.filter(function(k){return u[k]<0;}).map(function(k){return u[k]===-1?k:k+'^'+(-u[k]);});
+    if(!arr.length&&!aba.length)return 'ratio';let t=arr.length?arr.join('*'):'1';if(aba.length)t+='/'+aba.join('/');return t;}
+  // forma
+  function validar(ast){const er=[];let n=0;
+    (function rec(a,prof){n++;if(n>200){if(n===201)er.push(new Err('SCHEMA_INVALID','la fórmula pasa de 200 nodos'));return;}
+      if(prof>12){er.push(new Err('SCHEMA_INVALID','la fórmula pasa de 12 niveles'));return;}
+      if(a===null||typeof a!=='object'||Array.isArray(a)){er.push(new Err('SCHEMA_INVALID','se esperaba un objeto, llegó '+JSON.stringify(a)));return;}
+      const ks=Object.keys(a);
+      if('const' in a){const x=ks.filter(function(k){return k!=='const'&&k!=='unit';});
+        if(x.length){er.push(new Err('SCHEMA_INVALID','claves no permitidas en la constante: '+x.join(', ')));return;}
+        if(typeof a.const!=='string'||!Dec.parse(a.const)){er.push(new Err('SCHEMA_INVALID','la constante debe ser un decimal escrito como texto: '+JSON.stringify(a.const)));return;}
+        if('unit' in a){try{uParse(a.unit);}catch(e){er.push(e);}}
+      }else if('ref' in a){if(ks.length!==1||typeof a.ref!=='string')er.push(new Err('SCHEMA_INVALID','referencia mal formada: '+ks.join(', ')));}
+      else if('op' in a){
+        if(ks.length!==2||!('args' in a)){er.push(new Err('SCHEMA_INVALID','la operación solo lleva «op» y «args»: '+ks.join(', ')));return;}
+        if(!Object.prototype.hasOwnProperty.call(OPS,a.op)){er.push(new Err('SCHEMA_INVALID','operador no permitido: '+JSON.stringify(a.op)));return;}
+        if(!Array.isArray(a.args)){er.push(new Err('SCHEMA_INVALID','«args» de '+a.op+' debe ser una lista'));return;}
+        const mm=OPS[a.op];if(a.args.length<mm[0]||(mm[1]!==null&&a.args.length>mm[1])){er.push(new Err('SCHEMA_INVALID',a.op+' recibe '+mm[0]+(mm[1]===mm[0]?'':' o más')+' argumento(s), llegaron '+a.args.length));return;}
+        a.args.forEach(function(x){rec(x,prof+1);});
+      }else er.push(new Err('SCHEMA_INVALID','clave no permitida en la fórmula: '+ks.join(', ')));
+    })(ast,1);return er;}
+  function refs(ast){const v=[];(function r(a){if('ref' in a){if(v.indexOf(a.ref)<0)v.push(a.ref);}else if('op' in a)a.args.forEach(r);})(ast);return v;}
+  function textoDe(ast,et){et=et||{};const SIM={add:' + ',sub:' − ',mul:' × ',div:' ÷ '},PRI={add:1,sub:1,mul:2,div:2},FN={min:'mín',max:'máx',sum:'suma',abs:'abs',clamp:'limitar'};
+    function t(a){if('const' in a){const d=Dec.parse(a.const);return[Dec.str(d),3];}
+      if('ref' in a)return[et[a.ref]||a.ref,3];
+      const h=a.args.map(t);
+      if(SIM[a.op]){const p=PRI[a.op];return[h.map(function(x,i){const n=x[1]<p||(i>0&&(a.op==='sub'||a.op==='div')&&x[1]===p);return n?'('+x[0]+')':x[0];}).join(SIM[a.op]),p];}
+      if(a.op==='neg')return[h[0][1]===3?'−'+h[0][0]:'−('+h[0][0]+')',3];
+      return[FN[a.op]+'('+h.map(function(x){return x[0];}).join(', ')+')',3];}
+    return t(ast)[0];}
+  function unidadDe(ast,u,et){
+    if('const' in ast)return uParse(ast.unit||'ratio');
+    if('ref' in ast)return u[ast.ref];
+    const us=ast.args.map(function(a){return unidadDe(a,u,et);});
+    if(ast.op==='mul'||ast.op==='div'){let r=us[0];us.slice(1).forEach(function(x){r=uComb(r,x,ast.op==='mul'?1:-1);});return r;}
+    let r=us[0];us.slice(1).forEach(function(x){if(!uEq(r,x))throw new Err('UNIT_MISMATCH','no se pueden combinar '+uStr(r)+' con '+uStr(x),textoDe(ast,et));});return r;}
+  function evaluar(ast,v,donde){
+    if('const' in ast)return Dec.parse(ast.const);
+    if('ref' in ast){if(!(ast.ref in v)||v[ast.ref]===null)throw new Err('MISSING_REFERENCE','no hay valor para '+ast.ref,donde);return v[ast.ref];}
+    const a=ast.args.map(function(x){return evaluar(x,v,donde);});
+    switch(ast.op){
+      case 'add':case 'sum':return a.slice(1).reduce(Dec.add,a[0]);
+      case 'sub':return Dec.sub(a[0],a.slice(1).reduce(Dec.add,Dec.parse('0')));
+      case 'mul':return a.slice(1).reduce(Dec.mul,a[0]);
+      case 'div':if(Dec.isZero(a[1]))throw new Err('DIV_ZERO','división por cero: no hay resultado (ni infinito ni cero)',donde);return Dec.div(a[0],a[1]);
+      case 'neg':return Dec.neg(a[0]);
+      case 'abs':return Dec.abs(a[0]);
+      case 'min':return a.reduce(function(x,y){return Dec.cmp(y,x)<0?y:x;});
+      case 'max':return a.reduce(function(x,y){return Dec.cmp(y,x)>0?y:x;});
+      case 'clamp':{const lo=a[1],hi=a[2];const m=Dec.cmp(a[0],hi)<0?a[0]:hi;return Dec.cmp(lo,m)>0?lo:m;}
+    }
+    throw new Err('SCHEMA_INVALID','operador no permitido: '+ast.op,donde);}
+  // Kahn: deps {nodo:[...]}; devuelve {orden, pasos, ciclo}
+  function kahn(deps){
+    const faltan={},usado={};Object.keys(deps).forEach(function(n){const s=Array.from(new Set(deps[n]));faltan[n]=s.length;s.forEach(function(e){(usado[e]=usado[e]||[]).push(n);});});
+    let listos=Object.keys(deps).filter(function(n){return faltan[n]===0;}).sort();const orden=[],pasos=[];
+    while(listos.length){const n=listos.shift();orden.push(n);const lib=[];(usado[n]||[]).slice().sort().forEach(function(d){faltan[d]--;if(faltan[d]===0)lib.push(d);});
+      pasos.push({paso:orden.length,nodo:n,libera:lib,cola:listos.concat(lib).sort(),faltan:Object.assign({},faltan)});listos=listos.concat(lib).sort();}
+    let ciclo=null;
+    if(orden.length<Object.keys(deps).length){const sob=new Set(Object.keys(deps).filter(function(n){return faltan[n]>0;}));ciclo=buscarCiclo(deps,sob);}
+    return{orden:orden,pasos:pasos,ciclo:ciclo,atascados:Object.keys(deps).filter(function(n){return faltan[n]>0;}).sort()};}
+  function buscarCiclo(deps,cand){const est={},pila=[];
+    function vis(n){est[n]=1;pila.push(n);const ds=deps[n]||[];for(let i=0;i<ds.length;i++){const v=ds[i];if(!cand.has(v))continue;
+      if(est[v]===1)return pila.slice(pila.indexOf(v)).concat([v]);
+      if(!(v in est)){const r=vis(v);if(r)return r;}}pila.pop();est[n]=2;return null;}
+    const ord=Array.from(cand).sort();for(let i=0;i<ord.length;i++){if(!(ord[i] in est)){const r=vis(ord[i]);if(r)return r;}}return[];}
+  return{Err:Err,uParse:uParse,uComb:uComb,uEq:uEq,uStr:uStr,validar:validar,refs:refs,textoDe:textoDe,unidadDe:unidadDe,evaluar:evaluar,kahn:kahn,OPS:OPS};
+})();
+
+const SHA=(function(){
+  const K=new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+  function rotr(x,n){return(x>>>n)|(x<<(32-n));}
+  function hex(texto){
+    const b=new TextEncoder().encode(texto);const l=b.length;const n=((l+9+63)>>6)<<6;const m=new Uint8Array(n);m.set(b);m[l]=0x80;
+    const dv=new DataView(m.buffer);dv.setUint32(n-4,(l*8)>>>0);dv.setUint32(n-8,Math.floor(l*8/4294967296));
+    let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;const w=new Uint32Array(64);
+    for(let o=0;o<n;o+=64){for(let i=0;i<16;i++)w[i]=dv.getUint32(o+i*4);
+      for(let i=16;i<64;i++){const s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3),s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;}
+      let a=h0,bb=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+      for(let i=0;i<64;i++){const S1=rotr(e,6)^rotr(e,11)^rotr(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+w[i])>>>0,S0=rotr(a,2)^rotr(a,13)^rotr(a,22),mj=(a&bb)^(a&c)^(bb&c),t2=(S0+mj)>>>0;
+        h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=bb;bb=a;a=(t1+t2)>>>0;}
+      h0=(h0+a)>>>0;h1=(h1+bb)>>>0;h2=(h2+c)>>>0;h3=(h3+d)>>>0;h4=(h4+e)>>>0;h5=(h5+f)>>>0;h6=(h6+g)>>>0;h7=(h7+h)>>>0;}
+    return[h0,h1,h2,h3,h4,h5,h6,h7].map(function(x){return x.toString(16).padStart(8,'0');}).join('');}
+  return{hex:hex};
+})();
+
+const MODELO={"rev":"rev-demo-001","nodos":{"KPI.SALES.ACTIVE_CUSTOMERS":{"k":"i","l":"Clientes activos","u":"customer","b":"200000"},"KPI.SALES.PURCHASE_FREQUENCY":{"k":"i","l":"Frecuencia de compra","u":"order/customer","b":"5"},"KPI.SALES.UNITS_PER_ORDER":{"k":"i","l":"Unidades por pedido","u":"unit/order","b":"2"},"KPI.PRICING.NET_PRICE":{"k":"i","l":"Precio neto","u":"USD/unit","b":"50"},"KPI.PROCUREMENT.MATERIAL_UNIT_COST":{"k":"i","l":"Costo de material por unidad","u":"USD/unit","b":"13.50"},"KPI.PRODUCTION.VARIABLE_UNIT_COST":{"k":"i","l":"Costo variable de producción","u":"USD/unit","b":"9.00"},"FIN.PRODUCTION_FIXED":{"k":"i","l":"Fijo de producción","u":"USD","b":"6000000"},"KPI.LOGISTICS.VARIABLE_UNIT_COST":{"k":"i","l":"Costo variable logístico","u":"USD/unit","b":"3.00"},"FIN.LOGISTICS_FIXED":{"k":"i","l":"Fijo logístico","u":"USD","b":"3000000"},"FIN.COMMERCIAL":{"k":"i","l":"Comercial","u":"USD","b":"6000000"},"FIN.ADMIN_PAYROLL":{"k":"i","l":"Nómina administrativa","u":"USD","b":"3000000"},"KPI.HR.COVERED_EMPLOYEES":{"k":"i","l":"Empleados cubiertos","u":"FTE","b":"1000"},"KPI.HR.TURNOVER":{"k":"i","l":"Rotación","u":"ratio","b":"0.20"},"KPI.HR.REPLACEMENT_COST":{"k":"i","l":"Costo incremental de reemplazo","u":"USD/FTE","b":"10000"},"FIN.IT":{"k":"i","l":"Tecnología","u":"USD","b":"3000000"},"FIN.FACILITIES":{"k":"i","l":"Instalaciones","u":"USD","b":"2000000"},"FIN.RND":{"k":"i","l":"I+D","u":"USD","b":"1600000"},"FIN.LEGAL_FINANCE":{"k":"i","l":"Legal y finanzas","u":"USD","b":"1400000"},"FIN.OTHER_OPEX":{"k":"i","l":"Otros gastos operativos","u":"USD","b":"1000000"},"KPI.LOGISTICS.OTIF":{"k":"o","l":"OTIF (noviembre 2026)","u":"ratio","b":"0.91"},"KPI.SERVICE.CHURN":{"k":"o","l":"Churn mensual de clientes (noviembre 2026)","u":"ratio","b":"0.02"},"KPI.IT.SERVICE_AVAILABILITY":{"k":"o","l":"Disponibilidad de servicios críticos","u":"ratio"},"KPI.SALES.ORDERS":{"k":"c","l":"Pedidos","u":"order","f":"F.SALES.ORDERS"},"KPI.SALES.VOLUME":{"k":"c","l":"Volumen vendido","u":"unit","f":"F.SALES.VOLUME"},"FIN.REVENUE":{"k":"c","l":"Ingresos","u":"USD","f":"F.REVENUE"},"FIN.MATERIALS":{"k":"c","l":"Materiales","u":"USD","f":"F.MATERIALS"},"FIN.PRODUCTION":{"k":"c","l":"Producción","u":"USD","f":"F.PRODUCTION"},"FIN.LOGISTICS":{"k":"c","l":"Logística directa","u":"USD","f":"F.LOGISTICS"},"FIN.COGS":{"k":"c","l":"COGS","u":"USD","f":"F.COGS"},"FIN.REPLACEMENT_EXPENSE":{"k":"c","l":"Gasto de reemplazo","u":"USD","f":"F.REPLACEMENT_EXPENSE"},"FIN.ADMIN_PERSONNEL":{"k":"c","l":"Personal administrativo","u":"USD","f":"F.ADMIN_PERSONNEL"},"FIN.OPEX":{"k":"c","l":"OPEX","u":"USD","f":"F.OPEX"},"FIN.EBITDA":{"k":"c","l":"EBITDA","u":"USD","f":"F.EBITDA"},"FIN.COGS_VARIABLE":{"k":"c","l":"COGS variable","u":"USD","f":"F.COGS_VARIABLE"},"FIN.COGS_FIXED":{"k":"c","l":"COGS fijo","u":"USD","f":"F.COGS_FIXED"},"FIN.GROSS_MARGIN":{"k":"c","l":"Margen bruto","u":"USD","f":"F.GROSS_MARGIN"},"KPI.FIN.EBITDA_MARGIN":{"k":"c","l":"Margen EBITDA","u":"ratio","f":"F.FIN.EBITDA_MARGIN"},"KPI.FIN.UNIT_CONTRIBUTION":{"k":"c","l":"Contribución unitaria","u":"USD/unit","f":"F.FIN.UNIT_CONTRIBUTION"}},"formulas":{"F.SALES.ORDERS":{"op":"mul","args":[{"ref":"KPI.SALES.ACTIVE_CUSTOMERS"},{"ref":"KPI.SALES.PURCHASE_FREQUENCY"}]},"F.SALES.VOLUME":{"op":"mul","args":[{"ref":"KPI.SALES.ACTIVE_CUSTOMERS"},{"ref":"KPI.SALES.PURCHASE_FREQUENCY"},{"ref":"KPI.SALES.UNITS_PER_ORDER"}]},"F.REVENUE":{"op":"mul","args":[{"ref":"KPI.SALES.VOLUME"},{"ref":"KPI.PRICING.NET_PRICE"}]},"F.MATERIALS":{"op":"mul","args":[{"ref":"KPI.SALES.VOLUME"},{"ref":"KPI.PROCUREMENT.MATERIAL_UNIT_COST"}]},"F.PRODUCTION":{"op":"add","args":[{"op":"mul","args":[{"ref":"KPI.SALES.VOLUME"},{"ref":"KPI.PRODUCTION.VARIABLE_UNIT_COST"}]},{"ref":"FIN.PRODUCTION_FIXED"}]},"F.LOGISTICS":{"op":"add","args":[{"op":"mul","args":[{"ref":"KPI.SALES.VOLUME"},{"ref":"KPI.LOGISTICS.VARIABLE_UNIT_COST"}]},{"ref":"FIN.LOGISTICS_FIXED"}]},"F.COGS":{"op":"add","args":[{"ref":"FIN.MATERIALS"},{"ref":"FIN.PRODUCTION"},{"ref":"FIN.LOGISTICS"}]},"F.REPLACEMENT_EXPENSE":{"op":"mul","args":[{"ref":"KPI.HR.COVERED_EMPLOYEES"},{"ref":"KPI.HR.TURNOVER"},{"ref":"KPI.HR.REPLACEMENT_COST"}]},"F.ADMIN_PERSONNEL":{"op":"add","args":[{"ref":"FIN.ADMIN_PAYROLL"},{"ref":"FIN.REPLACEMENT_EXPENSE"}]},"F.OPEX":{"op":"add","args":[{"ref":"FIN.COMMERCIAL"},{"ref":"FIN.ADMIN_PERSONNEL"},{"ref":"FIN.IT"},{"ref":"FIN.FACILITIES"},{"ref":"FIN.RND"},{"ref":"FIN.LEGAL_FINANCE"},{"ref":"FIN.OTHER_OPEX"}]},"F.EBITDA":{"op":"sub","args":[{"ref":"FIN.REVENUE"},{"ref":"FIN.COGS"},{"ref":"FIN.OPEX"}]},"F.COGS_VARIABLE":{"op":"mul","args":[{"ref":"KPI.SALES.VOLUME"},{"op":"add","args":[{"ref":"KPI.PROCUREMENT.MATERIAL_UNIT_COST"},{"ref":"KPI.PRODUCTION.VARIABLE_UNIT_COST"},{"ref":"KPI.LOGISTICS.VARIABLE_UNIT_COST"}]}]},"F.COGS_FIXED":{"op":"add","args":[{"ref":"FIN.PRODUCTION_FIXED"},{"ref":"FIN.LOGISTICS_FIXED"}]},"F.GROSS_MARGIN":{"op":"sub","args":[{"ref":"FIN.REVENUE"},{"ref":"FIN.COGS"}]},"F.FIN.EBITDA_MARGIN":{"op":"div","args":[{"ref":"FIN.EBITDA"},{"ref":"FIN.REVENUE"}]},"F.FIN.UNIT_CONTRIBUTION":{"op":"sub","args":[{"ref":"KPI.PRICING.NET_PRICE"},{"ref":"KPI.PROCUREMENT.MATERIAL_UNIT_COST"},{"ref":"KPI.PRODUCTION.VARIABLE_UNIT_COST"},{"ref":"KPI.LOGISTICS.VARIABLE_UNIT_COST"}]}}};
+
+function hashEntradas(entradas){
+  // igual que motor.hash_de_entradas: JSON canónico con claves ordenadas y sin espacios
+  const ks=Object.keys(entradas).sort();
+  const inp='{'+ks.map(function(k){return JSON.stringify(k)+':'+JSON.stringify(Dec.str(entradas[k]));}).join(',')+'}';
+  const txt='{"engine":"evi-ejemplo 0.1.0","horizon":"annual","inputs":'+inp+',"revisionId":"'+MODELO.rev+'"}';
+  return SHA.hex(txt);
+}
+
+  const R=document.querySelector('[id="19-lab-3"]');
+  const q=function(s){return R.querySelector(s);};
+  const ID_MAT='KPI.PROCUREMENT.MATERIAL_UNIT_COST';
+  const ETQ={};Object.keys(MODELO.nodos).forEach(function(k){ETQ[k]=MODELO.nodos[k].l;});
+  // dependencias y orden (una sola vez)
+  const deps={};Object.keys(MODELO.nodos).forEach(function(k){const n=MODELO.nodos[k];deps[k]=n.k==='c'?EVI.refs(MODELO.formulas[n.f]):[];});
+  const ORDEN=EVI.kahn(deps).orden;
+  function calcular(entradas){const v={};ORDEN.forEach(function(k){const n=MODELO.nodos[k];v[k]=n.k==='c'?EVI.evaluar(MODELO.formulas[n.f],v,k):(entradas[k]||null);});return v;}
+  const BASE={};Object.keys(MODELO.nodos).forEach(function(k){const n=MODELO.nodos[k];if(n.k!=='c'&&n.b!==undefined)BASE[k]=Dec.parse(n.b);});
+  const V0=calcular(BASE);
+  // camino de propagación: lo que depende del nodo y alimenta al EBITDA
+  function desc(n){const s=new Set([n]);let c=true;while(c){c=false;Object.keys(deps).forEach(function(k){if(!s.has(k)&&deps[k].some(function(d){return s.has(d);})){s.add(k);c=true;}});}return s;}
+  function asc(n){const s=new Set([n]);let c=true;while(c){c=false;Array.from(s).forEach(function(k){deps[k].forEach(function(d){if(!s.has(d)){s.add(d);c=true;}});});}return s;}
+  const D=desc(ID_MAT),A=asc('FIN.EBITDA');
+  const CAMINO=new Set(Array.from(D).filter(function(k){return A.has(k);}));
+  // el árbol: id de caja -> {nodo, hijos, tipo}
+  const T={
+    EBI:{n:'FIN.EBITDA',h:['ING','COG','OPX']},
+    ING:{n:'FIN.REVENUE',h:['VOL','PRE']},
+    VOL:{n:'KPI.SALES.VOLUME',h:['CLI','FRE','UPP']},
+    CLI:{n:'KPI.SALES.ACTIVE_CUSTOMERS',h:['CHU'],abre:false},
+    FRE:{n:'KPI.SALES.PURCHASE_FREQUENCY',h:[]},
+    UPP:{n:'KPI.SALES.UNITS_PER_ORDER',h:[]},
+    CHU:{n:'KPI.SERVICE.CHURN',h:[],hip:true},
+    PRE:{n:'KPI.PRICING.NET_PRICE',h:[]},
+    COG:{n:'FIN.COGS',h:['MTS','PRD','LOG']},
+    MTS:{n:'FIN.MATERIALS',h:['VOR','MAT']},
+    VOR:{n:'KPI.SALES.VOLUME',h:[],ref:true},
+    MAT:{n:ID_MAT,h:[]},
+    PRD:{n:'FIN.PRODUCTION',h:['PVA','PFI']},
+    PVA:{n:'KPI.PRODUCTION.VARIABLE_UNIT_COST',h:[]},
+    PFI:{n:'FIN.PRODUCTION_FIXED',h:[]},
+    LOG:{n:'FIN.LOGISTICS',h:['LVA','LFI']},
+    LVA:{n:'KPI.LOGISTICS.VARIABLE_UNIT_COST',h:[]},
+    LFI:{n:'FIN.LOGISTICS_FIXED',h:[]},
+    OPX:{n:'FIN.OPEX',h:['COM','ADM','TIC','INS','IYD','LYF','OTR']},
+    COM:{n:'FIN.COMMERCIAL',h:[]},
+    ADM:{n:'FIN.ADMIN_PERSONNEL',h:['NOM','REE']},
+    NOM:{n:'FIN.ADMIN_PAYROLL',h:[]},
+    REE:{n:'FIN.REPLACEMENT_EXPENSE',h:['EMP','ROT','CRE']},
+    EMP:{n:'KPI.HR.COVERED_EMPLOYEES',h:[]},
+    ROT:{n:'KPI.HR.TURNOVER',h:[]},
+    CRE:{n:'KPI.HR.REPLACEMENT_COST',h:[]},
+    TIC:{n:'FIN.IT',h:[]},
+    INS:{n:'FIN.FACILITIES',h:[]},
+    IYD:{n:'FIN.RND',h:[]},
+    LYF:{n:'FIN.LEGAL_FINANCE',h:[]},
+    OTR:{n:'FIN.OTHER_OPEX',h:[]}
+  };
+  // rótulos de las cajas: nombre y una segunda línea, como en el árbol del capítulo 1
+  const LAB={EBI:['EBITDA',''],ING:['Ingresos',''],VOL:['Volumen vendido',''],CLI:['Clientes activos',''],FRE:['Frecuencia de compra',''],UPP:['Unidades por pedido',''],
+    CHU:['Churn mensual','(hipótesis: no calcula)'],PRE:['Precio neto',''],COG:['COGS (costo de ventas)',''],MTS:['Materiales','× volumen'],VOR:['Volumen vendido','(el mismo nodo)'],
+    MAT:['Costo de material',''],PRD:['Producción','× volumen + fijo'],PVA:['Variable de producción',''],PFI:['Fijo de producción',''],LOG:['Logística directa','× volumen + fijo'],
+    LVA:['Variable logístico',''],LFI:['Fijo logístico',''],OPX:['OPEX (gastos operativos)',''],COM:['Comercial',''],ADM:['Personal administrativo',''],NOM:['Nómina administrativa',''],
+    REE:['Gasto de reemplazo',''],EMP:['Empleados cubiertos',''],ROT:['Rotación',''],CRE:['Costo de reemplazo',''],TIC:['Tecnología',''],INS:['Instalaciones',''],IYD:['I+D',''],
+    LYF:['Legal y finanzas',''],OTR:['Otros gastos','']};
+  const CORTO={'FIN.EBITDA':'EBITDA','FIN.REVENUE':'Ingresos','KPI.SALES.VOLUME':'Volumen','KPI.SALES.ACTIVE_CUSTOMERS':'Clientes','KPI.SALES.PURCHASE_FREQUENCY':'Frecuencia','KPI.SALES.UNITS_PER_ORDER':'Unid./pedido','KPI.SERVICE.CHURN':'Churn','KPI.PRICING.NET_PRICE':'Precio neto','FIN.COGS':'COGS','FIN.MATERIALS':'Materiales',[ID_MAT]:'Costo material','FIN.PRODUCTION':'Producción','KPI.PRODUCTION.VARIABLE_UNIT_COST':'Var. producción','FIN.PRODUCTION_FIXED':'Fijo producción','FIN.LOGISTICS':'Logística','KPI.LOGISTICS.VARIABLE_UNIT_COST':'Var. logística','FIN.LOGISTICS_FIXED':'Fijo logística','FIN.OPEX':'OPEX'};
+  const abierto={EBI:true,ING:true,COG:true,MTS:true,VOL:false,PRD:false,LOG:false,CLI:false,OPX:false,ADM:false,REE:false};
+  let costo=1350,sel='MTS',V=V0;
+  const NS='http://www.w3.org/2000/svg';
+  const BW=128,BH=72,GX=8,GY=36,PADY=10;
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  // número con el signo menos de verdad (−), no el guion
+  function sg(s){return String(s).replace(/^-/,'−');}
+  // [valor, unidad] de una caja
+  function valU(id,v){
+    const n=MODELO.nodos[id];if(v===null||v===undefined)return['No cuantificado',''];
+    const u=n.u;
+    if(u==='USD')return[Dec.fmt(Dec.div(v,Dec.parse('1000000')),1)+' M','USD al año'];
+    if(u==='ratio')return[Dec.fmt(Dec.mul(v,Dec.parse('100')),1)+' %',id==='KPI.SERVICE.CHURN'?'bajas por mes':'al año'];
+    const U={'USD/unit':['USD/unidad',2],'unit':['unidades',0],'customer':['clientes',0],'order/customer':['pedidos/cliente/año',0],'unit/order':['unidades/pedido',0],'FTE':['empleados',0],'USD/FTE':['USD por empleado',0]}[u]||[u,0];
+    return[Dec.fmt(v,U[1]),U[0]];}
+  function layout(id,x0,prof,out){
+    const t=T[id];const hijos=(t.h||[]).filter(function(){return abierto[id];});
+    let x=x0,w=0;
+    if(!hijos.length){out[id]={x:x0+BW/2,y:prof,w:BW+GX};return BW+GX;}
+    hijos.forEach(function(h){const ww=layout(h,x,prof+1,out);x+=ww;w+=ww;});
+    const c0=out[hijos[0]].x,c1=out[hijos[hijos.length-1]].x;
+    out[id]={x:(c0+c1)/2,y:prof,w:w};return w;}
+  function dibujar(){
+    const pos={};const ancho=layout('EBI',0,0,pos);
+    let maxp=0;Object.keys(pos).forEach(function(k){maxp=Math.max(maxp,pos[k].y);});
+    const W=Math.max(ancho+8,720),H=maxp*(BH+GY)+BH+2*PADY+10;
+    const sv=q('#v19l3-svg');sv.setAttribute('viewBox','0 0 '+W+' '+H);sv.style.minWidth=Math.round(W*0.8)+'px';
+    const off=(W-ancho)/2;
+    let s='';
+    // aristas primero: en codo, del borde inferior de la caja madre al borde superior de la hija
+    Object.keys(pos).forEach(function(id){
+      const t=T[id];if(!abierto[id])return;
+      (t.h||[]).forEach(function(h){
+        const a=pos[id],b=pos[h];if(!b)return;
+        const x1=a.x+off,y1=a.y*(BH+GY)+BH+PADY,x2=b.x+off,y2=b.y*(BH+GY)+PADY,ym=y1+GY/2;
+        const hipotesis=T[h].hip;
+        const enCamino=!hipotesis&&!T[h].ref&&CAMINO.has(T[h].n)&&CAMINO.has(T[id].n)&&costo!==1350;
+        s+='<path class="v19l3-e'+(hipotesis?' est':'')+(enCamino?' on':'')+'" d="M'+x1+' '+y1+'V'+ym+'H'+x2+'V'+y2+'"/>';
+      });
+    });
+    let botones='';
+    Object.keys(pos).forEach(function(id){
+      const t=T[id],n=MODELO.nodos[t.n],p=pos[id];
+      const x=p.x+off-BW/2,y=p.y*(BH+GY)+PADY;
+      const cambia=costo!==1350&&CAMINO.has(t.n)&&!t.ref;
+      const clases='v19l3-g'+(t.hip?' hip':'')+(sel===id?' sel':(cambia?' chg':''));
+      const vu=valU(t.n,V[t.n]);
+      const antes=cambia&&V0[t.n]&&Dec.cmp(V0[t.n],V[t.n])!==0?'antes '+valU(t.n,V0[t.n])[0]:vu[1];
+      const lab=LAB[id]||[n.l,''];
+      s+='<g class="'+clases+'" data-id="'+id+'" tabindex="0" role="button" aria-label="'+esc(lab[0]+' '+lab[1]+': '+vu[0]+' '+vu[1]+(cambia?', cambia con el costo de material':'')+'. Pulsa para elegirla.')+'" transform="translate('+x+','+y+')">'
+        +'<rect class="v19l3-box" width="'+BW+'" height="'+BH+'" rx="9"/>'
+        +'<text class="v19l3-n" x="'+BW/2+'" y="15" text-anchor="middle"'+(lab[0].length>20?' style="font-size:10px"':'')+'>'+esc(lab[0])+'</text>'
+        +'<text class="v19l3-u" x="'+BW/2+'" y="27" text-anchor="middle">'+esc(lab[1])+'</text>'
+        +'<text class="v19l3-v" x="'+BW/2+'" y="46" text-anchor="middle">'+esc(vu[0])+'</text>'
+        +'<text class="v19l3-u" x="'+BW/2+'" y="60" text-anchor="middle">'+esc(antes)+'</text>'
+        +'</g>';
+      if((t.h||[]).length){
+        botones+='<g class="v19l3-t" data-tog="'+id+'" tabindex="0" role="button" aria-label="'+(abierto[id]?'Cerrar':'Abrir')+' la rama de '+esc(lab[0])+'" transform="translate('+(x+BW/2)+','+(y+BH)+')"><circle r="9"/><text text-anchor="middle" y="4.5">'+(abierto[id]?'−':'+')+'</text></g>';
+      }
+    });
+    sv.innerHTML=s+botones;
+    Array.prototype.forEach.call(sv.querySelectorAll('.v19l3-g'),function(g){
+      const act=function(){sel=g.getAttribute('data-id');dibujar();leer();};
+      g.addEventListener('click',act);
+      g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();act();}});
+    });
+    Array.prototype.forEach.call(sv.querySelectorAll('.v19l3-t'),function(g){
+      const tog=function(e){e.stopPropagation();const id=g.getAttribute('data-tog');abierto[id]=!abierto[id];dibujar();leer();};
+      g.addEventListener('click',tog);
+      g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog(e);}});
+    });
+  }
+  function f0(d){return sg(Dec.fmt(d,0));}
+  function leer(){
+    const c=Dec.div(Dec.parse(String(costo)),Dec.parse('100'));
+    const ent=Object.assign({},BASE);ent[ID_MAT]=c;
+    const hash=hashEntradas(ent).slice(0,12),hash0=hashEntradas(BASE).slice(0,12);
+    const e0=V0['FIN.EBITDA'],e1=V['FIN.EBITDA'],dl=Dec.sub(e1,e0);
+    const t=T[sel],ni=MODELO.nodos[t.n];
+    let ficha='';
+    if(ni.k==='c'){const et={};Object.keys(ETQ).forEach(function(k){et[k]=ETQ[k];});
+      ficha=' Ficha de «'+ni.l+'»: '+EVI.textoDe(MODELO.formulas[ni.f],et)+' = '+f0(V[t.n])+' '+ni.u+'.';}
+    else if(ni.k==='o')ficha=' Ficha de «'+ni.l+'»: nodo observado, se mira pero no entra a ninguna fórmula; la relación con otros es una hipótesis.';
+    else ficha=' Ficha de «'+ni.l+'»: entrada del modelo, valor base '+Dec.fmt(Dec.parse(ni.b),ni.u==='ratio'?4:2)+' '+ni.u+'.';
+    let msg;
+    if(costo===1350){
+      msg='<b>Base intacta.</b> Costo de material 13,50 USD/unidad; COGS '+f0(V['FIN.COGS'])+' y EBITDA '+f0(e1)+' (margen '+Dec.fmt(Dec.mul(V['KPI.FIN.EBITDA_MARGIN'],Dec.parse('100')),2)+' %). Hash de las entradas: '+hash+'. Mueve el costo y mira cómo se ilumina el camino.';
+    }else{
+      const camino=ORDEN.filter(function(k){return CAMINO.has(k);}).map(function(k){return CORTO[k]||ETQ[k];}).join(' → ');
+      msg='<b>Costo de material '+Dec.fmt(c,2)+' USD/unidad</b> (base 13,50; '+sg(Dec.fmt(Dec.mul(Dec.div(Dec.sub(c,Dec.parse('13.5')),Dec.parse('13.5')),Dec.parse('100')),1))+' %). Materiales '+f0(V0['FIN.MATERIALS'])+' → '+f0(V['FIN.MATERIALS'])+'; COGS '+f0(V0['FIN.COGS'])+' → '+f0(V['FIN.COGS'])+'; EBITDA '+f0(e0)+' → '+f0(e1)+' ('+(Dec.cmp(dl,Dec.parse('0'))>=0?'+':'')+f0(dl)+' USD; margen '+Dec.fmt(Dec.mul(V0['KPI.FIN.EBITDA_MARGIN'],Dec.parse('100')),2)+' % → '+Dec.fmt(Dec.mul(V['KPI.FIN.EBITDA_MARGIN'],Dec.parse('100')),2)+' %). Camino exacto: '+camino+'. Ingresos y OPEX no cambian: no están en el camino. Hash de las entradas: '+hash+' (base: '+hash0+').'
+        +(costo===1215?' Es el primer hito de la especificación: COGS de 60 a 57,3 millones y EBITDA de 20 a 22,7.':'');
+    }
+    q('#v19l3-out').innerHTML=msg+ficha;
+    q('#v19l3-o').textContent=Dec.fmt(c,2)+' USD';
+    q('#v19l3-r').value=costo;
+  }
+  function poner(c){costo=c;const ent=Object.assign({},BASE);ent[ID_MAT]=Dec.div(Dec.parse(String(c)),Dec.parse('100'));V=calcular(ent);dibujar();leer();}
+  q('#v19l3-r').addEventListener('input',function(){poner(parseInt(this.value,10));});
+  q('#v19l3-hito').addEventListener('click',function(){poner(1215);});
+  q('#v19l3-sube').addEventListener('click',function(){poner(1485);});
+  q('#v19l3-base').addEventListener('click',function(){poner(1350);});
+  poner(1350);
+})();
+</script>
+</body>
+</html>

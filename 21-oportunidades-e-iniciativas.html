@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oportunidades e iniciativas · Árboles de valor: del indicador al EBITDA · Árboles de valor: del indicador al EBITDA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El árbol de inductores de valor (VDT, Value Driver Tree): cómo se conecta cada indicador de cada área con los ingresos, los costos y el EBITDA, qué fuentes y marcos lo sostienen (DuPont, gestión basada en valor, Balanced Scorecard, OKR, EPM, APQC, costeo ABC), las metodologías para construirlo, la matemática de pesos, sensibilidad y atribución, cómo repartir entre las áreas indicadores compartidos como el churn, las herramientas del mercado y una plataforma completa, EVI, con su modelo de datos, su motor de cálculo y sus agentes de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="oportunidades-e-iniciativas">
+<header class="topbar"><a class="brand" href="index.html">Árboles de <b>valor</b>: del indicador al EBITDA</a><span class="eyebrow">Curso visual e interactivo · Empresas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 21 DE 23</span><h1>Oportunidades, iniciativas y beneficios sin contarlos dos veces</h1><p class="lede">Compras dice que ahorrará 1.350.000 dólares en harinas y Producción dice que ahorrará 900.000 en las mismas harinas. Si Valeria Saavedra los suma, el plan de 2027 trae 2.250.000 que no se pueden defender. Este capítulo muestra cómo una brecha se vuelve oportunidad, la oportunidad iniciativa y la iniciativa un beneficio con evidencia, y cómo una clave económica detecta el doble conteo antes de que llegue a un informe.</p><p class="descargas"><a href="21-oportunidades-e-iniciativas.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>En el comité de planeación de 2027 de Alimentos Ejemplo hay tres carpetas sobre la mesa. Sebastián Prieto, gerente de compras, presenta un ahorro en harinas. El jefe de producción presenta otro, que sale de una receta nueva con una harina homologada. Y la directora de recursos humanos presenta un programa para bajar la rotación. Valeria Saavedra, la directora financiera, hace una suma en voz alta y se detiene: <b>¿cuánto de todo esto es EBITDA de verdad, y cuánto es la misma plata contada dos veces?</b> Este capítulo es el dueño de esa respuesta: la clave económica y el doble conteo de beneficios.</p><p><i>Este capítulo usa <code>evi-ejemplo</code> (la instalación está en el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a>). Todos los datos son sintéticos: es una empresa inventada y los importes son anuales, en dólares, para 2027.</i></p></div><div class="analogia"><b>Imagínalo así</b><p>Imagina que tres hermanos limpian la casa antes de una visita. Uno barre la sala, otro la ordena y el tercero la deja lista para recibir. Al final cada uno anota en el cuaderno de la familia: «limpié la sala: valgo una hora». Si sumas las tres anotaciones, la familia «ahorró» tres horas; en realidad el trabajo conjunto de la sala fueron dos. Para evitar eso el cuaderno necesita saber <b>qué</b> se limpió (la sala), <b>dónde</b> (el piso de arriba), <b>cuándo</b> (el sábado) y <b>por qué</b> (la visita). Cuando dos anotaciones tienen las mismas cuatro respuestas, son la misma tarea y hay que decidir cómo repartirla. Esas cuatro respuestas son, casi palabra por palabra, la <b>clave económica</b> de EVI.</p></div><figure class="fig fig-flujo" id="21-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 330" style="min-width:900px" role="img" aria-label="De la brecha a la evidencia, con el ejemplo del costo de material de Alimentos Ejemplo. Primero una brecha: el costo de material es 13,50 contra un objetivo de 12,15 y su score es 40,00. Después una oportunidad, OP-01: bajar el costo de material un 10 por ciento, que vale 2.700.000 de EBITDA bruto. Luego una iniciativa, INI-01: renegociar los contratos de harinas, a cargo de Compras. Después un beneficio, B-01: 1.350.000 al año en 2027, estimado y luego validado. Y al final la evidencia, EV-01: un borrador de contrato con el proveedor. Una llave dice que la brecha sola no demuestra impacto; otra, que el beneficio se mide con evidencia.">
+  <defs><marker id="g211-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <rect x="10" y="90" width="164" height="110" rx="10" class="c-red"/>
+  <text x="92.0" y="125.5" text-anchor="middle" class="t t-b">1 · Brecha</text>
+  <text x="92.0" y="141.5" text-anchor="middle" class="t t-s">costo de material</text>
+  <text x="92.0" y="157.5" text-anchor="middle" class="t t-s">13,50 contra 12,15</text>
+  <text x="92.0" y="173.5" text-anchor="middle" class="t t-s">score 40,00</text>
+  <rect x="204" y="90" width="164" height="110" rx="10" class="c-tra"/>
+  <text x="286.0" y="125.5" text-anchor="middle" class="t t-b">2 · Oportunidad</text>
+  <text x="286.0" y="141.5" text-anchor="middle" class="t t-s">OP-01: bajar el costo</text>
+  <text x="286.0" y="157.5" text-anchor="middle" class="t t-s">de material un 10 %</text>
+  <text x="286.0" y="173.5" text-anchor="middle" class="t t-s">EBITDA +2.700.000</text>
+  <rect x="398" y="90" width="164" height="110" rx="10" class="c-apl"/>
+  <text x="480.0" y="125.5" text-anchor="middle" class="t t-b">3 · Iniciativa</text>
+  <text x="480.0" y="141.5" text-anchor="middle" class="t t-s">INI-01: renegociar los</text>
+  <text x="480.0" y="157.5" text-anchor="middle" class="t t-s">contratos de harinas</text>
+  <text x="480.0" y="173.5" text-anchor="middle" class="t t-s">dueño: Compras</text>
+  <rect x="592" y="90" width="164" height="110" rx="10" class="c-fis"/>
+  <text x="674.0" y="125.5" text-anchor="middle" class="t t-b">4 · Beneficio</text>
+  <text x="674.0" y="141.5" text-anchor="middle" class="t t-s">B-01: 1.350.000</text>
+  <text x="674.0" y="157.5" text-anchor="middle" class="t t-s">al año, desde 2027</text>
+  <text x="674.0" y="173.5" text-anchor="middle" class="t t-s">estimado → validado</text>
+  <rect x="786" y="90" width="164" height="110" rx="10" class="c-enl"/>
+  <text x="868.0" y="125.5" text-anchor="middle" class="t t-b">5 · Evidencia</text>
+  <text x="868.0" y="141.5" text-anchor="middle" class="t t-s">EV-01: borrador de</text>
+  <text x="868.0" y="157.5" text-anchor="middle" class="t t-s">contrato con el</text>
+  <text x="868.0" y="173.5" text-anchor="middle" class="t t-s">proveedor</text>
+  <line x1="175" y1="145" x2="202" y2="145" class="ln" style="stroke-width:2" marker-end="url(#g211-muted)"/>
+  <line x1="369" y1="145" x2="396" y2="145" class="ln" style="stroke-width:2" marker-end="url(#g211-muted)"/>
+  <line x1="563" y1="145" x2="590" y2="145" class="ln" style="stroke-width:2" marker-end="url(#g211-muted)"/>
+  <line x1="757" y1="145" x2="784" y2="145" class="ln" style="stroke-width:2" marker-end="url(#g211-muted)"/>
+  <text x="189" y="78" text-anchor="middle" class="t t-xs t-m">+ inductor y mejora</text>
+  <text x="383" y="78" text-anchor="middle" class="t t-xs t-m">se aprueba</text>
+  <text x="577" y="78" text-anchor="middle" class="t t-xs t-m">genera</text>
+  <text x="771" y="78" text-anchor="middle" class="t t-xs t-m">se respalda</text>
+  <path d="M 10,222 L 10,232 L 368,232 L 368,222" fill="none" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="189" y="254" text-anchor="middle" class="t t-s t-b" style="fill:var(--warm)">Una brecha sola no demuestra impacto:</text>
+  <text x="189" y="271" text-anchor="middle" class="t t-s" style="fill:var(--warm)">falta el inductor cuantificado y una mejora factible</text>
+  <path d="M 592,222 L 592,232 L 950,232 L 950,222" fill="none" style="stroke:var(--good);stroke-width:2"/>
+  <text x="771" y="254" text-anchor="middle" class="t t-s t-b" style="fill:var(--good)">Medido y respaldado, no supuesto:</text>
+  <text x="771" y="271" text-anchor="middle" class="t t-s" style="fill:var(--good)">el beneficio se da por real solo con evidencia</text>
+  <text x="480" y="28" text-anchor="middle" class="t t-b">Cinco pasos, cada uno con su dueño y su fecha</text>
+  <text x="480" y="46" text-anchor="middle" class="t t-s t-m">Un indicador con score bajo es el inicio de la conversación, no su conclusión</text>
+  <text x="480" y="312" text-anchor="middle" class="t t-s t-m">Datos sintéticos de Alimentos Ejemplo (valores anuales de 2027, USD).</text>
+</svg></div><figcaption><b>De la brecha a la evidencia.</b> Cinco pasos con el ejemplo del costo de material. La <b>brecha</b> es un indicador por debajo de su objetivo (13,50 contra 12,15, score 40,00). La <b>oportunidad</b> OP-01 agrega un <b>inductor de valor</b> (<i>driver</i>) cuantificado y una mejora factible: bajar el costo 10 % vale 2.700.000 de EBITDA bruto. La <b>iniciativa</b> INI-01 es el trabajo concreto, con dueño: renegociar los contratos de harinas. El <b>beneficio</b> B-01 es lo que se espera ahorrar, 1.350.000 al año desde 2027, que pasa de estimado a validado (un beneficio puede estar <code>validated</code> y, aun así, quedar fuera del total si choca con otro: lo vemos en la clave económica). Y la <b>evidencia</b> EV-01 respalda el paso: un borrador de contrato con el proveedor. Las dos llaves de abajo marcan lo que falta en cada mitad.</figcaption></figure></section>
+<section><h2>De la brecha a la oportunidad: una brecha sola no demuestra impacto</h2><div class="prose"><p>Una <b>brecha</b> (<i>gap</i>) es la distancia entre un indicador y su objetivo. En el <a href="https://aaramirez.github.io/arboles-de-valor/09-el-score.html" target="_blank" rel="noopener">capítulo 9</a> vimos que cada KPI estratégico tiene un score entre 0 y 100; el diagnóstico por reglas del <a href="https://aaramirez.github.io/arboles-de-valor/22-agentes-sobre-el-arbol.html" target="_blank" rel="noopener">capítulo 22</a> marca como «fuera de objetivo» a los que quedan por debajo de un umbral (en <code>evi-ejemplo</code>, 45). Con ese umbral, Alimentos Ejemplo tiene seis, y tres de ellos tienen entrada editable en el modelo y por lo tanto un impacto calculable al llevarlos a su objetivo con el resto constante:</p><div class="tbl"><table><thead><tr><th>KPI</th><th>Actual → objetivo</th><th>Score</th><th>Impacto en EBITDA</th></tr></thead><tbody><tr><td>Costo de material por unidad</td><td>13,50 → 12,15</td><td>40,00</td><td>+2.700.000</td></tr><tr><td>Costo variable de producción</td><td>9,00 → 8,60</td><td>33,33</td><td>+800.000</td></tr><tr><td>Rotación</td><td>20 % → 15 %</td><td>44,44</td><td>+500.000</td></tr></tbody></table></div><p>Los otros tres (ahorro realizado de Compras, productividad por FTE, <i>full-time equivalent</i>, equivalente a tiempo completo, y OTIF) <b>no tienen ruta de fórmula al EBITDA</b>. EVI no escribe «0» para ellos: escribe <b>«No cuantificado»</b>, y los lleva a una <b>cola diagnóstica</b> donde se miden antes de priorizar. Un cero afirmaría que mejorar el OTIF no vale nada, y eso nadie lo sabe.</p><p>De ahí sale la regla que da título a la sección. Una <b>oportunidad</b> (<i>opportunity</i>) no es una brecha: es la combinación de <b>tres cosas</b>: un KPI por debajo del objetivo, un <b>inductor</b> cuantificado (un camino de fórmula hasta el EBITDA) y una <b>mejora factible</b> definida por una persona («podemos lograr un 10 %, no un 40 %»). La brecha dice dónde duele; la mejora factible dice cuánto se puede aliviar; el inductor convierte ese alivio en dólares. Sin la segunda, el objetivo del indicador es un deseo; sin la tercera, es un número que flota.</p><p>El <b>ranking</b> de oportunidades usa el <b>EBITDA incremental neto</b> en un horizonte común (ahora lo definimos), y muestra por separado la <b>confianza</b> y la <b>factibilidad</b>: no las mezcla en un solo número, para que un comité pueda discutir cuánto se cree en la estimación sin esconderla dentro de una multiplicación. El laboratorio deja jugar con las tres.</p></div><div class="lab" id="21-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Radar de oportunidades</h3></div><p class="hint">Alimentos Ejemplo tiene cinco oportunidades valoradas con el motor. Elige una y ajusta su mejora factible, su costo de implementación y la confianza; mira cómo cambia el ranking por EBITDA neto y qué pasa cuando ordenas por el valor esperado. Abajo, la cola de lo que no se puede cuantificar todavía.</p><style>
+[id="21-lab-1"] .v21a-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+@media (max-width:720px){[id="21-lab-1"] .v21a-grid{grid-template-columns:minmax(0,1fr)}}
+[id="21-lab-1"] .v21a-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;display:grid;gap:8px;align-content:start;min-width:0}
+[id="21-lab-1"] .v21a-caja h4{margin:0;font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="21-lab-1"] .v21a-fila{display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:2px 8px;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 8px;cursor:pointer;font:500 .8rem var(--f-display);color:var(--ink);width:100%}
+[id="21-lab-1"] .v21a-fila.sel{border-color:var(--accent);background:var(--accent-soft)}
+[id="21-lab-1"] .v21a-fila .n{grid-row:1/3;font:700 1.1rem var(--f-mono);color:var(--muted);align-self:center;text-align:center}
+[id="21-lab-1"] .v21a-fila .t{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+[id="21-lab-1"] .v21a-fila .t b{font-size:.82rem}
+[id="21-lab-1"] .v21a-fila .t span{font:700 .8rem var(--f-mono)}
+[id="21-lab-1"] .v21a-fila .t span.neg{color:var(--warm)}
+[id="21-lab-1"] .v21a-barra{height:12px;border-radius:4px;background:var(--line);overflow:hidden}
+[id="21-lab-1"] .v21a-barra i{display:block;height:100%;background:var(--accent)}
+[id="21-lab-1"] .v21a-fila small{color:var(--muted);font:500 .7rem var(--f-display)}
+[id="21-lab-1"] .v21a-cola{display:grid;gap:5px;margin:0;padding:0;list-style:none}
+[id="21-lab-1"] .v21a-cola li{border:1px dashed var(--line);border-radius:8px;padding:5px 8px;font:500 .76rem var(--f-display);background:var(--paper)}
+[id="21-lab-1"] .v21a-cola li b{display:block}
+[id="21-lab-1"] .v21a-cola li span{color:var(--muted)}
+</style>
+<div class="opciones">
+  <label>Ordenar por
+    <select id="v21a-ord" aria-label="Criterio del ranking">
+      <option value="neto" selected>EBITDA incremental neto</option>
+      <option value="pond">Neto × confianza (esperado)</option>
+    </select>
+  </label>
+  <button type="button" id="v21a-rei">Restablecer</button>
+</div>
+<div class="v21a-grid">
+  <div class="v21a-caja"><h4>Ranking de oportunidades (haz clic para editar una)</h4><div id="v21a-rank" style="display:grid;gap:6px"></div></div>
+  <div style="display:grid;gap:10px;align-content:start">
+    <div class="v21a-caja" aria-live="polite"><h4 id="v21a-ht">Supuestos de la oportunidad</h4>
+      <label class="ctl">Mejora factible (% de la meta)<input type="range" id="v21a-m" min="0" max="150" step="5" value="100"><output id="v21a-mv">100 %</output></label>
+      <label class="ctl">Costo de implementación (% del previsto)<input type="range" id="v21a-c" min="0" max="300" step="10" value="100"><output id="v21a-cv">100 %</output></label>
+      <label>Confianza <select id="v21a-k" aria-label="Confianza en la estimación"><option value="0.9">Alta (90 %)</option><option value="0.7">Media (70 %)</option><option value="0.5">Baja (50 %)</option></select></label>
+      <div id="v21a-det" style="font:500 .78rem var(--f-display);color:var(--muted)"></div>
+    </div>
+    <div class="v21a-caja"><h4>Cola de lo no cuantificado</h4>
+      <ul class="v21a-cola">
+        <li><b>Ahorro realizado de Compras</b><span>score 33,33 · sin ruta de fórmula al EBITDA (ruta descriptiva: COGS)</span></li>
+        <li><b>Productividad por FTE</b><span>score 40,00 · sin ruta de fórmula al EBITDA</span></li>
+        <li><b>OTIF 0,91 → 0,97</b><span>score 40,00 · sin ruta de fórmula al EBITDA</span></li>
+      </ul>
+      <div style="font:500 .74rem var(--f-display);color:var(--muted)">No valen 0: valen «No cuantificado». Se miden antes de priorizar.</div>
+    </div>
+  </div>
+</div>
+<div class="readout texto" aria-live="polite" id="v21a-out"></div>
+<p class="hint">Valores de EBITDA bruto y costos de las cinco oportunidades de <code>evi-ejemplo</code> (<code>python -m evi beneficios --validar</code>): 2.700.000, 500.000, 360.000, 900.000 y 500.000 de bruto. La confianza de cada una es un supuesto de este laboratorio, no del proyecto. El EBITDA bruto crece de forma lineal con la mejora porque cada una mueve un solo inductor con el resto constante; el costo no cambia con la mejora.</p></div></section>
+<section><h2>Beneficio bruto, costo de implementación y EBITDA incremental neto</h2><div class="prose"><p>Cada oportunidad se valora con el motor de escenarios del <a href="https://aaramirez.github.io/arboles-de-valor/11-escenarios-y-atribucion.html" target="_blank" rel="noopener">capítulo 11</a>: se aplica el cambio a la <b>línea base</b> (<i>baseline</i>, la situación de partida) y se resta el EBITDA base. Eso da el <b>beneficio bruto</b>. Pero lograr un 10 % menos en el costo de un material cuesta plata (asesores, pruebas, tiempo del equipo), y esa plata se resta:</p><div class="math-display">\text{EBITDA incremental neto} = \underbrace{\text{EBITDA(escenario)} - \text{EBITDA(base)}}_{\text{beneficio bruto}} - \text{costo de implementación que no está ya en el escenario}</div><p>En palabras: lo que gana la empresa menos lo que gasta para ganarlo, pero <b>solo el gasto que todavía no estaba contado dentro del escenario</b>. Con números de Alimentos Ejemplo:</p><ul><li><b>OP-01, costo de material −10 %.</b> El costo pasa de 13,50 a 12,15 dólares por unidad y, con 2.000.000 de unidades, el EBITDA sube 2.700.000 (es el caso T-FIN-08). El costo de implementación estimado es 150.000. Neto: <b>2.550.000</b>.</li><li><b>OP-02, rotación de 20 % a 15 %.</b> El ahorro bruto es 500.000 (lo calculamos abajo) y el programa de retención cuesta 100.000. Neto: <b>400.000</b>.</li></ul></div><figure class="fig fig-comparacion" id="21-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 380" style="min-width:900px" role="img" aria-label="Del beneficio bruto al EBITDA incremental neto, en dos casos de Alimentos Ejemplo. A la izquierda, la oportunidad OP-01 de bajar el costo de material un 10 por ciento: bruto 2.700.000, costo de implementación fuera del escenario 150.000, neto 2.550.000. A la derecha, la oportunidad OP-02 de bajar la rotación de 20 a 15 por ciento: bruto 500.000, costo del programa de retención 100.000, neto 400.000. Cada panel tiene su propia escala vertical.">
+  <defs></defs>
+  <text x="200" y="26" text-anchor="middle" class="t t-b">OP-01 · costo de material −10 %</text>
+  <text x="200" y="44" text-anchor="middle" class="t t-s t-m">13,50 → 12,15 por unidad</text>
+  <rect x="30" y="110.0" width="90" height="180.0" rx="4" class="c-tra"/>
+  <rect x="160" y="110.0" width="90" height="10.0" rx="2" class="c-fis"/>
+  <rect x="290" y="120.0" width="90" height="170.0" rx="4" class="c-enl"/>
+  <line x1="120" y1="110.0" x2="160" y2="110.0" class="ln ln-d" style="stroke-width:1"/>
+  <line x1="250" y1="120.0" x2="290" y2="120.0" class="ln ln-d" style="stroke-width:1"/>
+  <text x="75" y="102.0" text-anchor="middle" class="t t-b">2.700.000</text>
+  <text x="205" y="102.0" text-anchor="middle" class="t t-b" style="fill:var(--warm)">−150.000</text>
+  <text x="335" y="112.0" text-anchor="middle" class="t t-b" style="fill:var(--good)">2.550.000</text>
+  <text x="75" y="308" text-anchor="middle" class="t t-s">EBITDA bruto</text>
+  <text x="75" y="323" text-anchor="middle" class="t t-s">del escenario</text>
+  <text x="205" y="308" text-anchor="middle" class="t t-s">costo fuera</text>
+  <text x="205" y="323" text-anchor="middle" class="t t-s">del escenario</text>
+  <text x="335" y="308" text-anchor="middle" class="t t-s t-b">EBITDA</text>
+  <text x="335" y="323" text-anchor="middle" class="t t-s t-b">incremental neto</text>
+  <line x1="20" y1="290" x2="390" y2="290" class="ln" style="stroke-width:1.2"/>
+  <text x="680" y="26" text-anchor="middle" class="t t-b">OP-02 · rotación 20 % → 15 %</text>
+  <text x="680" y="44" text-anchor="middle" class="t t-s t-m">−5 pp sobre 1.000 empleados</text>
+  <rect x="510" y="110.0" width="90" height="180.0" rx="4" class="c-tra"/>
+  <rect x="640" y="110.0" width="90" height="36.0" rx="2" class="c-fis"/>
+  <rect x="770" y="146.0" width="90" height="144.0" rx="4" class="c-enl"/>
+  <line x1="600" y1="110.0" x2="640" y2="110.0" class="ln ln-d" style="stroke-width:1"/>
+  <line x1="730" y1="146.0" x2="770" y2="146.0" class="ln ln-d" style="stroke-width:1"/>
+  <text x="555" y="102.0" text-anchor="middle" class="t t-b">500.000</text>
+  <text x="685" y="102.0" text-anchor="middle" class="t t-b" style="fill:var(--warm)">−100.000</text>
+  <text x="815" y="138.0" text-anchor="middle" class="t t-b" style="fill:var(--good)">400.000</text>
+  <text x="555" y="308" text-anchor="middle" class="t t-s">EBITDA bruto</text>
+  <text x="555" y="323" text-anchor="middle" class="t t-s">del escenario</text>
+  <text x="685" y="308" text-anchor="middle" class="t t-s">costo fuera</text>
+  <text x="685" y="323" text-anchor="middle" class="t t-s">del escenario</text>
+  <text x="815" y="308" text-anchor="middle" class="t t-s t-b">EBITDA</text>
+  <text x="815" y="323" text-anchor="middle" class="t t-s t-b">incremental neto</text>
+  <line x1="500" y1="290" x2="870" y2="290" class="ln" style="stroke-width:1.2"/>
+  <text x="480" y="345" text-anchor="middle" class="t t-s t-m">Neto = bruto − costo de implementación que aún no está en el escenario. Cada panel usa su propia escala.</text>
+  <text x="480" y="364" text-anchor="middle" class="t t-s t-m">Ninguna es una promesa: son valores del motor sobre la línea base anual, con costos de ejemplo.</text>
+</svg></div><figcaption><b>Del beneficio bruto al neto, en dos casos.</b> A la izquierda, OP-01: una barra violeta de 2.700.000 de EBITDA bruto, un escalón naranja de −150.000 por el costo de implementación que está fuera del escenario y una barra verde de 2.550.000 de EBITDA incremental neto. A la derecha, OP-02 con la misma forma: 500.000, −100.000 y 400.000. Cada panel tiene su propia escala vertical: lo que importa es la proporción del costo contra el bruto, no comparar los dos paneles entre sí.</figcaption></figure><div class="prose"><p>Hay dos precauciones que la especificación pide de forma expresa. La primera: <b>no descontar dos veces el mismo costo</b>. Si el escenario ya incluye, digamos, un aumento del gasto de tecnología para implementar el cambio, no se vuelve a restar como «costo de implementación». La segunda: <b>no excluir por ranking lo que es obligatorio</b>. Una iniciativa de seguridad o de cumplimiento puede tener neto negativo y hacerse igual; el ranking sirve para decidir entre alternativas, no para suprimir obligaciones.</p><p><i>Un recordatorio que el <a href="https://aaramirez.github.io/arboles-de-valor/10-sensibilidad-y-elasticidad.html" target="_blank" rel="noopener">capítulo 10</a> hizo sobre el ceteris paribus:</i> el beneficio bruto de cada oportunidad se calcula con todo lo demás constante. Dos oportunidades juntas no tienen por qué sumar su beneficio aislado (hay interacciones, como en el puente del capítulo 11). Por eso, en el laboratorio, la suma de los netos aislados no se presenta como un plan.</p></div></section>
+<section><h2>OPEX, CAPEX y caja: lo que se resta del EBITDA y lo que no</h2><div class="prose"><p>Aquí es donde más se equivoca la gente de buena fe. Pagar por mejorar algo puede ser tres cosas distintas, y cada una toca de una manera diferente al EBITDA y a la caja:</p><div class="tbl"><table><thead><tr><th>Qué es el pago</th><th>Ejemplo (ilustrativo)</th><th>¿Baja el EBITDA del periodo?</th><th>¿Sale de la caja?</th></tr></thead><tbody><tr><td><b>Gasto operativo</b> (OPEX)</td><td>Asesores que ayudan a renegociar los contratos</td><td>Sí, en el periodo en que se reconoce</td><td>Cuando se paga</td></tr><tr><td><b>Inversión de capital</b> (CAPEX, <i>capital expenditure</i>)</td><td>Una máquina nueva de envasado</td><td>No de golpe: se capitaliza y se reconoce poco a poco como depreciación, que el EBITDA excluye</td><td>Cuando se paga, de una vez</td></tr><tr><td><b>Desembolso de caja</b></td><td>Un anticipo a un proveedor</td><td>No por sí mismo</td><td>Cuando se paga</td></tr></tbody></table></div><p>Un <b>gasto operativo</b> es un costo que se consume en el periodo. Un <b>CAPEX</b> es una compra que genera beneficios durante varios años: no se carga entera al resultado, sino que entra al balance como un activo y se reparte en el tiempo como <b>depreciación</b> (<i>depreciation</i>), una de las partidas que el EBITDA deja fuera por definición (lo vimos en el <a href="https://aaramirez.github.io/arboles-de-valor/02-el-tronco-financiero.html" target="_blank" rel="noopener">capítulo 2</a>). Por eso la especificación dice que <b>el CAPEX no se resta automáticamente del EBITDA</b>: una iniciativa muy intensiva en inversión puede lucir barata en EBITDA y cara en caja.</p><p>Y hay una trampa aún más frecuente: la <b>reducción de inventario</b>. Si Alimentos Ejemplo baja sus existencias de harinas, el balance muestra menos inventario y la caja sube una vez. Eso <b>no es un ahorro de EBITDA</b>: solo los costos operativos evitados y realizados (menos bodegaje, menos mermas) pueden afectarlo. La separación entre EBITDA, capital de trabajo, caja y retorno sobre el capital invertido se desarrolla a fondo en el curso <a href="https://aaramirez.github.io/finanzas/temario.html" target="_blank" rel="noopener">«Finanzas»</a>; aquí basta con una disciplina: cada beneficio dice a <b>qué cuenta</b> pertenece, y la caja se mira aparte.</p></div></section>
+<section><h2>Recurrente, primer año y una sola vez: el caso de la rotación de 20 % a 15 %</h2><div class="prose"><p>El tiempo cambia las cuentas. Un mismo beneficio puede ser <b>recurrente</b> (se repite cada año mientras la mejora se sostenga), <b>de primer año</b> (con rampa de adopción o con costos de arranque) o <b>de una sola vez</b> (<i>one-off</i>: ocurre y no se repite, como la venta de un equipo o una indemnización). Mezclarlos infla los planes.</p><p>El caso de referencia es el de la rotación. Alimentos Ejemplo tiene 1.000 empleados cubiertos, una rotación del 20 % y un costo incremental de reemplazo de 10.000 dólares por salida. Bajar la rotación a 15 % es <b>−5 pp</b> (puntos porcentuales, no −5 %: el capítulo 10 lo explicó). El ahorro bruto es:</p><div class="math-display">1.000 \text{ empleados} \times 0{,}05 \times 10.000 \text{ USD por reemplazo} = 500.000 \text{ USD al año}</div><p>En general: ahorro = empleados × reducción de la rotación × costo de reemplazo. El programa de retención cuesta 100.000 en el primer año. Entonces el <b>beneficio neto del primer año es 400.000</b>. ¿Y los años siguientes? Depende de si ese gasto se repite:</p></div><figure class="fig fig-comparacion" id="21-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:900px" role="img" aria-label="El caso de la rotación de 20 a 15 por ciento durante tres años, 2027 a 2029. El ahorro bruto es 500.000 por año. Si el gasto de retención de 100.000 se repite cada año, el beneficio neto es 400.000 en 2027, 2028 y 2029, para un total de 1.200.000. Si el gasto de 100.000 ocurre una sola vez en 2027, el neto es 400.000 en 2027 y 500.000 en 2028 y 2029, para un total de 1.400.000. Una nota advierte que no se suman 500.000 y 400.000 como si fueran dos beneficios.">
+  <defs></defs>
+  <text x="250" y="26" text-anchor="middle" class="t t-b">Gasto de retención recurrente</text>
+  <text x="250" y="44" text-anchor="middle" class="t t-s t-m">100.000 cada año</text>
+  <text x="710" y="26" text-anchor="middle" class="t t-b">Gasto de retención de una sola vez</text>
+  <text x="710" y="44" text-anchor="middle" class="t t-s t-m">100.000 solo en 2027</text>
+  <line x1="50" y1="300" x2="430" y2="300" class="ln" style="stroke-width:1.2"/>
+  <line x1="50" y1="130.0" x2="430" y2="130.0" class="ln ln-d" style="stroke-width:1.4;stroke:var(--c-tra)"/>
+  <text x="50" y="124.0" text-anchor="start" class="t t-xs">bruto 500.000</text>
+  <rect x="70" y="164.0" width="90" height="136.0" rx="4" class="c-enl"/>
+  <text x="115" y="156.0" text-anchor="middle" class="t t-b">400.000</text>
+  <text x="115" y="318" text-anchor="middle" class="t t-s">2027</text>
+  <rect x="195" y="164.0" width="90" height="136.0" rx="4" class="c-enl"/>
+  <text x="240" y="156.0" text-anchor="middle" class="t t-b">400.000</text>
+  <text x="240" y="318" text-anchor="middle" class="t t-s">2028</text>
+  <rect x="320" y="164.0" width="90" height="136.0" rx="4" class="c-enl"/>
+  <text x="365" y="156.0" text-anchor="middle" class="t t-b">400.000</text>
+  <text x="365" y="318" text-anchor="middle" class="t t-s">2029</text>
+  <text x="245" y="342" text-anchor="middle" class="t t-s t-b">Neto de los tres años: 1.200.000</text>
+  <line x1="510" y1="300" x2="890" y2="300" class="ln" style="stroke-width:1.2"/>
+  <line x1="510" y1="130.0" x2="890" y2="130.0" class="ln ln-d" style="stroke-width:1.4;stroke:var(--c-tra)"/>
+  <text x="510" y="124.0" text-anchor="start" class="t t-xs">bruto 500.000</text>
+  <rect x="530" y="164.0" width="90" height="136.0" rx="4" class="c-enl"/>
+  <text x="575" y="156.0" text-anchor="middle" class="t t-b">400.000</text>
+  <text x="575" y="318" text-anchor="middle" class="t t-s">2027</text>
+  <rect x="655" y="130.0" width="90" height="170.0" rx="4" class="c-enl"/>
+  <text x="700" y="122.0" text-anchor="middle" class="t t-b">500.000</text>
+  <text x="700" y="318" text-anchor="middle" class="t t-s">2028</text>
+  <rect x="780" y="130.0" width="90" height="170.0" rx="4" class="c-enl"/>
+  <text x="825" y="122.0" text-anchor="middle" class="t t-b">500.000</text>
+  <text x="825" y="318" text-anchor="middle" class="t t-s">2029</text>
+  <text x="705" y="342" text-anchor="middle" class="t t-s t-b">Neto de los tres años: 1.400.000</text>
+  <rect x="240" y="354" width="480" height="38" rx="8" class="c-red"/>
+  <text x="480.0" y="377.5" text-anchor="middle" class="t t-s t-b">No se suman 500.000 y 400.000: es un solo beneficio, visto bruto o neto</text>
+</svg></div><figcaption><b>Tres años de la rotación según cómo se comporte el gasto.</b> A la izquierda, el programa de retención cuesta 100.000 cada año: el neto es 400.000 en 2027, 2028 y 2029, para un total de 1.200.000. A la derecha, el gasto ocurre solo en 2027: el neto es 400.000 el primer año y 500.000 los dos siguientes, para un total de 1.400.000. La línea punteada es el ahorro bruto de 500.000. La caja roja al pie advierte el error clásico: no se suman 500.000 y 400.000, porque son dos maneras de ver el mismo beneficio.</figcaption></figure><div class="prose"><p>Ese error clásico de «500.000 más 400.000» ocurre más de lo que se cree: un área reporta el bruto en la columna de ahorros y otra el neto en la de beneficios, y al consolidar se suman los dos. La <b>clave económica</b>, que veremos enseguida, lo evita: los dos números son del mismo beneficio y de la misma clave.</p><p>Dos reglas de higiene, que la especificación pide aunque no las usa en las pruebas: indicar siempre <b>el horizonte</b> (anual recurrente, primer año o una sola vez) y <b>no mezclar dólares de horizontes distintos</b> en una misma suma.</p></div></section>
+<section><h2>Los ciclos de vida: oportunidad, iniciativa y beneficio, con sus estados</h2><div class="prose"><p>Una oportunidad, una iniciativa y un beneficio no son la misma cosa con tres nombres: son <b>tres objetos</b> con su propio ciclo, y cada uno avanza solo si se cumple una condición.</p></div><figure class="fig fig-flujo" id="21-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 430" style="min-width:900px" role="img" aria-label="Los tres ciclos de vida. La oportunidad pasa de borrador a revisada, luego aprobada y finalmente convertida, con la salida de rechazada desde la revisión. La iniciativa pasa de planeada a en curso, luego a midiendo y finalmente a cerrada, con la salida de cancelada. El beneficio pasa de estimado a validado, luego a realizado y finalmente a verificado. Debajo de cada estado hay una fecha del ejemplo de Alimentos Ejemplo: OP-01 de septiembre a octubre de 2026, INI-01 de octubre a noviembre y B-01 en noviembre.">
+  <defs><marker id="g214-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="g214-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+  <rect x="14" y="20" width="150" height="52" rx="8" class="caja"/>
+  <text x="89.0" y="42.5" text-anchor="middle" class="t t-b">Oportunidad</text>
+  <text x="89.0" y="58.5" text-anchor="middle" class="t t-s">ejemplo: OP-01</text>
+  <rect x="190" y="20" width="150" height="52" rx="26" class="c-tra"/>
+  <text x="265.0" y="42.5" text-anchor="middle" class="t t-b t-mono">draft</text>
+  <text x="265.0" y="58.5" text-anchor="middle" class="t t-s">1 sep</text>
+  <line x1="340" y1="46" x2="370" y2="46" class="ln" style="stroke-width:2" marker-end="url(#g214-muted)"/>
+  <rect x="370" y="20" width="150" height="52" rx="26" class="c-tra"/>
+  <text x="445.0" y="42.5" text-anchor="middle" class="t t-b t-mono">reviewed</text>
+  <text x="445.0" y="58.5" text-anchor="middle" class="t t-s">15 sep</text>
+  <line x1="520" y1="46" x2="550" y2="46" class="ln" style="stroke-width:2" marker-end="url(#g214-muted)"/>
+  <rect x="550" y="20" width="150" height="52" rx="26" class="c-tra"/>
+  <text x="625.0" y="42.5" text-anchor="middle" class="t t-b t-mono">approved</text>
+  <text x="625.0" y="58.5" text-anchor="middle" class="t t-s">1 oct</text>
+  <line x1="700" y1="46" x2="730" y2="46" class="ln" style="stroke-width:2" marker-end="url(#g214-muted)"/>
+  <rect x="730" y="20" width="150" height="52" rx="26" class="c-tra"/>
+  <text x="805.0" y="42.5" text-anchor="middle" class="t t-b t-mono">converted</text>
+  <text x="805.0" y="58.5" text-anchor="middle" class="t t-s">15 oct</text>
+  <line x1="164" y1="46" x2="190" y2="46" class="ln ln-d" style="stroke-width:1.2"/>
+  <line x1="445" y1="72" x2="445" y2="96" class="ln ln-d" style="stroke-width:1.8;stroke:var(--warm)" marker-end="url(#g214-warm)"/>
+  <rect x="385" y="98" width="120" height="26" rx="13" class="caja" stroke-dasharray="5 4"/>
+  <text x="445.0" y="115.5" text-anchor="middle" class="t t-s t-mono">rejected</text>
+  <rect x="14" y="150" width="150" height="52" rx="8" class="caja"/>
+  <text x="89.0" y="172.5" text-anchor="middle" class="t t-b">Iniciativa</text>
+  <text x="89.0" y="188.5" text-anchor="middle" class="t t-s">ejemplo: INI-01</text>
+  <rect x="190" y="150" width="150" height="52" rx="26" class="c-apl"/>
+  <text x="265.0" y="172.5" text-anchor="middle" class="t t-b t-mono">planned</text>
+  <text x="265.0" y="188.5" text-anchor="middle" class="t t-s">16 oct</text>
+  <line x1="340" y1="176" x2="370" y2="176" class="ln" style="stroke-width:2" marker-end="url(#g214-muted)"/>
+  <rect x="370" y="150" width="150" height="52" rx="26" class="c-apl"/>
+  <text x="445.0" y="172.5" text-anchor="middle" class="t t-b t-mono">in_progress</text>
+  <text x="445.0" y="188.5" text-anchor="middle" class="t t-s">2 nov</text>
+  <line x1="520" y1="176" x2="550" y2="176" class="ln" style="stroke-width:2" marker-end="url(#g214-muted)"/>
+  <rect x="550" y="150" width="150" height="52" rx="26" class="caja" stroke-dasharray="5 4"/>
+  <text x="625.0" y="172.5" text-anchor="middle" class="t t-b t-mono">measuring</text>
+  <text x="625.0" y="188.5" text-anchor="middle" class="t t-s">—</text>
+  <line x1="700" y1="176" x2="730" y2="176" class="ln" style="stroke-width:2" marker-end="url(#g214-muted)"/>
+  <rect x="730" y="150" width="150" height="52" rx="26" class="caja" stroke-dasharray="5 4"/>
+  <text x="805.0" y="172.5" text-anchor="middle" class="t t-b t-mono">closed</text>
+  <text x="805.0" y="188.5" text-anchor="middle" class="t t-s">—</text>
+  <line x1="164" y1="176" x2="190" y2="176" class="ln ln-d" style="stroke-width:1.2"/>
+  <line x1="625" y1="202" x2="625" y2="226" class="ln ln-d" style="stroke-width:1.8;stroke:var(--warm)" marker-end="url(#g214-warm)"/>
+  <rect x="565" y="228" width="120" height="26" rx="13" class="caja" stroke-dasharray="5 4"/>
+  <text x="625.0" y="245.5" text-anchor="middle" class="t t-s t-mono">cancelled</text>
+  <rect x="14" y="280" width="150" height="52" rx="8" class="caja"/>
+  <text x="89.0" y="302.5" text-anchor="middle" class="t t-b">Beneficio</text>
+  <text x="89.0" y="318.5" text-anchor="middle" class="t t-s">ejemplo: B-01</text>
+  <rect x="190" y="280" width="150" height="52" rx="26" class="c-enl"/>
+  <text x="265.0" y="302.5" text-anchor="middle" class="t t-b t-mono">estimated</text>
+  <text x="265.0" y="318.5" text-anchor="middle" class="t t-s">2 nov</text>
+  <line x1="340" y1="306" x2="370" y2="306" class="ln" style="stroke-width:2" marker-end="url(#g214-muted)"/>
+  <rect x="370" y="280" width="150" height="52" rx="26" class="c-enl"/>
+  <text x="445.0" y="302.5" text-anchor="middle" class="t t-b t-mono">validated</text>
+  <text x="445.0" y="318.5" text-anchor="middle" class="t t-s">12 nov</text>
+  <line x1="520" y1="306" x2="550" y2="306" class="ln" style="stroke-width:2" marker-end="url(#g214-muted)"/>
+  <rect x="550" y="280" width="150" height="52" rx="26" class="caja" stroke-dasharray="5 4"/>
+  <text x="625.0" y="302.5" text-anchor="middle" class="t t-b t-mono">realized</text>
+  <text x="625.0" y="318.5" text-anchor="middle" class="t t-s">—</text>
+  <line x1="700" y1="306" x2="730" y2="306" class="ln" style="stroke-width:2" marker-end="url(#g214-muted)"/>
+  <rect x="730" y="280" width="150" height="52" rx="26" class="caja" stroke-dasharray="5 4"/>
+  <text x="805.0" y="302.5" text-anchor="middle" class="t t-b t-mono">verified</text>
+  <text x="805.0" y="318.5" text-anchor="middle" class="t t-s">—</text>
+  <line x1="164" y1="306" x2="190" y2="306" class="ln ln-d" style="stroke-width:1.2"/>
+  <text x="700" y="408" text-anchor="middle" class="t t-s t-m">Línea llena = estado alcanzado en el ejemplo; borde punteado = todavía no.</text>
+  <text x="240" y="408" text-anchor="middle" class="t t-s t-m">Cada paso se registra con fecha y evidencia.</text>
+</svg></div><figcaption><b>Los tres ciclos de vida.</b> La <b>oportunidad</b> va de <code>draft</code> (borrador) a <code>reviewed</code> (revisada), luego <code>approved</code> (aprobada) y por último <code>converted</code> (convertida en iniciativa); desde la revisión puede salir como <code>rejected</code> (rechazada). La <b>iniciativa</b> va de <code>planned</code> a <code>in_progress</code>, luego <code>measuring</code> (midiendo) y <code>closed</code>; puede terminar en <code>cancelled</code>. El <b>beneficio</b> va de <code>estimated</code> a <code>validated</code>, luego <code>realized</code> y por último <code>verified</code>. Las fechas de cada estado son las del ejemplo de Alimentos Ejemplo (OP-01, INI-01 y B-01); los estados con borde punteado todavía no se alcanzan.</figcaption></figure><div class="prose"><ul><li>La <b>oportunidad</b> nace en <code>draft</code> cuando alguien la propone, pasa a <code>reviewed</code> cuando alguien con rol de revisión comprueba su cálculo, a <code>approved</code> cuando quien decide la aprueba y a <code>converted</code> cuando se vuelve una iniciativa. Si no se aprueba, termina en <code>rejected</code>. OP-04 (mejorar la realización de precio en tiendas de barrio) está hoy en <code>reviewed</code>.</li><li>La <b>iniciativa</b> es el trabajo: tiene dueño (INI-01 es de Compras), fechas, presupuesto y una hipótesis. Pasa de <code>planned</code> a <code>in_progress</code>; cuando ya hay algo que medir, a <code>measuring</code>; y termina <code>closed</code> (o <code>cancelled</code>).</li><li>El <b>beneficio</b> es lo que se espera ahorrar o ganar, y su avance es el más delicado: <code>estimated</code> (alguien lo estima), <code>validated</code> (finanzas lo acepta con un método), <code>realized</code> (aparece en las cuentas) y <code>verified</code> (alguien independiente lo comprueba). Ojo: el estado individual de B-01 y B-02 es <code>validated</code>, pero el control de solapamiento (el siguiente apartado) los saca del total porque reclaman el mismo ahorro; un estado individual no garantiza que el beneficio sume.</li></ul><p>Cada transición se <b>registra con fecha y evidencia</b> en un registro de cambios. Una advertencia de la especificación: en v0.1 esa «validación» es una validación <b>de negocio conceptual</b>, sin identidad autenticada (el actor se llama <code>demo-user</code>), y con datos sintéticos <b>no se afirma verificación financiera real</b>. Para un sistema de producción, quién valida y quién verifica tiene que ser alguien con nombre, permisos y separación de funciones (el <a href="https://aaramirez.github.io/arboles-de-valor/23-hacia-el-gemelo-digital.html" target="_blank" rel="noopener">capítulo 23</a> lo retoma).</p></div></section>
+<section><h2>La clave económica: cuenta, alcance, periodo y causa contra el doble conteo</h2><div class="prose"><p>Llegamos a la pieza central del capítulo. Una <b>clave económica</b> (<i>economic key</i>) es la identidad de un beneficio: cuatro respuestas que lo distinguen de cualquier otro.</p><ol class="steps"><li><span><b>La cuenta o el inductor:</b> ¿a qué línea del estado de resultados o a qué nodo del árbol llega el efecto? (<code>FIN.MATERIALS</code>).</span></li><li><span><b>El alcance:</b> ¿sobre qué unidad, categoría o grupo? («harinas»).</span></li><li><span><b>El periodo:</b> ¿en qué ventana de tiempo? (enero a diciembre de 2027).</span></li><li><span><b>La causa:</b> ¿qué cambio lo produce? («precio de compra»).</span></li></ol><p>Cuando dos beneficios tienen <b>las cuatro piezas iguales</b>, no son dos ahorros: son el mismo ahorro reclamado dos veces. Y el motor no espera una coincidencia exacta: marca como solapados a dos beneficios que comparten <b>cuenta y alcance</b> y cuyos <b>periodos se cruzan</b> (una ventana que se encima con otra). La causa dice de qué tipo es el choque: «mismo ahorro» si también coincide, o «alcance compartido, causas distintas» si no, que es el caso de dos mecanismos (por ejemplo, un mejor precio y una receta con más rendimiento) que actúan sobre la misma partida y que no se pueden sumar sin comprobar que no se pisan.</p></div><figure class="fig fig-esquema" id="21-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 430" style="min-width:900px" role="img" aria-label="La clave económica detecta el doble conteo. Arriba, dos reclamaciones: B-01 de Compras por 1.350.000 y B-02 de Producción por 900.000. Las dos apuntan a la misma clave económica: cuenta materiales, alcance harinas, periodo enero a diciembre de 2027 y causa precio de compra. Como las cuatro piezas coinciden, el sistema marca BENEFIT_OVERLAP y deja los dos beneficios en disputa. Abajo, tres salidas posibles: una regla de reparto con un tope medido, elegir una sola reclamación, o separar los alcances si de verdad eran distintos. Una fila de contraste muestra B-04, de logística, con una clave distinta que no se solapa con nadie.">
+  <defs><marker id="g215-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="g215-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <rect x="20" y="20" width="250" height="70" rx="10" class="c-fis"/>
+  <text x="145.0" y="43.5" text-anchor="middle" class="t t-b">B-01 · Compras</text>
+  <text x="145.0" y="59.5" text-anchor="middle" class="t t-s">1.350.000 al año</text>
+  <text x="145.0" y="75.5" text-anchor="middle" class="t t-s">renegociar contratos de harinas</text>
+  <rect x="20" y="120" width="250" height="70" rx="10" class="c-apl"/>
+  <text x="145.0" y="143.5" text-anchor="middle" class="t t-b">B-02 · Producción</text>
+  <text x="145.0" y="159.5" text-anchor="middle" class="t t-s">900.000 al año</text>
+  <text x="145.0" y="175.5" text-anchor="middle" class="t t-s">reformular con harina homologada</text>
+  <rect x="360" y="30" width="580" height="150" rx="12" class="caja"/>
+  <text x="650" y="54" text-anchor="middle" class="t t-b">Clave económica</text>
+  <rect x="376" y="66" width="130" height="56" rx="8" class="c-red"/>
+  <text x="441.0" y="90.5" text-anchor="middle" class="t t-xs t-m">cuenta</text>
+  <text x="441.0" y="106.5" text-anchor="middle" class="t t-s t-b">FIN.MATERIALS</text>
+  <rect x="516" y="66" width="130" height="56" rx="8" class="c-red"/>
+  <text x="581.0" y="90.5" text-anchor="middle" class="t t-xs t-m">alcance</text>
+  <text x="581.0" y="106.5" text-anchor="middle" class="t t-s t-b">harinas</text>
+  <rect x="656" y="66" width="130" height="56" rx="8" class="c-red"/>
+  <text x="721.0" y="90.5" text-anchor="middle" class="t t-xs t-m">periodo</text>
+  <text x="721.0" y="106.5" text-anchor="middle" class="t t-s t-b">2027-01 a 2027-12</text>
+  <rect x="796" y="66" width="130" height="56" rx="8" class="c-red"/>
+  <text x="861.0" y="90.5" text-anchor="middle" class="t t-xs t-m">causa</text>
+  <text x="861.0" y="106.5" text-anchor="middle" class="t t-s t-b">precio de compra</text>
+  <text x="650" y="146" text-anchor="middle" class="t t-s t-b" style="fill:var(--warm)">las cuatro piezas coinciden</text>
+  <text x="650" y="164" text-anchor="middle" class="t t-s" style="fill:var(--warm)">→ BENEFIT_OVERLAP: los dos quedan en disputa</text>
+  <line x1="272" y1="55" x2="358" y2="85" class="ln" style="stroke-width:2" marker-end="url(#g215-muted)"/>
+  <line x1="272" y1="155" x2="358" y2="130" class="ln" style="stroke-width:2" marker-end="url(#g215-muted)"/>
+  <text x="20" y="262" text-anchor="start" class="t t-b">Salidas válidas,</text>
+  <text x="20" y="280" text-anchor="start" class="t t-s t-m">cada una con evidencia</text>
+  <rect x="360" y="236" width="187" height="74" rx="10" class="c-enl"/>
+  <text x="453.5" y="261.5" text-anchor="middle" class="t t-b">Reparto con tope</text>
+  <text x="453.5" y="277.5" text-anchor="middle" class="t t-s">una medición conjunta dice cuánto</text>
+  <text x="453.5" y="293.5" text-anchor="middle" class="t t-s">fue real y se reparte (60/40)</text>
+  <line x1="650" y1="190" x2="450" y2="234" class="ln" style="stroke-width:1.4;stroke:var(--good)" marker-end="url(#g215-good)"/>
+  <rect x="557" y="236" width="187" height="74" rx="10" class="c-enl"/>
+  <text x="650.5" y="261.5" text-anchor="middle" class="t t-b">Quedarse con una</text>
+  <text x="650.5" y="277.5" text-anchor="middle" class="t t-s">se retira la otra reclamación</text>
+  <text x="650.5" y="293.5" text-anchor="middle" class="t t-s">o se declara dependiente</text>
+  <line x1="650" y1="190" x2="647" y2="234" class="ln" style="stroke-width:1.4;stroke:var(--good)" marker-end="url(#g215-good)"/>
+  <rect x="754" y="236" width="187" height="74" rx="10" class="c-enl"/>
+  <text x="847.5" y="261.5" text-anchor="middle" class="t t-b">Separar alcances</text>
+  <text x="847.5" y="277.5" text-anchor="middle" class="t t-s">si en verdad son «harinas de galleta»</text>
+  <text x="847.5" y="293.5" text-anchor="middle" class="t t-s">y «harinas de pasta»: dos claves</text>
+  <line x1="650" y1="190" x2="844" y2="234" class="ln" style="stroke-width:1.4;stroke:var(--good)" marker-end="url(#g215-good)"/>
+  <rect x="20" y="340" width="920" height="70" rx="10" class="caja"/>
+  <text x="480" y="364" text-anchor="middle" class="t t-s t-b">Contraste: B-04 · logística · 360.000</text>
+  <text x="480" y="388" text-anchor="middle" class="t t-s t-mono">FIN.LOGISTICS  |  rutas urbanas  |  2027-01 a 2027-12  |  km en vacío   → clave distinta: no se solapa con ninguna, entra al total</text>
+</svg></div><figcaption><b>La clave económica atrapa el doble conteo.</b> Arriba a la izquierda, dos reclamaciones: B-01 de Compras (1.350.000, renegociar los contratos de harinas) y B-02 de Producción (900.000, reformular con una harina homologada). Las dos apuntan a la misma clave económica: cuenta <code>FIN.MATERIALS</code>, alcance «harinas», periodo 2027-01 a 2027-12, causa «precio de compra». Como las cuatro piezas coinciden, el sistema marca <code>BENEFIT_OVERLAP</code> y deja los dos en disputa. Debajo, las tres salidas válidas, cada una con evidencia: un reparto con tope medido, quedarse con una sola reclamación o separar los alcances si de verdad eran distintos. En la franja inferior, B-04 (logística, 360.000) con una clave distinta: no se solapa con nadie.</figcaption></figure><div class="prose"><p>El motor de <code>evi-ejemplo</code> trata cada caso con una regla distinta:</p><ul><li><b>Claves que no se tocan:</b> no hay solapamiento y cada beneficio suma por separado (B-04, logística: <code>FIN.LOGISTICS</code>, «rutas urbanas», 2027, «km en vacío»).</li><li><b>Cuenta y alcance iguales, periodos que se cruzan, sin regla de reparto ni evidencia:</b> error <code>BENEFIT_OVERLAP</code>. Los beneficios quedan <b>en disputa</b> y <b>no suman al total validado</b>. El sistema prefiere un total más bajo y defendible a uno alto y falso.</li><li><b>Claves iguales con una conciliación:</b> si hay evidencia de cuánto fue el ahorro real, se acepta una <b>regla de reparto</b> con un tope. En el ejemplo, el cierre contable: Tecnología (B-06) reclama 300.000 y Finanzas (B-07) reclama 200.000 por el mismo ahorro, pero una medición conjunta de horas de cierre (antes y después) mostró que el ahorro real fue <b>350.000</b>; se reparte 60 % y 40 %, o sea 210.000 y 140.000.</li></ul><p>El resultado de todo el registro de Alimentos Ejemplo, de la suma ingenua al beneficio defendible, es éste:</p></div><figure class="fig fig-comparacion" id="21-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 400" style="min-width:900px" role="img" aria-label="De la suma bruta de lo reclamado al beneficio validado sin doble conteo, en dólares de 2027. La suma bruta es 4.510.000. Se restan 140.000 de gastos asociados y queda 4.370.000 de suma neta. Se restan 900.000 de beneficios solo estimados, 2.250.000 en disputa porque compras y producción reclaman el mismo ahorro de harinas, y 150.000 de recorte por la conciliación del cierre contable. Queda un beneficio validado de 1.070.000. Sumar todo sin control habría dado 4.510.000: lo defendible hoy es 1.070.000.">
+  <defs></defs>
+  <rect x="30" y="80.0" width="100" height="220.0" rx="4" class="c-tra"/>
+  <text x="80" y="72.0" text-anchor="middle" class="t t-b">4.510.000</text>
+  <text x="80" y="318" text-anchor="middle" class="t t-s t-b">Suma bruta</text>
+  <text x="80" y="333" text-anchor="middle" class="t t-xs">de lo reclamado</text>
+  <rect x="160" y="80.0" width="100" height="6.829268292682928" rx="2" class="c-fis"/>
+  <text x="210" y="72.0" text-anchor="middle" class="t t-b" style="fill:var(--warm)">−140.000</text>
+  <text x="210" y="318" text-anchor="middle" class="t t-s t-b">− gastos</text>
+  <text x="210" y="333" text-anchor="middle" class="t t-xs">retención, implem.</text>
+  <rect x="290" y="86.82926829268291" width="100" height="213.1707317073171" rx="4" class="c-tra"/>
+  <text x="340" y="78.82926829268291" text-anchor="middle" class="t t-b">4.370.000</text>
+  <text x="340" y="318" text-anchor="middle" class="t t-s t-b">= Suma neta</text>
+  <rect x="420" y="86.82926829268291" width="100" height="43.90243902439025" rx="2" class="c-fis"/>
+  <text x="470" y="78.82926829268291" text-anchor="middle" class="t t-b" style="fill:var(--warm)">−900.000</text>
+  <text x="470" y="318" text-anchor="middle" class="t t-s t-b">− estimados</text>
+  <text x="470" y="333" text-anchor="middle" class="t t-xs">B-05, sin validar</text>
+  <rect x="550" y="130.73170731707316" width="100" height="109.75609756097562" rx="2" class="c-fis"/>
+  <text x="600" y="122.73170731707316" text-anchor="middle" class="t t-b" style="fill:var(--warm)">−2.250.000</text>
+  <text x="600" y="318" text-anchor="middle" class="t t-s t-b">− en disputa</text>
+  <text x="600" y="333" text-anchor="middle" class="t t-xs">B-01 y B-02</text>
+  <rect x="680" y="240.4878048780488" width="100" height="7.317073170731708" rx="2" class="c-fis"/>
+  <text x="730" y="232.4878048780488" text-anchor="middle" class="t t-b" style="fill:var(--warm)">−150.000</text>
+  <text x="730" y="318" text-anchor="middle" class="t t-s t-b">− recorte</text>
+  <text x="730" y="333" text-anchor="middle" class="t t-xs">conciliación B-06/07</text>
+  <rect x="810" y="247.8048780487805" width="100" height="52.19512195121951" rx="4" class="c-enl"/>
+  <text x="860" y="239.8048780487805" text-anchor="middle" class="t t-b" style="fill:var(--good)">1.070.000</text>
+  <text x="860" y="318" text-anchor="middle" class="t t-s t-b">= Validado</text>
+  <text x="860" y="333" text-anchor="middle" class="t t-xs">sin doble conteo</text>
+  <line x1="20" y1="300" x2="940" y2="300" class="ln" style="stroke-width:1.2"/>
+  <text x="480" y="28" text-anchor="middle" class="t t-b">De 4.510.000 reclamados a 1.070.000 defendibles</text>
+  <text x="480" y="360" text-anchor="middle" class="t t-s t-m">Reconcilia: neta = validado + estimados + en disputa + recorte. Sin la conciliación del cierre contable, el validado sería 720.000.</text>
+  <text x="480" y="380" text-anchor="middle" class="t t-s t-b">Sumar todo sin control habría dado 4.510.000; lo defendible hoy es 1.070.000.</text>
+</svg></div><figcaption><b>De 4.510.000 reclamados a 1.070.000 defendibles.</b> Una cascada de siete columnas. La suma bruta de lo reclamado es 4.510.000. Se restan 140.000 de gastos asociados (la retención de personal y las rutas), y queda una suma neta de 4.370.000. Se restan 900.000 de beneficios solo estimados (B-05, sin evidencia), 2.250.000 en disputa (B-01 y B-02, el mismo ahorro de harinas) y 150.000 de recorte por la conciliación del cierre contable (500.000 reclamados contra 350.000 medidos). Queda <b>1.070.000 validados</b>, que son B-03 rotación (400.000), B-04 logística (320.000) y el cierre contable conciliado (350.000).</figcaption></figure><div class="prose"><p>Fíjate en que cada resta tiene un nombre y una razón: no hay una «diferencia sin explicar». Y la cascada <b>reconcilia</b>: la suma neta es igual a lo validado, más lo estimado, más lo que está en disputa, más el recorte. Sin la conciliación del cierre contable el validado sería 720.000. Sumar todo sin control habría dado 4.510.000; <b>lo defendible hoy es 1.070.000</b>.</p></div><div class="lab" id="21-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Dos áreas, un ahorro</h3></div><p class="hint">Compras y Producción reclaman el mismo ahorro de harinas. Cambia el alcance o la causa de Producción y mira cuándo la clave deja de coincidir; deja la clave igual y prueba las reglas de resolución para ver cuánto queda validado con y sin una medición conjunta.</p><style>
+[id="21-lab-2"] .v21b-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:640px){[id="21-lab-2"] .v21b-grid{grid-template-columns:minmax(0,1fr)}}
+[id="21-lab-2"] .v21b-caja{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;display:grid;gap:6px;align-content:start;min-width:0}
+[id="21-lab-2"] .v21b-caja h4{margin:0;font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="21-lab-2"] .v21b-clave{display:grid;grid-template-columns:5rem minmax(0,1fr) minmax(0,1fr) 1.4rem;gap:4px 8px;align-items:center;font:500 .78rem var(--f-display)}
+[id="21-lab-2"] .v21b-clave .h{font:700 .68rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+[id="21-lab-2"] .v21b-clave .c{border:1px solid var(--line);border-radius:6px;padding:3px 6px;background:var(--paper);font-family:var(--f-mono);font-size:.74rem;min-width:0;overflow-wrap:anywhere}
+[id="21-lab-2"] .v21b-clave .c.ig{border-color:var(--warm)}
+[id="21-lab-2"] .v21b-clave .ok{font-weight:700;text-align:center}
+[id="21-lab-2"] .v21b-clave .ok.ig{color:var(--warm)}
+[id="21-lab-2"] .v21b-clave .ok.di{color:var(--good)}
+[id="21-lab-2"] .v21b-tbl{width:100%;border-collapse:collapse;font:500 .78rem var(--f-display)}
+[id="21-lab-2"] .v21b-tbl th{font:700 .68rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right;padding:3px 6px;border-bottom:1px solid var(--line)}
+[id="21-lab-2"] .v21b-tbl th:first-child,[id="21-lab-2"] .v21b-tbl td:first-child{text-align:left}
+[id="21-lab-2"] .v21b-tbl td{padding:4px 6px;text-align:right;font-family:var(--f-mono);font-size:.76rem;border-bottom:1px dotted var(--line)}
+[id="21-lab-2"] .v21b-tbl tr.t td{font-weight:700;border-top:1px solid var(--line);border-bottom:0}
+[id="21-lab-2"] .v21b-tbl .est{font-family:var(--f-display);font-size:.7rem;color:var(--muted)}
+[id="21-lab-2"] .v21b-tbl .mal{color:var(--warm)}
+[id="21-lab-2"] .v21b-tbl .bien{color:var(--good)}
+</style>
+<div class="v21b-grid">
+  <div class="v21b-caja">
+    <h4>Lo que reclama Producción (B-02)</h4>
+    <label>Alcance <select id="v21b-al" aria-label="Alcance del beneficio de Producción"><option value="harinas" selected>harinas</option><option value="salsas">salsas</option></select></label>
+    <label>Causa <select id="v21b-ca" aria-label="Causa del beneficio de Producción"><option value="precio de compra" selected>precio de compra</option><option value="rendimiento de la receta">rendimiento de la receta</option></select></label>
+    <label><input type="checkbox" id="v21b-ev"> Hay una medición conjunta (evidencia) de cuánto ahorro fue real</label>
+  </div>
+  <div class="v21b-caja">
+    <h4>Cómo se resuelve</h4>
+    <label>Regla <select id="v21b-re" aria-label="Regla de resolución"><option value="n" selected>Ninguna (se suma lo reclamado)</option><option value="r">Reparto con un tope medido</option><option value="c">Solo cuenta Compras (B-01)</option><option value="p">Solo cuenta Producción (B-02)</option></select></label>
+    <label class="ctl">Tope medido (ahorro real)<input type="range" id="v21b-tp" min="0" max="2250000" step="50000" value="1500000"><output id="v21b-tpv">1.500.000</output></label>
+    <label class="ctl">Parte de Compras<input type="range" id="v21b-pc" min="0" max="100" step="5" value="60"><output id="v21b-pcv">60 %</output></label>
+  </div>
+</div>
+<div class="v21b-caja"><h4>Las claves económicas, lado a lado</h4><div class="v21b-clave" id="v21b-clave"></div></div>
+<div class="v21b-caja" aria-live="polite"><h4>Beneficios de 2027 (USD)</h4><table class="v21b-tbl" id="v21b-tbl"></table></div>
+<div class="readout texto" aria-live="polite" id="v21b-out"></div>
+<p class="hint">B-01 (Compras, 1.350.000) y B-02 (Producción, 900.000) son los beneficios de <code>evi-ejemplo</code> que reclaman el mismo ahorro de harinas. El motor marca el solapamiento cuando coinciden la cuenta y el alcance y los periodos se cruzan; la causa solo dice de qué tipo es («mismo ahorro» o «alcance compartido»). Si cambias el alcance de Producción, la clave deja de coincidir. Con una medición conjunta, el motor acepta una regla de reparto con tope, como la del cierre contable (CON-01: 350.000 medidos sobre 500.000 reclamados, repartidos 60/40).</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Valida el registro de beneficios</h3></div><p>Vas a correr el control de doble conteo sobre el registro de iniciativas de ejemplo, con las cifras sintéticas de 2027. Necesitas <code>evi-ejemplo</code> preparado como en el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a> y su <code>README.md</code>. Corre el comando desde la carpeta <code>evi-ejemplo</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m evi beneficios --validar</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m evi beneficios --validar</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira la primera tabla, «Oportunidades valoradas con el motor», y confirma que OP-01 tiene 2.700.000 de bruto, 150.000 de costo y 2.550.000 de neto (cifras con coma como en el código).</span></li><li><span>En «Beneficios y control de doble conteo», lee la columna <b>Cuenta como</b> de B-01, B-02, B-05, B-06 y B-07 y la columna <b>Nota</b>.</span></li><li><span>Mira la sección «Solapamientos detectados» y el error <code>BENEFIT_OVERLAP</code>.</span></li><li><span>Termina con «De la suma bruta al beneficio validado» y comprueba que las restas llegan a 1.070.000.</span></li><li><span>Abre <code>datos/iniciativas.json</code> y busca la conciliación <code>CON-01</code>.</span></li></ol><p><b>Qué observar:</b> que B-01 y B-02 quedan <b>en disputa</b> y <b>no suman</b>, que B-05 (precio en tiendas de barrio) no suma porque sigue en estado <code>estimated</code> y no tiene evidencia, y que B-06 y B-07 sí cuentan, pero solo 350.000 entre los dos (210.000 y 140.000) en lugar de los 500.000 reclamados. El total validado es 1.070.000 contra 4.510.000 de suma ingenua; la última línea del comando lo dice en palabras.</p></div></section>
+<section><h2>Evidencia: observado no es lo mismo que atribuido</h2><div class="prose"><p>La última pieza es la que da credibilidad a todo lo anterior. Un beneficio <b>no se da por realizado porque alguien lo dice</b>; se da por realizado porque hay <b>evidencia</b> (<i>evidence</i>): una fuente, un método, una fecha y un revisor. En <code>evi-ejemplo</code> cada beneficio validado apunta a una evidencia: un borrador de contrato con el proveedor (EV-01), una prueba de planta con la receta nueva (EV-02), una comparación de rotación entre sedes con y sin programa (EV-03), un piloto en dos rutas (EV-04), una medición conjunta de horas de cierre antes y después (EV-05). Todas son sintéticas.</p><p>Hay una distinción que pocas empresas hacen y que la especificación exige:</p><ul><li><b>Observado</b> (<i>observed</i>): un cambio que se ve en los datos. «La rotación del primer semestre fue 17 %.»</li><li><b>Atribuido</b> (<i>attributed</i>): un cambio que se explica <b>por</b> la iniciativa. «La rotación bajó porque el programa de retención funcionó.»</li></ul><p>Del primero al segundo hay un trecho que se llama <b>causalidad</b>. La rotación pudo bajar porque el mercado laboral se enfrió, o porque cambió quién respondía la encuesta. Por eso, para atribuir un beneficio, la especificación pide un <b>método</b>: una comparación ajustada (por ejemplo, sedes con programa contra sedes sin él, una <b>diferencia en diferencias</b> (<i>difference-in-differences</i>), que resta el cambio de las sedes sin programa al de las sedes con programa), un experimento u otro, más una revisión y las <b>limitaciones</b> declaradas. Esos métodos se estudian a fondo en los cursos de Matemática: <a href="https://aaramirez.github.io/mate-econometria/" target="_blank" rel="noopener">econometría</a> y <a href="https://aaramirez.github.io/mate-diseno-de-experimentos/" target="_blank" rel="noopener">diseño de experimentos</a>, que están en preparación. Aquí queda la regla de oro: <b>un beneficio observado se etiqueta como observado</b>.</p><p>Y una última cautela, que enlaza con el capítulo siguiente: quien se beneficia de que el número sea grande no debería ser quien lo declara real. Por eso existe el estado <code>verified</code>, pensado para que lo confirme alguien distinto del dueño de la iniciativa, y por eso en el <a href="https://aaramirez.github.io/arboles-de-valor/22-agentes-sobre-el-arbol.html" target="_blank" rel="noopener">capítulo 22</a> un agente de IA <b>no puede autoatribuirse ahorros</b>.</p></div><div class="caso"><b>Un caso real</b><p><b>Un caso ilustrativo (inventado):</b> en una empresa de consumo masivo, el comité de ahorros recibía cada trimestre las cifras de tres áreas: Compras, Planta y Finanzas. Cada una mostraba lo que había «salvado» y, sumadas, superaban con mucho al ahorro total que contabilidad registraba en el estado de resultados. Nadie mentía: cada área medía su propio indicador (precio de compra, rendimiento de la receta, horas de cierre) y atribuía el cambio a su proyecto. Cuando el comité empezó a exigir una cuenta, un alcance, un periodo y una causa por cada reclamo, aparecieron los solapamientos: dos proyectos distintos reclamaban el mismo ahorro de una materia prima. Lo que hicieron fue medir el efecto conjunto y repartirlo con una regla escrita. El total que se presentó ese trimestre fue menor, pero por primera vez coincidió con el que registraba contabilidad.</p></div><div class="ml"><b>En la práctica</b><p>Las herramientas de gestión de portafolio y de las oficinas de gestión de proyectos (<i>project management office</i>, PMO) del mercado llevan etapas parecidas (idea, caso de negocio, proyecto, beneficio realizado) y muchas permiten registrar beneficios por proyecto. Lo que suelen dejar a la disciplina de cada empresa es la <b>clave económica</b>: saber que dos proyectos distintos tocan la misma cuenta, el mismo alcance y el mismo periodo. Una buena práctica, venga de donde venga la herramienta, es un registro único de beneficios con la cuenta del estado de resultados obligatoria en cada línea y una conciliación periódica contra la contabilidad.</p></div><div class="prose"><p>La idea clave: <b>Un beneficio se cuenta una vez, en una cuenta, un periodo y un alcance, y solo se da por realizado con evidencia.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>Una brecha de score 20 en un KPI sin fórmula al EBITDA, ¿cuánto vale en dólares?</summary><p>«No cuantificado», no cero. Hasta que haya una fórmula o una estimación validada no se puede ordenar por EBITDA y va a la cola diagnóstica.</p></details><details><summary>OP-01 tiene un EBITDA bruto de 2.700.000 y un costo de implementación de 150.000 que no está en el escenario. ¿Cuál es el neto?</summary><p>2.550.000. Pero si el escenario ya incluyera esos 150.000 como más gasto, no se restarían otra vez.</p></details><details><summary>¿Qué diferencia hay entre OPEX y CAPEX para el EBITDA del año en que se pagan?</summary><p>El OPEX se reconoce en el periodo y baja el EBITDA; el CAPEX se capitaliza y llega al resultado por la depreciación, que el EBITDA excluye. En caja, los dos salen cuando se pagan.</p></details><details><summary>La rotación baja de 20 % a 15 %, con 1.000 empleados y 10.000 de costo de reemplazo, y el programa cuesta 100.000 una sola vez. ¿Cuánto es el neto en el primer año y en el segundo?</summary><p>400.000 el primer año (500.000 de ahorro menos 100.000) y 500.000 el segundo, si todo lo demás se mantiene.</p></details><details><summary>B-01 y B-02 tienen cuenta, alcance, periodo y causa iguales. ¿Qué hace el motor y por qué?</summary><p>Marca <code>BENEFIT_OVERLAP</code> y deja los dos en disputa, sin sumarlos al validado, porque reclaman el mismo ahorro. Para resolverlo hace falta una regla de reparto con evidencia.</p></details><details><summary>La rotación del primer semestre bajó. ¿Eso prueba que el programa de retención funcionó?</summary><p>No: es un cambio observado. Para atribuirlo se necesita un método (comparación ajustada, experimento u otro), una revisión y las limitaciones declaradas.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una <b>diferencia en diferencias</b> y por qué sirve para atribuir el efecto de un programa?<small>Pista: busca «difference in differences intuition».</small></li><li>¿Qué es el <b>valor presente neto</b> (VPN) y por qué un beneficio recurrente de varios años no se suma simplemente?<small>Pista: busca «net present value».</small></li><li>¿En qué se diferencian la <b>depreciación en línea recta</b> y la <b>amortización</b>, y por qué ninguna entra al EBITDA?<small>Pista: busca «depreciación línea recta amortización diferencia».</small></li><li>¿Qué es un <b>registro de beneficios</b> y quién lo audita en una empresa?<small>Pista: busca «benefits register» y «benefits realisation management».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Benefits_realisation_management" target="_blank" rel="noopener">Gestión de la realización de beneficios (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Earnings_before_interest,_taxes,_depreciation,_and_amortization" target="_blank" rel="noopener">EBITDA (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Capital_expenditure" target="_blank" rel="noopener">Gasto de capital, CAPEX (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Difference_in_differences" target="_blank" rel="noopener">Diferencia de diferencias (inglés) <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/finanzas/temario.html" target="_blank" rel="noopener">«Finanzas», curso de la biblioteca <small>curso</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="21-lab-1"]');
+  const q=s=>R.querySelector(s);
+  const O0=[
+    {id:'OP-01',n:'Bajar el costo de material 10 %',b:2700000,c:150000,k:0.7,m:100,cm:100,d:'13,50 → 12,15 USD por unidad'},
+    {id:'OP-02',n:'Bajar la rotación de 20 % a 15 %',b:500000,c:100000,k:0.7,m:100,cm:100,d:'−5 pp sobre 1.000 empleados'},
+    {id:'OP-03',n:'Recortar 6 % la logística variable',b:360000,c:40000,k:0.9,m:100,cm:100,d:'rutas urbanas: 3,00 → 2,82 USD'},
+    {id:'OP-04',n:'Mejorar la realización de precio',b:900000,c:0,k:0.5,m:100,cm:100,d:'precio neto +0,9 % en tiendas de barrio'},
+    {id:'OP-05',n:'Automatizar el cierre contable',b:500000,c:60000,k:0.9,m:100,cm:100,d:'legal y finanzas: 1,4 M → 0,9 M'}];
+  let O=JSON.parse(JSON.stringify(O0)),sel='OP-01';
+  const f=n=>{const s=Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (n<0?'−':'')+s};
+  const bruto=o=>o.b*o.m/100,costo=o=>o.c*o.cm/100,neto=o=>bruto(o)-costo(o);
+  function ranking(){
+    const ord=q('#v21a-ord').value;
+    const val=o=>ord==='pond'?neto(o)*o.k:neto(o);
+    return O.slice().sort((a,b)=>val(b)-val(a));
+  }
+  let previo=null;
+  function pintar(){
+    const ord=q('#v21a-ord').value;
+    const r=ranking();const val=o=>ord==='pond'?neto(o)*o.k:neto(o);
+    const mx=Math.max(1,...r.map(o=>Math.abs(val(o))));
+    q('#v21a-rank').innerHTML='';
+    r.forEach((o,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='v21a-fila'+(o.id===sel?' sel':'');
+      const v=val(o);
+      b.innerHTML='<span class="n">'+(i+1)+'</span><span class="t"><b>'+o.id+' · '+o.n+'</b><span class="'+(v<0?'neg':'')+'">'+(v<0?'−':'')+f(v)+'</span></span><span class="v21a-barra" style="grid-column:2"><i style="width:'+Math.max(0,v/mx*100)+'%"></i></span><small style="grid-column:2">bruto '+f(bruto(o))+' − costo '+f(costo(o))+' = neto '+f(neto(o))+' · confianza '+Math.round(o.k*100)+' %</small>';
+      b.setAttribute('aria-label',(i+1)+'. '+o.id+' '+o.n+', valor '+f(v)+' dólares');
+      b.onclick=()=>{sel=o.id;pintar()};q('#v21a-rank').appendChild(b);
+    });
+    const o=O.find(x=>x.id===sel);
+    q('#v21a-ht').textContent='Supuestos de '+o.id;
+    q('#v21a-m').value=o.m;q('#v21a-mv').textContent=o.m+' %';q('#v21a-c').value=o.cm;q('#v21a-cv').textContent=o.cm+' %';q('#v21a-k').value=String(o.k);
+    q('#v21a-det').textContent=o.n+': '+o.d+'.';
+    const lider=r[0],orden=r.map(x=>x.id).join(' > ');
+    let msg='<b>Primera: '+lider.id+' ('+lider.n.toLowerCase()+').</b> ';
+    if(neto(o)<0)msg+=o.id+' queda con neto negativo ('+f(neto(o))+'): el costo supera al beneficio, así que no se justifica por EBITDA; un obligatorio de seguridad o cumplimiento se haría igual, pero no por ranking. ';
+    if(previo&&previo!==orden)msg+='Tu cambio movió el orden. ';
+    msg+='Suma de los netos aislados: '+f(O.reduce((a,x)=>a+neto(x),0))+'. <b>No es un plan</b>: son escenarios aislados, y juntos tienen que pasar por el control de doble conteo del siguiente laboratorio. ';
+    msg+=(ord==='pond'?'Con la confianza como descuento, una oportunidad grande pero incierta pierde puestos frente a una pequeña y medida.':'Ordenar solo por neto premia a la más grande aunque sea la menos segura: por eso la confianza y la factibilidad se muestran aparte.');
+    previo=orden;
+    q('#v21a-out').innerHTML='<span>'+msg+'</span>';
+  }
+  function edita(){const o=O.find(x=>x.id===sel);o.m=+q('#v21a-m').value;o.cm=+q('#v21a-c').value;o.k=+q('#v21a-k').value;pintar()}
+  q('#v21a-m').addEventListener('input',edita);q('#v21a-c').addEventListener('input',edita);q('#v21a-k').addEventListener('change',edita);
+  q('#v21a-ord').addEventListener('change',pintar);
+  q('#v21a-rei').onclick=()=>{O=JSON.parse(JSON.stringify(O0));sel='OP-01';previo=null;q('#v21a-ord').value='neto';pintar()};
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="21-lab-2"]');
+  const q=s=>R.querySelector(s);
+  const f=n=>{const s=Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (n<0?'−':'')+s};
+  const B1=1350000,B2=900000;
+  function pintar(){
+    const al=q('#v21b-al').value,ca=q('#v21b-ca').value,ev=q('#v21b-ev').checked,re=q('#v21b-re').value;
+    const tp=+q('#v21b-tp').value,pc=+q('#v21b-pc').value;
+    q('#v21b-tpv').textContent=f(tp);q('#v21b-pcv').textContent=pc+' %';
+    const k1=['FIN.MATERIALS','harinas','2027-01 a 2027-12','precio de compra'],k2=['FIN.MATERIALS',al,'2027-01 a 2027-12',ca];
+    const nom=['cuenta','alcance','periodo','causa'];
+    let h='<span class="h">pieza</span><span class="h">B-01 Compras</span><span class="h">B-02 Producción</span><span></span>';
+    let iguales=0;
+    for(let i=0;i<4;i++){const ig=k1[i]===k2[i];if(ig)iguales++;h+='<span>'+nom[i]+'</span><span class="c'+(ig?' ig':'')+'">'+k1[i]+'</span><span class="c'+(ig?' ig':'')+'">'+k2[i]+'</span><span class="ok '+(ig?'ig':'di')+'">'+(ig?'=':'≠')+'</span>';}
+    q('#v21b-clave').innerHTML=h;
+    const solapa=(k1[0]===k2[0]&&k1[1]===k2[1]&&k1[2]===k2[2]);const mismaCausa=k1[3]===k2[3];
+    let c1=B1,c2=B2,e1='validado',e2='validado',nota='',validado;
+    if(!solapa){nota='claves distintas: cada ahorro cuenta por separado';validado=B1+B2;}
+    else if(re==='n'||!ev){
+      e1=e2='en disputa';c1=c2=0;validado=0;
+      nota=re==='n'?'BENEFIT_OVERLAP: sin regla de reparto no suman':'sin evidencia no se resuelve: sigue en disputa';
+    } else if(re==='r'){
+      const t=Math.min(tp,B1+B2);c1=t*pc/100;c2=t-c1;validado=t;e1=e2='conciliado';nota='tope medido '+f(t)+', reparto '+pc+'/'+(100-pc);
+    } else if(re==='c'){c2=0;e2='retirado';validado=B1;nota='solo cuenta Compras';}
+    else {c1=0;e1='retirado';validado=B2;nota='solo cuenta Producción';}
+    const fila=(n,b,c,e)=>'<tr><td>'+n+'</td><td>'+f(b)+'</td><td class="'+(c===0&&e!=='validado'?'mal':'')+'">'+f(c)+'</td><td class="est">'+e+'</td></tr>';
+    q('#v21b-tbl').innerHTML='<tr><th>Beneficio</th><th>Reclamado</th><th>Cuenta como</th><th>Estado</th></tr>'+fila('B-01 Compras',B1,c1,e1)+fila('B-02 Producción',B2,c2,e2)+'<tr class="t"><td>Suma de lo reclamado</td><td>'+f(B1+B2)+'</td><td class="'+(validado<B1+B2?'mal':'bien')+'">'+f(validado)+'</td><td class="est">validado</td></tr>';
+    let msg;
+    if(!solapa)msg='<b>Sin solapamiento.</b> Al cambiar el alcance a «'+al+'», Producción reclama un ahorro sobre otra categoría, y los '+f(B1+B2)+' son defendibles si cada uno tiene su evidencia. Esa es la pregunta que la clave obliga a responder: ¿es de verdad otro ahorro?';
+    else if(re==='n')msg='<b>BENEFIT_OVERLAP</b> ('+(mismaCausa?'mismo ahorro, misma causa':'alcance compartido, causas distintas')+'). '+(mismaCausa?'Las cuatro piezas de la clave coinciden':'Cuenta, alcance y periodo coinciden aunque la causa sea otra: dos mecanismos que actúan sobre la misma partida pueden pisarse')+', así que Compras y Producción reclaman '+f(B1+B2)+' en el papel y <b>0 validado</b>. El motor no suma lo que no puede defender.';
+    else if(!ev)msg='<b>Falta evidencia.</b> Elegir una regla no basta: hace falta una medición conjunta que diga cuánto fue real. Marca la casilla para continuar; mientras tanto el total validado es 0.';
+    else if(re==='r')msg='<b>Reparto con tope.</b> La medición conjunta dice que el ahorro real es '+f(Math.min(tp,B1+B2))+', no los '+f(B1+B2)+' reclamados: se reparte '+pc+'/'+(100-pc)+' y el recorte de '+f(B1+B2-validado)+' desaparece del total. El doble conteo era de '+f(B1+B2-validado)+'.';
+    else msg='<b>Una sola reclamación.</b> Se retira una de las dos y el total validado es '+f(validado)+'. Funciona, pero la otra área pierde el crédito de un esfuerzo que sí hizo: por eso lo normal es un reparto con evidencia.';
+    q('#v21b-out').innerHTML='<span>'+msg+'</span>';
+  }
+  ['#v21b-al','#v21b-ca','#v21b-re'].forEach(s=>q(s).addEventListener('change',pintar));
+  q('#v21b-ev').addEventListener('change',pintar);q('#v21b-tp').addEventListener('input',pintar);q('#v21b-pc').addEventListener('input',pintar);
+  pintar();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Repartir el churn · Árboles de valor: del indicador al EBITDA · Árboles de valor: del indicador al EBITDA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="El árbol de inductores de valor (VDT, Value Driver Tree): cómo se conecta cada indicador de cada área con los ingresos, los costos y el EBITDA, qué fuentes y marcos lo sostienen (DuPont, gestión basada en valor, Balanced Scorecard, OKR, EPM, APQC, costeo ABC), las metodologías para construirlo, la matemática de pesos, sensibilidad y atribución, cómo repartir entre las áreas indicadores compartidos como el churn, las herramientas del mercado y una plataforma completa, EVI, con su modelo de datos, su motor de cálculo y sus agentes de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="repartir-el-churn">
+<header class="topbar"><a class="brand" href="index.html">Árboles de <b>valor</b>: del indicador al EBITDA</a><span class="eyebrow">Curso visual e interactivo · Empresas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 13 DE 23</span><h1>Indicadores compartidos: cómo repartir el churn entre las áreas</h1><p class="lede">Alimentos Ejemplo pierde el 2,0 % de sus clientes cada mes, y logística, calidad, atención, precio y cobranza dicen que la culpa es de otra. Este capítulo explica seis métodos para saber cuánto le toca a cada área, uno por uno y con su procedimiento, sus supuestos, sus límites y cuándo usarlo, y cómo combinarlos sin contar dos veces.</p><p class="descargas"><a href="13-repartir-el-churn.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Valeria Saavedra, directora financiera de <b>Alimentos Ejemplo</b>, tiene en su árbol un indicador que ninguna área quiere firmar: el <b>churn</b> (<i>churn</i>, tasa de bajas de clientes) de noviembre de 2026 fue del 2,0 %, es decir, 240 bajas entre 12.000 clientes en riesgo. Cada área dice que la culpa es de otra. El comité pregunta «¿cuánto le toca a cada área?» y «¿cuánto le cobramos?». Este capítulo responde con <b>seis métodos</b> y las cifras que imprime <code>evi-ejemplo</code>. El reparto de un total se vio en el <a href="https://aaramirez.github.io/arboles-de-valor/11-escenarios-y-atribucion.html" target="_blank" rel="noopener">capítulo 11</a>; la evidencia causal, en el <a href="https://aaramirez.github.io/arboles-de-valor/12-calibrar-con-datos.html" target="_blank" rel="noopener">capítulo 12</a>; los otros indicadores compartidos, en el <a href="https://aaramirez.github.io/arboles-de-valor/14-otros-indicadores-compartidos.html" target="_blank" rel="noopener">capítulo 14</a>.</p></div></section>
+<section><h2>La cuenta del restaurante compartido: por qué el churn no tiene un solo dueño</h2><div class="analogia"><b>Imagínalo así</b><p>Cinco amigos cenan y piden una cuenta única: hay platos de cada uno (se asignan sin discusión), una botella compartida (hay que decidir cómo) y una propina. Ninguna regla de reparto es «la verdadera»: son acuerdos, y la peor es no tener ninguna. El churn es esa cuenta: una cifra con consumos individuales (bajas por entregas fallidas) y compartidos (entrega tardía, reclamo mal atendido y un precio que ya no convenía).</p></div><div class="prose"><p>El churn es un <b>resultado de cadena</b>: un cliente se va después de una serie de momentos que tocan a varias áreas. Dos casos para tener en mente:</p><ul><li><b>Alimentos Ejemplo</b>: las tiendas de barrio, los minimercados, las cadenas y los compradores en línea que dejan de comprarle. Seis motivos declarados (falta de pago o crédito, entregas fallidas o incompletas, problemas de calidad, mala atención, precio o competencia, cierre del negocio o mudanza), cada uno con un área dueña.</li><li><b>Fibra Ejemplo</b>, el operador de fibra de los cursos de <a href="https://aaramirez.github.io/telco/" target="_blank" rel="noopener">«Cómo funciona un telco»</a>, con dos datos inventados para este curso: churn mensual de 1,5 % y un <b>ARPU</b> (<i>Average Revenue Per User</i>, ingreso medio por usuario) de US$40, impuesto incluido. Tiene unos 100.000 clientes de <b>FTTH</b> (<i>Fiber To The Home</i>, fibra hasta el hogar) que se van por una falla sin resolver, mala atención, una factura inesperada, un precio de la competencia, una mala venta o una mora que terminó en corte.</li></ul></div><figure class="fig fig-esquema" id="13-diagrama-1"><div class="lienzo"><svg viewBox="0 0 960 450" style="min-width:960px" role="img" aria-label="El churn de Alimentos Ejemplo en noviembre de 2026, 2,0 por ciento, partido por motivo y por área dueña, con el valor declarado y el corregido con registros, en puntos porcentuales: falta de pago o crédito, Finanzas y cobranza, 0,40 y 0,40; entregas fallidas, Logística y distribución, 0,50 declarado y 0,55 corregido; problemas de calidad, Calidad, 0,30 y 0,35; mala atención, Servicio al cliente, 0,30 y 0,30; precio o competencia, Pricing, 0,40 y 0,30; cierre del negocio o mudanza, no controlable, 0,10 y 0,10. El total, 2,00, no cambia. Debajo, dos preguntas que no se mezclan: cuánto causa cada área, que es un efecto que se mide, y cuánto pesa en su score o en su bono, que es una decisión de gestión que se acuerda.">
+  <defs><marker id="g131-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <rect x="280.0" y="20.0" width="400.0" height="50.0" rx="6" class="c-red" />
+  <text x="480" y="42" text-anchor="middle" class="t t-b">Churn de noviembre de 2026: 2,0 %</text>
+  <text x="480" y="60" text-anchor="middle" class="t t-s">240 bajas de 12.000 clientes en riesgo</text>
+  <rect x="20.0" y="130.0" width="144.0" height="78.0" rx="6" class="c-fis" />
+  <text x="92" y="152" text-anchor="middle" class="t t-s t-b">Finanzas y cobranza</text>
+  <text x="92" y="170" text-anchor="middle" class="t t-xs t-m">falta de pago o crédito</text>
+  <text x="92" y="196" text-anchor="middle" class="t t-b t-mono">0,40 → 0,40</text>
+  <line x1="480.0" y1="70.0" x2="92.0" y2="130.0" class="ln" marker-end="url(#g131-a)" />
+  <rect x="174.0" y="130.0" width="144.0" height="78.0" rx="6" class="c-enl" />
+  <text x="246" y="152" text-anchor="middle" class="t t-s t-b">Logística y distribución</text>
+  <text x="246" y="170" text-anchor="middle" class="t t-xs t-m">entregas fallidas</text>
+  <text x="246" y="196" text-anchor="middle" class="t t-b t-mono">0,50 → 0,55</text>
+  <line x1="480.0" y1="70.0" x2="246.0" y2="130.0" class="ln" marker-end="url(#g131-a)" />
+  <rect x="328.0" y="130.0" width="144.0" height="78.0" rx="6" class="c-tra" />
+  <text x="400" y="152" text-anchor="middle" class="t t-s t-b">Calidad</text>
+  <text x="400" y="170" text-anchor="middle" class="t t-xs t-m">problemas de calidad</text>
+  <text x="400" y="196" text-anchor="middle" class="t t-b t-mono">0,30 → 0,35</text>
+  <line x1="480.0" y1="70.0" x2="400.0" y2="130.0" class="ln" marker-end="url(#g131-a)" />
+  <rect x="482.0" y="130.0" width="144.0" height="78.0" rx="6" class="c-apl" />
+  <text x="554" y="152" text-anchor="middle" class="t t-s t-b">Servicio al cliente</text>
+  <text x="554" y="170" text-anchor="middle" class="t t-xs t-m">mala atención</text>
+  <text x="554" y="196" text-anchor="middle" class="t t-b t-mono">0,30 → 0,30</text>
+  <line x1="480.0" y1="70.0" x2="554.0" y2="130.0" class="ln" marker-end="url(#g131-a)" />
+  <rect x="636.0" y="130.0" width="144.0" height="78.0" rx="6" class="c-red" />
+  <text x="708" y="152" text-anchor="middle" class="t t-s t-b">Pricing</text>
+  <text x="708" y="170" text-anchor="middle" class="t t-xs t-m">precio o competencia</text>
+  <text x="708" y="196" text-anchor="middle" class="t t-b t-mono">0,40 → 0,30</text>
+  <line x1="480.0" y1="70.0" x2="708.0" y2="130.0" class="ln" marker-end="url(#g131-a)" />
+  <rect x="790.0" y="130.0" width="144.0" height="78.0" rx="6" class="caja" />
+  <text x="862" y="152" text-anchor="middle" class="t t-s t-b">(no controlable)</text>
+  <text x="862" y="170" text-anchor="middle" class="t t-xs t-m">cierre o mudanza</text>
+  <text x="862" y="196" text-anchor="middle" class="t t-b t-mono">0,10 → 0,10</text>
+  <line x1="480.0" y1="70.0" x2="862.0" y2="130.0" class="ln" marker-end="url(#g131-a)" />
+  <text x="20" y="226" text-anchor="start" class="t t-s t-m">Cada caja: pp declarados al irse → pp corregidos con los registros (método 1).</text>
+  <text x="20" y="242" text-anchor="start" class="t t-s t-m">6 clientes pasan de «precio» a logística y 6 a calidad; el total, 2,00 pp, no cambia.</text>
+  <rect x="20.0" y="252.0" width="440.0" height="178.0" rx="6" class="c-enl" />
+  <text x="40" y="278" text-anchor="start" class="t t-b">Pregunta de efecto: ¿cuánto causa cada área?</text>
+  <text x="40" y="304" text-anchor="start" class="t t-s">Se MIDE con datos: motivos, modelos, experimentos.</text>
+  <text x="40" y="326" text-anchor="start" class="t t-s">Responde: ¿cuántos clientes se van por entregas fallidas?</text>
+  <text x="40" y="348" text-anchor="start" class="t t-s">Alimenta el diagnóstico y las prioridades de inversión.</text>
+  <text x="40" y="370" text-anchor="start" class="t t-s">Cambia cuando cambia la realidad.</text>
+  <rect x="500.0" y="252.0" width="440.0" height="178.0" rx="6" class="c-fis" />
+  <text x="520" y="278" text-anchor="start" class="t t-b">Pregunta de gestión: ¿cuánto pesa en su score o su bono?</text>
+  <text x="520" y="304" text-anchor="start" class="t t-s">Se ACUERDA entre personas: consenso, AHP, Delphi.</text>
+  <text x="520" y="326" text-anchor="start" class="t t-s">Responde: ¿qué parte del churn se le exige a esta área?</text>
+  <text x="520" y="348" text-anchor="start" class="t t-s">Informada por el efecto, pero decidida.</text>
+  <text x="520" y="370" text-anchor="start" class="t t-s">Cambia por decisión de gobierno, no por los datos.</text>
+</svg></div><figcaption><b>Una cifra, muchas manos.</b> El churn de noviembre de 2026 de Alimentos Ejemplo (2,0 %, 240 bajas) partido por motivo y por área dueña. Cada caja muestra los <b>puntos porcentuales</b> (<b>pp</b>) que dijeron los clientes al irse y los que quedan al cruzarlos con los registros (la corrección, que explica el método 1: 6 clientes pasan de «precio» a logística y 6 a calidad; el total no cambia). Debajo, las dos preguntas de la sección siguiente: una de efecto, que se mide, y una de gestión, que se acuerda.</figcaption></figure></section>
+<section><h2>Dos preguntas que no se mezclan: cuánto causa cada área y cuánto pesa en su score o en su bono</h2><div class="prose"><p>Casi todos los conflictos nacen de mezclar dos preguntas que se parecen.</p><p><b>La pregunta de efecto</b> (<i>effect</i>): ¿cuántas bajas <b>causa</b> cada área? Tiene una respuesta factual, aunque difícil: se mide con motivos, modelos y experimentos.</p><p><b>La pregunta de gestión</b> (<i>governance</i>): ¿cuánto del churn <b>se le exige</b> a cada área en su score o bono? Es una decisión que se <b>acuerda</b>, según lo que cada área <b>controla</b> y lo que la empresa <b>prioriza</b>.</p><p>Los dos números pueden diferir sin que nadie esté mal: a logística se le asignan 0,55 pp de los 2,0 por motivo corregido (efecto) pero pesa 5 % en el score (gestión). El error es mezclarlos. Es la distinción del <a href="https://aaramirez.github.io/arboles-de-valor/08-cuatro-pesos.html" target="_blank" rel="noopener">capítulo 8</a>: un peso estratégico dice qué importa; una sensibilidad dice cuánto vale.</p><p>Los métodos 1, 3, 4, 5 y 6 responden <b>efecto</b>, con distinta fuerza; el método 2 responde <b>gestión</b>, y la receta final los junta: la gestión se acuerda <b>informada</b> por el efecto. El método 3 usa <b>SHAP</b> (<i>SHapley Additive exPlanations</i>), el reparto de Shapley aplicado a las predicciones de un modelo, que se explica en su sección.</p></div></section>
+<section><h2>Método 1, descomponer por motivo de baja: una identidad que suma el total</h2><div class="prose"><p><b>Qué responde.</b> ¿Por qué dicen los clientes que se van, y qué dicen los registros? Es una <b>identidad</b>: el churn total es la suma del churn por motivo. 2,00 pp = 0,40 + 0,50 + 0,30 + 0,30 + 0,40 + 0,10. No hay estimación, hay clasificación.</p><p><b>Procedimiento.</b></p><ol class="steps"><li><span>Define motivos <b>MECE</b> (<i>mutually exclusive, collectively exhaustive</i>: mutuamente excluyentes y colectivamente exhaustivos, como en el <a href="https://aaramirez.github.io/arboles-de-valor/03-descomponer-sin-trampas.html" target="_blank" rel="noopener">capítulo 3</a>), voluntarios e involuntarios.</span></li><li><span>Registra <b>un</b> motivo principal en cada baja y <b>cruza con los registros</b> (pedidos fallidos, reclamos y tickets de los últimos 90 días): si no coincide con lo declarado, se reclasifica con una regla escrita.</span></li><li><span>Convierte clientes en pp: bajas del motivo ÷ clientes en riesgo × 100.</span></li><li><span>Asigna cada motivo a su área dueña y marca los <b>no controlables</b>.</span></li></ol><p><b>Con las cifras del proyecto.</b> Esta es la salida de <code>python -m evi churn --motivos</code>:</p><div class="tbl"><table><thead><tr><th>Motivo</th><th>Área dueña</th><th>Declarado (clientes · pp)</th><th>Corregido (clientes · pp)</th></tr></thead><tbody><tr><td>Falta de pago o crédito</td><td>Finanzas y cobranza</td><td>48 · 0,40</td><td>48 · 0,40</td></tr><tr><td>Entregas fallidas o incompletas</td><td>Logística y distribución</td><td>60 · 0,50</td><td>66 · <b>0,55</b></td></tr><tr><td>Problemas de calidad</td><td>Calidad</td><td>36 · 0,30</td><td>42 · <b>0,35</b></td></tr><tr><td>Mala atención</td><td>Servicio al cliente</td><td>36 · 0,30</td><td>36 · 0,30</td></tr><tr><td>Precio o competencia</td><td>Pricing</td><td>48 · 0,40</td><td>36 · <b>0,30</b></td></tr><tr><td>Cierre del negocio o mudanza</td><td>(no controlable)</td><td>12 · 0,10</td><td>12 · 0,10</td></tr><tr><td><b>Total</b></td><td></td><td><b>240 · 2,00</b></td><td><b>240 · 2,00</b></td></tr></tbody></table></div><p>La regla de corrección: solo se revisa «precio o competencia», el motivo comodín. Con 2 o más pedidos fallidos en los 90 días el cliente pasa a logística; con 2 o más reclamos de calidad, a calidad; con 2 o más tickets sin resolver, a atención. Pasan 6 clientes de «precio» a «logística» y 6 a «calidad». <b>El total no cambia</b>: la corrección reparte, no crea ni borra bajas.</p><p><b>Supuestos y límites.</b> Motivo registrado fiel, lista MECE y <b>un</b> motivo principal por baja. Pero los clientes tienden a decir «precio», una respuesta cómoda (<b>sesgo de cortesía</b>), y una baja casi nunca tiene un solo motivo. Es una <b>contabilidad de motivos</b>, no una medición de efecto: no dice cuántos clientes se habrían quedado si el área hubiera mejorado.</p><p><b>Cuándo usarlo.</b> Siempre, como <b>primer paso</b>: es barato, auditable y suma el total exacto.</p></div><div class="lab" id="13-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Repartidor por motivos</h3></div><p class="hint">Ajusta los motivos de baja declarados y los registros de los clientes que dijeron «precio» (cuántos tuvieron pedidos fallidos, reclamos o tickets) y mira cómo se corrige la parte de cada área, cuánto pasa de un área a otra y cuánto queda sin dueño por ser no controlable.</p><style>
+[id="13-lab-1"] .v13a-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 14px}
+[id="13-lab-1"] .v13a-tw{overflow-x:auto}
+[id="13-lab-1"] table{border-collapse:collapse;width:100%;min-width:430px;font-size:.86rem}
+[id="13-lab-1"] th,[id="13-lab-1"] td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+[id="13-lab-1"] th{font:700 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+[id="13-lab-1"] td.n{font-family:var(--f-mono);text-align:right;white-space:nowrap}
+[id="13-lab-1"] .v13a-b{display:inline-block;height:9px;border-radius:3px;vertical-align:middle;background:var(--accent)}
+[id="13-lab-1"] .v13a-b.d{background:var(--line)}
+[id="13-lab-1"] td.v13a-s{min-width:130px}
+</style>
+<div class="v13a-g ctls">
+  <label class="ctl">Falta de pago o crédito <output id="v13a-o0"></output><input type="range" id="v13a-0" min="0" max="120" step="1" value="48" aria-label="Bajas declaradas por falta de pago"></label>
+  <label class="ctl">Entregas fallidas <output id="v13a-o1"></output><input type="range" id="v13a-1" min="0" max="120" step="1" value="60" aria-label="Bajas declaradas por entregas fallidas"></label>
+  <label class="ctl">Problemas de calidad <output id="v13a-o2"></output><input type="range" id="v13a-2" min="0" max="120" step="1" value="36" aria-label="Bajas declaradas por calidad"></label>
+  <label class="ctl">Mala atención <output id="v13a-o3"></output><input type="range" id="v13a-3" min="0" max="120" step="1" value="36" aria-label="Bajas declaradas por atención"></label>
+  <label class="ctl">Precio o competencia <output id="v13a-o4"></output><input type="range" id="v13a-4" min="0" max="120" step="1" value="48" aria-label="Bajas declaradas por precio"></label>
+  <label class="ctl">Cierre o mudanza (no controlable) <output id="v13a-o5"></output><input type="range" id="v13a-5" min="0" max="120" step="1" value="12" aria-label="Bajas declaradas por cierre o mudanza"></label>
+</div>
+<div class="v13a-g ctls">
+  <label class="ctl">Los de «precio» con 2 o más pedidos fallidos <output id="v13a-p0"></output><input type="range" id="v13a-r0" min="0" max="48" step="1" value="6" aria-label="Clientes de precio con pedidos fallidos"></label>
+  <label class="ctl">Los de «precio» con 2 o más reclamos de calidad <output id="v13a-p1"></output><input type="range" id="v13a-r1" min="0" max="48" step="1" value="6" aria-label="Clientes de precio con reclamos de calidad"></label>
+  <label class="ctl">Los de «precio» con 2 o más tickets sin resolver <output id="v13a-p2"></output><input type="range" id="v13a-r2" min="0" max="48" step="1" value="0" aria-label="Clientes de precio con tickets sin resolver"></label>
+</div>
+<div class="v13a-tw"><table>
+  <thead><tr><th>Motivo (área dueña)</th><th>Declarado</th><th>Corregido</th><th>Cambio</th><th>Barras (pp)</th></tr></thead>
+  <tbody id="v13a-t"></tbody>
+</table></div>
+<div class="readout texto" aria-live="polite" id="v13a-out"></div>
+<p class="hint">Base: 12.000 clientes en riesgo en el mes (los valores iniciales son los del proyecto: 240 bajas, 2,00 %). Solo se revisa «precio o competencia»; los tres últimos controles dicen cuántos de esos clientes muestran en los registros pedidos fallidos, reclamos o tickets. Barra gris: declarado; barra azul: corregido.</p></div></section>
+<section><h2>Método 2, controlabilidad y consenso: RACI, AHP y Delphi</h2><div class="prose"><p>Este método responde la pregunta de <b>gestión</b>: cuánto se le exige a cada área. Usa tres herramientas, de la más simple a la más matemática.</p><h3>RACI: quién responde de qué</h3><p>La matriz <b>RACI</b> (<i>Responsible, Accountable, Consulted, Informed</i>) pone actividades en filas y áreas en columnas, con una letra por celda y <b>una sola A</b> (quien rinde cuentas) por fila. Dice <b>quién responde de qué</b>, no <b>cuánto</b>: es el primer filtro de <b>controlabilidad</b>.</p><h3>AHP: pesos a partir de comparaciones de a pares</h3><p>El <b>AHP</b> (<i>Analytic Hierarchy Process</i>, proceso analítico jerárquico) lo propuso Thomas Saaty (su libro es de 1980). Convierte juicios de personas en pesos que suman 100 %, con una medida de si los juicios son coherentes: la <b>razón de consistencia</b> (<i>consistency ratio</i>).</p><p><b>Procedimiento, con tres áreas.</b></p><ol class="steps"><li><span><b>Elige las áreas</b> (los criterios): logística, atención y precio.</span></li><li><span><b>Compara de a pares</b> con la <b>escala de Saaty</b>: 1 igual importancia, 3 moderada, 5 fuerte, 7 muy fuerte, 9 extrema (2, 4, 6 y 8 son intermedios). La pregunta es «¿cuánto más importante es A que B para el churn?». Con <span class="math">n</span> áreas hay <span class="math">n(n-1)/2</span> comparaciones.</span></li><li><span><b>Arma la matriz recíproca</b>: si logística contra atención es 3, atención contra logística es 1/3. La diagonal es 1.</span></li><li><span><b>Calcula el vector propio</b> (<i>eigenvector</i>) principal: el vector de pesos que la matriz solo estira sin girar, con el método de las potencias (multiplicar y normalizar hasta que se estabiliza).</span></li><li><span><b>Mide la consistencia.</b> Se calcula el valor propio mayor <span class="math">\lambda_{\max}</span>, el <b>índice de consistencia</b> <span class="math">CI=\dfrac{\lambda_{\max}-n}{n-1}</span> y la <b>razón de consistencia</b> <span class="math">CR=CI/RI</span>, donde <span class="math">RI</span> es un índice aleatorio de la tabla de Saaty (0,58 para <span class="math">n=3</span>; 0,90 para 4; 1,12 para 5). Saaty pide <span class="math">CR&lt;0{,}05</span> con tres áreas, <span class="math">CR&lt;0{,}08</span> con cuatro y <span class="math">CR&lt;0{,}10</span> desde cinco; <b>el curso simplifica y usa 0,10 para todos los casos</b>. Si la razón pasa el umbral, hay que revisar los juicios.</span></li></ol><p><b>Ejemplo resuelto.</b> Un comité juzga: logística contra atención = 3, logística contra precio = 5, atención contra precio = 3. La matriz está en la figura de abajo. Normalizar columnas y promediar filas da una aproximación (63,34 %, 26,05 % y 10,61 %); el vector propio exacto es <b>63,7 %, 25,8 % y 10,5 %</b>. Para la consistencia, <span class="math">\lambda_{\max}=3{,}0385</span>; entonces <span class="math">CI=(3{,}0385-3)/2=0{,}0193</span> y <span class="math">CR=0{,}0193/0{,}58=0{,}033</span>, menor que 0,05 (el umbral de Saaty para tres áreas) y que 0,10 (el del curso): <b>coherente</b>.</p><p>Con juicios de 5, 3 y 2 (no cuadran: logística supera mucho a atención pero poco a precio, y atención supera a precio) la razón sube a 0,141, y con «A &gt; B, B &gt; C y C &gt; A» llega a 2,76.</p></div><figure class="fig fig-flujo" id="13-diagrama-2"><div class="lienzo"><svg viewBox="0 0 960 490" style="min-width:960px" role="img" aria-label="Método 2: AHP en cuatro pasos con tres áreas. Uno, comparar de a pares con la escala de Saaty de 1 a 9. Dos, armar la matriz recíproca: logística contra atención 3, logística contra precio 5, atención contra precio 3. Tres, calcular el vector propio, que da los pesos: logística 63,7 por ciento, atención 25,8, precio 10,5. Cuatro, medir la consistencia: lambda máximo 3,0385, índice de consistencia 0,0193, razón de consistencia 0,033, menor que el umbral de Saaty de 0,05 para tres áreas (0,08 para cuatro y 0,10 desde cinco; el curso simplifica a 0,10), así que los juicios son coherentes.">
+  <defs><marker id="g132-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <rect x="20.0" y="20.0" width="210.0" height="96.0" rx="6" class="c-red" />
+  <text x="125" y="44" text-anchor="middle" class="t t-s t-b">1. Comparar de a pares</text>
+  <text x="125" y="66" text-anchor="middle" class="t t-xs">¿cuánto más importante</text>
+  <text x="125" y="81" text-anchor="middle" class="t t-xs">es A que B?</text>
+  <text x="125" y="96" text-anchor="middle" class="t t-xs">escala de Saaty 1–9</text>
+  <line x1="232.0" y1="68.0" x2="252.0" y2="68.0" class="ln" marker-end="url(#g132-a)" />
+  <rect x="254.0" y="20.0" width="210.0" height="96.0" rx="6" class="c-red" />
+  <text x="359" y="44" text-anchor="middle" class="t t-s t-b">2. Matriz recíproca</text>
+  <text x="359" y="66" text-anchor="middle" class="t t-xs">si A vs B = 3,</text>
+  <text x="359" y="81" text-anchor="middle" class="t t-xs">entonces B vs A = 1/3</text>
+  <line x1="466.0" y1="68.0" x2="486.0" y2="68.0" class="ln" marker-end="url(#g132-a)" />
+  <rect x="488.0" y="20.0" width="210.0" height="96.0" rx="6" class="c-red" />
+  <text x="593" y="44" text-anchor="middle" class="t t-s t-b">3. Vector propio</text>
+  <text x="593" y="66" text-anchor="middle" class="t t-xs">los pesos: el vector que</text>
+  <text x="593" y="81" text-anchor="middle" class="t t-xs">la matriz solo estira</text>
+  <line x1="700.0" y1="68.0" x2="720.0" y2="68.0" class="ln" marker-end="url(#g132-a)" />
+  <rect x="722.0" y="20.0" width="210.0" height="96.0" rx="6" class="c-red" />
+  <text x="827" y="44" text-anchor="middle" class="t t-s t-b">4. Consistencia</text>
+  <text x="827" y="66" text-anchor="middle" class="t t-xs">CR = CI / RI</text>
+  <text x="827" y="81" text-anchor="middle" class="t t-xs">coherente si CR &lt; umbral</text>
+  <text x="20" y="142" text-anchor="start" class="t t-b">Escala de Saaty</text>
+  <rect x="150.0" y="126.0" width="110.0" height="30.0" rx="6" class="caja" />
+  <text x="205" y="146" text-anchor="middle" class="t t-xs">1 · igual</text>
+  <rect x="270.0" y="126.0" width="110.0" height="30.0" rx="6" class="caja" />
+  <text x="325" y="146" text-anchor="middle" class="t t-xs">3 · moderada</text>
+  <rect x="390.0" y="126.0" width="110.0" height="30.0" rx="6" class="caja" />
+  <text x="445" y="146" text-anchor="middle" class="t t-xs">5 · fuerte</text>
+  <rect x="510.0" y="126.0" width="110.0" height="30.0" rx="6" class="caja" />
+  <text x="565" y="146" text-anchor="middle" class="t t-xs">7 · muy fuerte</text>
+  <rect x="630.0" y="126.0" width="110.0" height="30.0" rx="6" class="caja" />
+  <text x="685" y="146" text-anchor="middle" class="t t-xs">9 · extrema</text>
+  <text x="760" y="146" text-anchor="start" class="t t-xs t-m">(2, 4, 6 y 8: valores intermedios)</text>
+  <text x="20" y="188" text-anchor="start" class="t t-b">Matriz de comparaciones (fila contra columna) y pesos</text>
+  <text x="190" y="214" text-anchor="middle" class="t t-xs t-b">Logística</text>
+  <text x="280" y="214" text-anchor="middle" class="t t-xs t-b">Atención</text>
+  <text x="370" y="214" text-anchor="middle" class="t t-xs t-b">Precio</text>
+  <text x="460" y="214" text-anchor="middle" class="t t-xs t-b">Peso</text>
+  <text x="20" y="244" text-anchor="start" class="t t-s t-b">Logística</text>
+  <rect x="145.0" y="222.0" width="80.0" height="32.0" rx="6" class="c-fis" />
+  <text x="185" y="244" text-anchor="middle" class="t t-mono">1</text>
+  <rect x="235.0" y="222.0" width="80.0" height="32.0" rx="6" class="caja" />
+  <text x="275" y="244" text-anchor="middle" class="t t-mono">3</text>
+  <rect x="325.0" y="222.0" width="80.0" height="32.0" rx="6" class="caja" />
+  <text x="365" y="244" text-anchor="middle" class="t t-mono">5</text>
+  <rect x="415.0" y="222.0" width="80.0" height="32.0" rx="6" class="c-enl" />
+  <text x="455" y="244" text-anchor="middle" class="t t-b t-mono">63,7 %</text>
+  <text x="20" y="284" text-anchor="start" class="t t-s t-b">Atención</text>
+  <rect x="145.0" y="262.0" width="80.0" height="32.0" rx="6" class="caja" />
+  <text x="185" y="284" text-anchor="middle" class="t t-mono">1/3</text>
+  <rect x="235.0" y="262.0" width="80.0" height="32.0" rx="6" class="c-fis" />
+  <text x="275" y="284" text-anchor="middle" class="t t-mono">1</text>
+  <rect x="325.0" y="262.0" width="80.0" height="32.0" rx="6" class="caja" />
+  <text x="365" y="284" text-anchor="middle" class="t t-mono">3</text>
+  <rect x="415.0" y="262.0" width="80.0" height="32.0" rx="6" class="c-enl" />
+  <text x="455" y="284" text-anchor="middle" class="t t-b t-mono">25,8 %</text>
+  <text x="20" y="324" text-anchor="start" class="t t-s t-b">Precio</text>
+  <rect x="145.0" y="302.0" width="80.0" height="32.0" rx="6" class="caja" />
+  <text x="185" y="324" text-anchor="middle" class="t t-mono">1/5</text>
+  <rect x="235.0" y="302.0" width="80.0" height="32.0" rx="6" class="caja" />
+  <text x="275" y="324" text-anchor="middle" class="t t-mono">1/3</text>
+  <rect x="325.0" y="302.0" width="80.0" height="32.0" rx="6" class="c-fis" />
+  <text x="365" y="324" text-anchor="middle" class="t t-mono">1</text>
+  <rect x="415.0" y="302.0" width="80.0" height="32.0" rx="6" class="c-enl" />
+  <text x="455" y="324" text-anchor="middle" class="t t-b t-mono">10,5 %</text>
+  <rect x="520.0" y="176.0" width="420.0" height="190.0" rx="6" class="caja" />
+  <text x="536" y="200" text-anchor="start" class="t t-b">La consistencia, con estos juicios</text>
+  <text x="536" y="230" text-anchor="start" class="t t-s">λmax (valor propio mayor)</text>
+  <text x="924" y="230" text-anchor="end" class="t t-s t-b t-mono">3,0385</text>
+  <text x="536" y="256" text-anchor="start" class="t t-s">CI = (λmax − n) / (n − 1)</text>
+  <text x="924" y="256" text-anchor="end" class="t t-s t-b t-mono">0,0193</text>
+  <text x="536" y="282" text-anchor="start" class="t t-s">RI (n = 3, tabla de Saaty)</text>
+  <text x="924" y="282" text-anchor="end" class="t t-s t-b t-mono">0,58</text>
+  <text x="536" y="308" text-anchor="start" class="t t-s">CR = CI / RI</text>
+  <text x="924" y="308" text-anchor="end" class="t t-s t-b t-mono">0,033</text>
+  <rect x="536.0" y="330.0" width="388.0" height="26.0" rx="6" class="c-enl" />
+  <text x="730" y="348" text-anchor="middle" class="t t-s t-b">CR = 0,033 &lt; 0,05 (umbral de Saaty, n = 3): coherentes</text>
+  <rect x="20.0" y="392.0" width="920.0" height="78.0" rx="6" class="caja" />
+  <text x="40" y="414" text-anchor="start" class="t t-s">Con otros juicios (logística &gt; atención 5, logística &gt; precio 3, atención &gt; precio 2) la razón sube a 0,141: supera cualquier umbral y hay que revisar.</text>
+  <text x="40" y="434" text-anchor="start" class="t t-s t-m">Con juicios en círculo (A &gt; B &gt; C &gt; A) la razón es 2,76. El AHP mide coherencia, no verdad.</text>
+  <text x="40" y="454" text-anchor="start" class="t t-s">Umbral de Saaty: 0,05 si n = 3, 0,08 si n = 4 y 0,10 desde n = 5. El curso simplifica a 0,10 en todos los casos.</text>
+</svg></div><figcaption><b>AHP en cuatro pasos.</b> Comparar de a pares con la escala de Saaty, armar la matriz recíproca, calcular el vector propio (los pesos) y medir la consistencia. Abajo, el ejemplo resuelto del texto: tres áreas, pesos de 63,7 %, 25,8 % y 10,5 %, razón de consistencia de 0,033 (menor que el umbral de Saaty de 0,05 para tres áreas).</figcaption></figure><div class="prose"><p><b>Supuestos.</b> Que los juicios vengan de personas que conocen el problema y que la escala de 1 a 9 represente lo que piensan.</p><p><b>Límites.</b> Es una <b>opinión organizada</b>, no una medición: un comité puede ser coherente y equivocado, la escala limita las razones a 9 y con muchas áreas las comparaciones se disparan.</p><p><b>Cuándo usarlo.</b> Para fijar <b>pesos de gestión</b> (qué parte del churn se le exige a cada área en el score) cuando faltan datos o se quiere un acuerdo explícito y firmado.</p><h3>Delphi: converger sin presión social</h3><p>El método <b>Delphi</b> lo desarrolló en los años cincuenta el grupo de RAND (Helmer y Dalkey). Reúne la opinión de expertos en <b>rondas anónimas</b> con retroalimentación controlada.</p><p><b>Procedimiento.</b></p><ol class="steps"><li><span>Un <b>panel</b> de 8 a 15 expertos de áreas distintas responde por escrito y <b>anónimamente</b> una pregunta cuantitativa («¿qué % del churn de logística es atribuible a entregas fallidas?») con su justificación.</span></li><li><span>El facilitador resume <b>mediana, cuartiles y argumentos</b>, sin nombres, y cada experto revisa su respuesta; quien está lejos de la mediana explica por qué.</span></li><li><span>Se repite hasta que la dispersión (por ejemplo el <b>rango intercuartílico</b>, <i>interquartile range</i>: la distancia entre el cuartil 1 y el cuartil 3) baje de un umbral o hasta 3 o 4 rondas.</span></li></ol><p><b>Supuestos y límites.</b> El anonimato evita la presión del jefe o del más elocuente. Pero el <b>consenso no es verdad</b>: converger no significa acertar. Hay <b>anclaje</b> (todos se acercan a la mediana mostrada), sesgos compartidos entre expertos del mismo gremio y fatiga si las rondas son muchas.</p><p><b>Cuándo usarlo.</b> Cuando hay que dar un número que no existe en los datos (un <b>prior</b>, la creencia inicial de un modelo bayesiano antes de ver datos, o un peso de gestión sin historia) sin que lo decida la persona de más rango.</p></div><div class="lab" id="13-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>AHP en vivo</h3></div><p class="hint">Compara cuatro áreas de a pares con la escala de Saaty y mira los pesos que salen, la razón de consistencia y la alarma cuando tus juicios se contradicen. Hay tres juegos de juicios de ejemplo: coherente, con un juicio que no cuadra y en círculo.</p><style>
+[id="13-lab-2"] .v13b-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 14px}
+[id="13-lab-2"] .v13b-w{display:grid;gap:6px;margin:8px 0}
+[id="13-lab-2"] .v13b-f{display:grid;grid-template-columns:90px 1fr 56px;gap:8px;align-items:center;font-size:.85rem}
+[id="13-lab-2"] .v13b-t{height:14px;background:var(--line);border-radius:4px;overflow:hidden}
+[id="13-lab-2"] .v13b-t i{display:block;height:100%;background:var(--accent)}
+[id="13-lab-2"] .v13b-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+[id="13-lab-2"] .v13b-c{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;display:grid;gap:2px}
+[id="13-lab-2"] .v13b-c h4{margin:0;font:700 .66rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="13-lab-2"] .v13b-c b{font:700 1.05rem var(--f-mono)}
+[id="13-lab-2"] .v13b-c.mal{border-color:var(--warm);background:var(--warm-soft)}
+[id="13-lab-2"] .v13b-c.ok{border-color:var(--good);background:var(--good-soft)}
+</style>
+<div class="btns" role="group" aria-label="Juegos de juicios de ejemplo">
+  <button type="button" data-p="0" aria-pressed="true">Coherente</button>
+  <button type="button" data-p="1" aria-pressed="false">Un juicio que no cuadra</button>
+  <button type="button" data-p="2" aria-pressed="false">En círculo</button>
+</div>
+<div class="v13b-g ctls" id="v13b-c"></div>
+<div class="v13b-w" id="v13b-w"></div>
+<div class="v13b-k">
+  <div class="v13b-c"><h4>Valor propio mayor λmáx</h4><b id="v13b-l"></b></div>
+  <div class="v13b-c"><h4>Índice de consistencia CI</h4><b id="v13b-ci"></b></div>
+  <div class="v13b-c"><h4>Razón de consistencia CR</h4><b id="v13b-cr"></b></div>
+</div>
+<div class="readout texto" aria-live="polite" id="v13b-out"></div>
+<p class="hint">Cada control compara dos áreas: 0 es «igual importancia»; hacia la derecha la primera es más importante (3 moderada, 5 fuerte, 7 muy fuerte, 9 extrema); hacia la izquierda, la segunda. Con 4 áreas el índice aleatorio es 0,90 y Saaty pide una razón menor que 0,08 con 4 áreas (0,05 con 3 y 0,10 desde 5); el curso simplifica y usa 0,10 para todas.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un AHP con tres áreas</h3></div><p>Corre el AHP del texto desde la raíz de <code>evi-ejemplo</code> (instalación en el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a>).</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m cap13.ahp</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>copy cap13\ahp.py cap13\ahp_prueba.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m cap13.ahp</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cp cap13/ahp.py cap13/ahp_prueba.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira el caso A: debes ver pesos de 63,7 %, 25,8 % y 10,5 % y una razón de consistencia de 0,033.</span></li><li><span>Compara con el caso B (un juicio que no cuadra) y el C (juicios en círculo): anota sus razones de consistencia.</span></li><li><span>Cambia solo la copia <code>cap13/ahp_prueba.py</code> (el original queda intacto): en el caso A, el juicio de atención contra precio de 3 a 1, y córrela con <code>python -m cap13.ahp_prueba</code> (<code>python3</code> en macOS y Linux). ¿Qué pasa con la razón? Al terminar, borra la copia.</span></li></ol><p><b>Qué observar:</b> los pesos salen siempre, aunque los juicios sean un disparate; lo que avisa es la razón de consistencia (0,033, 0,141 y 2,76).</p></div></section>
+<section><h2>Método 3, modelos de riesgo de baja: regresión logística, supervivencia y SHAP</h2><div class="prose"><p>Este método construye un <b>modelo de riesgo de baja</b> con <b>inductores que tienen dueño</b> (pedidos fallidos, reclamos, tickets, mora, precio percibido) y lee cuánto pesa cada grupo.</p><h3>Regresión logística</h3><p><b>Primero, un ejemplo con los números del proyecto.</b> En la cartera sintética, cada pedido fallido en los 90 días previos suma +0,802 al log-odds de baja de un cliente (coeficiente por unidad). Como <span class="math">e^{0{,}802}\approx 2{,}23</span>, <b>un pedido fallido más multiplica por 2,23 las odds de irse</b>, es decir, la razón entre la probabilidad de irse y la de quedarse.</p><p>Ahora en general. La <b>regresión logística</b> (<i>logistic regression</i>) estima la probabilidad de baja de un cliente como <span class="math">p=1/(1+e^{-z})</span>, con <span class="math">z=\beta_0+\sum_j \beta_j x_j</span>. Cada coeficiente <span class="math">\beta_j</span> es el cambio en el <b>log-odds</b> (el logaritmo de las odds) por unidad de la variable; <span class="math">e^{\beta_j}</span> es el <b>odds ratio</b>. <b>Procedimiento</b>: definir la respuesta (baja en noviembre), reunir las variables de los 90 días previos, estandarizar, ajustar y leer los coeficientes. Con <code>python -m evi churn --modelo</code>, para comparar variables de escalas distintas se usan los coeficientes <b>por desvío estándar</b>; los más altos son los pedidos fallidos (+0,534), la banda de mora (+0,473) y los reclamos de calidad (+0,429); el índice de precio es el más bajo (+0,153). Los odds ratios <b>por unidad</b> de esas mismas variables son 2,23, 2,62, 2,36 y 1,29.</p><p>La pérdida logarítmica baja de 0,0980 a 0,0797: el modelo aprende algo.</p><h3>Análisis de supervivencia: Kaplan-Meier y Cox</h3><p>El <b>análisis de supervivencia</b> (<i>survival analysis</i>) mira <b>cuándo</b> se van y no solo <b>si</b> se van. Maneja un problema que la regresión ignora: los clientes que todavía no se han ido (<b>censura</b>, <i>censoring</i>: se sabe que siguen activos hasta hoy, pero no cuándo se irán).</p><p><b>Kaplan-Meier</b> (Edward Kaplan y Paul Meier, 1958): estima la curva de supervivencia <span class="math">S(t)</span>, la proporción que sigue activa después de <span class="math">t</span> meses. <b>Un ejemplo con el proyecto:</b> en el mes 1, la «tienda de barrio» conserva el 97,58 % de sus clientes (<span class="math">S(1)=0{,}9758</span>: se fue el 2,42 %); en el mes 6 conserva el 86,28 %. <b>Procedimiento</b>: en cada mes con bajas, calcula <span class="math">1-d_i/n_i</span>, donde <span class="math">d_i</span> son las bajas del mes y <span class="math">n_i</span> los clientes todavía en riesgo al empezar el mes (los censurados salen del riesgo sin contar como baja), y <b>multiplica</b> esos factores: <span class="math">S(t)=\prod (1-d_i/n_i)</span>. Con <code>python -m evi churn --curva</code> sale la curva de cada segmento. Dice <b>en qué momento de la vida</b> se concentra la pérdida y qué área es dueña de ese momento.</p><p><b>Cox</b> (David Cox, 1972): el <b>modelo de riesgos proporcionales</b> (<i>proportional hazards</i>) estima cuánto cambian las <b>tasas de riesgo</b> (<i>hazard</i>) con las variables. Un ejemplo inventado: con una razón de riesgos de 1,5 para «dos o más pedidos fallidos», quien los tiene se va a una tasa 1,5 veces mayor en cada mes. En general: <span class="math">h(t\mid x)=h_0(t)\,e^{\beta^\top x}</span>, y <span class="math">e^{\beta_j}</span> es la <b>razón de riesgos</b> (<i>hazard ratio</i>). <b>Procedimiento</b>: definir evento, tiempo y censura; ajustar; leer las razones con su intervalo y verificar el supuesto de <b>riesgos proporcionales</b> (que la razón sea la misma en todo momento). El proyecto implementa Kaplan-Meier y la logística, no Cox; <a href="https://lifelines.readthedocs.io/en/latest/" target="_blank" rel="noopener"><code>lifelines</code></a> lo implementa.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La curva de supervivencia de cada segmento</h3></div><p>Pide las curvas de Kaplan-Meier desde la raíz de <code>evi-ejemplo</code> (instalación en el <a href="https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.html" target="_blank" rel="noopener">capítulo 1</a>). El comando imprime una tabla y no escribe archivos.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m evi churn --curva</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m evi churn --curva</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Lee <span class="math">S</span> en los meses 1, 3, 6, 12, 18 y 24 de cada segmento.</span></li><li><span>Calcula lo que se pierde en los primeros 6 meses, <span class="math">100-S(6)</span> (barrio 13,72 pp, cadena 5,30, en línea 15,68), y compáralo con el ritmo de los meses 6 a 24, <span class="math">(S(6)-S(24))/18</span>: barrio 1,73 pp por mes contra 2,29 al inicio; cadena 0,79 contra 0,88; en línea 1,87 contra 2,61.</span></li></ol><p><b>Qué observar:</b> las bajas se concentran en los primeros meses: en los tres segmentos se pierde más por mes al principio que después. El segmento en línea pierde más y la cadena menos.</p></div><figure class="fig fig-comparacion" id="13-diagrama-3"><div class="lienzo"><svg viewBox="0 0 960 460" style="min-width:960px" role="img" aria-label="Método 3. A la izquierda, las curvas de supervivencia de Kaplan-Meier por segmento de la cartera sintética: a los 24 meses siguen activos 80,50 por ciento de las cadenas, 63,18 de los minimercados, 55,16 de las tiendas de barrio y 50,68 de los clientes en línea; todos juntos, 58,80. A la derecha, la importancia por área de un modelo con valores tipo SHAP: logística 0,427 de magnitud media, atención 0,298, pago 0,254, calidad 0,251 y precio 0,130; la contribución media en quienes se fueron es +0,612 en logística, +0,445 en pago, +0,307 en calidad, +0,223 en atención y +0,018 en precio, medidas en log-odds. Para precio, el modelo casi no encuentra señal frente a 0,30 puntos porcentuales corregidos: hay que validarlo con un experimento.">
+  
+  <text x="20" y="26" text-anchor="start" class="t t-b">Supervivencia por segmento (Kaplan-Meier)</text>
+  <line x1="70.0" y1="322.7" x2="400.0" y2="322.7" class="vida" />
+  <text x="64" y="326.72727272727275" text-anchor="end" class="t t-xs t-m">50 %</text>
+  <line x1="70.0" y1="268.2" x2="400.0" y2="268.2" class="vida" />
+  <text x="64" y="272.1818181818182" text-anchor="end" class="t t-xs t-m">60 %</text>
+  <line x1="70.0" y1="213.6" x2="400.0" y2="213.6" class="vida" />
+  <text x="64" y="217.63636363636365" text-anchor="end" class="t t-xs t-m">70 %</text>
+  <line x1="70.0" y1="159.1" x2="400.0" y2="159.1" class="vida" />
+  <text x="64" y="163.0909090909091" text-anchor="end" class="t t-xs t-m">80 %</text>
+  <line x1="70.0" y1="104.5" x2="400.0" y2="104.5" class="vida" />
+  <text x="64" y="108.54545454545453" text-anchor="end" class="t t-xs t-m">90 %</text>
+  <line x1="70.0" y1="50.0" x2="400.0" y2="50.0" class="vida" />
+  <text x="64" y="54.0" text-anchor="end" class="t t-xs t-m">100 %</text>
+  <text x="70.0" y="368" text-anchor="middle" class="t t-xs t-m">mes 0</text>
+  <text x="152.5" y="368" text-anchor="middle" class="t t-xs t-m">mes 6</text>
+  <text x="235.0" y="368" text-anchor="middle" class="t t-xs t-m">mes 12</text>
+  <text x="317.5" y="368" text-anchor="middle" class="t t-xs t-m">mes 18</text>
+  <text x="400.0" y="368" text-anchor="middle" class="t t-xs t-m">mes 24</text>
+  <polyline points="70.0,50.0 83.7,54.9 111.3,64.7 152.5,78.9 235.0,106.2 317.5,132.1 400.0,156.4" class="ln s-enl" style="stroke-width:2.4;fill:none"/>
+  <text x="406.0" y="160.36363636363635" text-anchor="start" class="t t-xs">cadena 80,50 %</text>
+  <polyline points="70.0,50.0 83.7,60.4 111.3,80.4 152.5,109.2 235.0,162.0 317.5,209.2 400.0,250.8" class="ln s-red" style="stroke-width:2.4;fill:none"/>
+  <text x="406.0" y="254.83636363636364" text-anchor="start" class="t t-xs">minimercado 63,18 %</text>
+  <polyline points="70.0,50.0 83.7,63.2 111.3,88.8 152.5,124.8 235.0,189.7 317.5,246.3 400.0,294.6" class="ln s-fis" style="stroke-width:2.4;fill:none"/>
+  <text x="406.0" y="298.5818181818182" text-anchor="start" class="t t-xs">tienda de barrio 55,16 %</text>
+  <polyline points="70.0,50.0 83.7,65.3 111.3,94.6 152.5,135.5 235.0,207.5 317.5,268.2 400.0,319.0" class="ln s-apl" style="stroke-width:2.4;fill:none"/>
+  <text x="406.0" y="323.0181818181818" text-anchor="start" class="t t-xs">en línea 50,68 %</text>
+  <text x="70" y="390" text-anchor="start" class="t t-xs t-m">Cartera de 20.000 clientes, 24 meses de seguimiento (sintética).</text>
+  <text x="560" y="26" text-anchor="start" class="t t-b">Importancia por área (modelo logístico, tipo SHAP)</text>
+  <rect x="560.0" y="40.0" width="14.0" height="14.0" rx="3" class="c-red" />
+  <text x="580" y="52" text-anchor="start" class="t t-xs">Magnitud media |φ| (todos)</text>
+  <rect x="740.0" y="40.0" width="14.0" height="14.0" rx="3" class="c-fis" />
+  <text x="760" y="52" text-anchor="start" class="t t-xs">Contribución media (los que se fueron)</text>
+  <text x="560" y="88" text-anchor="start" class="t t-s t-b">Logística</text>
+  <rect x="700.0" y="76.0" width="122.0" height="14.0" rx="3" class="c-red" />
+  <text x="828.0" y="87" text-anchor="start" class="t t-xs t-mono">0,427</text>
+  <rect x="700.0" y="93.0" width="174.9" height="14.0" rx="3" class="c-fis" />
+  <text x="880.8571428571429" y="104" text-anchor="start" class="t t-xs t-mono">+0,612</text>
+  <text x="560" y="140" text-anchor="start" class="t t-s t-b">Servicio (atención)</text>
+  <rect x="700.0" y="128.0" width="85.1" height="14.0" rx="3" class="c-red" />
+  <text x="791.1428571428571" y="139" text-anchor="start" class="t t-xs t-mono">0,298</text>
+  <rect x="700.0" y="145.0" width="63.7" height="14.0" rx="3" class="c-fis" />
+  <text x="769.7142857142858" y="156" text-anchor="start" class="t t-xs t-mono">+0,223</text>
+  <text x="560" y="192" text-anchor="start" class="t t-s t-b">Finanzas (pago)</text>
+  <rect x="700.0" y="180.0" width="72.6" height="14.0" rx="3" class="c-red" />
+  <text x="778.5714285714286" y="191" text-anchor="start" class="t t-xs t-mono">0,254</text>
+  <rect x="700.0" y="197.0" width="127.1" height="14.0" rx="3" class="c-fis" />
+  <text x="833.1428571428571" y="208" text-anchor="start" class="t t-xs t-mono">+0,445</text>
+  <text x="560" y="244" text-anchor="start" class="t t-s t-b">Calidad</text>
+  <rect x="700.0" y="232.0" width="71.7" height="14.0" rx="3" class="c-red" />
+  <text x="777.7142857142858" y="243" text-anchor="start" class="t t-xs t-mono">0,251</text>
+  <rect x="700.0" y="249.0" width="87.7" height="14.0" rx="3" class="c-fis" />
+  <text x="793.7142857142858" y="260" text-anchor="start" class="t t-xs t-mono">+0,307</text>
+  <text x="560" y="296" text-anchor="start" class="t t-s t-b">Pricing (precio)</text>
+  <rect x="700.0" y="284.0" width="37.1" height="14.0" rx="3" class="c-red" />
+  <text x="743.1428571428571" y="295" text-anchor="start" class="t t-xs t-mono">0,130</text>
+  <rect x="700.0" y="301.0" width="5.1" height="14.0" rx="3" class="c-fis" />
+  <text x="711.1428571428571" y="312" text-anchor="start" class="t t-xs t-mono">+0,018</text>
+  <rect x="560.0" y="344.0" width="380.0" height="86.0" rx="6" class="caja" />
+  <text x="574" y="366" text-anchor="start" class="t t-xs">Explicar no es causar: el modelo dice qué variables</text>
+  <text x="574" y="382" text-anchor="start" class="t t-xs">separan a quien se va, no qué pasaría si se cambian.</text>
+  <text x="574" y="400" text-anchor="start" class="t t-xs t-b">Pricing: 0,30 pp corregido; el modelo casi no halla señal</text>
+  <text x="574" y="416" text-anchor="start" class="t t-xs t-b">(+0,018 en log-odds): hay que validarlo con un experimento.</text>
+</svg></div><figcaption><b>Supervivencia e importancia.</b> A la izquierda, las curvas de Kaplan-Meier de los cuatro segmentos de la cartera sintética a lo largo de 24 meses. A la derecha, la importancia por área del modelo logístico, medida con valores tipo SHAP: la magnitud media en todos los clientes (azul) y la contribución media en los que se fueron (naranja).</figcaption></figure><div class="prose"><h3>SHAP: importancia por grupo de variables</h3><p><b>SHAP</b> (el reparto de Shapley aplicado a un modelo, que se presentó al abrir los métodos) es el método de Scott Lundberg y Su-In Lee (2017) que aplica Shapley a un <b>modelo</b>: reparte la predicción de cada cliente entre sus variables.</p><p><b>Primero, un cliente del proyecto.</b> El coeficiente por unidad de los pedidos fallidos es +0,802 y su media en la cartera es 0,278. Un cliente con 2 pedidos fallidos recibe <span class="math">\varphi=0{,}802\times(2-0{,}278)\approx+1{,}38</span> log-odds: esa variable lo empuja 1,38 hacia la baja respecto de un cliente promedio. En general, en un modelo lineal con variables independientes, <span class="math">\varphi_j=\beta_j\,(x_j-\bar x_j)</span>.</p><p><b>Procedimiento.</b> (1) Ajusta el modelo. (2) Calcula <span class="math">\varphi_j</span> para cada cliente y variable. (3) <b>Agrupa</b> las variables por área (pedidos fallidos y entregas tardías, de logística; reclamos, de calidad; tickets y contactos, de atención; mora, de pago; índice de precio, de precio). (4) Resume la <b>magnitud media</b> <span class="math">|\varphi|</span> en todos los clientes (cuánto pesa el área en el modelo) y la <b>contribución media entre quienes se fueron</b> (cuánto empujó hacia la baja). Con <code>python -m evi churn --modelo</code> salen, por magnitud media: logística 0,427, atención 0,298, pago 0,254, calidad 0,251 y precio 0,130.</p><p>Observa a precio: los 0,30 pp que le quedan tras la corrección (método 1) contrastan con una contribución de apenas +0,018 log-odds en los que se fueron. <b>El modelo casi no encuentra señal de precio; hay que validarlo con un experimento</b> (método 4), porque una variable de precio débil puede deberse a cómo se midió. La biblioteca <a href="https://shap.readthedocs.io/" target="_blank" rel="noopener"><code>shap</code></a> calcula estos valores para cualquier modelo.</p><p><b>Supuestos y límites.</b> Que el modelo capte bien la baja y que las variables midan el área. <b>Explicar no es causar.</b> SHAP dice qué variables separan a quien se va de quien se queda <b>en este modelo</b>, no qué pasaría si se cambian. Con variables correlacionadas (el cliente con entregas tardías suele tener pedidos fallidos), el reparto entre ellas es arbitrario.</p><p><b>Cuándo usarlo.</b> Para <b>priorizar</b> dónde mirar e identificar clientes en riesgo; no para pagar un bono ni afirmar que un área «causó» una baja.</p></div></section>
+<section><h2>Método 4, evidencia causal: experimentos, diferencias en diferencias, <i>uplift</i> y grafo causal</h2><div class="prose"><p>Este método responde la pregunta de efecto de verdad: <b>¿qué pasaría con el churn si esta área mejorara?</b> La idea está en el <a href="https://aaramirez.github.io/arboles-de-valor/12-calibrar-con-datos.html" target="_blank" rel="noopener">capítulo 12</a>.</p><h3>Experimento con grupo de control</h3><p><b>Procedimiento.</b> (1) Define la intervención (un piloto de «entrega confirmada por mensaje»). (2) Elige al <b>azar</b> quién la recibe. (3) Mide el churn de ambos grupos el mismo periodo; la diferencia es el efecto, con su incertidumbre. <b>Supuestos</b>: asignación al azar y sin <b>contagio</b> entre clientes. <b>Límites</b>: cuesta, tarda y vale para esa población y época.</p><h3>Diferencias en diferencias</h3><p>Cuando no se puede aleatorizar, se compara el <b>cambio</b> del grupo tratado con el de uno parecido que no recibió el tratamiento. El método, con su procedimiento y sus supuestos (sobre todo las tendencias paralelas), es del <a href="https://aaramirez.github.io/arboles-de-valor/12-calibrar-con-datos.html" target="_blank" rel="noopener">capítulo 12</a>; aquí solo va el caso del churn.</p><p>Un ejemplo inventado: Alimentos Ejemplo prueba la entrega confirmada en dos de cuatro zonas. El churn mensual de las zonas con piloto baja de 2,4 % a 2,0 % (−0,4 pp); el de las de control, de 2,2 % a 2,1 % (−0,1 pp). El efecto del piloto es <span class="math">-0{,}4-(-0{,}1)=-0{,}3</span> pp: mirar solo «antes y después» atribuiría −0,4 pp, y 0,1 pp eran mejora general.</p><h3><i>Uplift</i>: a quién le sirve la intervención</h3><p>El <b>modelo de <i>uplift</b></i> (<i>uplift modeling</i>, modelo de incremento) no pregunta «¿quién se va?», sino <b>«¿a quién le cambia la decisión la intervención?»</b>. <b>Procedimiento</b>: con datos de un experimento, ajusta un modelo de baja para el grupo tratado y otro para el control, y resta las dos predicciones de cada cliente. Salen cuatro tipos: <b>persuadibles</b> (la oferta los salva), <b>seguros</b>, <b>causas perdidas</b> y <b>«no molestar»</b> (la oferta los empuja a irse). <b>Límites</b>: necesita un experimento previo y muchos datos. <b>Cuándo</b>: para decidir <b>a quién</b> dirigir una oferta de retención, no para repartir el churn.</p><h3>Grafo causal con mediadores</h3><p>Un <b>grafo causal</b> (<i>causal graph</i>) dibuja flechas de causa a efecto y no admite ciclos: por eso se llama <b>DAG</b> (<i>directed acyclic graph</i>, grafo dirigido sin ciclos). Un <b>mediador</b> (<i>mediator</i>) es una variable por la que pasa el efecto. Una entrega fallida lleva a la baja por un camino <b>directo</b> y por otro <b>indirecto</b> (ticket sin resolver, mala atención). El <b>efecto total</b> de logística suma ambos; repartir <b>por camino</b> permite cobrarle a atención lo que dependía de atención.</p></div><figure class="fig fig-esquema" id="13-diagrama-4"><div class="lienzo"><svg viewBox="0 0 960 460" style="min-width:960px" role="img" aria-label="Método 4. A la izquierda, diferencias en diferencias con un ejemplo didáctico de un piloto de entrega confirmada: el churn mensual de las zonas piloto baja de 2,4 a 2,0 por ciento, y el de las zonas de control baja de 2,2 a 2,1; sin el piloto las zonas tratadas habrían bajado a 2,3; el efecto es menos 0,3 puntos porcentuales. A la derecha, un grafo causal con un mediador: la entrega fallida lleva a la baja de forma directa y, por otro camino, a un ticket sin resolver, que lleva a la mala atención, que lleva a la baja. El efecto total de la logística es la suma de los dos caminos.">
+  <defs><marker id="g134-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <text x="20" y="26" text-anchor="start" class="t t-b">Diferencias en diferencias (datos didácticos)</text>
+  <line x1="70.0" y1="275.0" x2="410.0" y2="275.0" class="vida" />
+  <text x="64" y="278.99999999999994" text-anchor="end" class="t t-xs t-m">2,0 %</text>
+  <line x1="70.0" y1="185.0" x2="410.0" y2="185.0" class="vida" />
+  <text x="64" y="188.99999999999991" text-anchor="end" class="t t-xs t-m">2,2 %</text>
+  <line x1="70.0" y1="95.0" x2="410.0" y2="95.0" class="vida" />
+  <text x="64" y="99.00000000000003" text-anchor="end" class="t t-xs t-m">2,4 %</text>
+  <text x="110" y="338" text-anchor="middle" class="t t-s t-b">antes</text>
+  <text x="320" y="338" text-anchor="middle" class="t t-s t-b">después</text>
+  <line x1="110.0" y1="185.0" x2="320.0" y2="230.0" class="ln s-red" style="stroke-width:2.6"/>
+  <line x1="110.0" y1="95.0" x2="320.0" y2="275.0" class="ln s-enl" style="stroke-width:2.6"/>
+  <line x1="110.0" y1="95.0" x2="320.0" y2="140.0" class="ln ln-d s-warm" style="stroke-width:2.2"/>
+  <circle cx="110.0" cy="185.0" r="5" class="c-red"/>
+  <circle cx="320.0" cy="230.0" r="5" class="c-red"/>
+  <circle cx="110.0" cy="95.0" r="5" class="c-enl"/>
+  <circle cx="320.0" cy="275.0" r="5" class="c-enl"/>
+  <line x1="306.0" y1="140.0" x2="306.0" y2="275.0" class="ln s-warm" marker-end="url(#g134-a)" style="stroke-width:2"/>
+  <text x="298" y="211.5" text-anchor="end" class="t t-s t-b">−0,3 pp</text>
+  <text x="330" y="278.99999999999994" text-anchor="start" class="t t-xs t-b">piloto 2,0</text>
+  <text x="330" y="233.99999999999994" text-anchor="start" class="t t-xs t-b">control 2,1</text>
+  <text x="330" y="144.00000000000006" text-anchor="start" class="t t-xs t-m">sin piloto 2,3</text>
+  <text x="20" y="378" text-anchor="start" class="t t-s t-mono">(2,0 − 2,4) − (2,1 − 2,2) = −0,4 − (−0,1) = −0,3 pp</text>
+  <text x="20" y="396" text-anchor="start" class="t t-s t-m">Tendencias paralelas: sin piloto, las zonas tratadas</text>
+  <text x="20" y="412" text-anchor="start" class="t t-s t-m">habrían bajado como las de control.</text>
+  <text x="520" y="26" text-anchor="start" class="t t-b">Grafo causal con un mediador</text>
+  <rect x="520.0" y="150.0" width="130.0" height="56.0" rx="6" class="c-enl" />
+  <text x="585" y="174" text-anchor="middle" class="t t-s t-b">Entrega fallida</text>
+  <text x="585" y="192" text-anchor="middle" class="t t-xs">(Logística)</text>
+  <rect x="700.0" y="70.0" width="130.0" height="56.0" rx="6" class="c-apl" />
+  <text x="765" y="94" text-anchor="middle" class="t t-s t-b">Ticket sin</text>
+  <text x="765" y="110" text-anchor="middle" class="t t-s t-b">resolver</text>
+  <rect x="700.0" y="230.0" width="130.0" height="56.0" rx="6" class="c-apl" />
+  <text x="765" y="254" text-anchor="middle" class="t t-s t-b">Mala atención</text>
+  <text x="765" y="272" text-anchor="middle" class="t t-xs">(Servicio)</text>
+  <rect x="830.0" y="150.0" width="110.0" height="56.0" rx="6" class="c-red" />
+  <text x="885" y="182" text-anchor="middle" class="t t-b">Baja</text>
+  <line x1="650.0" y1="168.0" x2="828.0" y2="176.0" class="ln s-enl" marker-end="url(#g134-a)" style="stroke-width:2.4"/>
+  <text x="740" y="156" text-anchor="middle" class="t t-xs">camino directo</text>
+  <line x1="640.0" y1="150.0" x2="700.0" y2="112.0" class="ln" marker-end="url(#g134-a)" />
+  <line x1="765.0" y1="126.0" x2="765.0" y2="228.0" class="ln" marker-end="url(#g134-a)" style="stroke-width:1.6"/>
+  <line x1="830.0" y1="258.0" x2="870.0" y2="208.0" class="ln" marker-end="url(#g134-a)" />
+  <rect x="520.0" y="320.0" width="420.0" height="100.0" rx="6" class="caja" />
+  <text x="536" y="344" text-anchor="start" class="t t-s t-b">Efecto total de logística = camino directo</text>
+  <text x="536" y="362" text-anchor="start" class="t t-s t-b">+ camino por el mediador (ticket → atención)</text>
+  <text x="536" y="384" text-anchor="start" class="t t-xs t-m">Si la atención no resuelve, parte del churn «de logística»</text>
+  <text x="536" y="400" text-anchor="start" class="t t-xs t-m">se le cobra a Servicio al cliente: se reparte por camino.</text>
+</svg></div><figcaption><b>Causalidad aplicada al churn.</b> A la izquierda, diferencias en diferencias con un piloto didáctico: el churn baja de 2,4 % a 2,0 % en las zonas con piloto y de 2,2 % a 2,1 % en las de control; el efecto es −0,3 pp. A la derecha, un grafo causal con un mediador: la entrega fallida llega a la baja por un camino directo y por otro, vía ticket sin resolver y mala atención.</figcaption></figure><div class="prose"><p><b>Supuestos y límites del grafo</b>: las flechas son <b>supuestos</b> que alguien dibujó; el grafo no los demuestra. Se necesita medir los mediadores y tener experimentos o datos de control para estimar cada camino.</p></div></section>
+<section><h2>Método 5, el valor de Shapley con las áreas como jugadores</h2><div class="prose"><p>El <a href="https://aaramirez.github.io/arboles-de-valor/11-escenarios-y-atribucion.html" target="_blank" rel="noopener">capítulo 11</a> explicó Shapley. Aquí los <b>jugadores</b> son <b>áreas</b> y se reparte la <b>reducción del churn</b> cuando cada una llega a su objetivo.</p><p><b>Procedimiento.</b></p><ol class="steps"><li><span><b>Función característica.</b> Define <span class="math">v(S)</span>: cuánto baja el churn cuando las áreas del conjunto <span class="math">S</span> llegan a su objetivo y las demás no cambian. Con «un cliente se queda solo si ningún motivo lo saca»: <span class="math">\text{churn}=1-\prod_k(1-h_k)</span>, con <span class="math">h_k</span> la tasa del motivo <span class="math">k</span>, calibrada para que el total dé 2,0000 %.</span></li><li><span><b>Objetivos.</b> Logística de 0,55 a 0,30 pp, atención de 0,30 a 0,15 y precio de 0,30 a 0,25.</span></li><li><span><b>Coaliciones y órdenes.</b> Con tres áreas hay 8 coaliciones; se calcula <span class="math">v</span> de cada una y se <b>promedian</b> las contribuciones marginales de cada área sobre los <span class="math">3!=6</span> órdenes.</span></li></ol><p>La salida de <code>python -m evi churn --shapley --areas logistica,atencion,precio</code> (reducción conjunta: 0,4465 pp):</p><div class="tbl"><table><thead><tr><th>Área</th><th>Shapley (pp)</th><th>% del total</th><th>Aislada (pp)</th><th>Clientes al mes (sobre 200.000)</th></tr></thead><tbody><tr><td>Logística</td><td>0,2480</td><td>55,56 %</td><td>0,2478</td><td>496</td></tr><tr><td>Atención</td><td>0,1488</td><td>33,33 %</td><td>0,1486</td><td>298</td></tr><tr><td>Precio</td><td>0,0496</td><td>11,11 %</td><td>0,0495</td><td>99</td></tr></tbody></table></div><p>La suma de Shapley es la reducción conjunta, 0,4465 pp (893 clientes al mes).</p></div><figure class="fig fig-esquema" id="13-diagrama-5"><div class="lienzo"><svg viewBox="0 0 960 470" style="min-width:960px" role="img" aria-label="Método 5: Shapley de tres áreas sobre la reducción del churn de noviembre de 2026. Ocho coaliciones, de ninguna a las tres: ninguna 0, logística 0,2478 puntos porcentuales, atención 0,1486, precio 0,0495, logística y atención 0,3968, logística y precio 0,2974, atención y precio 0,1982, las tres 0,4465. Reparto de Shapley: logística 0,2480 que es 55,56 por ciento, atención 0,1488 que es 33,33, precio 0,0496 que es 11,11. Suma de los aislados 0,4459; interacción 0,0006.">
+  <defs><marker id="g135-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <text x="20" y="26" text-anchor="start" class="t t-b">Cada coalición: cuánto baja el churn si esas áreas llegan a su objetivo (pp de churn mensual)</text>
+  <line x1="170.0" y1="237.0" x2="270.0" y2="112.0" class="ln" marker-end="url(#g135-a)" />
+  <text x="220.0" y="171.5" text-anchor="middle" class="t t-xs t-m t-mono">+0,2478</text>
+  <line x1="170.0" y1="237.0" x2="270.0" y2="237.0" class="ln" marker-end="url(#g135-a)" />
+  <text x="220.0" y="234.0" text-anchor="middle" class="t t-xs t-m t-mono">+0,1486</text>
+  <line x1="170.0" y1="237.0" x2="270.0" y2="362.0" class="ln" marker-end="url(#g135-a)" />
+  <text x="220.0" y="296.5" text-anchor="middle" class="t t-xs t-m t-mono">+0,0495</text>
+  <line x1="430.0" y1="112.0" x2="500.0" y2="112.0" class="ln" marker-end="url(#g135-a)" />
+  <text x="465.0" y="109.0" text-anchor="middle" class="t t-xs t-m t-mono">+0,1490</text>
+  <line x1="430.0" y1="112.0" x2="500.0" y2="237.0" class="ln" marker-end="url(#g135-a)" />
+  <text x="465.0" y="171.5" text-anchor="middle" class="t t-xs t-m t-mono">+0,0496</text>
+  <line x1="430.0" y1="237.0" x2="500.0" y2="112.0" class="ln" marker-end="url(#g135-a)" />
+  <text x="465.0" y="171.5" text-anchor="middle" class="t t-xs t-m t-mono">+0,2482</text>
+  <line x1="430.0" y1="237.0" x2="500.0" y2="362.0" class="ln" marker-end="url(#g135-a)" />
+  <text x="465.0" y="296.5" text-anchor="middle" class="t t-xs t-m t-mono">+0,0496</text>
+  <line x1="430.0" y1="362.0" x2="500.0" y2="237.0" class="ln" marker-end="url(#g135-a)" />
+  <text x="465.0" y="296.5" text-anchor="middle" class="t t-xs t-m t-mono">+0,2479</text>
+  <line x1="430.0" y1="362.0" x2="500.0" y2="362.0" class="ln" marker-end="url(#g135-a)" />
+  <text x="465.0" y="359.0" text-anchor="middle" class="t t-xs t-m t-mono">+0,1487</text>
+  <line x1="660.0" y1="112.0" x2="730.0" y2="237.0" class="ln" marker-end="url(#g135-a)" />
+  <text x="695.0" y="171.5" text-anchor="middle" class="t t-xs t-m t-mono">+0,0497</text>
+  <line x1="660.0" y1="237.0" x2="730.0" y2="237.0" class="ln" marker-end="url(#g135-a)" />
+  <text x="695.0" y="234.0" text-anchor="middle" class="t t-xs t-m t-mono">+0,1491</text>
+  <line x1="660.0" y1="362.0" x2="730.0" y2="237.0" class="ln" marker-end="url(#g135-a)" />
+  <text x="695.0" y="296.5" text-anchor="middle" class="t t-xs t-m t-mono">+0,2483</text>
+  <rect x="60.0" y="215.0" width="110.0" height="44.0" rx="6" class="c-fis" />
+  <text x="115.0" y="233" text-anchor="middle" class="t t-xs t-b">ninguna</text>
+  <text x="115.0" y="250" text-anchor="middle" class="t t-xs t-mono">0,0000 pp</text>
+  <rect x="270.0" y="90.0" width="160.0" height="44.0" rx="6" class="c-red" />
+  <text x="350.0" y="108" text-anchor="middle" class="t t-xs t-b">logística</text>
+  <text x="350.0" y="125" text-anchor="middle" class="t t-xs t-mono">0,2478 pp</text>
+  <rect x="270.0" y="215.0" width="160.0" height="44.0" rx="6" class="c-red" />
+  <text x="350.0" y="233" text-anchor="middle" class="t t-xs t-b">atención</text>
+  <text x="350.0" y="250" text-anchor="middle" class="t t-xs t-mono">0,1486 pp</text>
+  <rect x="270.0" y="340.0" width="160.0" height="44.0" rx="6" class="c-red" />
+  <text x="350.0" y="358" text-anchor="middle" class="t t-xs t-b">precio</text>
+  <text x="350.0" y="375" text-anchor="middle" class="t t-xs t-mono">0,0495 pp</text>
+  <rect x="500.0" y="90.0" width="160.0" height="44.0" rx="6" class="c-red" />
+  <text x="580.0" y="108" text-anchor="middle" class="t t-xs t-b">logística + atención</text>
+  <text x="580.0" y="125" text-anchor="middle" class="t t-xs t-mono">0,3968 pp</text>
+  <rect x="500.0" y="215.0" width="160.0" height="44.0" rx="6" class="c-red" />
+  <text x="580.0" y="233" text-anchor="middle" class="t t-xs t-b">logística + precio</text>
+  <text x="580.0" y="250" text-anchor="middle" class="t t-xs t-mono">0,2974 pp</text>
+  <rect x="500.0" y="340.0" width="160.0" height="44.0" rx="6" class="c-red" />
+  <text x="580.0" y="358" text-anchor="middle" class="t t-xs t-b">atención + precio</text>
+  <text x="580.0" y="375" text-anchor="middle" class="t t-xs t-mono">0,1982 pp</text>
+  <rect x="730.0" y="215.0" width="140.0" height="44.0" rx="6" class="c-enl" />
+  <text x="800.0" y="233" text-anchor="middle" class="t t-xs t-b">las tres</text>
+  <text x="800.0" y="250" text-anchor="middle" class="t t-xs t-mono">0,4465 pp</text>
+  <rect x="20.0" y="392.0" width="920.0" height="66.0" rx="6" class="caja" />
+  <text x="40" y="414" text-anchor="start" class="t t-s t-b">Shapley: logística 0,2480 pp (55,56 %) · atención 0,1488 pp (33,33 %) · precio 0,0496 pp (11,11 %) · suma 0,4465 pp = 893 clientes al mes.</text>
+  <text x="40" y="434" text-anchor="start" class="t t-s">Aisladas: 0,2478 + 0,1486 + 0,0495 = 0,4459. La interacción, 0,0006 pp, es casi nula: con tasas tan pequeñas los efectos casi se suman.</text>
+  <text x="40" y="450" text-anchor="start" class="t t-xs t-m">Las etiquetas de las flechas son la contribución marginal de cada área al entrar a la coalición.</text>
+</svg></div><figcaption><b>Las ocho coaliciones.</b> Cada caja es un conjunto de áreas que alcanzan su objetivo y muestra cuánto baja el churn. Las flechas llevan la contribución marginal de cada área al sumarse a la coalición. Shapley promedia esas contribuciones sobre todos los órdenes en que pueden llegar.</figcaption></figure><div class="prose"><p><b>La lección de los 0,0006 pp.</b> La suma de las reducciones <b>aisladas</b> (0,2478 + 0,1486 + 0,0495 = 0,4459) casi iguala la conjunta (0,4465): la interacción es de <b>0,0006 pp</b>, un 0,13 % del total, y Shapley casi no se aparta de lo aislado (0,2480 contra 0,2478). No es un error, sino una <b>propiedad de las tasas pequeñas</b>: con cada <span class="math">h_k</span> cerca de 0,3 % o 0,5 %, <span class="math">1-\prod(1-h_k)</span> es casi <span class="math">\sum h_k</span>. <b>Con tasas pequeñas los efectos casi se suman</b>, y Shapley se justifica por dejar el reparto <b>escrito y auditable</b>.</p><p>Para ver una interacción grande hay que cambiar las tasas. Un <b>escenario didáctico</b> (inventado, con tasas mucho mayores): tres causas con tasas de 30 %, 25 % y 20 % por periodo. El churn base es <span class="math">1-0{,}7\times0{,}75\times0{,}8=0{,}58</span>. Eliminar cada causa sola baja 0,180, 0,140 y 0,105 (suma 0,425), pero eliminar las tres baja 0,58: la interacción es de 0,155, el 27 % del total. Shapley da 0,2375, 0,1925 y 0,1500 (suman 0,58). El tercer laboratorio deja jugar con las dos escalas.</p><p><b>Supuestos y límites.</b> Que la función característica sea razonable (aquí, motivos independientes que se combinan como probabilidades) y que los objetivos sean alcanzables. Cuesta <span class="math">2^n</span> coaliciones (el proyecto llega a 8 áreas), el reparto depende de la función elegida y, como todo Shapley, reparte la cuenta <b>del modelo</b>, no prueba causalidad. <b>Cuándo usarlo</b>: para repartir una <b>mejora conjunta</b> entre áreas que mejoran a la vez, con objetivos y una función que los combina.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Shapley de tres áreas sobre el churn</h3></div><p>Pide al proyecto el reparto de Shapley y compáralo con la importancia SHAP del modelo, desde la raíz de <code>evi-ejemplo</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m evi churn --shapley --areas logistica,atencion,precio</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m evi churn --modelo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m evi churn --shapley --areas logistica,atencion,precio,calidad,pago</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m evi churn --shapley --areas logistica,atencion,precio</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m evi churn --modelo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m evi churn --shapley --areas logistica,atencion,precio,calidad,pago</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Comprueba que las tres contribuciones suman 0,4465 pp y compara «Shapley» con «Aislada».</span></li><li><span>Compara la magnitud SHAP de cada área con su Shapley.</span></li><li><span>Con cinco áreas, mira cómo cambian los porcentajes.</span></li></ol><p><b>Qué observar:</b> Shapley suma el total y casi coincide con lo aislado (interacción de 0,0006 pp). SHAP da otro orden porque responde otra pregunta: qué variables separan a los que se van, no cuánto baja el churn si un área llega a su meta.</p></div></section>
+<section><h2>Método 6, atribución por recorrido del cliente: los momentos de verdad</h2><div class="prose"><p>Este método viene del marketing y de la experiencia del cliente. En vez de mirar áreas, mira el <b>recorrido</b> (<i>customer journey</i>): la secuencia de contactos del cliente con la empresa. Los <b>momentos de verdad</b> (<i>moments of truth</i>, expresión de Jan Carlzon, de la aerolínea SAS, en su libro <i>Moments of Truth</i>, 1987) son los contactos que más pesan en la opinión del cliente. En Fibra Ejemplo son cinco: la <b>venta</b>, la <b>instalación</b>, la <b>primera factura</b>, la <b>primera falla</b> y el <b>primer reclamo</b>.</p><p><b>Procedimiento.</b> (1) Define los <b>momentos</b> y la ventana: desde el alta hasta la baja. (2) Reconstruye el <b>recorrido</b> de cada cliente con los registros (el <b>CRM</b>, <i>Customer Relationship Management</i>, el sistema de clientes; facturación; tickets). (3) Elige un <b>modelo de atribución</b>: la regla con que se reparte el crédito de la baja entre los momentos. (4) Suma el crédito por momento (y por área dueña) en toda la cartera que se fue.</p><p>Los modelos más usados:</p><div class="tbl"><table><thead><tr><th>Modelo</th><th>Regla</th><th>Quién carga con el crédito</th></tr></thead><tbody><tr><td><b>Último contacto</b> (<i>last touch</i>)</td><td>Todo el crédito al último momento antes de la baja</td><td>El área del final del recorrido (atención, que recibe el reclamo)</td></tr><tr><td><b>Primer contacto</b> (<i>first touch</i>)</td><td>Todo al primero</td><td>El área del comienzo (ventas)</td></tr><tr><td><b>Lineal</b> (<i>linear</i>)</td><td>Igual para todos los momentos</td><td>Todos por igual: no distingue</td></tr><tr><td><b>Decaimiento en el tiempo</b> (<i>time decay</i>)</td><td>Más peso a los momentos más cercanos a la baja</td><td>Los últimos momentos, de forma gradual</td></tr><tr><td><b>Basado en datos</b> (<i>data-driven</i>)</td><td>Se estima con un modelo (por ejemplo, Shapley o cadenas de Markov) sobre recorridos de clientes que se fueron y que se quedaron</td><td>Los momentos que, según los datos, separan a unos clientes de otros</td></tr></tbody></table></div></div><figure class="fig fig-flujo" id="13-diagrama-6"><div class="lienzo"><svg viewBox="0 0 960 450" style="min-width:960px" role="img" aria-label="Método 6: atribución por recorrido del cliente, con Fibra Ejemplo como caso. Los cinco momentos de verdad son la venta, la instalación, la primera factura, la primera falla y el primer reclamo; después viene la baja. Cuatro modelos reparten el crédito de la baja de formas distintas. Último contacto: 100 por ciento al primer reclamo, así que Atención carga con todo el crédito. Lineal: 20 por ciento a cada momento. Decaimiento en el tiempo, con la mitad de peso por cada paso hacia atrás: 3,2, 6,5, 12,9, 25,8 y 51,6 por ciento. Basado en datos, ilustrativo: 5, 10, 25, 40 y 20 por ciento.">
+  <defs><marker id="g136-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+  <text x="20" y="26" text-anchor="start" class="t t-b">Un cliente de Fibra Ejemplo (caso inventado) y los cinco momentos antes de irse</text>
+  <rect x="226.0" y="44.0" width="120.0" height="56.0" rx="6" class="c-red" />
+  <text x="286" y="66" text-anchor="middle" class="t t-s t-b">Venta</text>
+  <text x="286" y="86" text-anchor="middle" class="t t-xs t-m">Ventas</text>
+  <line x1="348.0" y1="72.0" x2="354.0" y2="72.0" class="ln" marker-end="url(#g136-a)" />
+  <rect x="356.0" y="44.0" width="120.0" height="56.0" rx="6" class="c-red" />
+  <text x="416" y="66" text-anchor="middle" class="t t-s t-b">Instalación</text>
+  <text x="416" y="86" text-anchor="middle" class="t t-xs t-m">Técnica</text>
+  <line x1="478.0" y1="72.0" x2="484.0" y2="72.0" class="ln" marker-end="url(#g136-a)" />
+  <rect x="486.0" y="44.0" width="120.0" height="56.0" rx="6" class="c-red" />
+  <text x="546" y="66" text-anchor="middle" class="t t-s t-b">Primera factura</text>
+  <text x="546" y="86" text-anchor="middle" class="t t-xs t-m">Facturación</text>
+  <line x1="608.0" y1="72.0" x2="614.0" y2="72.0" class="ln" marker-end="url(#g136-a)" />
+  <rect x="616.0" y="44.0" width="120.0" height="56.0" rx="6" class="c-red" />
+  <text x="676" y="66" text-anchor="middle" class="t t-s t-b">Primera falla</text>
+  <text x="676" y="86" text-anchor="middle" class="t t-xs t-m">Red</text>
+  <line x1="738.0" y1="72.0" x2="744.0" y2="72.0" class="ln" marker-end="url(#g136-a)" />
+  <rect x="746.0" y="44.0" width="120.0" height="56.0" rx="6" class="c-red" />
+  <text x="806" y="66" text-anchor="middle" class="t t-s t-b">Primer reclamo</text>
+  <text x="806" y="86" text-anchor="middle" class="t t-xs t-m">Atención</text>
+  <rect x="872.0" y="44.0" width="70.0" height="56.0" rx="6" class="caja" />
+  <text x="907" y="76" text-anchor="middle" class="t t-s t-b">Baja</text>
+  <text x="20" y="152" text-anchor="start" class="t t-s t-b">Último contacto</text>
+  <text x="20" y="168" text-anchor="start" class="t t-xs t-m">todo al momento previo a la baja</text>
+  <rect x="226.0" y="130.0" width="120.0" height="46.0" rx="6" class="caja" />
+  <rect x="226.0" y="176.0" width="120.0" height="0.0" rx="0" class="c-fis" style="opacity:.8"/>
+  <text x="286" y="158" text-anchor="middle" class="t t-s t-b t-mono">0 %</text>
+  <rect x="356.0" y="130.0" width="120.0" height="46.0" rx="6" class="caja" />
+  <rect x="356.0" y="176.0" width="120.0" height="0.0" rx="0" class="c-fis" style="opacity:.8"/>
+  <text x="416" y="158" text-anchor="middle" class="t t-s t-b t-mono">0 %</text>
+  <rect x="486.0" y="130.0" width="120.0" height="46.0" rx="6" class="caja" />
+  <rect x="486.0" y="176.0" width="120.0" height="0.0" rx="0" class="c-fis" style="opacity:.8"/>
+  <text x="546" y="158" text-anchor="middle" class="t t-s t-b t-mono">0 %</text>
+  <rect x="616.0" y="130.0" width="120.0" height="46.0" rx="6" class="caja" />
+  <rect x="616.0" y="176.0" width="120.0" height="0.0" rx="0" class="c-fis" style="opacity:.8"/>
+  <text x="676" y="158" text-anchor="middle" class="t t-s t-b t-mono">0 %</text>
+  <rect x="746.0" y="130.0" width="120.0" height="46.0" rx="6" class="caja" />
+  <rect x="746.0" y="130.0" width="120.0" height="46.0" rx="0" class="c-fis" style="opacity:.8"/>
+  <text x="806" y="158" text-anchor="middle" class="t t-s t-b t-mono">100 %</text>
+  <text x="20" y="214" text-anchor="start" class="t t-s t-b">Lineal</text>
+  <text x="20" y="230" text-anchor="start" class="t t-xs t-m">igual a todos</text>
+  <rect x="226.0" y="192.0" width="120.0" height="46.0" rx="6" class="caja" />
+  <rect x="226.0" y="228.8" width="120.0" height="9.2" rx="0" class="c-fis" style="opacity:.8"/>
+  <text x="286" y="220" text-anchor="middle" class="t t-s t-b t-mono">20 %</text>
+  <rect x="356.0" y="192.0" width="120.0" height="46.0" rx="6" class="caja" />
+  <rect x="356.0" y="228.8" width="120.0" height="9.2" rx="0" class="c-fis" style="opacity:.8"/>
+  <text x="416" y="220" text-anchor="middle" class="t t-s t-b t-mono">20 %</text>
+  <rect x="486.0" y="192.0" width="120.0" height="46.0" rx="6" class="caja" />
+  <rect x="486.0" y="228.8" width="120.0" height="9.2" rx="0" class="c-fis" style="opacity:.8"/>
+  <text x="546" y="220" text-anchor="middle" class="t t-s t-b t-mono">20 %</text>
+  <rect x="616.0" y="192.0" width="120.0" height="46.0" rx="6" class="caja" />
+  <rect x="616.0" y="228.8" width="120.0" height="9.2" rx="0" class="c-fis" style="opacity:.8"/>
+  <text x="676" y="220" text-anchor="middle" class="t t-s t-b t-mono">20 %</text>
+  <rect x="746.0" y="192.0" width="120.0" height="46.0" rx="6" class="caja" />
+  <rect x="746.0" y="228.8" width="120.0" height="9.2" rx="0" class="c-fis" style="opacity:.8"/>
+  <text x="806" y="220" text-anchor="middle" class="t t-s t-b t-mono">20 %</text>
+  <text x="20" y="276" text-anchor="start" class="t t-s t-b">Decaimiento en el tiempo</text>
+  <text x="20" y="292" text-anchor="start" class="t t-xs t-m">la mitad de peso por paso hacia atrás</text>
+  <rect x="226.0" y="254.0" width="120.0" height="46.0" rx="6" class="caja" />
+  <rect x="226.0" y="298.5" width="120.0" height="1.5" rx="0" class="c-fis" style="opacity:.8"/>
+  <text x="286" y="282" text-anchor="middle" class="t t-s t-b t-mono">3,2 %</text>
+  <rect x="356.0" y="254.0" width="120.0" height="46.0" rx="6" class="caja" />
+  <rect x="356.0" y="297.0" width="120.0" height="3.0" rx="0" class="c-fis" style="opacity:.8"/>
+  <text x="416" y="282" text-anchor="middle" class="t t-s t-b t-mono">6,5 %</text>
+  <rect x="486.0" y="254.0" width="120.0" height="46.0" rx="6" class="caja" />
+  <rect x="486.0" y="294.1" width="120.0" height="5.9" rx="0" class="c-fis" style="opacity:.8"/>
+  <text x="546" y="282" text-anchor="middle" class="t t-s t-b t-mono">12,9 %</text>
+  <rect x="616.0" y="254.0" width="120.0" height="46.0" rx="6" class="caja" />
+  <rect x="616.0" y="288.1" width="120.0" height="11.9" rx="0" class="c-fis" style="opacity:.8"/>
+  <text x="676" y="282" text-anchor="middle" class="t t-s t-b t-mono">25,8 %</text>
+  <rect x="746.0" y="254.0" width="120.0" height="46.0" rx="6" class="caja" />
+  <rect x="746.0" y="276.3" width="120.0" height="23.7" rx="0" class="c-fis" style="opacity:.8"/>
+  <text x="806" y="282" text-anchor="middle" class="t t-s t-b t-mono">51,6 %</text>
+  <text x="20" y="338" text-anchor="start" class="t t-s t-b">Basado en datos (ilustrativo)</text>
+  <text x="20" y="354" text-anchor="start" class="t t-xs t-m">lo que estima un modelo con recorridos</text>
+  <rect x="226.0" y="316.0" width="120.0" height="46.0" rx="6" class="caja" />
+  <rect x="226.0" y="359.7" width="120.0" height="2.3" rx="0" class="c-fis" style="opacity:.8"/>
+  <text x="286" y="344" text-anchor="middle" class="t t-s t-b t-mono">5 %</text>
+  <rect x="356.0" y="316.0" width="120.0" height="46.0" rx="6" class="caja" />
+  <rect x="356.0" y="357.4" width="120.0" height="4.6" rx="0" class="c-fis" style="opacity:.8"/>
+  <text x="416" y="344" text-anchor="middle" class="t t-s t-b t-mono">10 %</text>
+  <rect x="486.0" y="316.0" width="120.0" height="46.0" rx="6" class="caja" />
+  <rect x="486.0" y="350.5" width="120.0" height="11.5" rx="0" class="c-fis" style="opacity:.8"/>
+  <text x="546" y="344" text-anchor="middle" class="t t-s t-b t-mono">25 %</text>
+  <rect x="616.0" y="316.0" width="120.0" height="46.0" rx="6" class="caja" />
+  <rect x="616.0" y="343.6" width="120.0" height="18.4" rx="0" class="c-fis" style="opacity:.8"/>
+  <text x="676" y="344" text-anchor="middle" class="t t-s t-b t-mono">40 %</text>
+  <rect x="746.0" y="316.0" width="120.0" height="46.0" rx="6" class="caja" />
+  <rect x="746.0" y="352.8" width="120.0" height="9.2" rx="0" class="c-fis" style="opacity:.8"/>
+  <text x="806" y="344" text-anchor="middle" class="t t-s t-b t-mono">20 %</text>
+  <rect x="20.0" y="384.0" width="920.0" height="54.0" rx="6" class="caja" />
+  <text x="40" y="406" text-anchor="start" class="t t-s">Ningún modelo es «el verdadero»: cada uno responde otra pregunta. Con el último contacto, Atención carga con todo el crédito; el lineal no distingue.</text>
+  <text x="40" y="426" text-anchor="start" class="t t-s t-m">Los pesos del modelo «basado en datos» son ilustrativos: se estiman con recorridos de clientes que se fueron y de clientes que se quedaron.</text>
+</svg></div><figcaption><b>Un recorrido, cuatro repartos.</b> Los cinco momentos de un cliente de Fibra Ejemplo (caso inventado) y el crédito de su baja según cuatro modelos: el último contacto le carga todo el crédito (100 %) a Atención, por el reclamo; el lineal, 20 % a cada uno; el decaimiento con la mitad de peso por paso hacia atrás, de 3,2 % a 51,6 %; y uno basado en datos (pesos ilustrativos). El mismo recorrido, repartos distintos.</figcaption></figure><div class="prose"><p><b>Supuestos y límites.</b> Que el recorrido esté completo y bien ordenado, y que haya un vínculo entre el momento y la baja. Confunde <b>orden</b> con <b>causa</b> (el reclamo llega justo antes de la baja porque el cliente ya se iba), favorece a quien está al final y los modelos basados en datos necesitan muchos recorridos. <b>Cuándo usarlo</b>: para <b>orientar la experiencia</b> (qué momento mejorar primero) y diseñar alertas, no como único criterio de reparto.</p></div></section>
+<section><h2>Del churn al dinero: el valor del cliente en el tiempo, los clientes activos, los ingresos y el EBITDA</h2><div class="prose"><p>Repartir el churn en pp es la mitad de la cuenta; la otra es ponerle precio. El <b>valor del cliente en el tiempo</b> (<i>Customer Lifetime Value</i>, CLV) es lo que un cliente aporta mientras se queda; sin descontar, es el aporte mensual dividido entre el churn mensual, porque la vida esperada es <span class="math">1/\text{churn}</span> meses.</p><ul><li><b>Fibra Ejemplo</b> (datos inventados): con churn de 1,5 %, la vida esperada es 66,7 meses y un cliente de US$40 genera unos US$2.667. Ojo: el ARPU lleva impuesto y es <b>ingreso, no margen</b>; un CLV serio parte del margen sin impuesto. Las 1.500 bajas mensuales son US$60.000 de ARPU al mes que dejan de entrar.</li><li><b>Alimentos Ejemplo</b>: cada cliente deja unos US$20,42 de contribución al mes (US$245 al año). Con churn de 2,0 %, su CLV es unos US$1.021; con 1,5535 % (la reducción conjunta de 0,4465 pp), unos US$1.314.</li></ul><p>El camino al árbol es <b>churn → clientes activos → unidades → ingresos → EBITDA</b>. Con altas constantes de 4.000 al mes, bajar el churn a 1,5535 % lleva los clientes a unos 209.900 en doce meses (+4,9 %); con el <a href="https://aaramirez.github.io/arboles-de-valor/10-sensibilidad-y-elasticidad.html" target="_blank" rel="noopener">capítulo 10</a> (cada 1 % de clientes vale 490.000 dólares), son unos 2,4 millones de EBITDA: una <b>simulación estimada</b> (altas constantes, sin costo de la retención), no un dato.</p><p>Para evitar el doble conteo (<a href="https://aaramirez.github.io/arboles-de-valor/21-oportunidades-e-iniciativas.html" target="_blank" rel="noopener">capítulo 21</a>), el valor del churn entra al árbol <b>una sola vez</b>, por la cuenta de clientes activos: si logística, atención y precio reclaman cada una el valor de «retener clientes» y se suman, el total es mayor que el real.</p></div></section>
+<section><h2>La receta combinada y su gobierno</h2><div class="prose"><p>Ningún método basta. La receta que propone el curso los ordena según la pregunta:</p><div class="tbl"><table><thead><tr><th>Paso</th><th>Método</th><th>Qué produce</th><th>Pregunta</th></tr></thead><tbody><tr><td>1</td><td>Motivo de baja, corregido con registros (1)</td><td>La partición de base, que suma el total</td><td>Efecto (contable)</td></tr><tr><td>2</td><td>Modelos y supervivencia (3)</td><td>Dónde y cuándo se concentra el riesgo; a quién mirar</td><td>Efecto (descriptivo)</td></tr><tr><td>3</td><td>Experimentos y diferencias en diferencias (4)</td><td>El efecto de cada intervención, con control</td><td>Efecto (causal)</td></tr><tr><td>4</td><td>Shapley (5) o recorrido (6)</td><td>Reparto de una mejora conjunta o del recorrido</td><td>Efecto (reparto)</td></tr><tr><td>5</td><td>AHP, RACI y Delphi (2)</td><td>Los pesos de gestión acordados, <b>informados</b> por los anteriores</td><td>Gestión</td></tr></tbody></table></div><p>Y se gobierna con cuatro reglas: (1) <b>un subindicador por área</b>, medible y con dueño (por ejemplo, «bajas con 2 o más pedidos fallidos» para Logística); (2) <b>meta compartida, contada una vez</b>, con un dueño que la reporta y metas de área derivadas de ella; (3) <b>crédito espejo en los bonos, nunca en el valor</b>: dos áreas pueden compartir el mérito de una retención en el bono, pero en el árbol se cuenta <b>una sola vez</b>; (4) <b>recalibrar con cadencia fija</b>, y cada cambio deja una revisión.</p></div><div class="lab" id="13-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tres métodos, los mismos datos</h3></div><p class="hint">Reparte una reducción del churn entre logística, atención y precio con la descomposición, el modelo SHAP y Shapley, y compara cuánto le da cada método a cada área. Cambia los objetivos de cada área y mira cuál de los tres métodos responde; cambia a un escenario didáctico con tasas mayores y mira cuándo Shapley se aparta de lo aislado.</p><style>
+[id="13-lab-3"] .v13c-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 14px}
+[id="13-lab-3"] .v13c-tw{overflow-x:auto}
+[id="13-lab-3"] table{border-collapse:collapse;width:100%;min-width:460px;font-size:.86rem}
+[id="13-lab-3"] th,[id="13-lab-3"] td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+[id="13-lab-3"] th{font:700 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+[id="13-lab-3"] td.n{font-family:var(--f-mono);text-align:right;white-space:nowrap}
+[id="13-lab-3"] .v13c-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+[id="13-lab-3"] .v13c-c{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;display:grid;gap:2px}
+[id="13-lab-3"] .v13c-c h4{margin:0;font:700 .66rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="13-lab-3"] .v13c-c b{font:700 1.05rem var(--f-mono)}
+[id="13-lab-3"] .v13c-c.i{border-color:var(--warm);background:var(--warm-soft)}
+</style>
+<div class="btns" role="group" aria-label="Escenario">
+  <button type="button" id="v13c-re" aria-pressed="true">Churn de Alimentos Ejemplo (tasas pequeñas)</button>
+  <button type="button" id="v13c-di" aria-pressed="false">Escenario didáctico inventado (tasas mayores)</button>
+</div>
+<div class="v13c-g ctls" id="v13c-c"></div>
+<div class="v13c-tw"><table>
+  <thead><tr><th>Área</th><th>Descomposición</th><th>SHAP</th><th>Shapley</th><th>Aislada</th></tr></thead>
+  <tbody id="v13c-t"></tbody>
+</table></div>
+<div class="v13c-k">
+  <div class="v13c-c"><h4>Reducción conjunta</h4><b id="v13c-k1"></b></div>
+  <div class="v13c-c"><h4>Suma de las aisladas</h4><b id="v13c-k2"></b></div>
+  <div class="v13c-c i"><h4>Interacción</h4><b id="v13c-k3"></b></div>
+</div>
+<div class="readout texto" aria-live="polite" id="v13c-out"></div>
+<p class="hint">Escenario de Alimentos Ejemplo: el churn de 2,00 % se compone de seis motivos (corregidos: pago 0,40; logística 0,55; calidad 0,35; atención 0,30; precio 0,30; cierre 0,10 pp) y cada área tiene un objetivo en pp; las cifras en clientes suponen 200.000 clientes. Escenario didáctico, inventado y sin relación con Alimentos Ejemplo: tres causas con tasas de 30 %, 25 % y 20 % por periodo, y la meta de cada una es una tasa objetivo. En el escenario de Alimentos Ejemplo, las columnas de descomposición y SHAP son del proyecto (sintético) y fijas; solo Shapley responde a los objetivos. En el escenario didáctico no hay motivos ni modelo y esas dos columnas muestran «—».</p></div><div class="caso"><b>Un caso real</b><p>Caso ilustrativo, sin cifras reales: un operador de fibra de la región repartía su churn con el motivo que el cliente daba al cancelar. Una parte importante decía «precio» y la dirección bajó tarifas; el churn casi no se movió. Al cruzar esos casos con los registros de 90 días, la mayoría tenía una falla sin resolver o visitas técnicas repetidas. Corrigieron la partición, hicieron un piloto con barrios de control, midieron con diferencias en diferencias y acordaron los pesos de los bonos con AHP. Dejaron de discutir de quién era la culpa y empezaron a discutir cuánto costaba cada mejora.</p></div><div class="ml"><b>En la práctica</b><p>Las herramientas de atribución cambian con el tiempo: según <a href="https://support.google.com/analytics/answer/10596866" target="_blank" rel="noopener">la documentación de Google Analytics 4</a>, hoy ofrece solo el modelo basado en datos (<i>data-driven</i>) y el de último clic (<i>last click</i>); los de primer clic, lineal, decaimiento y por posición se retiraron en noviembre de 2023. Para valores SHAP, la biblioteca <a href="https://shap.readthedocs.io/" target="_blank" rel="noopener"><code>shap</code></a>; para supervivencia, <a href="https://lifelines.readthedocs.io/en/latest/" target="_blank" rel="noopener"><code>lifelines</code></a>. Ninguna herramienta decide el reparto de un indicador compartido: lo decide un método declarado y un comité.</p></div><div class="prose"><p>La idea clave: <b>Un indicador compartido se reparte con un método declarado: primero se descompone lo que es identidad, después se estima con datos y se valida con experimentos, y el peso de gestión se acuerda informado por ambos.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre «cuánto causa cada área» y «cuánto pesa en su bono»?</summary><p>La primera es un efecto que se mide con datos; la segunda es una decisión de gestión que se acuerda. Pueden diferir sin que nadie esté mal.</p></details><details><summary>Un AHP da una razón de consistencia de 0,25. ¿Qué haces?</summary><p>Revisar los juicios: 0,25 supera cualquier umbral de Saaty (0,05, 0,08 o 0,10) y hay contradicciones.</p></details><details><summary>¿Por qué un valor SHAP alto no prueba que un área cause la baja?</summary><p>Porque SHAP explica el modelo (qué variables separan a los que se van), no qué pasaría si se cambiaran; para el efecto hay que comparar con un control.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un <b>proceso estocástico de Markov</b> y cómo se usa en un modelo de atribución basado en datos?<small>Pista: busca «Markov chain attribution model removal effect».</small></li><li>¿Qué son la <b>censura por la izquierda</b> y el <b>truncamiento</b> en supervivencia, y en qué se distinguen de la censura por la derecha que vimos?<small>Pista: busca «left censoring left truncation survival analysis».</small></li><li>¿Cuál es la <b>tasa de descuento</b> y por qué un CLV serio descuenta los ingresos futuros?<small>Pista: busca «customer lifetime value discount rate».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://arxiv.org/abs/1705.07874" target="_blank" rel="noopener">Lundberg y Lee, «A Unified Approach to Interpreting Model Predictions» (2017, inglés) <small>artículo original de SHAP</small></a><a class="vid" href="https://lifelines.readthedocs.io/en/latest/Survival%20analysis%20with%20lifelines.html" target="_blank" rel="noopener"><code>lifelines</code>: análisis de supervivencia en Python (inglés) <small>referencia</small></a><a class="vid" href="https://matheusfacure.github.io/python-causality-handbook/13-Difference-in-Differences.html" target="_blank" rel="noopener">Matheus Facure, «Causal Inference for the Brave and True»: diferencias en diferencias (inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const R=document.querySelector('[id="13-lab-1"]');
+  const q=s=>R.querySelector(s);
+  const M=['Falta de pago o crédito (Finanzas)','Entregas fallidas (Logística)','Calidad (Calidad)','Mala atención (Servicio)','Precio o competencia (Pricing)','Cierre o mudanza (sin dueño)'];
+  const f=(n,d)=>n.toFixed(d).replace('.',',').replace('-','−');
+  const B=12000;
+  function pintar(){
+    const d=[0,1,2,3,4,5].map(i=>+q('#v13a-'+i).value);
+    d.forEach((v,i)=>q('#v13a-o'+i).textContent=v+' · '+f(v/B*100,2)+' pp');
+    q('#v13a-r0').max=q('#v13a-r1').max=q('#v13a-r2').max=d[4];
+    let r=[0,1,2].map(i=>Math.min(+q('#v13a-r'+i).value,d[4]));
+    r.forEach((v,i)=>q('#v13a-p'+i).textContent=v);
+    const mov=Math.min(d[4],r[0]+r[1]+r[2]);
+    const esc=(r[0]+r[1]+r[2])>d[4]?d[4]/(r[0]+r[1]+r[2]):1;
+    const c=d.slice();
+    c[1]+=r[0]*esc;c[2]+=r[1]*esc;c[3]+=r[2]*esc;c[4]-=mov;
+    const tot=d.reduce((a,b)=>a+b,0);
+    let h='',mx=Math.max(...d,...c,1);
+    for(let i=0;i<6;i++){
+      const x=c[i]-d[i];
+      h+='<tr><td>'+M[i]+'</td><td class="n">'+f(d[i],0)+' · '+f(d[i]/B*100,2)+'</td><td class="n"><b>'+f(c[i],0)+' · '+f(c[i]/B*100,2)+'</b></td><td class="n">'+(x>0?'+':x<0?'−':'')+f(Math.abs(x),0)+'</td><td class="v13a-s"><span class="v13a-b d" style="width:'+(d[i]/mx*90)+'px"></span><br><span class="v13a-b" style="width:'+(c[i]/mx*90)+'px"></span></td></tr>';
+    }
+    h+='<tr><td><b>Total</b></td><td class="n"><b>'+f(tot,0)+' · '+f(tot/B*100,2)+'</b></td><td class="n"><b>'+f(tot,0)+' · '+f(tot/B*100,2)+'</b></td><td class="n">0</td><td></td></tr>';
+    q('#v13a-t').innerHTML=h;
+    const nc=d[5]/Math.max(tot,1)*100;
+    let m='<b>Declarado y corregido suman lo mismo ('+f(tot/B*100,2)+' pp):</b> la corrección reparte, no crea ni borra bajas. ';
+    if(mov>0)m+='Pasan '+f(mov,0)+' clientes de «precio» a otras áreas y Pricing baja de '+f(d[4]/B*100,2)+' a '+f(c[4]/B*100,2)+' pp. ';
+    else m+='Con 0 clientes que muestren fallas en los registros, la partición no se mueve: «precio» sería creíble. ';
+    m+='El '+f(nc,1)+' % del total ('+f(d[5]/B*100,2)+' pp) no tiene área dueña: no se le exige a nadie.';
+    q('#v13a-out').innerHTML='<span>'+m+'</span>';
+  }
+  R.querySelectorAll('input[type=range]').forEach(e=>e.addEventListener('input',pintar));
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="13-lab-2"]');
+  const q=s=>R.querySelector(s);
+  const A=['Logística','Atención','Calidad','Precio'];
+  const P=[[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,0]];
+  // orden de pares: 01,02,03,12,13,23; valor v: 0 igual, v>0 → a=v+1, v<0 → 1/(1-v)
+  const pares=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+  const cod=a=>a>=1?Math.round(a)-1:-(Math.round(1/a)-1);
+  P[0]=[3,3,5,1,3,3].map(cod);
+  P[1]=[3,3,5,1,3,1/3].map(cod);
+  P[2]=[5,1/5,1,5,1,1].map(cod);
+  const f=(n,d)=>n.toFixed(d).replace('.',',');
+  const RI=[0,0,0.58,0.90];
+  let h='';
+  pares.forEach((p,k)=>{h+='<label class="ctl">'+A[p[0]]+' contra '+A[p[1]]+' <output id="v13b-o'+k+'"></output><input type="range" id="v13b-s'+k+'" min="-8" max="8" step="1" value="0" aria-label="Juicio de '+A[p[0]]+' contra '+A[p[1]]+'"></label>'});
+  q('#v13b-c').innerHTML=h;
+  function aVal(v){return v>=0?v+1:1/(1-v)}
+  function txt(v){return v===0?'iguales':v>0?'1ª '+(v+1)+' veces':'2ª '+(1-v)+' veces'}
+  function calc(){
+    const n=4,M=[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]];
+    pares.forEach((p,k)=>{const a=aVal(+q('#v13b-s'+k).value);M[p[0]][p[1]]=a;M[p[1]][p[0]]=1/a});
+    let w=[.25,.25,.25,.25],l=n;
+    for(let it=0;it<200;it++){
+      const y=M.map(r=>r.reduce((s,v,j)=>s+v*w[j],0));
+      const s=y.reduce((a,b)=>a+b,0);
+      w=y.map(v=>v/s);
+    }
+    const y=M.map(r=>r.reduce((s,v,j)=>s+v*w[j],0));
+    l=y.reduce((s,v,i)=>s+v/w[i],0)/n;
+    const ci=(l-n)/(n-1),cr=ci/RI[3];
+    return {w,l,ci,cr};
+  }
+  function pintar(){
+    pares.forEach((p,k)=>{q('#v13b-o'+k).textContent=txt(+q('#v13b-s'+k).value)});
+    const r=calc();
+    let b='';
+    r.w.forEach((v,i)=>{b+='<div class="v13b-f"><span>'+A[i]+'</span><span class="v13b-t"><i style="width:'+(v*100).toFixed(1)+'%"></i></span><b>'+f(v*100,1)+' %</b></div>'});
+    q('#v13b-w').innerHTML=b;
+    q('#v13b-l').textContent=f(r.l,4);q('#v13b-ci').textContent=f(Math.max(r.ci,0),4);q('#v13b-cr').textContent=f(Math.max(r.cr,0),3);
+    const ok=r.cr<=0.10;
+    q('#v13b-cr').parentNode.className='v13b-c '+(ok?'ok':'mal');
+    const top=r.w.indexOf(Math.max(...r.w));
+    q('#v13b-out').innerHTML='<span>'+(ok?'<b>Juicios coherentes</b> (razón '+f(Math.max(r.cr,0),3)+', por debajo de 0,10): los pesos son utilizables. ':'<b>Alarma: razón de consistencia de '+f(r.cr,3)+', por encima de 0,10.</b> Los pesos salen igual, pero los juicios se contradicen y hay que revisarlos antes de usarlos. ')+'El área con más peso es '+A[top]+' ('+f(r.w[top]*100,1)+' %). Recuerda: coherente no es lo mismo que verdadero.</span>';
+  }
+  function poner(i){P[i].forEach((v,k)=>q('#v13b-s'+k).value=v);R.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===i?'true':'false'));pintar()}
+  R.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>poner(+b.dataset.p)));
+  pares.forEach((p,k)=>q('#v13b-s'+k).addEventListener('input',()=>{R.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed','false'));pintar()}));
+  poner(0);
+})();
+</script>
+<script>
+(function(){
+  const R=document.querySelector('[id="13-lab-3"]');
+  const q=s=>R.querySelector(s);
+  const f=(n,d)=>n.toFixed(d).replace('.',',').replace('-','−');
+  const N=['Logística','Atención','Precio'];
+  const DESC=[.55,.30,.30],SH=[0.427,0.298,0.130];
+  const norm=a=>{const s=a.reduce((x,y)=>x+y,0);return a.map(v=>v/s)};
+  const E={
+    re:{max:[0.55,0.30,0.30],val:[0.30,0.15,0.25],step:0.01,lab:'Objetivo en pp: '},
+    di:{max:[30,25,20],val:[0,0,0],step:1,lab:'Tasa objetivo en %: '}
+  };
+  let esc='re';
+  function montar(){
+    const e=E[esc];let h='';
+    for(let i=0;i<3;i++)h+='<label class="ctl">'+e.lab+N[i]+' <output id="v13c-o'+i+'"></output><input type="range" id="v13c-s'+i+'" min="0" max="'+e.max[i]+'" step="'+e.step+'" value="'+e.val[i]+'" aria-label="'+e.lab+N[i]+'"></label>';
+    q('#v13c-c').innerHTML=h;
+    for(let i=0;i<3;i++)q('#v13c-s'+i).addEventListener('input',pintar);
+  }
+  // churn = 1 - prod(1-h)
+  function hz(){
+    const t=[0,1,2].map(i=>+q('#v13c-s'+i).value);
+    if(esc==='re'){
+      const c=0.02,pp=[0.55,0.30,0.30],otros=[0.40,0.35,0.10],tot=2;
+      const g=p=>1-Math.pow(1-c,p/tot);
+      return {cur:pp.map(g),tar:t.map(g),otros:otros.map(g)};
+    }
+    return {cur:[.30,.25,.20],tar:t.map(v=>v/100),otros:[]};
+  }
+  const ch=a=>1-a.reduce((p,h)=>p*(1-h),1);
+  function pintar(){
+    const H=hz(),base=ch(H.cur.concat(H.otros));
+    const red=S=>{const h=[0,1,2].map(i=>S.includes(i)?H.tar[i]:H.cur[i]);return base-ch(h.concat(H.otros))};
+    const subs=[[],[0],[1],[2],[0,1],[0,2],[1,2],[0,1,2]];
+    const v={};subs.forEach(s=>v[s.join('')]=red(s));
+    const fact=[1,1,2,6];
+    const sh=[0,1,2].map(i=>{
+      let s=0;
+      subs.forEach(S=>{if(S.includes(i))return;const T=S.concat([i]).sort();const k=S.length;s+=fact[k]*fact[2-k]/6*(v[T.join('')]-v[S.join('')])});
+      return s;
+    });
+    const iso=[v['0'],v['1'],v['2']],tot=v['012'],sIso=iso.reduce((a,b)=>a+b,0);
+    const re=esc==='re',mul=100,u=re?' pp':' pp';
+    const dp=norm(DESC),sp=norm(SH),shp=tot>0?sh.map(x=>x/tot):[0,0,0];
+    const rc=x=>re?' · '+f(x*mul*2000,0)+' cl.':'';
+    let t='';
+    for(let i=0;i<3;i++)t+='<tr><td>'+N[i]+'</td><td class="n">'+(re?f(dp[i]*tot*mul,4)+u+' ('+f(dp[i]*100,1)+' %)':'—')+'</td><td class="n">'+(re?f(sp[i]*tot*mul,4)+u+' ('+f(sp[i]*100,1)+' %)':'—')+'</td><td class="n"><b>'+f(sh[i]*mul,4)+u+' ('+f(shp[i]*100,1)+' %)</b></td><td class="n">'+f(iso[i]*mul,4)+u+'</td></tr>';
+    t+='<tr><td><b>Total</b></td><td class="n">'+(re?f(tot*mul,4)+u:'—')+'</td><td class="n">'+(re?f(tot*mul,4)+u:'—')+'</td><td class="n"><b>'+f(tot*mul,4)+u+'</b></td><td class="n">'+f(sIso*mul,4)+u+'</td></tr>';
+    q('#v13c-t').innerHTML=t;
+    for(let i=0;i<3;i++){const t0=+q('#v13c-s'+i).value;q('#v13c-o'+i).textContent=re?f(t0,2)+' pp':f(t0,0)+' %'}
+    const inter=tot-sIso;
+    q('#v13c-k1').textContent=f(tot*mul,4)+' pp'+(re?' · '+f(tot*mul*2000,0)+' cl./mes':'');
+    q('#v13c-k2').textContent=f(sIso*mul,4)+' pp';
+    q('#v13c-k3').textContent=f(inter*mul,4)+' pp ('+f(tot>0?inter/tot*100:0,2)+' %)';
+    const maxd=Math.max(...sh.map((x,i)=>Math.abs(x-sp[i]*tot)));
+    let m=re?'<b>Escenario real:</b> las tasas son pequeñas y los efectos casi se suman: la interacción es de '+f(inter*mul,4)+' pp, un '+f(tot>0?inter/tot*100:0,2)+' % del total, así que Shapley casi coincide con lo aislado. Las columnas Descomposición y SHAP son del proyecto (sintético). ':'<b>Escenario didáctico (inventado):</b> con tasas grandes, eliminar las tres causas juntas baja más que la suma de eliminarlas por separado (con los tres objetivos en cero: 0,58 contra 0,425): la interacción es de '+f(inter*mul,2)+' pp, un '+f(tot>0?inter/tot*100:0,1)+' % del total. Shapley no reparte en partes iguales: da a cada causa su aislada más una parte de la interacción según lo que aporta a cada coalición. Las columnas de descomposición y SHAP no existen aquí (no hay motivos ni modelo), por eso muestran «—». ';
+    m+='Cambia los objetivos: solo Shapley y la aislada responden a lo que cada área promete (en el escenario de Alimentos Ejemplo, la descomposición y SHAP son fijas). Con los objetivos en el máximo no hay mejora y no hay nada que repartir.';
+    q('#v13c-out').innerHTML='<span>'+m+'</span>';
+  }
+  function poner(e){esc=e;q('#v13c-re').setAttribute('aria-pressed',e==='re'?'true':'false');q('#v13c-di').setAttribute('aria-pressed',e==='di'?'true':'false');montar();pintar()}
+  q('#v13c-re').addEventListener('click',()=>poner('re'));
+  q('#v13c-di').addEventListener('click',()=>poner('di'));
+  poner('re');
+})();
+</script>
+</body>
+</html>

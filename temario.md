@@ -301,12 +301,12 @@ El churn lo mueven la red, la atención, la facturación, el precio, ventas y la
 
 - Repartidor por motivos: ajusta los motivos de baja declarados, cruza con los tickets reales y mira cómo se corrige la parte de cada área y cuánto queda sin dueño (no controlable)
 - AHP en vivo: compara las áreas de a pares con la escala de Saaty y mira los pesos que salen, la razón de consistencia y la alarma cuando tus juicios se contradicen
-- Tres métodos, los mismos datos: reparte una baja de 0,4 pp de churn entre red, atención y precio con descomposición, SHAP y Shapley y compara cuánto le da cada método a cada área
+- Tres métodos, los mismos datos: reparte una baja de 0,4 pp de churn entre logística, atención y precio con descomposición, SHAP y Shapley y compara cuánto le da cada método a cada área
 
 **Prácticas**
 
-- Corre `python -m evi churn --curva` con la cartera sintética y abre el CSV de la curva de supervivencia por segmento. Qué observar: en qué meses de antigüedad se concentran las bajas y qué área es dueña de ese momento
-- Corre `python -m evi churn --shapley --areas red,atencion,precio`. Qué observar: que las contribuciones suman la reducción total y en qué se diferencian de la importancia SHAP del modelo
+- Corre `python -m evi churn --curva` con la cartera sintética y lee la tabla de la curva de supervivencia por segmento. Qué observar: en qué meses de antigüedad se concentran las bajas y qué área es dueña de ese momento
+- Corre `python -m evi churn --shapley --areas logistica,atencion,precio`. Qué observar: que las contribuciones suman la reducción total y en qué se diferencian de la importancia SHAP del modelo
 
 **La idea clave:** Un indicador compartido se reparte con un método declarado: primero se descompone lo que es identidad, después se estima con datos y se valida con experimentos, y el peso de gestión se acuerda informado por ambos.
 
@@ -355,7 +355,7 @@ Los sistemas que alimentan el árbol, cómo se integran y por qué una capa sem�
 **Laboratorios**
 
 - El viaje de un número: haz clic en el costo de materiales y sigue su linaje hacia atrás, del árbol a la capa semántica, al almacén y al ERP
-- Dos tableros, dos EBITDA: define el margen de dos maneras y mira cómo una capa semántica obliga a elegir una sola
+- Cuatro tableros, cuatro márgenes: define el margen de varias maneras y mira cómo una capa semántica obliga a elegir una sola
 
 **Prácticas**
 
@@ -372,7 +372,7 @@ Las familias de herramientas con que se arma un árbol de valor, qué hace bien 
 - Planificación y EPM: SAP Analytics Cloud, Anaplan, Oracle EPM, OneStream, Board, Pigment y Workday Adaptive Planning como ejemplos
 - Modelado de escenarios y planificación por inductores (*driver-based planning*)
 - Plataformas propias: cuándo vale construir un motor y un modelo propios
-- Criterios de elección: reconciliación, versiones, escenarios, gobierno, integración, costo y dependencia del proveedor
+- Criterios de elección: reconciliación, versiones y escenarios, gobierno, integración, costo y dependencia del proveedor
 - Comprar, construir o combinar: la decisión de Alimentos Ejemplo
 
 **Laboratorios**
@@ -402,6 +402,10 @@ La visión, los usuarios, los nueve módulos y el recorrido principal de Enterpr
 
 - Recorrido por EVI: una maqueta navegable de las nueve pantallas; sigue el recorrido principal y mira qué módulo responde cada pregunta
 - ¿Calcula o describe?: elige un tipo de relación y mira si participa en el cálculo, en el score o en ninguno
+
+**Prácticas**
+
+- Corre `python -m cap17.tipos_de_relacion` y cuenta las relaciones del modelo por tipo. Qué observar: cuántas entran al cálculo y cuántas solo describen
 
 **La idea clave:** Una buena especificación dice qué hace el producto, qué no hace todavía y cómo se comprueba cada requisito.
 

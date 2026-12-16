@@ -9,3 +9,41 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/arboles-de-valor/temario.md)
+
+## Parte 1 · La idea: del indicador al resultado
+
+- [01. Del tablero al árbol](https://aaramirez.github.io/arboles-de-valor/01-del-tablero-al-arbol.md)
+- [02. El tronco financiero](https://aaramirez.github.io/arboles-de-valor/02-el-tronco-financiero.md)
+- [03. Descomponer sin trampas](https://aaramirez.github.io/arboles-de-valor/03-descomponer-sin-trampas.md)
+
+## Parte 2 · Las fuentes, los marcos y las metodologías
+
+- [04. Historia y fuentes](https://aaramirez.github.io/arboles-de-valor/04-historia-y-fuentes.md)
+- [05. Marcos de desempeño](https://aaramirez.github.io/arboles-de-valor/05-marcos-de-desempeno.md)
+- [06. Procesos y costos](https://aaramirez.github.io/arboles-de-valor/06-procesos-y-costos.md)
+- [07. Cómo se construye](https://aaramirez.github.io/arboles-de-valor/07-metodologias-para-construir.md)
+
+## Parte 3 · La matemática del valor
+
+- [08. Los cuatro pesos](https://aaramirez.github.io/arboles-de-valor/08-cuatro-pesos.md)
+- [09. El score](https://aaramirez.github.io/arboles-de-valor/09-el-score.md)
+- [10. Sensibilidad y elasticidad](https://aaramirez.github.io/arboles-de-valor/10-sensibilidad-y-elasticidad.md)
+- [11. Escenarios y atribución](https://aaramirez.github.io/arboles-de-valor/11-escenarios-y-atribucion.md)
+- [12. Calibrar con datos](https://aaramirez.github.io/arboles-de-valor/12-calibrar-con-datos.md)
+- [13. Repartir el churn](https://aaramirez.github.io/arboles-de-valor/13-repartir-el-churn.md)
+- [14. Otros indicadores compartidos](https://aaramirez.github.io/arboles-de-valor/14-otros-indicadores-compartidos.md)
+
+## Parte 4 · Plataformas y tecnología
+
+- [15. Datos y capa semántica](https://aaramirez.github.io/arboles-de-valor/15-datos-y-capa-semantica.md)
+- [16. Herramientas del mercado](https://aaramirez.github.io/arboles-de-valor/16-herramientas-del-mercado.md)
+- [17. EVI: el producto](https://aaramirez.github.io/arboles-de-valor/17-evi-el-producto.md)
+- [18. El modelo de datos](https://aaramirez.github.io/arboles-de-valor/18-modelo-de-datos.md)
+- [19. El motor de cálculo](https://aaramirez.github.io/arboles-de-valor/19-motor-de-calculo.md)
+- [20. Arquitectura y pruebas](https://aaramirez.github.io/arboles-de-valor/20-arquitectura-y-pruebas.md)
+
+## Parte 5 · Del modelo a la acción
+
+- [21. Oportunidades e iniciativas](https://aaramirez.github.io/arboles-de-valor/21-oportunidades-e-iniciativas.md)
+- [22. Agentes sobre el árbol](https://aaramirez.github.io/arboles-de-valor/22-agentes-sobre-el-arbol.md)
+- [23. Hacia el gemelo digital](https://aaramirez.github.io/arboles-de-valor/23-hacia-el-gemelo-digital.md)
